@@ -43,24 +43,24 @@ Projected-separation guides connect the actual evaluated display endpoints, incl
 
 A materialized system can carry directed mass-transfer relations. Each relation binds a stellar donor and an accretor to object IDs, orbit nodes and their common orbital centre. The source table in `binaryMassTransfer.ts` admits mechanisms by canonical catalogue record. Additional compact binaries with supported geometry and one of the existing mechanisms require a literature entry and a catalogue test. Activity class alone does not establish a mechanism.
 
-| Pair | Mechanism | Evidence |
-| --- | --- | --- |
-| V404 Cygni inner pair | Roche-lobe overflow | [King 1993](https://academic.oup.com/mnras/article/260/1/L5/1010809) |
-| XTE J1118+480 | Roche-lobe overflow | [Khargharia et al. 2013](https://doi.org/10.1088/0004-6256/145/1/21) |
+| Pair                      | Mechanism            | Evidence                                                               |
+| ------------------------- | -------------------- | ---------------------------------------------------------------------- |
+| V404 Cygni inner pair     | Roche-lobe overflow  | [King 1993](https://academic.oup.com/mnras/article/260/1/L5/1010809)   |
+| XTE J1118+480             | Roche-lobe overflow  | [Khargharia et al. 2013](https://doi.org/10.1088/0004-6256/145/1/21)   |
 | Cygnus X-1 and HDE 226868 | Focused stellar wind | [Miškovičová et al. 2010](https://ntrs.nasa.gov/citations/20110007118) |
 
-**View transferring pair** frames the inner barycentre. The Atlas and Visual Lab share the same gas volume. Each mechanism selects a published particle snapshot. A single rotation and uniform scale map its accretor to the catalogue black hole and its donor-facing launch point to the pair’s L1 or wind photosphere. The stream, impact region and outer disk retain their relative offsets and vertical structure. For wind this registration fixes the near surface only. The reference donor radius and far-side wind need not coincide with those of the target.
+**View transferring pair** frames the inner barycentre. The overview and close-up share the same gas volume. Each mechanism selects a published particle snapshot. A single rotation and uniform scale map its accretor to the catalogue black hole and its donor-facing launch point to the pair’s L1 or wind photosphere. The stream, impact region and outer disk retain their relative offsets and vertical structure. For wind this registration fixes the near surface only. The reference donor radius and far-side wind need not coincide with those of the target.
 
-| Mechanism | Snapshot and attribution | Registration in the source |
-| --- | --- | --- |
-| Overflow | [FITDisk, Dolence, Wood & Simpson](https://faculty.tamuc.edu/mwood/fitdisk.html), `FITDisk/Auxillary Files/startup` in [FITDisk.zip](https://faculty.tamuc.edu/mwood/fitdisk/FITDisk.zip), 25,000 particles from a cataclysmic binary | Inner boundary centre and cusp of the supplied donor outline |
-| Wind | [Malfait, Siess & Decin, CC BY 4.0](https://zenodo.org/records/13224218), `Accretion disk models (Sect. 4)/v10e00/wind_00584` in `Malfait+2024a.zip`, 582,509 active particles from the circular slow AGB-wind calculation | Companion sink and nearest point on the donor’s effective radius |
+| Mechanism | Snapshot and attribution                                                                                                                                                                                                              | Registration in the source                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Overflow  | [FITDisk, Dolence, Wood & Simpson](https://faculty.tamuc.edu/mwood/fitdisk.html), `FITDisk/Auxillary Files/startup` in [FITDisk.zip](https://faculty.tamuc.edu/mwood/fitdisk/FITDisk.zip), 25,000 particles from a cataclysmic binary | Inner boundary centre and cusp of the supplied donor outline     |
+| Wind      | [Malfait, Siess & Decin, CC BY 4.0](https://zenodo.org/records/13224218), `Accretion disk models (Sect. 4)/v10e00/wind_00584` in `Malfait+2024a.zip`, 582,509 active particles from the circular slow AGB-wind calculation            | Companion sink and nearest point on the donor’s effective radius |
 
 To reproduce the derived density fields, run `python scripts/build-binary-flow-volumes.py /path/to/startup /path/to/wind_00584` with NumPy. The importer checks both original SHA-256 hashes, projects equal-mass particles into the pair frame, deposits them on a grid, smooths, crops and log-encodes relative density. The Phantom projection groups particles by their supplied smoothing lengths. A second channel carries the mass-weighted relative thermal display value from FITDisk or the specific internal energy from Phantom. Both channels load on demand by mechanism.
 
 The scaled fields are morphological analogues. Mass ratio, wind acceleration, cooling and radiation differ between the reference simulations and the catalogue pairs. Colours and opacity are display quantities. In particular the Cygnus X-1 view uses a slow giant wind as a proxy for a supergiant wind. Inside the unresolved sink the volume fades into a single illustrative disk extending to the Schwarzschild ISCO at three Schwarzschild radii. Near the horizon, Schwarzschild rays sample the same outer density field and inner disk emissivity. Each finite ray segment accumulates emission and absorption in order up to the donor’s photosphere, an opaque disk crossing or capture. Escaping rays sample the sky with the remaining transmission. The donor uses its catalogue photosphere material and the critical Roche surface for overflow systems or a sphere for the wind system. A background donor can therefore produce distorted images wherever intervening gas transmits its light.
 
-**Visual Lab → Mass transfer** offers oblique, face-on, edge-on, inner-disk and near-conjunction views. The outer snapshot stays fixed in the rotating pair frame. Playback controls the inner emission pattern.
+The mass transfer study offers oblique, face-on, edge-on, inner-disk and near-conjunction views. The outer snapshot stays fixed in the rotating pair frame. Playback controls the inner emission pattern.
 
 ## Recent discoveries
 

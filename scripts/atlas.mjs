@@ -289,7 +289,7 @@ function finish(sha, isRelease) {
     check(!git(primary, "tag", "--list", tag), "Tag already exists");
     const files = git(review, "diff", "--name-only", start, sha).split("\n");
     const required = ["package.json", "README.md", "project/PROJECT_STATUS.md"];
-    const allowed = [...required, "project/IMPLEMENTATION_PLAN.md", "project/PRODUCT_BACKLOG.md"];
+    const allowed = [...required, "reports/release-history.md", "project/PRODUCT_BACKLOG.md"];
     check(
       required.every((f) => files.includes(f)) && files.every((f) => allowed.includes(f)),
       "Only release metadata may change",

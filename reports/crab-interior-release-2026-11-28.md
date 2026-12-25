@@ -8,7 +8,7 @@ Pinned candidate: `9213b7110aed5425462038953e8efdd2a191671d`, checked in the iso
 - The observer first flies to a fixed position at 0.06 reference-field widths from the expansion origin. There is no epoch-driven compensating dolly; the remnant grows around the observer and finishes at the exact source geometry.
 - A brighter white core, blue glare and faint diffraction rays share the scenario epoch. Selection chrome remains outside the saturated core and retains its renderer-time pulse.
 - A non-stellar local-structure host provides L3 vicinity and L2 interior without inventing a Solar System. Fly, Orbit and Replay from L11bonus restore the scientific scene and preserve the requested target.
-- Gas follows the documented nonlinear reconstruction calibrated to the modern optical mean `v/(r/t)=1.06`. The year 1100 introduces no special braking. Extending that present-day calibration backward is an approximation, not a recovered hydrodynamic history; see [the source contract(../project/CRAB_NEBULA.md).
+- Gas follows the documented nonlinear reconstruction calibrated to the modern optical mean `v/(r/t)=1.06`. The year 1100 introduces no special braking. Extending that present-day calibration backward is an approximation, not a recovered hydrodynamic history; see [the source contract](../project/CRAB_NEBULA.md).
 
 ## Verification evidence
 

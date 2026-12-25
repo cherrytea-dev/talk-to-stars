@@ -13,6 +13,6 @@ Other verification:
 - TypeScript and ESLint for changed implementation files passed.
 - Name-source semantic reproduction and byte-exact query-pack regeneration passed; `git diff --check` passed.
 
-Source coverage: 691 unique HIP identities in 88 existing Western line figures; Orion 19, Ursa Major 18. The pack is 501,880 bytes, pinned as `atlas-constellation-figure-stars@sha256:7d0124341322bdbf2f45736cac4e86946ed7263ec3089791c52dd85306fffd21`. Each physical star is counted once across shared figures. No official IAU boundary assignment, complete sky-region census, stellar surface change or physical system membership is introduced. Details and reproduction inputs are in [the contract(../project/CONSTELLATION_QUERY_CONTRACT.md).
+Source coverage: 691 unique HIP identities in 88 existing Western line figures; Orion 19, Ursa Major 18. The pack is 501,880 bytes, pinned as `atlas-constellation-figure-stars@sha256:7d0124341322bdbf2f45736cac4e86946ed7263ec3089791c52dd85306fffd21`. Each physical star is counted once across shared figures. No official IAU boundary assignment, complete sky-region census, stellar surface change or physical system membership is introduced. Details and reproduction inputs are in [the contract](../project/CONSTELLATION_QUERY_CONTRACT.md).
 
 The existing broader release blockers remain recorded separately in [the previous untagged-candidate report](./pulsar-release-candidate-2026-11-27.md). This development measurement does not clear them or create a release tag.

@@ -6,11 +6,11 @@ Status: agreed implementation direction, 2026-11-27. The language convention is 
 
 The conversation has one planner and three execution paths. An explicit visit to a registered destination alias compiles locally. Other questions enter one structured planning call with up to six recent turns and the last confirmed scientific query. The server and browser validate the outcome. Greetings, clarification and unsupported requests keep their existing presentation.
 
-| User intent | Plan | Application-owned result |
-| --- | --- | --- |
-| Discover object types, ask whether they are real, choose a scenic or unusual stop, list spacecraft, or read a definition | `guide(topic)` | A reviewed RU/EN answer keyed by a registered topic. Articles link to their sources. Recommendations offer local targets. The spacecraft list comes from the Solar catalogue. |
-| Find a named star, show a named object, or fly to a destination | `destination(action, targetType, mention, searchName)` | Navigator resolves catalogue identities, including lazy stellar records. Find returns choices. A supported explicit show/flight command with one exact, navigable identity can start an approach. |
-| Filter, compare, count or refine a scientific population | `query` | Domain skills, QuerySpec validation, the Worker and its pinned ResultSet supply the answer and table. |
+| User intent                                                                                                              | Plan                                                   | Application-owned result                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Discover object types, ask whether they are real, choose a scenic or unusual stop, list spacecraft, or read a definition | `guide(topic)`                                         | A reviewed RU/EN answer keyed by a registered topic. Articles link to their sources. Recommendations offer local targets. The spacecraft list comes from the Solar catalogue.                     |
+| Find a named star, show a named object, or fly to a destination                                                          | `destination(action, targetType, mention, searchName)` | Navigator resolves catalogue identities, including lazy stellar records. Find returns choices. A supported explicit show/flight command with one exact, navigable identity can start an approach. |
+| Filter, compare, count or refine a scientific population                                                                 | `query`                                                | Domain skills, QuerySpec validation, the Worker and its pinned ResultSet supply the answer and table.                                                                                             |
 
 A recommendation leaves the camera in place. Buttons carry locally resolved target IDs directly to Atlas navigation. A translated or guessed search name can suggest matches. Automatic movement requires the user's complete destination phrase to resolve through a catalogue name or a reviewed alias, including common inflections. Ambiguity, partial matches, missing geometry and unknown names are surfaced in chat. The camera confirms selection before the chat reports success. Guide turns preserve the last confirmed query and its permalink.
 
@@ -144,7 +144,7 @@ Keep current time, cost and repair budgets unless a measured use case justifies 
 ## Related contracts
 
 - [Current AI pilot and execution boundary](./AI_QUERY_CHAT.md)
-- [Overall query and AI plan](./QUERY_AI_PLAN.md)
+- [Reference questions and interpretation](./QUERY_REFERENCE.md)
 - [Scientific data contract](../project/QUERY_DATA_CONTRACT.md)
 - [Domain cases and source inventory](./QUERY_CASES.md)
 - [Task tracking: QUERY-005, QUERY-001 and AI-001](../project/PRODUCT_BACKLOG.md)

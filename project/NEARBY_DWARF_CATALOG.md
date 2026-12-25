@@ -48,8 +48,7 @@ used. L/T/Y classification alone is not proof of a measured substellar mass.
   modes. Cold/unknown-temperature objects have no thermal glow; inspection
   exposure is enhanced. This is an illustrative cloud model, not magma, a resolved
   observation or an infrared view. White dwarfs, ordinary stars and planets retain
-  their prior mappings; the selection cursor remains independent. The four-way
-  comparison and palette controls are at `/lab/visuals?group=brown-dwarfs`.
+  their prior mappings; the selection cursor remains independent.
 - New systems have partial membership, no fabricated companion orbits, and no
   imported planet census. An empty planet list does not establish absence.
 - Search, selection, Fly to, Saved, shared URL restoration and cold approach use

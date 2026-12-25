@@ -399,8 +399,7 @@ source and ephemeris records the field identifies the frame origin used to calcu
 not a catalogue parent or a renderer/navigation relationship. A future rename to `frameOriginId`
 may clarify that meaning, but the information itself is not migration debt.
 
-The remaining migration plan and acceptance criteria are defined in
-`CELESTIAL_SYSTEM_TOPOLOGY_MIGRATION.md`.
+The [migration record](../reports/system-topology-migration.md) summarises the changes and the boundaries retained between catalogues, topology and motion.
 
 ## Catalogue navigation capabilities
 

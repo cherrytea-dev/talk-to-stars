@@ -2,7 +2,7 @@
 
 25 December 2026 · Atlas 0.37.0 · Local snapshot `d65c5bf9193c` · [Live atlas](https://stars.cherrytea.dev/)
 
-**Recommendation — stay on 0.37.0 for now.** Flight, local queries and the build worked in this sample. Two release blockers remain. The same system can have different confirmed planet counts across panels, and the current history has no usable release baseline. The [stability criteria](../project/IMPLEMENTATION_PLAN.md#0430--locally-stable-public-alpha) also call for failure recovery and end-to-end checks on the reference device.
+**Recommendation — stay on 0.37.0 for now.** Flight, local queries and the build worked in this sample. Two release blockers remain. The same system can have different confirmed planet counts across panels, and the current history has no usable release baseline. The [stability criteria](../project/PRODUCT_BACKLOG.md#alpha-001--public-alpha-hardening) also call for failure recovery and end-to-end checks on the reference device.
 
 ## 1. The table and Object disagree on confirmed planets
 

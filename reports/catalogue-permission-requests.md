@@ -1,6 +1,6 @@
 # Catalogue permission requests
 
-These are unsent drafts for the first public Talk to Stars release. Each request covers files shipped in a Git clone and files sent to a visitor's browser. Record the scope of any reply in the [materials register(../project/THIRD_PARTY.md) before including the relevant pack in the public export.
+These are unsent drafts for the first public Talk to Stars release. Each request covers files shipped in a Git clone and files sent to a visitor's browser. Record the scope of any reply in the [materials register](../project/THIRD_PARTY.md) before including the relevant pack in the public export.
 
 ## NASA Exoplanet Archive
 

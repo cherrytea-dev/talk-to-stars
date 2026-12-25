@@ -1,35 +1,23 @@
-# OpenAI query chat setup and pilot scope
+# Optional AI chat
 
-> The early stage D pilot in [the query plan](./QUERY_AI_PLAN.md) was tested with live OpenAI calls. It passed **32/32 evaluation cases**, including all 28 critical cases, and a Chromium flow using the real Worker and catalogue. `AI-002` is complete. The [live report](../reports/ai-query-live-2026-11-27.md) records the measurements, fixes and evaluation limits.
-
-## Recommended account
-
-The application uses a dedicated OpenAI Project, `space-atlas-dev`, the `atlas-query-dev` service account and its API key. Production will need a separate project and credential. The service account belongs to the project, giving the application a credential lifecycle independent of a developer's personal key. [OpenAI API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys)
-
-To create Responses, the key needs the `api.responses.write` scope and the corresponding effective permissions for the service account owner. Keep the administrative key used for resource management outside the application. Enable the selected model in the project's access policy. [Create a scoped service-account key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/service_accounts/subresources/api_keys/methods/create)
-
-Configure spend alerts and a separate monthly hard spend limit on the project. Alerts notify the owner. The hard limit returns 429 when recorded spending reaches the threshold, with a possible small overage while enforcement takes effect. The project owner chooses the amount. [OpenAI spend limits](https://developers.openai.com/api/docs/guides/spend-limits)
+The atlas can answer questions about supported catalogues. The server proposes a structured request and the browser validates it and computes the result. Search and manual queries work without a key.
 
 ## Local setup
 
-Create a project and service account in your API Platform account and store the key in `.env.local`.
+Use an OpenAI project key with permission to create Responses. Store it in `.env.local` at the repository root. See [.env.example](../.env.example). Keep the key server-side and out of version control. Never prefix it with `VITE_`.
 
 ```dotenv
 OPENAI_API_KEY=<service-account-project-key>
 OPENAI_MODEL=gpt-4.1-mini
 ```
 
-See [.env.example](../.env.example). In the pilot checkout the key was already configured in a Git-ignored `.env.local` with permissions `0600`. Setup preserves that file's contents. Keep the key out of chat, URLs and variables prefixed with `VITE_`.
-
-`gpt-4.1-mini` is a configurable default for the first connection and has documented Structured Outputs support. The initial regression set scored 32/32 on plan type and result IDs. This development measurement does not establish independent accuracy or an optimal model. [Model documentation](https://developers.openai.com/api/docs/models/gpt-4.1-mini)
-
 After changing the server environment, restart Vite if it has not restarted automatically. Open **Talk to Stars** beside **Navigator**, or select it from the Panels menu. GET `/api/ai/status` provides configuration, provider and model metadata. A configured status indicates the presence of a server credential. Authenticating with OpenAI requires a separate live request.
 
-The live smoke test used «Системы с четырьмя подтверждёнными планетами» to obtain a pinned ResultSet of 82 systems. The follow-up «А теперь хотя бы с пятью» returned 45 systems in the current combined catalogue (44 in the historical NASA-only set). Clarifying «галактики в 500 раз больше Млечного Пути» preserves the previous table. The executor supplies the counts and sources.
+If chat reports “Not configured”, check the local file name and restart the development server. To try the planner, ask “Системы с четырьмя подтверждёнными планетами” and follow up with “А теперь хотя бы с пятью”. See the [original pilot measurements](../reports/ai-query-live-2026-11-27.md) for the historical dataset.
 
 ## Architecture
 
-[The shared AI query architecture](./AI_QUERY_ARCHITECTURE.md) describes the extension plan for the core and its domain skills. The first implementation connects planetary systems and black-hole objects to the same registry, validator and executor. Querying the physical composition of systems with black holes was still pending at this stage. AI instructions and canonical evaluation criteria are maintained in English. User inputs and responses retain their own language.
+[The shared AI query architecture](./AI_QUERY_ARCHITECTURE.md) describes the shared core and domain skills. Planetary systems and black-hole objects use the same registry, validator and executor. AI instructions and canonical evaluation criteria are maintained in English. User inputs and responses retain their own language.
 
 ```text
 AI chat → POST /api/ai/query

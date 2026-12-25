@@ -1,6 +1,18 @@
 # Architecture of Talk to Stars
 
-The browser runs a React interface, a Three.js renderer and a scientific query Worker. An optional Vite server endpoint handles AI planning. The sections below trace changes through their actual consumers. Modules, the renderer and the shared contracts can all be changed in a contribution.
+The browser runs a React interface, a Three.js renderer and a scientific query Worker. The optional AI planner runs behind a Vite endpoint locally and a hosted function in production. The sections below trace changes through their actual consumers. Modules, the renderer and the shared contracts can all be changed in a contribution.
+
+## Where to make a change
+
+| Area              | Start here                                        | Responsibility                                                                                                |
+| ----------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| App and interface | [src/app](../src/app) and [src/labs](../src/labs) | Routing, controls and panels. The main atlas page is FlightLabPage.                                           |
+| Discovery         | [src/catalog](../src/catalog)                     | Navigator tree, global search and saved targets.                                                              |
+| Domain logic      | [src/features](../src/features)                   | Scientific data, object identities, shared selectors, queries and replay. Tests live beside these modules.    |
+| Scene             | [src/engine](../src/engine)                       | Flight, camera, rendering, time and URL state.                                                                |
+| Data preparation  | [scripts](../scripts) and [public](../public)     | Reproducible imports, downloadable packs, assets and credits. Some typed snapshots live beside their feature. |
+| Server            | [tools](../tools) and [functions](../functions)   | Local adapters, hosted AI and Gaia handlers, and packaging.                                                   |
+| Browser flows     | [tests/e2e](../tests/e2e)                         | Playwright scenarios for interaction and rendering.                                                           |
 
 ## An object from its catalogue to a shared link
 
@@ -39,4 +51,4 @@ For a working example, follow black-hole mass. [The catalogue](../src/features/c
 
 The [server-side AI endpoint](../tools/aiQueryPlugin.ts) calls the planner with [registered domain skills](../src/features/ai/querySkills.ts). The resulting plan uses the same validated execution path as manual queries. Add executor support, a source-backed example and a boundary test when introducing a new field. Localized messages belong to [presentation](../src/features/ai/aiQueryPresentation.ts) and the UI. [AI architecture and evaluation](../ai/AI_QUERY_ARCHITECTURE.md)
 
-For the commands to run a change, see [Contributing](../CONTRIBUTING.md). For upstream notices and the publication review, see [Third-party materials](./THIRD_PARTY.md).
+For the commands to run a change, see [Contributing](../CONTRIBUTING.md). For upstream notices, see [Third-party materials](./THIRD_PARTY.md).

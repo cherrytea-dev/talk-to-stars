@@ -11,4 +11,4 @@ The broader release check did not pass:
 - Full ESLint, TypeScript and production build **passed**. The build emits existing chunk-size and mixed static/dynamic-import warnings.
 - Remaining broad release browser checks were interrupted after the failures; they are not reported as passing.
 
-Under the repository release policy, this snapshot remains untagged and normal development can continue. The pulsar feature commit is `ce6bbc4`; it is integrated into the user's running local app. Systems/companions, radio-only classification and measured radii remain unsupported as documented in [the source contract(../project/PULSAR_QUERY_CONTRACT.md).
+Under the repository release policy, this snapshot remains untagged and normal development can continue. The pulsar feature commit is `ce6bbc4`; it is integrated into the user's running local app. Systems/companions, radio-only classification and measured radii remain unsupported as documented in [the source contract](../project/PULSAR_QUERY_CONTRACT.md).

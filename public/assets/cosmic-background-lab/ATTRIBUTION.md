@@ -1,6 +1,6 @@
-# Cosmic background Visual Lab assets
+# Cosmic background assets
 
-This directory contains Visual Lab comparison references and the Atlas deep-space
+This directory contains comparison references and the Atlas deep-space
 cubemap. The model-completed 2MASS XSC cube faces are the runtime L4-L6 background;
 the other survey images remain comparison references rather than one continuous
 observed all-sky panorama.
@@ -40,7 +40,7 @@ observed all-sky panorama.
 - Local preview: `derived-deep-galaxy-bake.png`
 - Atlas cube faces: `derived-deep-galaxy-cube-{px,nx,py,ny,pz,nz}.png`
 - Generator: `scripts/bake-deep-galaxy-background.mjs`
-- Status: legacy deterministic synthetic reconstruction retained as a Visual Lab
+- Status: legacy deterministic synthetic reconstruction retained as a
   comparison. It is inspired by the density, colour range and extended-source
   appearance of the comparison observations, but contains no catalogued objects.
   Its distribution is nearly isotropic with only weak, continuous large-scale

@@ -1,6 +1,6 @@
 # Mercury impact numerical replay
 
-This is an independent low-resolution run for Visual Lab. Its nominal parameters
+This is an independent low-resolution comparison run. Its nominal parameters
 are taken from the on-screen caption in the [Asphaug and Reufer
 movie](https://vimeo.com/77504026) ([paper](https://doi.org/10.1038/ngeo2189)).
 The target and projectile have 0.85 and 0.25 Earth masses, the nominal impact
@@ -53,16 +53,16 @@ the local density. The manifest provides the reference and ceiling of the
 logarithmic encoding. Format version 3 appends one little-endian float32 mass
 per particle in Earth masses. Format version 4 keeps the same byte layout and
 extends the material tags to include two crust origins. Its manifest also
-stores the nonuniform snapshot times. Visual Lab interpolates over the actual
+stores the nonuniform snapshot times. The replay interpolates over the actual
 time interval between adjacent snapshots.
 
 ## Three-layer hit-and-run
 
-The main Visual Lab replay keeps the published movie's initial masses and
+The main replay keeps the published movie's initial masses and
 nominal encounter geometry. It assigns each protoplanet an iron core (30%
 by mass), olivine mantle (60%) and basalt crust (10%). These are model
 choices for unknown initial bodies. The crust fraction is increased so the
-outer reservoir can be sampled at the lab's lattice spacing. Neither the
+outer reservoir can be sampled at the simulation lattice spacing. Neither the
 particle spacing nor the pressure kernel resolves a thin geological crust.
 The materials use separate Tillotson pressure laws and reference densities
 from [Reinhardt and Stadel, table A1](https://academic.oup.com/view-large/63736136).
@@ -90,14 +90,14 @@ a stand-in for the unknown primordial Venus surface.
 ```
 
 | Lattice spacing (Earth radii) | Particles | Venus remnant at +8 h (Earth masses) | Proto-Mercury remnant at +8 h (Earth masses) | Iron in proto-Mercury remnant by mass | Newly bound to Venus / proto-Mercury since +3.68 h (Earth masses) |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.195 | 2,768 | 0.7463 | 0.0515 | 64.4% | 0.0180 / 0.0125 |
-| 0.155 (Visual Lab) | 5,502 | 0.7461 | 0.0204 | 85.5% | 0.0183 / 0.0144 |
+| ----------------------------: | --------: | -----------------------------------: | -------------------------------------------: | ------------------------------------: | ----------------------------------------------------------------: |
+|                         0.195 |     2,768 |                               0.7463 |                                       0.0515 |                                 64.4% |                                                   0.0180 / 0.0125 |
+|        0.155 (comparison run) |     5,502 |                               0.7461 |                                       0.0204 |                                 85.5% |                                                   0.0183 / 0.0144 |
 
 Both runs give two remnants and loss of most of proto-Mercury's initial
 crust from the smaller remnant. The mass and composition of that remnant
 vary substantially with resolution. The maximum energy drift sampled in
-the Visual Lab result is 0.00127%.
+the comparison result is 0.00127%.
 
 The film also includes a size trial with the original masses and 34° impact
 angle. Three runs at 0.178 Earth radii lattice spacing sample speeds around the
@@ -111,12 +111,12 @@ denser 3.25-times-escape run.
 /tmp/atlas-mercury-sph --layered /tmp/atlas-size-trial-fast 0.178 3.05
 ```
 
-| Speed / escape speed | Particles | Venus radius (km) | Mercury radius (km) | Mercury remnant mass (Earth masses) |
-| ---: | ---: | ---: | ---: | ---: |
-| 2.85 | 3,594 | 5,950 | 2,676 | 0.0719 |
-| 2.95 (size trial) | 3,594 | 5,929 | 2,526 | 0.0675 |
-| 3.05 | 3,594 | 5,895 | 2,044 | 0.0404 |
-| 3.25 (reference parameters) | 5,502 | 5,811 | 1,371 | 0.0204 |
+|        Speed / escape speed | Particles | Venus radius (km) | Mercury radius (km) | Mercury remnant mass (Earth masses) |
+| --------------------------: | --------: | ----------------: | ------------------: | ----------------------------------: |
+|                        2.85 |     3,594 |             5,950 |               2,676 |                              0.0719 |
+|           2.95 (size trial) |     3,594 |             5,929 |               2,526 |                              0.0675 |
+|                        3.05 |     3,594 |             5,895 |               2,044 |                              0.0404 |
+| 3.25 (reference parameters) |     5,502 |             5,811 |               1,371 |                              0.0204 |
 
 These are equivalent radii of the main connected +8 h density isosurfaces. The
 selected trial's small remnant is about 4% larger by radius and 22% heavier
@@ -124,13 +124,13 @@ than today's Mercury. This is a match to a viewing size at one numerical
 resolution. Its mass, composition and longer-term evolution still differ
 from an established model of modern Mercury.
 
-## Higher-resolution Visual Lab run
+## Higher-resolution SPH run
 
-The High-resolution SPH option in Visual Lab recomputes the 2.95-times-escape
+The High-resolution SPH option recomputes the 2.95-times-escape
 size trial from its initial conditions, rather than inserting more visual
 frames into the older run. This keeps the original
 34° grazing geometry and initial masses, not the original movie's exact
-contact speed of 3.25 times escape. Visual Lab still offers the original
+contact speed of 3.25 times escape. The replay still offers the original
 nominal parameters and the previous size trial. Compare side by side opens
 the previous run on the left and the higher-resolution run on the right, with
 a shared timeline, focus selection and fitted camera scale. The standard
@@ -189,7 +189,7 @@ seconds easing into the present-day orbits. The camera pulls back to
 2.5 times the close framing as the remnants separate. Mercury follow keeps the
 secondary remnant centered while it cools. Both follow modes end with a
 view framed around the Sun, Venus and Mercury. The film uses the
-original Visual Lab three-layer shader for the collision and early cooling,
+original three-layer shader for the collision and early cooling,
 with the Atlas Sun direction and shadow setting. The approach spheres overlap
 the first computed surface. The rendered molten surfaces follow their cores
 between density reconstructions. The final SPH surface and each drifting
@@ -236,7 +236,7 @@ See [NASA Mercury facts](https://science.nasa.gov/mercury/facts/) and
 
 ## Density mesh
 
-During the SPH replay, Visual Lab can extract a surface from the interpolated
+During the SPH replay, the renderer can extract a surface from the interpolated
 particle positions. It weights the cubic spline kernel by each particle's mass
 divided by its material's reference density. Marching Cubes extracts the 0.5
 contour of that volume field on a grid with spacing of 0.47 smoothing lengths.
@@ -265,7 +265,7 @@ the same spherical accretors in the gravity continuation.
 
 ## Head-on merger test
 
-The separate Merger test in Visual Lab uses two 0.20 Earth-mass bodies with
+The separate Merger test uses two 0.20 Earth-mass bodies with
 30% iron by mass and a nominal contact speed of 0.88 times their mutual escape
 speed. The same SPH solver evolves every particle through the full eight hours
 after contact, including both iron cores. The run treats rock and iron as
@@ -315,7 +315,7 @@ particles. Natural debris colors depict iron and basalt, and emission responds
 to excess internal energy as a proxy for heating. The color map does not
 give temperatures in kelvin. After handoff, the mesh closes around the
 equivalent accretor radius. The continuation records each capture's time,
-surface direction and incoming speed. Visual Lab places the landing flash at
+surface direction and incoming speed. The renderer places the landing flash at
 that site. Crust appearance and the subsequent fading glow illustrate
 settling and cooling.
 
@@ -340,11 +340,11 @@ the largest group and leave a separate, iron-rich second group. Its mass and
 the fraction of projectile iron that it retains vary with resolution.
 
 | Lattice spacing (Earth radii) | Particles | Largest group (Earth masses) | Second group (Earth masses) | Projectile iron in second group | Iron fraction of second group |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.225 | 1,748 | 0.721 | 0.037 | 36.6% | 73.4% |
-| 0.195 | 2,668 | 0.721 | 0.048 | 54.8% | 86.3% |
-| 0.176 | 3,738 | 0.720 | 0.033 | 35.6% | 81.1% |
-| 0.151 (Visual Lab) | 5,874 | 0.730 | 0.041 | 48.0% | 87.5% |
+| ----------------------------: | --------: | ---------------------------: | --------------------------: | ------------------------------: | ----------------------------: |
+|                         0.225 |     1,748 |                        0.721 |                       0.037 |                           36.6% |                         73.4% |
+|                         0.195 |     2,668 |                        0.721 |                       0.048 |                           54.8% |                         86.3% |
+|                         0.176 |     3,738 |                        0.720 |                       0.033 |                           35.6% |                         81.1% |
+|        0.151 (comparison run) |     5,874 |                        0.730 |                       0.041 |                           48.0% |                         87.5% |
 
 The masses have not converged. The maximum energy drift sampled at stored
-frames is 0.0012% in the Visual Lab run.
+frames is 0.0012% in the comparison run.

@@ -57,7 +57,7 @@ The distant Atlas overlay uses `observed-cells.json`. The builder bins all
 Each of the 6,728 occupied cells stores its count and arithmetic centroid in
 comoving Cartesian space, expressed as ICRS angles and a radius in Glyr.
 Brightness increases logarithmically with count. Empty cells carry no inference
-about survey completeness. Visual Lab retains its individual-point comparison.
+about survey completeness. Individual points remain available for comparison.
 
 To reproduce both assets from the pinned input, run:
 

@@ -1,56 +1,16 @@
-# Talk to Stars product backlog
+# Product backlog
 
-> The single list of unfinished tasks, defects, investigations and accepted ideas awaiting implementation.
->
-> Once an item is complete, remove it from this backlog and record the result in [PROJECT_STATUS.md](./PROJECT_STATUS.md) and Git. The [implementation plan](./IMPLEMENTATION_PLAN.md) sets the release order. Release history and detailed descriptions of existing systems belong elsewhere.
+These are open problems, experiments and ideas. Priorities change as we learn from observations, user reports and contributions. They carry no release dates. For delivered features see [project status](./PROJECT_STATUS.md). To suggest a change or pick up a task, see [Contributing](../CONTRIBUTING.md).
 
-## Maintaining the backlog
+## Browse by topic
 
-- Assign a backlog ID promptly to each user suggestion unless there is a substantive disagreement with it.
-- One ID describes one verifiable outcome. Record large ideas as epics and break them down before implementation.
-- `P0` blocks the next milestone or compromises the data or main workflow. `P1` is important upcoming work. `P2` is an improvement. `Research` calls for an experiment or decision first.
-- Status values are `Open`, `Research` and `Deferred`. Remove completed items.
-- Targets are estimates. Dependencies and the [implementation plan](./IMPLEMENTATION_PLAN.md) determine order.
-- Cosmetic work should allow continued progress toward the next atlas scale or query pipeline.
+- [Catalogues and performance](#catalogues-lod-and-performance) · [Extragalactic and cosmological scales](#extragalactic-and-cosmological-scales) · [Solar System](#solar-system-and-ephemerides)
+- [Scientific and visual fidelity](#scientific-and-visual-fidelity) · [Camera](#camera-and-interaction) · [Labels and orientation](#labels-and-orientation) · [Object cards](#catalogue-and-object-card)
+- [Queries and AI](#queries-sql-and-ai) · [Contributor experience](#repository-and-development-environment) · [Research](#research-with-no-selected-solution) · [Deferred ideas](#deferred-ideas)
 
-## Active queue
+## How to read an entry
 
-| ID           | Priority | Target               | Outcome                                                                         |
-| ------------ | -------- | -------------------- | ------------------------------------------------------------------------------- |
-| `CAT-001`    | P0       | —                    | Harden Gaia streaming for production and measure performance budgets            |
-| `EXG-001`    | P0       | —                    | Distances, identification and substructure for nearby clusters                  |
-| `EXG-002`    | P0       | —                    | Scientifically grounded extragalactic background and HEALPix + radial-bin tiles |
-| `ATLAS-001`  | P0       | —                    | General levels and nested systems for any host object                           |
-| `CAT-003`    | P0       | —                    | Preserve Gaia star selection across LOD changes and refine TRAPPIST-1 geometry  |
-| `EXG-003`    | P1       | —                    | Semantic navigation inside Local Group galaxies                                 |
-| `EXG-004`    | P1       | —                    | Observed and derived appearance of nearby galaxies                              |
-| `NEB-002`    | P2       | Research             | Supernova remnant evolution beyond the first Crab pilot                         |
-| `GAL-001`    | P1       | —                    | Milky Way structural model and exploration route                                |
-| `CONST-001`  | P1       | —                    | Multiple HIP systems and Sagittarius route                                      |
-| `EXO-001`    | P1       | —                    | Filters and verifiable exoplanet catalogue updates                              |
-| `DATA-001`   | P1       | —                    | Reproducible updates to local catalogue snapshots                               |
-| `DATA-002`   | P1       | —                    | Consistent dataset/snapshot/pack names and IDs                                  |
-| `INFRA-001`  | P2       | —                    | Move the repository to `pet_projects/space_atlas`                               |
-| `QUERY-005`  | P1       | Next query increment | Multiple systems, black holes/pulsars and verified component membership         |
-| `QUERY-003`  | P1       | `0.40.0`             | Extend the scientific registry, galaxy adapters and reference policies          |
-| `QUERY-001`  | P1       | `0.40.0`             | Named SceneLayers, field coverage and browser measurements                      |
-| `QUERY-004`  | P1       | After the core       | Local-first external enrichment through verified source adapters                |
-| `QUERY-002`  | P1       | `0.41.0`             | Safe SQL/ADQL and results table                                                 |
-| `AI-001`     | P1       | `0.42.0`             | Held-out dialogue evaluation and permitted camera actions                       |
-| `ALPHA-001`  | P1       | `0.43.0`             | Locally stable public alpha                                                     |
-| `OSS-001`    | P1       | Alpha preparation    | An external contributor independently produces a verifiable change              |
-
-## Atlas review of November 30, 2026
-
-Numbers in parentheses correspond to the original list. The entries below are `Open` except those explicitly marked `Research`. All seven original screenshots are archived with the backlog.
-
-### External L2 scenes and stars
-
-- **`COMPACT-001` · P2 · Research · (5) Compact-object visibility at L2 in Visual.** Compare the existing binary overview with one that gives a black hole or neutron star a minimum screen radius. Decide whether someone can spot the object without hovering, recognize its type and distinguish the nearby donor, disk or pulsar beam. Check with the selection cursor off and during approach. Record a threshold for each type or why the current size should stay. Scientific sizes and numerical event-horizon values must remain physical.
-
-### Objects to search for and scenarios to replay
-
-- **`LAB-002` · P2 · (8.2) Preview the improved Crab explosion in Visual Lab.** Prepare a repeatable preview from a single viewpoint that shows the compact flash, expanding luminous gas and emergence of recognizable filaments. Support replay and comparison with the current version at the same date. Assess the legibility of expansion after the glare and the transition to the observed SITELLE geometry separately. Use the preview to select a visual treatment before integrating it into the main scenario.
+Each ID describes an outcome or an epic with several related outcomes. P0 affects data quality or a critical workflow, P1 marks important work and P2 covers improvements. Research items need evidence or a decision. Deferred items are outside current work. Remove completed entries and record their outcome in Git and the relevant documentation.
 
 ## Catalogues, LOD and performance
 
@@ -137,11 +97,13 @@ Extend the [L1–L5 WebGL baseline](../reports/atlas-performance-baseline-2026-1
 
 ## Extragalactic and cosmological scales
 
+For changes to L8–L11, use the [cosmology checks](./COSMOLOGY_VALIDATION.md) to verify survey coverage, model boundaries and round-trip flight.
+
 ### `EXG-001` — Refine Local Volume and Virgo/Fornax cluster data
 
 **Status:** Open · **Priority:** P0
 
-- Evaluate NED-LVS as a catalogue expansion source using the [source plan](./EXTRAGALACTIC_SOURCE_PILOT.md). Match objects by stable ID and position. Record the source and center definition for extended objects.
+- Evaluate NED-LVS as a catalogue expansion source using the [source study](./EXTRAGALACTIC_SOURCE_PILOT.md). Match objects by stable ID and position. Record the source and center definition for extended objects.
 - Seek individual distances and redshifts for the remaining Virgo/Fornax members. Disclose the method and uncertainty, distinguishing cluster means from individual measurements and direction-only records.
 - Add subclusters and intracluster medium information at L7. Distinguish confirmed membership from proximity in the card and navigation.
 
@@ -233,6 +195,18 @@ Add the Roadster as a catalogued human-made object with a verifiable trajectory 
 - Add regression scenes for bright/dark skies and key satellite systems.
 
 ## Scientific and visual fidelity
+
+### `COMPACT-001` — Compact-object visibility at L2
+
+**Status:** Research · **Priority:** P2
+
+Compare the existing Visual overview with a minimum screen radius for a black hole or neutron star. Check whether a visitor can distinguish the object from a donor, disk or pulsar beam before selection and during approach. Record thresholds or reasons to keep the current size. Preserve scientific sizes and event-horizon values.
+
+### `LAB-002` — Compare Crab replay treatments
+
+**Status:** Open · **Priority:** P2
+
+Compare the flash, expanding gas and emergence of filaments at the same epoch and viewpoint. Evaluate legibility after the glare and the transition to the measured SITELLE geometry separately.
 
 ### `LIGHT-001` — Physically interpretable lighting, shadows and eclipses
 
@@ -350,11 +324,11 @@ Extend Earth comparisons to comets of known size.
 
 ## Queries, SQL and AI
 
-[QUERY_AI_PLAN.md](../ai/QUERY_AI_PLAN.md) covers the architecture, reference questions and acceptance criteria by stage. Sequence: scientific contract → local executor and table↔scene → early AI pilot → more sources and SQL interface → mature AI workflow. This backlog holds the task register.
+See [the local query engine](./QUERY_ENGINE.md) for implemented behaviour and [extension criteria](./QUERY_EXTENSIONS.md) for proposed capabilities.
 
 ### `QUERY-005` — Queries about multiple systems, black holes and pulsars
 
-**Status:** Open · **Priority:** P1 · **Target:** Next independent query increment
+**Status:** Open · **Priority:** P1
 
 - Complete the remaining query families on physical system composition: nested hierarchy shape, links to planets and component measurements, pulsar membership and radio-only classification. Account for source completeness when counting distinct systems.
 - Extend the ATNF import with PB/BINCOMP/M2/A1 fields, references and qualifiers. Verify companion relationships for Cygnus X-1, V404, J0737-3039A/B, J0437 and known pulsar planet hosts. Keep unknown membership and disputed classifications explicit.
@@ -362,39 +336,39 @@ Extend Earth comparisons to comets of known size.
 
 ### `QUERY-003` — Scientific contract and query adapters
 
-**Status:** Open · **Priority:** P1 · **Target:** `0.40.0`
+**Status:** Open · **Priority:** P1
 
-Extend the minimal [QUERY_DATA_CONTRACT.md](./QUERY_DATA_CONTRACT.md) to galaxy science adapters, compatible reference quantities, per-value provenance, uncertainties, limit qualifiers and subsequent stellar fields. Keep half-light radius distinct from A26 diameter, H I mass distinct from stellar/total mass, and display fallbacks distinct from scientific measurements. Address reference-case data gaps through a versioned registry and source checks. `QUERY-005` and [QUERY_CASES.md](../ai/QUERY_CASES.md) cover new compact-object/multiple-system cases and fields. Phase F of [QUERY_AI_PLAN.md](../ai/QUERY_AI_PLAN.md) covers galaxy extensions.
+Extend the minimal [QUERY_DATA_CONTRACT.md](./QUERY_DATA_CONTRACT.md) to galaxy science adapters, compatible reference quantities, per-value provenance, uncertainties, limit qualifiers and subsequent stellar fields. Keep half-light radius distinct from A26 diameter, H I mass distinct from stellar/total mass, and display fallbacks distinct from scientific measurements. Address reference-case data gaps through a versioned registry and source checks. `QUERY-005` and [QUERY_CASES.md](../ai/QUERY_CASES.md) cover new compact-object/multiple-system cases and fields.
 
 ### `QUERY-001` — Typed query foundation
 
-**Status:** Open · **Priority:** P1 · **Target:** `0.40.0`
+**Status:** Open · **Priority:** P1
 
-Remaining work beyond [QUERY_ENGINE.md](./QUERY_ENGINE.md) includes an independent named SceneLayer with hide/show/style/remove operations, a shared registry for multiple datasets, existing filters on a common AST, detailed field coverage and row lineage, browser memory/latency profiling, and a comparative DuckDB-Wasm prototype before choosing the final engine. Distinguish complete execution, page limits, scientific coverage and 3D navigation availability. For the sequence and acceptance criteria, see phases B–C of [QUERY_AI_PLAN.md](../ai/QUERY_AI_PLAN.md) and [the implementation plan](./IMPLEMENTATION_PLAN.md#0330--query-foundation-and-visual-layers).
+Remaining work beyond [QUERY_ENGINE.md](./QUERY_ENGINE.md) includes an independent named SceneLayer with hide/show/style/remove operations, a shared registry for multiple datasets, existing filters on a common AST, detailed field coverage and row lineage, browser memory/latency profiling, and a comparative DuckDB-Wasm prototype before choosing the final engine. Distinguish complete execution, page limits, scientific coverage and 3D navigation availability.
 
 ### `QUERY-004` — External enrichment by coverage
 
-**Status:** Open · **Priority:** P1 · **Target:** After the local query core, subject to source checks
+**Status:** Open · **Priority:** P1
 
-Add a source capability registry, local-only/enrichment/expanded scopes, bounded transports, normalization, crossmatching, immutable query snapshots, cache/overflow handling and clearly identified partial results. The first source is NASA. Preserve the distinct semantics of `sy_pnum` and Atlas system counts. Follow it with one galaxy enrichment using a verified mass or size definition. An empty result alone is insufficient reason for an external request. Reuse `DATA-001` and the existing refresh/admission workflow. Preserve the active pinned snapshot during enrichment. See phases E–F in [QUERY_AI_PLAN.md](../ai/QUERY_AI_PLAN.md).
+Add a source capability registry, local-only/enrichment/expanded scopes, bounded transports, normalization, crossmatching, immutable query snapshots, cache/overflow handling and clearly identified partial results. The first source is NASA. Preserve the distinct semantics of `sy_pnum` and Atlas system counts. Follow it with one galaxy enrichment using a verified mass or size definition. An empty result alone is insufficient reason for an external request. Reuse `DATA-001` and the existing refresh/admission workflow. Preserve the active pinned snapshot during enrichment.
 
 ### `QUERY-002` — SQL/ADQL interface
 
-**Status:** Open · **Priority:** P1 · **Target:** `0.41.0`
+**Status:** Open · **Priority:** P1
 
 Provide a safe subset of SQL/ADQL, a schema browser, a virtualized table, examples and “Show in scene”. Include the exoplanet dataset for the primary demo query.
 
 ### `AI-001` — Natural language to a validated query
 
-**Status:** Open · **Priority:** P1 · **Target:** `0.42.0`
+**Status:** Open · **Priority:** P1
 
-Expand evaluation of multi-step dialogues and clarifications to a separate held-out set. Score result correctness and response language separately. Verify provider errors, dialogue budgets and query reproduction with a pinned snapshot. Complete the provider abstraction and verifiable camera actions from the allowlist. Add capabilities through the existing validator and ResultSet. [Current chat capabilities](../ai/AI_QUERY_CHAT.md) · [Phase H criteria](../ai/QUERY_AI_PLAN.md)
+Expand evaluation of multi-step dialogues and clarifications to a separate held-out set. Score result correctness and response language separately. Verify provider errors, dialogue budgets and query reproduction with a pinned snapshot. Complete the provider abstraction and verifiable camera actions from the allowlist. Add capabilities through the existing validator and ResultSet. [Current chat capabilities](../ai/AI_QUERY_CHAT.md) ·
 
 ### `ALPHA-001` — Public-alpha hardening
 
-**Status:** Open · **Priority:** P1 · **Target:** `0.43.0`
+**Status:** Open · **Priority:** P1
 
-Prepare onboarding, error/loading states, accessibility, data manifest, license audit, reproducible build and documentation of limitations. Validate the export locally before the later Google Cloud deployment.
+A new visitor can complete a flight, find an object and inspect its source without guidance. Verify keyboard navigation, loading, cancellation, recovery from missing datasets and the WebGL fallback. Check that the base atlas remains usable when a secondary request fails. Verify the data manifest, credits and documented limitations. Reproduce the production build and exercise the critical route on the reference device.
 
 ## Repository and development environment
 
@@ -402,20 +376,7 @@ Prepare onboarding, error/loading states, accessibility, data manifest, license 
 
 **Status:** Open · **Priority:** P1 · **Type:** Epic
 
-Test the [contributor guide](../CONTRIBUTING.md) and [architecture map](./ARCHITECTURE.md) with two independent contributions: a scientific object and a translation of a user workflow. Simplify repeated steps and verify the improvements with the next contributor. For the public repository, apply the [material decisions](./THIRD_PARTY.md) to a verified commit and start a fresh Git history from the approved export. [Plan](./IMPLEMENTATION_PLAN.md#open-development) · [Audit](../reports/open-source-readiness-2026-11-30.md)
-
-### `INFRA-001` — Move the project to `space_atlas`
-
-**Status:** Open · **Priority:** P2
-
-- Before moving, confirm the exact root: `/pet_projects/space_atlas` or `~/pet_projects/space_atlas`.
-- Move the entire Git repository from the current working directory, preserving history, uncommitted changes and local project settings.
-- Keep external Gaia packs, download caches, build artifacts and other data designated as external by the current manifest outside Git.
-- Find and update absolute paths in documentation, local scripts, Codex/IDE settings and startup commands.
-- From the new directory, run focused tests, typecheck and a smoke launch of Atlas and Visual Lab.
-- Remove the old directory only after verifying the new checkout and obtaining separate user confirmation.
-
-**Acceptance:** `space_atlas` runs and passes tests from the agreed `pet_projects` location, Git status and history are preserved, and all dependencies on the previous path have been removed.
+Test the [contributor guide](../CONTRIBUTING.md) and [architecture map](./ARCHITECTURE.md) with two independent contributions: a scientific object and a translation of a user workflow. Simplify repeated steps and verify the improvements with the next contributor.
 
 ## Research with no selected solution
 
@@ -431,7 +392,7 @@ Compare a custom packed binary format, Arrow and Parquet-to-client on decode tim
 
 Determine which survey maps can serve as backgrounds, how to subtract materialized Local Group objects and how to label wavelength/false color. Require provenance for background imagery.
 
-## Outside the upcoming cycle
+## Deferred ideas
 
 - User accounts and an admin console.
 - VR/gamepad and full mobile parity.

@@ -4,7 +4,7 @@ The application defaults to `atlas-planetary-systems`, which combines the pinned
 
 The local adapter selects bodies with `type: planet`, excluding moons and dwarf planets. It preserves canonical IDs and divides `physicalRadiusKm` by 6,371 km, Earth's physical radius in the same catalogue. The calculation is independent of `overviewRadius`, materials and meshes. `sources.localSolar` records its own revision, planetCount, earthRadiusKm and sourceUrl. `pinnedPlanets` still refers exclusively to the NASA population. The immutable ID for the combined dataset accounts for both sources.
 
-> Stage A of [the query plan](../ai/QUERY_AI_PLAN.md). Verified against pinned local snapshots on 2026-12-22, using the refreshed source files. This document defines the terms and reproducible reference audit for the query engine.
+> Verified against pinned local snapshots on 2026-12-22, using the refreshed source files. This document defines the terms and reproducible reference audit for the query engine.
 
 ## Audit results
 
@@ -95,4 +95,4 @@ Generation reuses the runtime system bindings through Vite SSR, without starting
 
 Focused tests cover deduplication, shared and nested membership, unresolved/null, exact versus minimum counts, the radius range, table-only systems, version/schema checks, identity conflicts and agreement between the actual list and the committed report.
 
-The minimum executable B/C implementation built on this contract is documented in [QUERY_ENGINE.md](./QUERY_ENGINE.md), including QuerySpec and its resolved snapshot, the Worker executor, the table and selection of an existing system. Further query capabilities, the SQL editor, the AI provider and external enrichment are separate tasks in [the query plan](../ai/QUERY_AI_PLAN.md).
+The local implementation is documented in [QUERY_ENGINE.md](./QUERY_ENGINE.md), including QuerySpec and its resolved snapshot, the Worker executor, the table and selection of an existing system. See [AI integration](../ai/AI_QUERY_ARCHITECTURE.md) and [proposed query extensions](./QUERY_EXTENSIONS.md).
