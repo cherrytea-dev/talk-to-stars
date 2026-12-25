@@ -3718,6 +3718,9 @@ button:disabled {
 }
 .flight-lab:has(.replay-caption) .canvas-host {
   height: calc(100% - var(--replay-inset));
+}
+/* Keep the ruler above the vignette outside the masked scene's stacking context. */
+.flight-lab:has(.replay-caption) .canvas-host canvas {
   mask-image: linear-gradient(black 88%, transparent);
 }
 .flight-lab:has(.replay-caption) .crosshair {
@@ -3755,7 +3758,7 @@ button:disabled {
 
 .replay-measures {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: 5%;
   right: 5%;
   bottom: 14%;
@@ -3767,6 +3770,10 @@ button:disabled {
   white-space: nowrap;
   text-shadow: 0 1px 3px #000;
   pointer-events: none;
+}
+
+.replay-measures > div:first-child {
+  min-height: 3.5em;
 }
 
 .replay-meter {

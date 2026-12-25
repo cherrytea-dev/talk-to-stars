@@ -75,6 +75,9 @@ describe("Atlas event actors", () => {
     try {
       const eye = actor.frame(0, 0, 1).eye;
       for (const variant of [0, 1, 2]) {
+        const start = actor.frame(0, 0, 1, variant).ruler!.meter!;
+        expect(start.fraction).toBeLessThanOrEqual(1);
+        expect(start.fraction).toBeGreaterThan(start.marker!);
         actor.frame(23, 0, 1, variant);
         const scale = actor.lens!.mesh.scale.clone();
         for (const t of [23, 27, 30, 34, 37, 48, 70, 78, 105, 120]) {
