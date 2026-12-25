@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Vector3 } from "three/webgpu";
+import { Line, Vector3 } from "three/webgpu";
 
 import type { DesiEdrBinaryPack } from "../../features/cosmology/desiEdrBinaryPack";
 import type { EvolvingCosmicWebPack } from "../../features/cosmology/evolvingCosmicWebPack";
@@ -157,7 +157,15 @@ describe("CosmologicalSurveyLayer", () => {
       modelVisible: false,
     });
     expect(layer.root.getObjectByName("desi-rosette-footprint")?.visible).toBe(false);
-    expect(layer.root.getObjectByName("desi-lookback-shells")?.visible).toBe(true);
+    const shells = layer.root.getObjectByName("desi-lookback-shells")!;
+    expect(shells.visible).toBe(true);
+    const shell = shells.children[0] as Line;
+    expect(shell.type).toBe("Line");
+    const positions = shell.geometry.getAttribute("position");
+    expect(positions.count).toBe(49);
+    expect(new Vector3().fromBufferAttribute(positions, 48)).toEqual(
+      new Vector3().fromBufferAttribute(positions, 0),
+    );
     expect(layer.getVisibleModelSampleCount()).toBe(0);
     expect(layer.getVisibleSampleCount()).toBe(4);
     layer.dispose();

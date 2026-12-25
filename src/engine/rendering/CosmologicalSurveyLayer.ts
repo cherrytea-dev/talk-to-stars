@@ -5,8 +5,8 @@ import {
   Color,
   Float32BufferAttribute,
   Group,
+  Line,
   LineBasicMaterial,
-  LineLoop,
   LineSegments,
   Points,
   PointsMaterial,
@@ -385,11 +385,7 @@ export class CosmologicalSurveyLayer {
     this.disposed = true;
     this.root.removeFromParent();
     this.root.traverse((object) => {
-      if (
-        object instanceof Points ||
-        object instanceof LineLoop ||
-        object instanceof LineSegments
-      ) {
+      if (object instanceof Points || object instanceof Line) {
         object.geometry.dispose();
         object.material.dispose();
       }
@@ -621,7 +617,7 @@ export class CosmologicalSurveyLayer {
     for (const root of [this.shellRoot, this.footprintRoot]) {
       for (const child of [...root.children]) {
         child.removeFromParent();
-        if (child instanceof LineLoop || child instanceof LineSegments) {
+        if (child instanceof Line) {
           child.geometry.dispose();
           child.material.dispose();
         }
@@ -937,7 +933,7 @@ function buildSurveyGuides(
 
     for (const shell of shellRadii) {
       const geometry = createConeCrossSectionGeometry(axis, basisA, basisB, angle, shell.radius);
-      const loop = new LineLoop(geometry, shellMaterial.clone());
+      const loop = new Line(geometry, shellMaterial.clone());
       loop.name = `desi-rosette-${rosette.id}-z-${shell.redshift}`;
       loop.frustumCulled = false;
       shellRoot.add(loop);
@@ -986,6 +982,8 @@ function createConeCrossSectionGeometry(
       .addScaledVector(basisB, Math.sin(phase) * crossSectionRadius);
     point.toArray(vertices, vertices.length);
   }
+  // WebGPU supports Line strips. Repeat the first vertex to close the shell.
+  vertices.push(vertices[0], vertices[1], vertices[2]);
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(vertices, 3));
   return geometry;
@@ -1004,7 +1002,7 @@ function getPackRadiusAtRedshift(pack: Pick<DesiEdrBinaryPack, "tracers">, redsh
 
 function setLineOpacity(root: Group, opacity: number) {
   root.traverse((object) => {
-    if (object instanceof LineLoop || object instanceof LineSegments) {
+    if (object instanceof Line) {
       object.material.opacity = opacity;
     }
   });
