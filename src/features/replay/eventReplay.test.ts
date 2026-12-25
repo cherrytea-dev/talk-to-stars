@@ -46,6 +46,10 @@ describe("local Atlas events", () => {
       expect(readFlightSnapshot(url.search)?.variant ?? 0).toBe(variant);
       expect(option.milestones.map((m) => m.timeMs)).toEqual(event.milestones.map((m) => m.timeMs));
     }
+    for (const { view } of event.setting?.scales ?? []) {
+      const locked = new URL(createFlightUrl({ ...snapshot, eventView: view }, url.href));
+      expect(readFlightSnapshot(locked.search)?.eventView).toBe(view);
+    }
     url.searchParams.set("alternate", "3");
     expect(readFlightSnapshot(url.search)?.variant).toBeUndefined();
   });

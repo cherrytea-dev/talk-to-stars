@@ -3753,6 +3753,28 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.replay-ruler {
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  bottom: 14%;
+  color: #d3dee6;
+  font: 11px var(--mono);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+
+.replay-ruler::after {
+  content: "";
+  display: block;
+  margin-top: 3px;
+  height: 5px;
+  border: 1px solid currentColor;
+  border-top: 0;
+}
+
 .replay-legend i {
   display: inline-block;
   margin-right: 5px;

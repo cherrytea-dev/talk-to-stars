@@ -1,6 +1,6 @@
 import type { ReplayMilestone } from "./replayDirector";
 
-import { encounterLabel, encounterKey } from "./tidalEncounter";
+import { encounterLabel, encounterKey, fixedEncounterViews } from "./tidalEncounter";
 
 type Cue = [seconds: number, label: string, description: string, marker: ReplayMilestone["marker"]];
 
@@ -26,6 +26,7 @@ function event<Id extends string>(
     arrival: string;
     files: string[];
     legend?: typeof encounterKey;
+    scales?: { view: number; label: string }[];
     clock: (seconds: number, variant: number) => string;
   },
 ) {
@@ -104,11 +105,16 @@ const encounterCues = (deep: boolean): Cue[] => [
     74,
     "Return",
     deep
-      ? "Returning gas can collide with outgoing debris. Colours now shift to heat."
-      : "The bound tip swings around the hole. Colours now shift to heat.",
+      ? "Returning gas can collide with debris still moving out."
+      : "The bound tip swings around the hole while the far end keeps moving out.",
     "orbit",
   ],
-  [78, "Day 30", "Particle snapshots begin here. Colour traces internal energy.", "reference"],
+  [
+    78,
+    "Day 30",
+    "Simulation snapshots take over. Bright areas show overlapping gas along the line of sight.",
+    "reference",
+  ],
   [
     94,
     "Outflow",
@@ -141,8 +147,15 @@ export const EVENT_REPLAYS = [
     "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
     "Price et al. 2024 · Simulation data",
     "https://zenodo.org/records/11438154",
-    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. Early orbits and debris colours are model estimates. Red counts gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 30 the two disruptions blend sampled gas distributions from relativistic simulations. Colours, apparent widths and inner emission are illustrative.",
-    ["Tour", "Orbital plane from above", "Edge on", "Follow the star", "Inner flow"],
+    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The tour cuts between fixed scales. Select a ruler length to hold one scale, even if gas leaves the frame. Red counts gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 30 the two disruptions blend sampled gas distributions from relativistic simulations. Between snapshots, radial mass profiles are interpolated and angular densities blended. Brightness, widths and inner emission are illustrative.",
+    [
+      "Tour",
+      "Orbital plane from above",
+      "Edge on",
+      "Follow the star",
+      "Inner flow",
+      ...fixedEncounterViews.map(({ label }) => "Fixed ruler · " + label),
+    ],
     encounterCues(false),
     {
       label: "Encounter",
@@ -174,6 +187,7 @@ export const EVENT_REPLAYS = [
       files: ["/assets/tidal/beta1.bin", "/assets/tidal/beta5.bin"],
       clock: encounterLabel,
       legend: encounterKey,
+      scales: fixedEncounterViews,
     },
   ),
   event(

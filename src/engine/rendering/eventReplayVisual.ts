@@ -61,7 +61,12 @@ type Resources = {
   sky: Texture;
   load: (url: string) => Texture;
 };
-type Shot = { eye: Vector3; target?: Vector3; view?: number };
+type Shot = {
+  eye: Vector3;
+  target?: Vector3;
+  view?: number;
+  ruler?: { label: string; worldLength: number };
+};
 export type Animation = {
   frame: (seconds: number, view: number, fit: number, variant: number, observer: boolean) => Shot;
   lens?: ReturnType<typeof createBlackHoleVisual>;
@@ -511,6 +516,15 @@ export function createEventReplayVisual(id: EventReplayId, resources: Resources)
     root: e.root,
     ready: () => actor.ready?.() ?? true,
     currentView: () => previous?.shot.view,
+    ruler(camera: PerspectiveCamera, height: number) {
+      const shot = previous?.shot;
+      if (!shot?.ruler || !shot.target) return;
+      const distance = camera.position.distanceTo(shot.target);
+      if (distance <= 0) return;
+      const pixels =
+        (height * camera.projectionMatrix.elements[5] * shot.ruler.worldLength) / (2 * distance);
+      return { label: shot.ruler.label, pixels };
+    },
     frame(seconds: number, view: number, fit: number, variant = 0, observer = false) {
       if (
         previous &&

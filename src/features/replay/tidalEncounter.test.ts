@@ -6,6 +6,8 @@ import {
   accretedCount,
   deepSpread,
   encounterKey,
+  radialField,
+  placeField,
   encounterTime,
   orbitTrack,
   readEncounter,
@@ -38,9 +40,27 @@ describe("Tidal encounters", () => {
     expect(accretedCount(30 * 86400, 1)).toBe(3548);
     expect(accretedCount(31 * 86400, 1)).toBeUndefined();
     expect(accretedCount(0, 2)).toBeUndefined();
-    expect(encounterKey(60, 1, false)).toHaveLength(3);
-    expect(encounterKey(60, 1, true)).toHaveLength(1);
-    expect(encounterKey(90, 1, false)[0].label).toBe("Cooler gas");
+    expect(encounterKey(60, 1)).toHaveLength(1);
+    expect(encounterKey(60, 2)).toEqual([]);
+    expect(encounterKey(90, 1)).toEqual([]);
+  });
+  it("interpolates mass shells without moving unrelated samples backwards in time", () => {
+    function field(radii: number[]) {
+      return radialField({
+        day: 0,
+        origin: [0, 0, 0],
+        samples: Float32Array.from(radii.flatMap((r) => [r, 0, 0, -1, 0, 0, r === 0 ? 0 : 1])),
+      });
+    }
+    const a = field([30, 10, 0, 20]),
+      b = field([50, 20]);
+    const out = new Float32Array(12);
+    for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+      placeField(a, b, f, 1, out);
+      expect([out[0], out[3], out[9]]).toEqual([30 + 20 * f, 10 + 10 * f, 20 + 15 * f]);
+      placeField(b, a, 1 - f, 1, out);
+      expect([out[0], out[3]]).toEqual([30 + 20 * f, 10 + 10 * f]);
+    }
   });
   it("turns the bound flank around earlier in the deep run", () => {
     const frames = readEncounter(
