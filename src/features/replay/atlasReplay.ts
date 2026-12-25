@@ -107,7 +107,7 @@ interface ReplayDefinition<Id extends string, Kind extends string> {
   startTimeMs: number;
   endTimeMs: number;
   events: readonly ReplayTimelineEvent<Id>[];
-  rateDaysPerSecond(timeMs: number, elapsedSeconds: number): number;
+  rateDaysPerSecond(timeMs: number, elapsedSeconds: number, variant?: number): number;
 }
 
 export type AtlasReplayDefinition =
@@ -136,7 +136,8 @@ export function getAtlasReplayDefinition(
       startTimeMs: 0,
       endTimeMs: event.endTimeMs,
       events: [],
-      rateDaysPerSecond: () => 1000 / DAY_MS,
+      rateDaysPerSecond: (timeMs, _, variant = 0) =>
+        ((event.setting?.pace?.(timeMs / 1000, variant) ?? 1) * 1000) / DAY_MS,
     };
   if (isFormationReplayTarget(id)) {
     return {

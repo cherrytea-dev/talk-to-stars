@@ -1,3 +1,4 @@
+import type { ReplayMeter } from "../../features/replay/scenarioPlayback";
 import {
   AdditiveBlending,
   BufferGeometry,
@@ -65,7 +66,7 @@ type Shot = {
   eye: Vector3;
   target?: Vector3;
   view?: number;
-  ruler?: { label: string; worldLength: number; readout?: string };
+  ruler?: { label: string; worldLength: number; readout?: string; meter?: ReplayMeter };
 };
 export type Animation = {
   frame: (seconds: number, view: number, fit: number, variant: number, observer: boolean) => Shot;
@@ -523,7 +524,12 @@ export function createEventReplayVisual(id: EventReplayId, resources: Resources)
       if (distance <= 0) return;
       const pixels =
         (height * camera.projectionMatrix.elements[5] * shot.ruler.worldLength) / (2 * distance);
-      return { label: shot.ruler.label, pixels, readout: shot.ruler.readout };
+      return {
+        label: shot.ruler.label,
+        pixels,
+        readout: shot.ruler.readout,
+        meter: shot.ruler.meter,
+      };
     },
     frame(seconds: number, view: number, fit: number, variant = 0, observer = false) {
       if (

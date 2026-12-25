@@ -1731,7 +1731,20 @@ export function FlightLabPage() {
       >
         {eventRuler && !isTravelling && (
           <div className="replay-measures">
-            <span>{eventRuler.readout}</span>
+            <div>
+              <span>{eventRuler.readout}</span>
+              {eventRuler.meter && (
+                <div className="replay-meter">
+                  {eventRuler.meter.label}
+                  <div aria-hidden="true">
+                    <i style={{width: eventRuler.meter.fraction * 100 + "%"}} />
+                    {eventRuler.meter.marker !== undefined && (
+                      <b style={{left: eventRuler.meter.marker * 100 + "%"}} />
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
             <div className="replay-ruler" style={{width: eventRuler.pixels}}
               title="Distance at the focal plane in astronomical units">
               {eventRuler.label}

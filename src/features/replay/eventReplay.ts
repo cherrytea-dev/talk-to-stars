@@ -1,6 +1,6 @@
 import type { ReplayMilestone } from "./replayDirector";
 
-import { encounterLabel, encounterKey, fixedEncounterViews } from "./tidalEncounter";
+import { encounterPace, encounterLabel, encounterKey, fixedEncounterViews } from "./tidalEncounter";
 
 type Cue = [seconds: number, label: string, description: string, marker: ReplayMilestone["marker"]];
 
@@ -27,6 +27,7 @@ function event<Id extends string>(
     files: string[];
     legend?: typeof encounterKey;
     scales?: { view: number; label: string }[];
+    pace?: (seconds: number, variant: number) => number;
     clock: (seconds: number, variant: number) => string;
   },
 ) {
@@ -72,7 +73,7 @@ const encounterCues = (deep: boolean): Cue[] => [
   [
     0,
     "Approach",
-    "The black hole stays at the centre. The thin line traces the star’s reference orbit.",
+    "The star follows the thin line. The tick on the distance bar marks the tidal radius.",
     "start",
   ],
   [12, "Tides", "The side closest to the hole accelerates more. The star stretches.", "flyby"],
@@ -114,27 +115,28 @@ const encounterCues = (deep: boolean): Cue[] => [
       : "The bound tip swings around the hole while the far end keeps moving out.",
     "orbit",
   ],
-  [78, "Day 30", "The bright stream spreads out. Fainter gas surrounds it.", "reference"],
+  [78, "Day 30", "The bar now tracks how much gas remains within 100 AU of the hole.", "reference"],
   [
     94,
     "Outflow",
     deep
-      ? "A hot envelope surrounds the centre."
+      ? "The stream feeds an expanding cloud. Watch the fraction inside 100 AU fall."
       : "Returning gas meets the outgoing flow and heats up.",
     "expansion",
   ],
-  [
-    105,
-    "Inner flow",
-    "Some gas stays near the hole while the outer stream keeps expanding.",
-    "orbit",
-  ],
+  [105, "Spreading gas", "Gas outside 100 AU can still be bound to the black hole.", "orbit"],
   [
     120,
     "One year",
     deep
-      ? "An extended envelope still surrounds the accreting gas."
+      ? "Time stops. The faint outflow extends far beyond the bright stream."
       : "In this run only about 1% of the star has been accreted.",
+    "reference",
+  ],
+  [
+    136,
+    "Final extent",
+    "Switch encounter to compare all three outcomes at this scale.",
     "reference",
   ],
 ];
@@ -147,7 +149,7 @@ export const EVENT_REPLAYS = [
     "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
     "Price et al. 2024 · Simulation data",
     "https://zenodo.org/records/11438154",
-    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera holds its direction and changes magnification smoothly. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. Brightness, widths and inner emission are illustrative.",
+    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera holds its direction and changes magnification smoothly. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. The bar first compares separation with the tidal radius. From the first gas snapshot it measures the fraction of active gas samples within 100 AU. Gas outside this sphere need not have escaped. The final view holds the last epoch. Brightness, widths and inner emission are illustrative.",
     [
       "Tour",
       "Orbital plane from above",
@@ -169,19 +171,34 @@ export const EVENT_REPLAYS = [
             [
               0,
               "Approach",
-              "The thin line follows the star on a wider pass around the central black hole.",
+              "Watch the distance bar. The tick marks the tidal radius where disruption becomes likely.",
               "start",
             ],
-            [12, "Weak tides", "Self-gravity holds the star together.", "flyby"],
-            [30, "Pericentre", "The star passes outside the tidal radius.", "crossing"],
-            [42, "Outbound", "The star stays together as it leaves.", "separation"],
-            [50, "Receding", "The intact star moves away from the hole.", "separation"],
-            [68, "No return", "There is no bound debris to turn back.", "orbit"],
-            [74, "Escape", "The star slows down as it climbs away.", "orbit"],
-            [78, "Day 30", "There is no disrupted stream in this comparison.", "reference"],
-            [94, "Outbound", "The star continues along a parabolic orbit.", "expansion"],
-            [105, "No new disc", "The intact star leaves no debris behind.", "orbit"],
-            [120, "One year", "The star survives. This flyby is an orbital model.", "reference"],
+            [
+              30,
+              "Pericentre",
+              "Even at closest approach the star stays 2.46 tidal radii away.",
+              "crossing",
+            ],
+            [
+              50,
+              "Survival",
+              "The star leaves intact. Its own gravity holds it together.",
+              "separation",
+            ],
+            [78, "Day 30", "No debris trails behind. The star keeps moving away.", "reference"],
+            [
+              120,
+              "One year",
+              "The intact star is still moving away. Time stops here.",
+              "reference",
+            ],
+            [
+              136,
+              "Final extent",
+              "Switch encounter to compare the debris at the same scale.",
+              "reference",
+            ],
           ],
         },
       ],
@@ -191,6 +208,7 @@ export const EVENT_REPLAYS = [
       arrival: "NGC 4945 · illustrative setting",
       files: ["/assets/tidal/beta1.bin", "/assets/tidal/beta5.bin"],
       clock: encounterLabel,
+      pace: encounterPace,
       legend: encounterKey,
       scales: fixedEncounterViews,
     },

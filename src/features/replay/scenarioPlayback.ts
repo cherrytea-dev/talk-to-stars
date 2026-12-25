@@ -95,6 +95,12 @@ export function seekScenarioPlayback(
   return clampedTime;
 }
 
+export interface ReplayMeter {
+  label: string;
+  fraction: number;
+  marker?: number;
+}
+
 export interface ScenarioTimeState {
   id: string;
   phase: ScenarioPlayback["phase"];
@@ -103,7 +109,7 @@ export interface ScenarioTimeState {
   eventView?: number;
   variant?: number;
   eventObserver?: boolean;
-  ruler?: { label: string; pixels: number; readout?: string };
+  ruler?: { label: string; pixels: number; readout?: string; meter?: ReplayMeter };
   manualCamera?: boolean;
   formationFollow?: FormationBody;
 }

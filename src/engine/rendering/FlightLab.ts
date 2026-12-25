@@ -3648,7 +3648,7 @@ export class FlightLab {
           seconds: replay.kind === "formation" || replay.kind === "event" ? Math.min(elapsedSeconds, 0.05) : elapsedSeconds,
           paused: this.timePaused,
           rate: this.timeRate,
-          baselineRate: (elapsed) => replay.rateDaysPerSecond(this.simulationTimeMs, elapsed),
+          baselineRate: (elapsed) => replay.rateDaysPerSecond(this.simulationTimeMs, elapsed, replay.variant),
           endTimeMs: replay.endTimeMs,
           events: replay.events,
         });

@@ -9,6 +9,7 @@ import {
   encounterKey,
   encounterShot,
   radialField,
+  snapshotFields,
   placeField,
   encounterTime,
   orbitTrack,
@@ -64,11 +65,32 @@ describe("Tidal encounters", () => {
       expect([out[0], out[3]]).toEqual([30 + 20 * f, 10 + 10 * f]);
     }
   });
+  it("matches the shell speed across dumps and stops at a reversal", () => {
+    const fields = snapshotFields(
+      [0, 10, 40, 60, 55].map((r, i) => ({
+        day: 30 * i,
+        origin: [0, 0, 0],
+        samples: Float32Array.from([r, 0, 0, 0, 0, 0, 1, 2 * r, 0, 0, 0, 0, 0, 1]),
+      })),
+    );
+    const radius = (i: number, f: number) => {
+      const out = new Float32Array(6);
+      placeField(fields[i], fields[i + 1], f, 1, out, 1, 30);
+      const reverse = new Float32Array(6);
+      placeField(fields[i + 1], fields[i], 1 - f, 1, reverse, 1, -30);
+      expect(reverse).toEqual(out);
+      return out[0];
+    };
+    expect(radius(1, 1)).toBe(40);
+    expect(40 - radius(1, 0.999)).toBeCloseTo(radius(2, 0.001) - 40, 3);
+    expect(radius(2, 0.999)).toBeCloseTo(60, 3);
+    expect(radius(3, 0.001)).toBeCloseTo(60, 3);
+  });
   it("holds the scale through the turn and first snapshot without camera cuts", () => {
     for (const variant of [0, 1, 2]) {
       const range = (t: number) => encounterShot(t, variant, 0).range;
       let worst = 0;
-      for (let i = 1; i <= 3600; i++) {
+      for (let i = 1; i <= 136 * 30; i++) {
         worst = Math.max(worst, Math.abs(Math.log(range(i / 30) / range((i - 1) / 30))));
       }
       expect(worst).toBeLessThan(0.02);
@@ -126,6 +148,7 @@ describe("Tidal encounters", () => {
     for (let i = 1; i <= 120; i++) expect(encounterTime(i)).toBeGreaterThan(encounterTime(i - 1));
     expect(encounterTime(30)).toBeCloseTo(0);
     expect(encounterTime(120) / 86400).toBeCloseTo(365);
+    expect(encounterTime(136)).toBe(encounterTime(120));
   });
   it("reads each measured epoch and initial sphere from both archives", () => {
     for (const url of findEventReplay("tidal-encounter")!.setting!.files) {

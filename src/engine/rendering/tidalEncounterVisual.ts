@@ -1,3 +1,4 @@
+import type { ReplayMeter } from "../../features/replay/scenarioPlayback";
 import { dot, exp as gaussian, uniform, materialOpacity, positionView, uv } from "three/tsl";
 import {
   BackSide,
@@ -17,6 +18,8 @@ import {
   encounterShot,
   placeField,
   radialField,
+  snapshotFields,
+  distanceMeter,
   type RadialField,
   initialEpoch,
   orbitTrack,
@@ -52,7 +55,7 @@ function trajectory(beta: number, run: EncounterFrame[]) {
 export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Effects): Animation {
   const runs = resources.files?.map(readEncounter);
   if (!runs || runs.length !== 2) throw new Error("Missing Price et al. snapshots");
-  const fields = runs.map((run) => run.map(radialField));
+  const fields = runs.map(snapshotFields);
   const paths = [trajectory(1, runs[0]), trajectory(5, runs[1]), trajectory(0.4, runs[0])];
   const world = {
     radius: 1,
@@ -99,9 +102,9 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
     material.sizeNode = width;
     material.scaleNode = positionView.z.negate().div(7).clamp(0, 1);
     material.opacityNode = materialOpacity.mul(
-      gaussian(radius2.mul(-155))
-        .mul(0.005)
-        .add(gaussian(radius2.mul(-34)).mul(0.00042)),
+      gaussian(radius2.mul(-112))
+        .mul(0.0031)
+        .add(gaussian(radius2.mul(-24)).mul(0.00047)),
     );
     return { ...layer, width };
   }
@@ -110,7 +113,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   const spine = new Float32Array(columns * rows * 2);
   const modelSamples = new Float32Array(count * 7);
   const distances = new Float32Array(count);
-  const median = (field: RadialField) => field.ordered[Math.floor(field.ordered.length / 2)];
+
   function deposit(
     layer: ReturnType<typeof densityField>,
     field: RadialField,
@@ -119,11 +122,20 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
     scale: number,
     otherScale: number,
     weight: number,
+    interval: number,
   ) {
     layer.sprites.visible = weight > 0;
     layer.material.opacity = weight;
     if (weight <= 0) return;
-    placeField(field, other, fraction, scale, layer.positions, otherScale);
+    const profile = placeField(
+      field,
+      other,
+      fraction,
+      scale,
+      layer.positions,
+      otherScale,
+      interval,
+    );
     for (let i = 0, j = 0; i < field.samples.length; i += 7, j += 3) {
       const power = field.samples[i + 6] > 0 ? 1 : 0;
       layer.colors[j] = power;
@@ -131,6 +143,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       layer.colors[j + 2] = power * 0.67;
     }
     layer.update();
+    return profile;
   }
 
   return {
@@ -159,7 +172,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       lens.mesh.scale.setScalar(world.extentRs * world.radius);
       lens.mesh.visible = (observer || (inner && t >= 78)) && world.radius > 0.0001;
       lens.setSettings({ lensing: observer });
-      lens.setReplayFlow(t * 17, wide ? 0 : ramp(t, 78, 91) * 1.1);
+      lens.setReplayFlow(Math.min(t, 120) * 17, wide ? 0 : ramp(t, 78, 91) * 1.1);
       horizon.visible = !lens.mesh.visible;
       horizon.scale.setScalar(world.radius);
       outline.visible = !observer && horizon.visible;
@@ -201,6 +214,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       }
 
       let gasRadius = orbit.r;
+      let meter: ReplayMeter | undefined = split < 0.5 ? distanceMeter(orbit.r) : undefined;
       for (const layer of sheets) {
         layer.sprites.visible = false;
         layer.material.opacity = 0;
@@ -274,10 +288,27 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
           : MathUtils.clamp((day - run[hi - 1].day) / (run[hi].day - run[hi - 1].day), 0, 1);
         const expansion = bridge ? orbit.r / centre(first).r : 1;
         const blend = ramp(fraction, 0, 1);
-        gasRadius = lerp(median(a), median(b) * expansion, fraction);
-        deposit(sheets[0], a, b, fraction, scale, scale * expansion, 1 - blend);
-        deposit(sheets[1], b, a, 1 - fraction, scale * expansion, scale, blend);
-        if (bridge) alignStream(a, sheets[0].positions, b, sheets[1].positions, fraction);
+        const days = bridge ? 0 : run[hi].day - run[hi - 1].day;
+        const left = deposit(sheets[0], a, b, fraction, scale, scale * expansion, 1 - blend, days);
+        const right = deposit(
+          sheets[1],
+          b,
+          a,
+          1 - fraction,
+          scale * expansion,
+          scale,
+          blend,
+          -days,
+        );
+        const profile = left ?? right!;
+        gasRadius = profile.median * (left ? 1 : expansion);
+        if (!bridge) {
+          meter = {
+            label: (100 * profile.enclosed).toFixed(1) + "% of gas within 100 AU",
+            fraction: profile.enclosed,
+          };
+        }
+        if (left && right) alignStream(a, sheets[0].positions, b, sheets[1].positions, fraction);
       }
       const kernel = lerp(
         0.24,
@@ -287,7 +318,11 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       for (const layer of sheets) layer.width.value = kernel;
       const gas = split >= 0.5;
       const readout = encounterDistance(gas ? gasRadius : orbit.r, gas);
-      return { eye, target, ruler: inner || track > 0 ? undefined : { ...shot.ruler, readout } };
+      return {
+        eye,
+        target,
+        ruler: inner || track > 0 ? undefined : { ...shot.ruler, readout, meter },
+      };
     },
   };
 }
