@@ -2,6 +2,13 @@
 
 These records describe the features, limitations and checks at each release. Early identifiers belong to the history before the clean repository snapshot. Some versions have only a summary. For current behaviour see [project status](../project/PROJECT_STATUS.md). For version tracking see [the release baseline](../project/PRODUCTION.md#release-baseline-after-the-clean-snapshot).
 
+## `1.0.0`
+
+- Open Object from Navigator or a query result without moving the camera. Share the selection or choose Fly to start a journey. Object names now include linked astronomical symbols where available.
+- Navigator and Object report confirmed catalogue planet counts, including planets outside the rendered model. Shared links restore catalogue planets for built-in stellar systems. [Counting rules](../project/QUERY_DATA_CONTRACT.md)
+- Catalogue and curated stellar systems share orbit geometry. Survey shells and impact guides use closed lines supported by WebGPU.
+- The [stability checks](./stability-checks-2026-12-25.md) document the initial failures and mobile emulation. All 14 failed browser cases passed in targeted follow-up runs. Performance on a physical phone remains unverified.
+
 ## `0.37.0`
 
 - Playable and Explore launch AT2019qiz, V838 Monocerotis, GW170817 and the total solar eclipse of 8 April 2024. The four demonstrations share the Atlas renderer, playback controls and camera. Each opens directly in its local frame. [Sources and limitations](../project/SCENARIO_REPLAY.md#local-event-demonstrations)

@@ -1,6 +1,6 @@
 # What works in Talk to Stars
 
-The latest recorded release is **0.37.0**. This page describes the checked-out application. The [release history](../reports/release-history.md) records earlier versions and their checks. The [backlog](./PRODUCT_BACKLOG.md) tracks open questions and changes. See [production](./PRODUCTION.md) for how to identify a deployed build.
+The latest recorded release is **1.0.0**. This page describes the checked-out application. The [release history](../reports/release-history.md) records earlier versions and their checks. The [backlog](./PRODUCT_BACKLOG.md) tracks open questions and changes. See [production](./PRODUCTION.md) for how to identify a deployed build.
 
 ## Things to try
 

@@ -2,7 +2,7 @@
 
 Explore the universe in a browser. Search astronomical catalogues, fly to a result in 3D and inspect the observations behind the view.
 
-**[Open the atlas](https://stars.cherrytea.dev/)** · [Run locally](#run-locally) · [Contribute](./CONTRIBUTING.md) · [What works in 0.37.0](./project/PROJECT_STATUS.md)
+**[Open the atlas](https://stars.cherrytea.dev/)** · [Run locally](#run-locally) · [Contribute](./CONTRIBUTING.md) · [What works in 1.0.0](./project/PROJECT_STATUS.md)
 
 ## Take your first flight
 

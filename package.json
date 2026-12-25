@@ -2,7 +2,7 @@
   "name": "talk-to-stars",
   "private": true,
   "license": "MIT",
-  "version": "0.37.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "atlas:summary": "node scripts/atlas.mjs summary",
