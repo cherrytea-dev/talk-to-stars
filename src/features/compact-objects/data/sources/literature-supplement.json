@@ -1,0 +1,175 @@
+{
+  "sources": [
+    {
+      "id": "gaia-bh1",
+      "label": "El-Badry et al. 2023 · Gaia BH1, Table 1",
+      "url": "https://arxiv.org/abs/2209.06833"
+    },
+    {
+      "id": "gaia-bh2",
+      "label": "El-Badry et al. 2023 · Gaia BH2, source/orbit table",
+      "url": "https://arxiv.org/abs/2302.07880"
+    },
+    {
+      "id": "gaia-bh3",
+      "label": "Panuzzo et al. 2024 · Gaia BH3, Tables 2–3",
+      "url": "https://arxiv.org/abs/2404.10486"
+    },
+    {
+      "id": "orosz-m33",
+      "label": "Orosz et al. 2007 · M33 X-7 dynamical solution",
+      "url": "https://arxiv.org/abs/0710.3165"
+    },
+    {
+      "id": "orosz-lmc1",
+      "label": "Orosz et al. 2009 · LMC X-1 dynamical solution",
+      "url": "https://arxiv.org/abs/0810.3447"
+    },
+    {
+      "id": "orosz-lmc3",
+      "label": "Orosz et al. 2014 · LMC X-3 dynamical solution",
+      "url": "https://arxiv.org/abs/1402.0085"
+    },
+    {
+      "id": "v404-triple",
+      "label": "Burdge et al. 2024 · V404 Cygni wide triple",
+      "url": "https://arxiv.org/abs/2404.03719"
+    },
+    {
+      "id": "cygnus-2021",
+      "label": "Miller-Jones et al. 2021 · Cygnus X-1 dynamical solution",
+      "url": "https://arxiv.org/abs/2102.09091"
+    }
+  ],
+  "records": [
+    {
+      "id": "gaia-bh1",
+      "name": "Gaia BH1",
+      "sourceId": "gaia-bh1",
+      "sourceRow": "Table 1",
+      "gaiaId": "4373465352415301632",
+      "raDegrees": 262.17120816,
+      "decDegrees": -0.58109202,
+      "distanceParsecs": 477,
+      "compactMassSolar": 9.62,
+      "companionMassSolar": 0.93,
+      "periodDays": 185.59,
+      "eccentricity": 0.451,
+      "spectralType": "G",
+      "radiusSolar": 0.99,
+      "temperatureKelvin": 5850
+    },
+    {
+      "id": "gaia-bh2",
+      "name": "Gaia BH2",
+      "sourceId": "gaia-bh2",
+      "sourceRow": "Source and orbital parameters",
+      "gaiaId": "5870569352746779008",
+      "raDegrees": 207.56971624,
+      "decDegrees": -59.239005,
+      "distanceParsecs": 1160,
+      "compactMassSolar": 8.94,
+      "companionMassSolar": 1.07,
+      "periodDays": 1276.7,
+      "eccentricity": 0.5176,
+      "spectralType": "K giant",
+      "radiusSolar": 7.77,
+      "temperatureKelvin": 4600
+    },
+    {
+      "id": "gaia-bh3",
+      "name": "Gaia BH3",
+      "sourceId": "gaia-bh3",
+      "sourceRow": "Tables 2–3",
+      "gaiaId": "4318465066420528000",
+      "raDegrees": 294.8278502301,
+      "decDegrees": 14.9309190869,
+      "distanceParsecs": 590.56,
+      "compactMassSolar": 32.7,
+      "companionMassSolar": 0.76,
+      "periodDays": 4253.1,
+      "eccentricity": 0.7291,
+      "spectralType": "G giant",
+      "radiusSolar": 4.936,
+      "temperatureKelvin": 5212
+    },
+    {
+      "id": "m33-x-7",
+      "name": "M33 X-7",
+      "sourceId": "orosz-m33",
+      "sourceRow": "Dynamical solution (2007 reference retained by atlas)",
+      "raDegrees": 23.3922083,
+      "decDegrees": 30.5364722,
+      "hostGalaxyId": "triangulum-galaxy",
+      "compactMassSolar": 15.65,
+      "companionMassSolar": 70,
+      "periodDays": 3.453014,
+      "eccentricity": 0.0185,
+      "spectralType": "O star",
+      "radiusSolar": 19.6,
+      "temperatureKelvin": 35000
+    },
+    {
+      "id": "lmc-x-1",
+      "name": "LMC X-1",
+      "sourceId": "orosz-lmc1",
+      "sourceRow": "Adopted dynamical solution",
+      "raDegrees": 84.9117851,
+      "decDegrees": -69.7432032,
+      "hostGalaxyId": "large-magellanic-cloud",
+      "compactMassSolar": 10.91,
+      "companionMassSolar": 31.79,
+      "periodDays": 3.90917,
+      "eccentricity": 0,
+      "spectralType": "O8 III",
+      "radiusSolar": 17,
+      "temperatureKelvin": 33200
+    },
+    {
+      "id": "lmc-x-3",
+      "name": "LMC X-3",
+      "sourceId": "orosz-lmc3",
+      "sourceRow": "Adopted dynamical solution",
+      "raDegrees": 84.7354167,
+      "decDegrees": -64.08425,
+      "hostGalaxyId": "large-magellanic-cloud",
+      "compactMassSolar": 6.98,
+      "companionMassSolar": 3.63,
+      "periodDays": 1.7048089,
+      "eccentricity": 0,
+      "spectralType": "B star",
+      "radiusSolar": 4.25,
+      "temperatureKelvin": 15250
+    }
+  ],
+  "enrichments": [
+    {
+      "matchAlias": "V* V404 Cyg",
+      "sourceId": "v404-triple",
+      "sourceRow": "Inner binary and tertiary description; Figure 1",
+      "companionMassSolar": 0.7,
+      "compactMassSolar": 9,
+      "periodDays": 6.4714,
+      "tertiary": {
+        "name": "V404 Cygni distant companion",
+        "massSolar": 1.2,
+        "projectedSeparationAu": 3500
+      }
+    },
+    {
+      "matchAlias": "Cyg X-1",
+      "sourceId": "cygnus-2021",
+      "sourceRow": "Table 1, O-star radius and temperature",
+      "radiusSolar": 22.3,
+      "temperatureKelvin": 31100
+    }
+  ],
+  "classifications": [
+    {
+      "matchAlias": "Cyg X-1",
+      "compactType": "BH",
+      "reference": "2021Sci...371.1046M",
+      "sourceId": "cygnus-2021"
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "desi-edr-epoviz-l10@v1.0+83a4c4c4c4e8",
+  "generatedAt": "2026-11-13",
+  "publishable": true,
+  "blockedBy": [],
+  "source": {
+    "authority": "DESI Collaboration",
+    "catalogue": "DESI EDR Visualization and Outreach VAC",
+    "version": "1.0",
+    "url": "https://data.desi.lbl.gov/public/edr/vac/edr/epoviz/v1.0/EDR-Viz-Outreach-VAC.csv.gz",
+    "documentationUrl": "https://data.desi.lbl.gov/doc/releases/edr/vac/epoviz/",
+    "licence": "CC-BY-4.0",
+    "byteSize": 30257963,
+    "sha256": "83a4c4c4c4e8eb309e6a71459b3e6087113b82ef03edeeb09752ce368443b6d6"
+  },
+  "frame": {
+    "angular": "ICRS/J2000",
+    "radialObserved": "spectroscopic redshift",
+    "sourceCartesian": "present-day comoving XYZ under DESI fiducial cosmology",
+    "sourceCartesianUnits": "Glyr",
+    "rendererProjection": "ICRS direction rotated to ECLIPJ2000; source comoving radius retained",
+    "lookbackTime": "model-derived with planck-2018-base-lcdm-v1"
+  },
+  "selection": {
+    "source": "Official EDR VAC confidence cuts, assigned locations and duplicate priority QSO>ELG>LRG>BGS",
+    "tracerRedshiftRanges": {
+      "QSO": [0.01, 3.5],
+      "ELG": [0.6, 3.5],
+      "LRG": [0.01, 1.4],
+      "BGS": [0.01, 1]
+    },
+    "footprint": "20 One-Percent Survey rosettes",
+    "randomCatalogueIncluded": false,
+    "limitation": "Visualization VAC is not a clustering-complete selection-function product."
+  },
+  "sampling": {
+    "role": "deterministic display LOD; full source counts and rosette coverage remain in manifest",
+    "algorithm": "FNV-1a(TARGETID) modulo",
+    "modulo": 4
+  },
+  "shells": [
+    {
+      "redshift": 0.1,
+      "lookbackTimeGyr": 1.3500099403522723,
+      "source": "model-derived"
+    },
+    {
+      "redshift": 0.4,
+      "lookbackTimeGyr": 4.429301783058333,
+      "source": "model-derived"
+    },
+    {
+      "redshift": 0.8,
+      "lookbackTimeGyr": 7.042878802306303,
+      "source": "model-derived"
+    },
+    {
+      "redshift": 1.2,
+      "lookbackTimeGyr": 8.680352296570106,
+      "source": "model-derived"
+    },
+    {
+      "redshift": 2,
+      "lookbackTimeGyr": 10.52287770078346,
+      "source": "model-derived"
+    },
+    {
+      "redshift": 3.5,
+      "lookbackTimeGyr": 11.998155277966127,
+      "source": "model-derived"
+    }
+  ],
+  "rosettes": [
+    {
+      "id": 0,
+      "sourceRecords": 34024,
+      "centreIcrsDegrees": {
+        "ra": 150.08956682332303,
+        "dec": 2.1898311234567522
+      },
+      "angularRadiusDegrees": 1.847875050608351,
+      "minimumRedshift": 0.010848331621866322,
+      "maximumRedshift": 3.494001383172767,
+      "tracerCounts": {
+        "QSO": 2284,
+        "ELG": 14115,
+        "LRG": 6377,
+        "BGS": 11248
+      }
+    },
+    {
+      "id": 1,
+      "sourceRecords": 36001,
+      "centreIcrsDegrees": {
+        "ra": 179.59393551187668,
+        "dec": -0.03346490315557619
+      },
+      "angularRadiusDegrees": 1.872563019561213,
+      "minimumRedshift": 0.010782253491522025,
+      "maximumRedshift": 3.4958351520675532,
+      "tracerCounts": {
+        "QSO": 2415,
+        "ELG": 14112,
+        "LRG": 6491,
+        "BGS": 12983
+      }
+    },
+    {
+      "id": 2,
+      "sourceRecords": 35385,
+      "centreIcrsDegrees": {
+        "ra": 183.1211129812664,
+        "dec": -0.033897059150213654
+      },
+      "angularRadiusDegrees": 1.7998978478593162,
+      "minimumRedshift": 0.012299747373383109,
+      "maximumRedshift": 3.499647835442646,
+      "tracerCounts": {
+        "QSO": 2727,
+        "ELG": 13937,
+        "LRG": 6587,
+        "BGS": 12134
+      }
+    },
+    {
+      "id": 3,
+      "sourceRecords": 32830,
+      "centreIcrsDegrees": {
+        "ra": 189.75504090820056,
+        "dec": 61.80708551165132
+      },
+      "angularRadiusDegrees": 1.8451691069932523,
+      "minimumRedshift": 0.010358235270264497,
+      "maximumRedshift": 3.4703006761702446,
+      "tracerCounts": {
+        "QSO": 2972,
+        "ELG": 13023,
+        "LRG": 6121,
+        "BGS": 10714
+      }
+    },
+    {
+      "id": 4,
+      "sourceRecords": 33956,
+      "centreIcrsDegrees": {
+        "ra": 194.71930051608857,
+        "dec": 28.188954861244376
+      },
+      "angularRadiusDegrees": 1.8543860030606756,
+      "minimumRedshift": 0.010749117130704275,
+      "maximumRedshift": 3.4907391244730706,
+      "tracerCounts": {
+        "QSO": 2548,
+        "ELG": 12538,
+        "LRG": 6097,
+        "BGS": 12773
+      }
+    },
+    {
+      "id": 5,
+      "sourceRecords": 33685,
+      "centreIcrsDegrees": {
+        "ra": 210.01097867343384,
+        "dec": 4.975905626741756
+      },
+      "angularRadiusDegrees": 1.8721510378807429,
+      "minimumRedshift": 0.011189665712957611,
+      "maximumRedshift": 3.4904962972260827,
+      "tracerCounts": {
+        "QSO": 2875,
+        "ELG": 13547,
+        "LRG": 6027,
+        "BGS": 11236
+      }
+    },
+    {
+      "id": 6,
+      "sourceRecords": 30996,
+      "centreIcrsDegrees": {
+        "ra": 215.45670876952744,
+        "dec": 52.50184746902568
+      },
+      "angularRadiusDegrees": 1.8510155155678778,
+      "minimumRedshift": 0.011254733262682818,
+      "maximumRedshift": 3.4610604582035664,
+      "tracerCounts": {
+        "QSO": 2811,
+        "ELG": 13029,
+        "LRG": 5987,
+        "BGS": 9169
+      }
+    },
+    {
+      "id": 7,
+      "sourceRecords": 33622,
+      "centreIcrsDegrees": {
+        "ra": 217.79454353064608,
+        "dec": 34.37851361859372
+      },
+      "angularRadiusDegrees": 1.876410322704268,
+      "minimumRedshift": 0.010238679637849067,
+      "maximumRedshift": 3.4934348858810327,
+      "tracerCounts": {
+        "QSO": 2695,
+        "ELG": 13337,
+        "LRG": 6466,
+        "BGS": 11124
+      }
+    },
+    {
+      "id": 8,
+      "sourceRecords": 35395,
+      "centreIcrsDegrees": {
+        "ra": 216.28075817569248,
+        "dec": -0.5816630256583561
+      },
+      "angularRadiusDegrees": 1.8219670172905873,
+      "minimumRedshift": 0.010861493483854021,
+      "maximumRedshift": 3.4862369718409765,
+      "tracerCounts": {
+        "QSO": 3114,
+        "ELG": 12942,
+        "LRG": 7071,
+        "BGS": 12268
+      }
+    },
+    {
+      "id": 9,
+      "sourceRecords": 36043,
+      "centreIcrsDegrees": {
+        "ra": 219.77553369996411,
+        "dec": -0.6319064416514947
+      },
+      "angularRadiusDegrees": 1.816040627997651,
+      "minimumRedshift": 0.011039220953656276,
+      "maximumRedshift": 3.495536171545842,
+      "tracerCounts": {
+        "QSO": 2796,
+        "ELG": 13882,
+        "LRG": 6936,
+        "BGS": 12429
+      }
+    },
+    {
+      "id": 10,
+      "sourceRecords": 34325,
+      "centreIcrsDegrees": {
+        "ra": 218.0451035534131,
+        "dec": 2.4032522949038615
+      },
+      "angularRadiusDegrees": 1.8570949925387334,
+      "minimumRedshift": 0.010944815997617565,
+      "maximumRedshift": 3.4958223752262416,
+      "tracerCounts": {
+        "QSO": 2714,
+        "ELG": 13329,
+        "LRG": 6236,
+        "BGS": 12046
+      }
+    },
+    {
+      "id": 11,
+      "sourceRecords": 34677,
+      "centreIcrsDegrees": {
+        "ra": 242.75349147975436,
+        "dec": 54.943159322113004
+      },
+      "angularRadiusDegrees": 1.8669928115233017,
+      "minimumRedshift": 0.011928935722576094,
+      "maximumRedshift": 3.4940803829171156,
+      "tracerCounts": {
+        "QSO": 2551,
+        "ELG": 12887,
+        "LRG": 6083,
+        "BGS": 13156
+      }
+    },
+    {
+      "id": 12,
+      "sourceRecords": 31651,
+      "centreIcrsDegrees": {
+        "ra": 241.05550466809262,
+        "dec": 43.44455703069314
+      },
+      "angularRadiusDegrees": 1.8501211506139077,
+      "minimumRedshift": 0.010232689027809782,
+      "maximumRedshift": 3.485568765378285,
+      "tracerCounts": {
+        "QSO": 2636,
+        "ELG": 12513,
+        "LRG": 6262,
+        "BGS": 10240
+      }
+    },
+    {
+      "id": 13,
+      "sourceRecords": 34161,
+      "centreIcrsDegrees": {
+        "ra": 245.8604769914046,
+        "dec": 43.429976867153734
+      },
+      "angularRadiusDegrees": 1.823646288218913,
+      "minimumRedshift": 0.010419359981555926,
+      "maximumRedshift": 3.4014310533432806,
+      "tracerCounts": {
+        "QSO": 2663,
+        "ELG": 12644,
+        "LRG": 6028,
+        "BGS": 12826
+      }
+    },
+    {
+      "id": 14,
+      "sourceRecords": 32536,
+      "centreIcrsDegrees": {
+        "ra": 252.47820563195074,
+        "dec": 34.46953212154224
+      },
+      "angularRadiusDegrees": 1.881845641212643,
+      "minimumRedshift": 0.013944602426304315,
+      "maximumRedshift": 3.4812895467888696,
+      "tracerCounts": {
+        "QSO": 2658,
+        "ELG": 13439,
+        "LRG": 6166,
+        "BGS": 10273
+      }
+    },
+    {
+      "id": 15,
+      "sourceRecords": 30351,
+      "centreIcrsDegrees": {
+        "ra": 269.6859327272048,
+        "dec": 66.00549840245921
+      },
+      "angularRadiusDegrees": 1.8676827256305488,
+      "minimumRedshift": 0.011954382799906285,
+      "maximumRedshift": 3.4791743151374326,
+      "tracerCounts": {
+        "QSO": 2932,
+        "ELG": 11678,
+        "LRG": 6052,
+        "BGS": 9689
+      }
+    },
+    {
+      "id": 16,
+      "sourceRecords": 34570,
+      "centreIcrsDegrees": {
+        "ra": 194.7326304126775,
+        "dec": 24.687318456135767
+      },
+      "angularRadiusDegrees": 1.7641399961573578,
+      "minimumRedshift": 0.010510527908351443,
+      "maximumRedshift": 3.4942082974279147,
+      "tracerCounts": {
+        "QSO": 2519,
+        "ELG": 13585,
+        "LRG": 6459,
+        "BGS": 12007
+      }
+    },
+    {
+      "id": 17,
+      "sourceRecords": 34180,
+      "centreIcrsDegrees": {
+        "ra": 212.82943563152352,
+        "dec": -0.6055013697467058
+      },
+      "angularRadiusDegrees": 1.75809080217912,
+      "minimumRedshift": 0.011774306481514018,
+      "maximumRedshift": 3.4904039613755478,
+      "tracerCounts": {
+        "QSO": 2925,
+        "ELG": 13238,
+        "LRG": 6069,
+        "BGS": 11948
+      }
+    },
+    {
+      "id": 18,
+      "sourceRecords": 29753,
+      "centreIcrsDegrees": {
+        "ra": 269.751747727453,
+        "dec": 62.47450822974828
+      },
+      "angularRadiusDegrees": 1.7738258278263315,
+      "minimumRedshift": 0.011322817845335167,
+      "maximumRedshift": 3.467776459678654,
+      "tracerCounts": {
+        "QSO": 2584,
+        "ELG": 11109,
+        "LRG": 5574,
+        "BGS": 10486
+      }
+    },
+    {
+      "id": 19,
+      "sourceRecords": 31236,
+      "centreIcrsDegrees": {
+        "ra": 236.0932074119334,
+        "dec": 43.41382768832813
+      },
+      "angularRadiusDegrees": 1.764029893922037,
+      "minimumRedshift": 0.010471891848534204,
+      "maximumRedshift": 3.4869724784984597,
+      "tracerCounts": {
+        "QSO": 2665,
+        "ELG": 12605,
+        "LRG": 6085,
+        "BGS": 9881
+      }
+    }
+  ],
+  "binarySchema": {
+    "magic": "ATL10EDR",
+    "version": 1,
+    "byteOrder": "little-endian",
+    "headerBytes": 128,
+    "tracerStrideBytes": 40,
+    "targetId": "unsigned-64-bit DESI TARGETID",
+    "radialMeaning": "observed redshift plus source-provided derived comoving XYZ"
+  },
+  "summary": {
+    "sourceRecords": 669377,
+    "displayTracers": 167114,
+    "rosettes": 20,
+    "minimumRedshift": 0.010232689027809782,
+    "maximumRedshift": 3.499647835442646,
+    "sourceCounts": {
+      "QSO": 54084,
+      "ELG": 261489,
+      "LRG": 125174,
+      "BGS": 228630
+    },
+    "displayCounts": {
+      "QSO": 13516,
+      "ELG": 65450,
+      "LRG": 31272,
+      "BGS": 56876
+    }
+  },
+  "assets": {
+    "aggregatePack": {
+      "file": "observed-cells.json",
+      "byteSize": 350436,
+      "sha256": "f67e2b957786bdb78cd8e61844c691af4f8b6af3c41e7aeb0988b517c02c2ce5",
+      "cells": 6728
+    },
+    "renderPack": {
+      "file": "cosmological-survey.bin",
+      "byteSize": 6684688,
+      "sha256": "7ef69aeac3533acdf16bcd9e995f73ca4e7917af21d7d8f789973b90e31b69d6"
+    }
+  }
+}

@@ -1,0 +1,798 @@
+{
+  "sourceRows": [
+    {
+      "sourceId": "fortin-lmxb",
+      "imported": 253
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "imported": 95
+    }
+  ],
+  "totalSystems": 354,
+  "classifications": {
+    "black-hole": 84,
+    "neutron-star": 265,
+    "unknown": 5
+  },
+  "omitted": [
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "4U 0042+32",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "Swift J061223.0+701243.9",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "NAME SRGt J071522.1-191609",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2MASS J11182121-5437286",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2E  3049",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CRTS J135716.8-093238",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1RXS J142959.9-671447",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "AX J1538.3-5541",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "V* LU TrA",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "4U 1624-49",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "IGR J16287-5021",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXO J162912.8-460250",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "MAXI J1630-276",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "INTREF   709",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "XTE J1637-498",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J170112.5-300622",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J170113.1-300642",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J170113.0-300655",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J170113.7-300632",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "TYC 6824-713-1",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2MASS J17142095-2929163",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "XMMU 171433-292747",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SAX J1719.6-4254",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "IGR J17197-3010",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SWIFT J171951.7-300206",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SWIFT J1729.5-3223",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "AX J1735.8-3207",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[ZGV2011] 1",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J173616.9-444409",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J173617.3-444408",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J173617.6-444416",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J173617.5-444357",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J173618.1-444359",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "4U 1735-28",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[JBN2011] 154",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CGKB B",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2RXP J174040.9-280852",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[JBN2011] 377",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[JBN2011] 772",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "Ginga 1741.6-2849",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "GPS 1742-326",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "IGR J17454-2919",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SWIFT J174535.5-285921",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1E 1742.7-2902",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SWIFT J174540.7-290015",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGC J174540.0-290005",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2E 1742.5-2858",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1E 1742.5-2845",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2MASS J17455993-2854498",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGBS J174614.3-321949",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1E 1742.9-2852",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1E 1742.2-2857",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[JBN2011] 446",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "MXB 1743-28",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "CXOGlb J174804.5-244641",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[ZGV2011] 6",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RTB2002] J174851.87-202133.9",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RTB2002] J174852.41-202132.2",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RTB2002] J174852.64-202140.6",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[ZGV2011] 3",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RTB2002] J174852.87-202142.5",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RTB2002] J174853.12-202127.0",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RTB2002] J174853.17-202138.7",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "2E 1746.7-3225",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[KRL2007b] 289",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[ZGV2011] 5",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1RXS J175229.0-282951",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "MXB 1742-29",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "AX J1755.7-2818",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "1RXS J175721.2-304405",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "IGR J17585-3057",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SAX J1805.5-2031",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "XMMU J180916.5-255425",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[RPK2014] 1",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SRGA J181414.6-225604",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "4U 1823-00",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "F3R  673",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[ZGV2011] 4",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "XTE J1901+014",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "4U 1918+15",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[GPG2012] X1",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "SWIFT J2037.2+4151",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "IGR J21188+4901",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "[WA2001] M 15 X-3",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "IGR J22014+6034",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-lmxb",
+      "sourceRow": "4U 2316+61",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "gam Cas",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "EM* AS   14",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J01363+6610",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "LS I+61 303",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "XTE J0421+560",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "EXO 051910+3737.7",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "AAO+28  342",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "MAXI J0709-159",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J08262-3736",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J08408-4503",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "Swift J0850.8-4219",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J10101-5654",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "1FGL J1018.6-5856",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J11305-6256",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "EXMS B1210-645",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J12341-6143",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "1A 1244-604",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "SRGA J124404.1-632232",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J13186-6257",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J14059-6116",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J14331-6112",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "Cir X-1",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "1H 1555-552",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16195-4945",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16207-5129",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16283-4838",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16318-4848",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16328-4726",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16327-4940",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16374-5043",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J16479-4514",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "4U 1700-377",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "AX J1714.1-3912",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "XTE J1716-389",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J17354-3255",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J17375-3022",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "XTE J1739-302",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "GRS 1736-297",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "XTE J1743-363",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J17503-2636",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J17507-2647",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "GRS 1758-258",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "2MASS J18081689-1919395",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J18179-1621",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "SAX J1818.6-1703",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J18214-1318",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "4XMM J182531.5-144036",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J18256-1035",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "LS 5039",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "HESS J1832-093",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "ATO J278.3657-10.5901",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "SNR 021.5-00.9",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "GS 1839-06",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J18450-0435",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "Swift J1845.7-0037",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J18482+0049",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J19113+1533",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J19149+1036",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "1RXS J194211.9+255552",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J19498+2534",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J20155+3827",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "RX J2030.5+4751",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "Cyg X-3",
+      "reason": "compact-type-unavailable"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "1H 2202+501",
+      "reason": "compact-type-unavailable"
+    }
+  ],
+  "merged": [
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "AX J1631.9-4752",
+      "into": "xrb:fortin-lmxb:maxij1631-479-eb3b7c93"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "AX J1700.2-4220",
+      "into": "xrb:fortin-lmxb:axj16590-4208-6039d081"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "1E 1740.7-2942",
+      "into": "xrb:fortin-lmxb:2cxoj1744454-295045-2164add3"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "SAX J1819.3-2525",
+      "into": "xrb:fortin-lmxb:v4641sgr-75730ea0"
+    },
+    {
+      "sourceId": "fortin-hmxb",
+      "sourceRow": "IGR J18483-0311",
+      "into": "xrb:fortin-lmxb:exo1846-031-be82cb07"
+    }
+  ],
+  "policy": "No coordinate-only membership. Ambiguous compact types remain unknown. Reliability flags and original references are retained. Catalogue-only membership does not fabricate spatial geometry. Literature excerpts supplement source coverage; existing atlas IDs/anchors remain authoritative."
+}

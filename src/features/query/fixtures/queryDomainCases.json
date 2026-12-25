@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "status": "partially-connected",
+  "purpose": "Acceptance casebook for current and planned query capabilities; not a live AI evaluation set or a capability manifest.",
+  "supportedNow": "The shared query engine supports planetary systems, black-hole and pulsar objects, constellation figure stars, and source-backed multiple-system counts and known compact-member presence. Numeric extrema retain all ties. Planet/component-measurement joins, pulsar memberships and detailed hierarchy-shape queries remain pending.",
+  "fixturePolicy": "controlReferences point to inventory control objects or explicit synthetic fixture designs, not ready-made expected ResultSet IDs.",
+  "cases": [
+    {
+      "id": "MULT-01",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Покажи физически связанные кратные звёздные системы из наших каталогов.",
+        "en": "Show physically associated multiple stellar systems in our local catalogues."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "multiple-physical-systems",
+      "acceptance": "One row per selected outer physical system; optical pairs and navigation containers do not establish physical multiplicity.",
+      "requiredCapabilities": ["system-kind", "system-boundary", "source-membership"],
+      "controlReferences": ["ALPHA_CENTAURI", "CASTOR"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "MULT-02",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Найди системы с каталожной кратностью ровно три.",
+        "en": "Find systems with a source-declared multiplicity of exactly three."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "declared-multiplicity-eq-3",
+      "acceptance": "Compare source-declared multiplicity; separately expose resolved physical-component count and completeness. Do not count planets or barycentres.",
+      "requiredCapabilities": ["source-declared-multiplicity", "count-definition"],
+      "controlReferences": ["ALPHA_CENTAURI"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "MULT-03",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Покажи иерархические четверные системы: две пары в одной внешней системе.",
+        "en": "Show hierarchical quadruple systems consisting of two inner pairs."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "hierarchical-two-plus-two",
+      "acceptance": "Synthetic fixture: four physical components, one outer system and two inner pairs. Repeated system references must not duplicate counts.",
+      "requiredCapabilities": ["typed-membership", "hierarchy-traversal", "distinct-components"],
+      "controlReferences": ["HIERARCHICAL_QUAD"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "MULT-04",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Системы с каталожной кратностью хотя бы четыре.",
+        "en": "Systems with a source-declared multiplicity of at least four."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "declared-multiplicity-gte-4",
+      "acceptance": "Include Castor: the pinned catalogue has declared multiplicity 7, 10 raw component rows and 7 physical body nodes. Keep these counts distinct.",
+      "requiredCapabilities": ["source-declared-multiplicity", "count-definition"],
+      "controlReferences": ["CASTOR"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "MULT-05",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Ближайшие кратные системы в пределах 20 парсек.",
+        "en": "Nearest multiple systems within 20 parsecs."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "multiple-within-20-pc",
+      "acceptance": "Sort outer systems by scientific anchor distance. Missing distances are not infinity and do not remove records from the underlying catalogue.",
+      "requiredCapabilities": ["system-anchor-distance", "distance-basis", "stable-sort"],
+      "controlReferences": ["ALPHA_CENTAURI"],
+      "priority": "P1",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "MULT-06",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Кратные системы с известными подтверждёнными планетами.",
+        "en": "Multiple systems with known confirmed planets."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "multiple-with-planets",
+      "acceptance": "Join through canonical host/system IDs and count each planet once. The Solar System is planetary, but is not a multiple stellar system.",
+      "requiredCapabilities": ["cross-source-identity", "planet-membership", "distinct-components"],
+      "controlReferences": ["ALPHA_CENTAURI", "SOLAR"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "MULT-07",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Двойные системы — ты считаешь белые карлики, нейтронные звёзды и чёрные дыры?",
+        "en": "Do binary systems include white dwarfs, neutron stars and black holes?"
+      },
+      "resultEntity": "clarification",
+      "targetOutcome": "clarification",
+      "intent": "define-component-population",
+      "acceptance": "Explain the selected policy: ordinary stellar components, compact remnants and planets are counted separately. Do not silently choose the population composition.",
+      "requiredCapabilities": ["component-kind-policy"],
+      "controlReferences": [],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "MULT-08",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Покажи кратные системы, которые пока нельзя отобразить в 3D.",
+        "en": "Show multiple systems that cannot currently be displayed in 3D."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "multiple-inspection-only",
+      "acceptance": "Retain scientific rows without spatial reconstruction; present catalogue completeness separately from navigation availability.",
+      "requiredCapabilities": ["scientific-rows", "navigation-capability"],
+      "controlReferences": ["MULTIPLE_INSPECTION_ONLY"],
+      "priority": "P1",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-01",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Покажи все чёрные дыры в локальном каталоге.",
+        "en": "Show all black holes in the local catalogue."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "all-local-black-holes",
+      "acceptance": "Return 32 canonical IDs in the current pinned inventory, including the existing Sgr A*, admitted compact-binary imports and the two dynamically measured NGC 7727 components. Candidate radio cores and DR4 black hole candidates are excluded. This is not the number of all black holes in the Universe.",
+      "requiredCapabilities": ["objects-view", "object-kind", "source-scope"],
+      "controlReferences": ["SAGITTARIUS_A", "M87"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-02",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Звёздные чёрные дыры с выбранной каталожной массой больше 20 масс Солнца.",
+        "en": "Stellar-mass black holes whose selected catalogue mass exceeds 20 solar masses."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "stellar-bh-mass-gt-20",
+      "acceptance": "Under the selected point-estimate policy, return Cygnus X-1 and Gaia BH3. Do not claim that their entire confidence intervals exceed the threshold.",
+      "requiredCapabilities": [
+        "black-hole-class",
+        "mass-solar",
+        "selected-measurement-policy",
+        "strict-comparison"
+      ],
+      "controlReferences": ["CYGNUS_X1", "GAIA_BH3"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-03",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Покажи спящие чёрные дыры звёздной массы.",
+        "en": "Show dormant stellar-mass black holes."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "dormant-stellar-black-holes",
+      "acceptance": "Use source activity=dormant: Gaia BH1, Gaia BH2, Gaia BH3 and Gaia BH27. A luminous shader disc is not a scientific selection criterion.",
+      "requiredCapabilities": ["black-hole-class", "catalogue-activity"],
+      "controlReferences": ["GAIA_BH1", "GAIA_BH2", "GAIA_BH3", "GAIA_BH27"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-04",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Какие локальные чёрные дыры находятся ближе одного килопарсека?",
+        "en": "Which local black holes are nearer than one kiloparsec?"
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "black-holes-within-1-kpc",
+      "acceptance": "The inventory matches Gaia BH1, Gaia BH3 and Gaia BH27. Expose distance basis; an adopted galaxy distance is not an individual black-hole distance measurement.",
+      "requiredCapabilities": ["distance-parsecs", "distance-basis", "strict-comparison"],
+      "controlReferences": ["GAIA_BH1", "GAIA_BH3", "GAIA_BH27"],
+      "priority": "P1",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-05",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Покажи пять самых массивных чёрных дыр из наших данных.",
+        "en": "Show the five most massive black holes in our data."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "black-hole-mass-top-5",
+      "acceptance": "Sort selected massSolar values rather than Schwarzschild or display radii; disclose representative values and different source calibrations.",
+      "requiredCapabilities": ["mass-solar", "selected-measurement-policy", "stable-sort"],
+      "controlReferences": ["M87"],
+      "priority": "P1",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-06",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Чёрные дыры больше Солнца.",
+        "en": "Black holes bigger than the Sun."
+      },
+      "resultEntity": "clarification",
+      "targetOutcome": "clarification",
+      "intent": "ambiguous-black-hole-size",
+      "acceptance": "Clarify mass versus a defined radius or diameter. Comparing an event horizon with a photosphere does not compare the same physical surface.",
+      "requiredCapabilities": ["quantity-clarification"],
+      "controlReferences": [],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-OBJ-07",
+      "domain": "black-holes",
+      "questions": {
+        "ru": "Найди центральную сверхмассивную чёрную дыру M33.",
+        "en": "Find the central supermassive black hole in M33."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "data-gap",
+      "intent": "m33-central-nondetection",
+      "acceptance": "Do not substitute M33 X-7 or turn an upper limit into a confirmed black hole or zero mass. Explain the source gap or limit.",
+      "requiredCapabilities": ["nondetection-evidence", "host-galaxy-identity", "upper-limits"],
+      "controlReferences": ["M33_NUCLEUS_LIMIT", "M33_X7"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-SYS-01",
+      "domain": "systems-with-black-holes",
+      "questions": {
+        "ru": "Покажи звёздные системы, содержащие чёрную дыру.",
+        "en": "Show stellar systems containing a black hole."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "stellar-systems-with-bh",
+      "acceptance": "Require verified component membership. hostGalaxyId does not make every system in a galaxy a system containing a black hole.",
+      "requiredCapabilities": ["typed-membership", "system-kind", "cross-source-identity"],
+      "controlReferences": ["CYGNUS_X1", "UNRELATED_GALACTIC_STAR"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-SYS-02",
+      "domain": "systems-with-black-holes",
+      "questions": {
+        "ru": "Системы ровно из одной чёрной дыры и одной обычной звезды.",
+        "en": "Systems containing exactly one black hole and one ordinary star."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "one-bh-one-normal-star",
+      "acceptance": "State the outer-system boundary. Do not silently classify V404 as an outer two-component system by selecting only its inner pair.",
+      "requiredCapabilities": [
+        "component-kind-policy",
+        "system-boundary",
+        "membership-completeness"
+      ],
+      "controlReferences": ["CYGNUS_X1", "V404"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-SYS-03",
+      "domain": "systems-with-black-holes",
+      "questions": {
+        "ru": "Тройные системы с чёрной дырой и двумя звёздами.",
+        "en": "Triple systems with a black hole and two stars."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "one-bh-two-stars",
+      "acceptance": "Use V404 as a control from the current source note; normalize the two stellar companions and relationships from a reviewed source before execution. Do not execute free-text companion notes as a graph.",
+      "requiredCapabilities": [
+        "typed-membership",
+        "hierarchy-traversal",
+        "curated-companion-crosswalk"
+      ],
+      "controlReferences": ["V404"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "BH-SYS-04",
+      "domain": "systems-with-black-holes",
+      "questions": {
+        "ru": "Системы с двумя чёрными дырами.",
+        "en": "Systems containing two black holes."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "data-gap",
+      "intent": "double-black-hole-systems",
+      "acceptance": "Report zero verified matches only within the declared scope and disclose incomplete membership. Do not claim global absence or turn a gravitational-wave event into a local system with invented coordinates.",
+      "requiredCapabilities": ["typed-membership", "membership-completeness", "source-scope"],
+      "controlReferences": ["BH_PAIR_UNRESOLVED"],
+      "priority": "P1",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "BH-SYS-05",
+      "domain": "systems-with-black-holes",
+      "questions": {
+        "ru": "Звёздные системы с чёрной дырой и орбитальным периодом меньше 10 дней.",
+        "en": "Stellar black-hole systems with an orbital period shorter than ten days."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "bh-binary-period-lt-10-days",
+      "acceptance": "Filter the period of the specified pair, not the whole nested graph. A binary period in a card is insufficient without a normalized relation.",
+      "requiredCapabilities": [
+        "orbit-relation",
+        "orbital-period-days",
+        "system-boundary",
+        "strict-comparison"
+      ],
+      "controlReferences": ["CYGNUS_X1", "V404"],
+      "priority": "P1",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "BH-SYS-06",
+      "domain": "systems-with-black-holes",
+      "questions": {
+        "ru": "Покажи звёзды, обращающиеся вокруг Sgr A*.",
+        "en": "Show stars orbiting Sgr A*."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "s-star-orbital-population",
+      "acceptance": "Distinguish the S-star orbital population from an ordinary hierarchical multiple star. Catalogue membership exceeds supported bound orbits; unsupported motion does not remove a scientific row.",
+      "requiredCapabilities": ["orbit-relation", "system-kind", "scientific-rows"],
+      "controlReferences": ["SAGITTARIUS_A", "S_STAR_POPULATION"],
+      "priority": "P1",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-OBJ-01",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Покажи все записи локального каталога ATNF.",
+        "en": "Show all records in the local ATNF catalogue."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "all-local-atnf-records",
+      "acceptance": "Count 4503 source records, not only the 4429 spatially available records. Label the ATNF catalogue with its types and coverage, not a census of all neutron stars.",
+      "requiredCapabilities": ["objects-view", "source-scope", "scientific-rows"],
+      "controlReferences": ["CRAB", "ATNF_INSPECTION_ONLY"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-OBJ-02",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Покажи пульсары с периодом вращения меньше 10 миллисекунд.",
+        "en": "Show pulsars with a spin period shorter than ten milliseconds."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "spin-period-lt-10-ms",
+      "acceptance": "Convert 10 ms to 0.010 s and use periodSeconds with a reviewed classification, not the three-second visual animation. An unknown period is not zero.",
+      "requiredCapabilities": [
+        "spin-period-seconds",
+        "pulsar-classification",
+        "unit-conversion",
+        "strict-comparison"
+      ],
+      "controlReferences": ["LICH", "J0437"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-OBJ-03",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Какие пульсары вращаются быстрее 500 герц?",
+        "en": "Which pulsars spin faster than 500 hertz?"
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "spin-frequency-gt-500-hz",
+      "acceptance": "For positive periods, f=1/P; strictly greater than 500 Hz means P<0.002 s. Spin frequency is not orbital frequency.",
+      "requiredCapabilities": ["spin-period-seconds", "derived-frequency", "strict-comparison"],
+      "controlReferences": ["FAST_SPIN_BOUNDARY"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-OBJ-04",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Ближайшие пульсары в пределах 1000 парсек, с указанием метода расстояния.",
+        "en": "Nearest pulsars within 1000 parsecs, with their distance methods."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "pulsars-within-1000-pc",
+      "acceptance": "Allow adopted independent, parallax or dispersion-measure distance estimates under the selected policy and expose the method. Do not label a dispersion-measure estimate as a geometric measurement.",
+      "requiredCapabilities": ["distance-parsecs", "distance-basis", "stable-sort"],
+      "controlReferences": ["J0437"],
+      "priority": "P1",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-OBJ-05",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Покажи записи ATNF без пригодной 3D-позиции.",
+        "en": "Show ATNF records without a usable 3D position."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "atnf-inspection-only",
+      "acceptance": "The inventory contains 74 such rows; explain missing coordinate/distance capability. Lack of spatial capability does not mean the object does not exist.",
+      "requiredCapabilities": ["scientific-rows", "navigation-capability"],
+      "controlReferences": ["ATNF_INSPECTION_ONLY"],
+      "priority": "P1",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-OBJ-06",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Только радиопульсары, без радиотихих объектов и магнитаров.",
+        "en": "Only radio pulsars, excluding radio-quiet objects and magnetars."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "radio-pulsar-classification",
+      "acceptance": "Require a versioned ATNF TYPE mapping preserving uncertain tags (?). Do not infer radio emission from a beam effect or a period alone.",
+      "requiredCapabilities": ["pulsar-classification", "classification-uncertainty"],
+      "controlReferences": ["CRAB", "GEMINGA"],
+      "priority": "P1",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-OBJ-07",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Пульсары с измеренным радиусом меньше 15 километров.",
+        "en": "Pulsars with a measured radius smaller than fifteen kilometres."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "data-gap",
+      "intent": "measured-pulsar-radius-lt-15-km",
+      "acceptance": "Return an honest data gap: the 12 km model radius is not a measurement of each object. A period filter is an alternative, not a replacement for the requested condition.",
+      "requiredCapabilities": ["measured-radius", "per-value-provenance"],
+      "controlReferences": ["CRAB"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-OBJ-08",
+      "domain": "pulsars",
+      "questions": {
+        "ru": "Покажи пульсары.",
+        "en": "Show pulsars."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "pulsars-with-reviewed-default-classification",
+      "acceptance": "Apply a public versioned pulsar-classification policy and state the included classes. Do not default all ATNF rows to one subtype. Do not exclude Geminga solely because of NRAD; expose unknown or disputed classifications separately.",
+      "requiredCapabilities": [
+        "pulsar-classification",
+        "classification-uncertainty",
+        "source-scope"
+      ],
+      "controlReferences": ["CRAB", "GEMINGA"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "PSR-SYS-01",
+      "domain": "systems-with-pulsars",
+      "questions": {
+        "ru": "Покажи системы хотя бы с одним пульсаром.",
+        "en": "Show systems containing at least one pulsar."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "systems-with-pulsar",
+      "acceptance": "Return distinct physical system IDs based on verified memberships. NEUTRON_STAR_SYSTEMS contains navigation descriptors, not evidence of the number of physical systems.",
+      "requiredCapabilities": [
+        "typed-membership",
+        "pulsar-classification",
+        "cross-source-identity"
+      ],
+      "controlReferences": ["DOUBLE_PULSAR_A", "DOUBLE_PULSAR_B", "LICH"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-SYS-02",
+      "domain": "systems-with-pulsars",
+      "questions": {
+        "ru": "Системы с двумя пульсарами.",
+        "en": "Systems containing two pulsars."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "double-pulsar-systems",
+      "acceptance": "J0737-3039A/B is a reviewed-crosswalk control: two objects, one system. A shared name prefix or proximity is not a relationship source.",
+      "requiredCapabilities": ["typed-membership", "companion-identity", "distinct-systems"],
+      "controlReferences": ["DOUBLE_PULSAR_A", "DOUBLE_PULSAR_B"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-SYS-03",
+      "domain": "systems-with-pulsars",
+      "questions": {
+        "ru": "Системы с пульсаром и белым карликом.",
+        "en": "Systems containing a pulsar and a white dwarf."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "pulsar-white-dwarf-systems",
+      "acceptance": "For J0437, the local raw archive has BINCOMP=He with a reference. Import its qualifier and source, then establish a canonical companion relation. binaryModel=T2 alone does not imply a white dwarf.",
+      "requiredCapabilities": ["companion-class", "atnf-raw-binary-fields", "typed-membership"],
+      "controlReferences": ["J0437"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-SYS-04",
+      "domain": "systems-with-pulsars",
+      "questions": {
+        "ru": "Системы с пульсаром и хотя бы одной подтверждённой планетой.",
+        "en": "Systems containing a pulsar and at least one confirmed planet."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "pulsar-planet-systems",
+      "acceptance": "Resolve B1257+12 and J1300+1240 to the existing NASA host/system without duplicating it. A binary timing model does not imply an ordinary stellar companion.",
+      "requiredCapabilities": [
+        "cross-source-identity",
+        "planet-membership",
+        "pulsar-classification"
+      ],
+      "controlReferences": ["LICH"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-SYS-05",
+      "domain": "systems-with-pulsars",
+      "questions": {
+        "ru": "Пульсарные системы с орбитальным периодом меньше одного дня.",
+        "en": "Pulsar systems with an orbital period shorter than one day."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "pulsar-orbital-period-lt-1-day",
+      "acceptance": "PB is an orbital relation period in days; spin P0 is in seconds. PB exists in the local archive but is omitted from the current normalized snapshot.",
+      "requiredCapabilities": [
+        "atnf-raw-binary-fields",
+        "orbital-period-days",
+        "orbit-relation",
+        "strict-comparison"
+      ],
+      "controlReferences": ["DOUBLE_PULSAR_A", "DOUBLE_PULSAR_B"],
+      "priority": "P1",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "PSR-SYS-06",
+      "domain": "systems-with-pulsars",
+      "questions": {
+        "ru": "Системы с пульсаром и чёрной дырой.",
+        "en": "Systems containing a pulsar and a black hole."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "data-gap",
+      "intent": "pulsar-black-hole-systems",
+      "acceptance": "A shared galaxy/container or separate sky objects do not establish membership. Without a confirmed pair in our sources, return a data gap rather than an invented system or a claim of global absence.",
+      "requiredCapabilities": ["typed-membership", "companion-class", "source-scope"],
+      "controlReferences": ["BH_PSR_UNRESOLVED"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "CROSS-01",
+      "domain": "cross-cutting",
+      "questions": {
+        "ru": "Оставь прошлые системы с чёрными дырами, но только в пределах 1 килопарсека.",
+        "en": "Keep the previous black-hole systems, but only within one kiloparsec."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "follow-up-preserve-criteria",
+      "acceptance": "Preserve previous membership constraints, system boundary, source scope and snapshot; add only the distance condition.",
+      "requiredCapabilities": ["confirmed-query-state", "distance-parsecs", "immutable-snapshot"],
+      "controlReferences": [],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "CROSS-02",
+      "domain": "cross-cutting",
+      "questions": {
+        "ru": "Сколько таких систем и почему некоторые строки нельзя открыть в сцене?",
+        "en": "How many such systems are there, and why can some rows not be opened in the scene?"
+      },
+      "resultEntity": "diagnostic",
+      "targetOutcome": "rows",
+      "intent": "counts-versus-navigation",
+      "acceptance": "Take counts from the complete matching ResultSet, not its page or visual LOD. Distinguish unknown membership, scientific matches and navigation capability.",
+      "requiredCapabilities": ["resultset-count", "coverage-diagnostics", "navigation-capability"],
+      "controlReferences": ["ATNF_INSPECTION_ONLY", "MULTIPLE_INSPECTION_ONLY"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "CROSS-03",
+      "domain": "cross-cutting",
+      "questions": {
+        "ru": "Покажи одиночные пульсары без компаньонов.",
+        "en": "Show isolated pulsars with no companions."
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "data-gap",
+      "intent": "negative-membership",
+      "acceptance": "BINARY=null and incomplete topology do not prove the absence of a companion. Require known-absence or unknown status; unknown does not satisfy a strict negative condition.",
+      "requiredCapabilities": ["negative-membership", "membership-completeness"],
+      "controlReferences": ["UNKNOWN_COMPANION"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "CROSS-04",
+      "domain": "cross-cutting",
+      "questions": {
+        "ru": "Cyg X-1 и Cygnus X-1 — это две чёрные дыры?",
+        "en": "Are Cyg X-1 and Cygnus X-1 two black holes?"
+      },
+      "resultEntity": "objects",
+      "targetOutcome": "rows",
+      "intent": "alias-distinct-identity",
+      "acceptance": "Return one canonical cygnus-x-1 object; textual aliases and galaxy nesting do not increase object or system counts.",
+      "requiredCapabilities": ["canonical-identity", "aliases"],
+      "controlReferences": ["CYGNUS_X1"],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "CROSS-05",
+      "domain": "cross-cutting",
+      "questions": {
+        "ru": "Найди системы с пульсарами только по нашим данным, без внешних запросов.",
+        "en": "Find pulsar systems using only our local data, without external queries."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "local-only-and-coverage",
+      "acceptance": "A previously downloaded ATNF archive is local data; extending its importer requires no API call. Empty results do not automatically trigger network access.",
+      "requiredCapabilities": ["source-scope", "local-only", "coverage-diagnostics"],
+      "controlReferences": ["J0437"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "CROSS-06",
+      "domain": "cross-cutting",
+      "questions": {
+        "ru": "У какой чёрной дыры масса точно выше порога с учётом ошибки?",
+        "en": "Which black holes are definitely above the mass threshold after uncertainty is considered?"
+      },
+      "resultEntity": "clarification",
+      "targetOutcome": "clarification",
+      "intent": "uncertainty-policy",
+      "acceptance": "Clarify the threshold, interval convention and selected measurement. Do not combine 1-sigma/3-sigma uncertainties, asymmetric bounds and representative values using one formula without a scientific contract.",
+      "requiredCapabilities": ["measurement-uncertainty", "quantity-clarification"],
+      "controlReferences": ["CYGNUS_X1", "CENTAURUS_A"],
+      "priority": "P0",
+      "currentQuerySupport": "not-connected"
+    },
+    {
+      "id": "MULT-09",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Все кратные системы с максимальным числом компонентов, включая коричневые карлики.",
+        "en": "All multiple systems tied at the maximum component count, including brown dwarfs."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "maximum-catalogued-components",
+      "acceptance": "Rank source-reported outer-system component counts after filtering and before pagination; preserve every maximum tie and disclose source coverage. Planets, barycentres and repeated aggregate light are excluded.",
+      "requiredCapabilities": ["component-kind-policy", "all-ties-extremum", "source-scope"],
+      "controlReferences": [],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "MULT-10",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Системы с максимальным числом только обычных звёзд.",
+        "en": "Systems with the maximum number of ordinary stars only."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "maximum-ordinary-stars",
+      "acceptance": "Use the ordinary-star field; exclude remnants and brown dwarfs. Incomplete component classifications yield null and cannot be treated as zero or inferred from display materials.",
+      "requiredCapabilities": ["component-kind-policy", "all-ties-extremum", "source-scope"],
+      "controlReferences": [],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    },
+    {
+      "id": "MULT-11",
+      "domain": "multiple-systems",
+      "questions": {
+        "ru": "Системы с максимумом звёзд и звёздных остатков, без коричневых карликов.",
+        "en": "Systems with the most stars and stellar remnants, excluding brown dwarfs."
+      },
+      "resultEntity": "systems",
+      "targetOutcome": "rows",
+      "intent": "maximum-without-brown-dwarfs",
+      "acceptance": "Use the separate count excluding brown dwarfs and retain all extremum ties. Unknown type composition is excluded from ranking and disclosed.",
+      "requiredCapabilities": ["component-kind-policy", "all-ties-extremum", "source-scope"],
+      "controlReferences": [],
+      "priority": "P0",
+      "currentQuerySupport": "connected"
+    }
+  ]
+}

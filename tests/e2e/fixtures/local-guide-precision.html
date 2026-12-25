@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Local guide precision regression</title>
+  <body>
+    <script type="module">
+      import { Color, PerspectiveCamera, Scene, Vector3, WebGPURenderer } from "three/webgpu";
+      import { FlightLab } from "/src/engine/rendering/FlightLab.ts";
+      import { AtlasScaleFrameLayer } from "/src/engine/rendering/atlasScaleFrameLayer.ts";
+      import { createProjectedSeparationGuide } from "/src/engine/rendering/projectedSeparationGuide.ts";
+      import { getSelectionCursorVisualState } from "/src/engine/rendering/selectionCursor.ts";
+      import { AU_DISPLAY_UNITS } from "/src/features/solar/solarUnits.ts";
+
+      window.compareGuideFrames = async (forceWebGL) => {
+        const renderer = new WebGPURenderer({
+          antialias: false,
+          forceWebGL,
+          logarithmicDepthBuffer: true,
+        });
+        renderer.setSize(256, 256);
+        renderer.setClearColor(0, 1);
+        await renderer.init();
+        const scene = new Scene();
+        const camera = new PerspectiveCamera(50, 1, 1e-9, 1e12);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 256;
+        const pixels = canvas.getContext("2d", { willReadFrequently: true });
+        const results = [];
+        for (const size of [1e-5, 0.1]) {
+          const frame = new AtlasScaleFrameLayer();
+          const ring = FlightLab.prototype.createSelectionRing();
+          const orbit = FlightLab.prototype.createKeplerianOrbitLine(
+            size / AU_DISPLAY_UNITS,
+            0.3,
+            new Color("white"),
+            0.58,
+          );
+          const separation = createProjectedSeparationGuide(new Color("white"));
+          separation.geometry.getAttribute("position").setXYZ(1, size * 2, size, 0);
+          separation.computeLineDistances();
+          separation.material.dashSize = size / 4;
+          separation.material.gapSize = size / 8;
+          separation.visible = true;
+          for (const [name, object] of [
+            ["cube", frame.root],
+            ["cursor", ring],
+            ["orbit", orbit],
+            ["separation", separation],
+          ]) {
+            scene.add(object);
+            let maximumChangedPixels = 0,
+              maximumMeanError = 0,
+              minimumVisiblePixels = Infinity;
+            const render = (step, displacement) => {
+              const angle = (step * Math.PI) / 6;
+              const offset = new Vector3(Math.sin(angle), 0.6, Math.cos(angle)).multiplyScalar(
+                size * 6,
+              );
+              camera.position.copy(displacement).add(offset);
+              camera.lookAt(displacement);
+              if (name === "cube") {
+                frame.update(
+                  [
+                    {
+                      anchor: displacement,
+                      size: size * 2,
+                      opacity: 1,
+                      label: "",
+                      tone: "primary",
+                    },
+                  ],
+                  camera,
+                  new Vector3(),
+                  256,
+                );
+                // Measure the cube itself independently of text rasterization.
+                frame.root.traverse((child) => {
+                  if (child.isSprite) child.visible = false;
+                });
+              } else {
+                object.position.copy(displacement);
+                if (name === "cursor") {
+                  const pulse = getSelectionCursorVisualState(step * 173);
+                  ring.scale.setScalar(size * pulse.scale);
+                  ring.material.opacity = pulse.opacity;
+                  ring.lookAt(camera.position);
+                }
+              }
+              renderer.render(scene, camera);
+              pixels.drawImage(renderer.domElement, 0, 0);
+              return pixels.getImageData(0, 0, 256, 256).data.slice();
+            };
+            for (let step = 0; step < 12; step++) {
+              const local = render(step, new Vector3());
+              const distant = render(step, new Vector3(750.1289, -550.2174, 350.985));
+              let changed = 0,
+                error = 0,
+                visible = 0;
+              for (let p = 0; p < local.length; p += 4) {
+                const delta =
+                  Math.abs(local[p] - distant[p]) +
+                  Math.abs(local[p + 1] - distant[p + 1]) +
+                  Math.abs(local[p + 2] - distant[p + 2]);
+                if (delta > 24) changed++;
+                if (local[p] + local[p + 1] + local[p + 2] > 24) visible++;
+                error += delta;
+              }
+              minimumVisiblePixels = Math.min(minimumVisiblePixels, visible);
+              maximumChangedPixels = Math.max(maximumChangedPixels, changed);
+              maximumMeanError = Math.max(maximumMeanError, error / (256 * 256 * 3));
+            }
+            results.push({
+              name,
+              size,
+              maximumChangedPixels,
+              maximumMeanError,
+              minimumVisiblePixels,
+            });
+            scene.remove(object);
+          }
+          for (const object of [frame.root, ring, orbit, separation])
+            object.traverse((child) => {
+              child.geometry?.dispose();
+              child.material?.map?.dispose();
+              child.material?.dispose();
+            });
+        }
+        renderer.dispose();
+        return results;
+      };
+    </script>
+  </body>
+</html>

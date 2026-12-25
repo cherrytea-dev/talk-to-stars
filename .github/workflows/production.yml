@@ -1,0 +1,114 @@
+name: Atlas production
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# A pending push may supersede another. Full runs compare all three live
+# targets, so skipped, failed or partially completed runs lose no changes.
+concurrency:
+  group: atlas-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'cherrytea-dev/talk-to-stars' && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.plan.outputs.skip }}
+      archive_sha: ${{ steps.package.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - name: Check push range and previous production result
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/production-plan.mjs
+      - name: Set up pnpm
+        if: steps.plan.outputs.skip != 'true'
+        id: pnpm
+        run: |
+          npm install --global pnpm@11.25.0
+          echo "store=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - name: Cache pnpm store
+        if: steps.plan.outputs.skip != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm.outputs.store }}
+          key: pnpm-11-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-11-${{ runner.os }}-${{ runner.arch }}-
+      - name: Test, build and exercise compiled outputs
+        if: steps.plan.outputs.skip != 'true'
+        run: bash scripts/verify-production.sh
+      - name: Package only the checked build
+        if: steps.plan.outputs.skip != 'true'
+        id: package
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code HEAD
+          tar -czf "$RUNNER_TEMP/atlas.tgz" dist functions/ai-chat/dist functions/gaia-source/dist
+          echo "sha=$(sha256sum "$RUNNER_TEMP/atlas.tgz" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.plan.outputs.skip != 'true'
+        with:
+          name: atlas-${{ github.sha }}
+          path: ${{ runner.temp }}/atlas.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+
+  deploy:
+    needs: verify
+    if: needs.verify.outputs.skip != 'true'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: atlas-${{ github.sha }}
+          path: ${{ runner.temp }}
+      - name: Restore verified outputs
+        env:
+          ARCHIVE_SHA: ${{ needs.verify.outputs.archive_sha }}
+        run: |
+          echo "$ARCHIVE_SHA  $RUNNER_TEMP/atlas.tgz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/atlas.tgz"
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@16.0.1
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: talk-to-stars
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Deploy changed components and verify the live routes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/production.mjs

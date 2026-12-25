@@ -1,0 +1,24 @@
+prefix_rule(pattern=["git", "add"], decision="allow")
+prefix_rule(pattern=["git", "commit", "-m"], decision="allow")
+prefix_rule(pattern=["git", "diff"], decision="allow")
+prefix_rule(pattern=["git", "status"], decision="allow")
+
+# Only the trusted Atlas entry points for the local task lifecycle.
+# Keep takeover, release, arbitrary Node/pnpm commands and direct merges outside this grant.
+work_actions = ["start", "resume", "pause", "ready", "reopen", "park"]
+integration_actions = ["prepare", "finish", "retire"]
+prefix_rule(pattern=["node", "scripts/atlas.mjs", "work", work_actions], decision="allow")
+prefix_rule(pattern=["node", "scripts/atlas.mjs", "commit"], decision="allow")
+prefix_rule(pattern=["node", "scripts/atlas.mjs", "integrate", integration_actions], decision="allow")
+prefix_rule(pattern=["pnpm", "atlas:work", work_actions], decision="allow")
+prefix_rule(pattern=["pnpm", "atlas:commit"], decision="allow")
+prefix_rule(pattern=["pnpm", "atlas:integrate", integration_actions], decision="allow")
+
+# Publication requires a fresh decision even when a command includes --authorized.
+prefix_rule(pattern=[["git", "/usr/bin/git"], "push"], decision="prompt")
+prefix_rule(pattern=["node", "scripts/atlas.mjs", "deploy"], decision="prompt")
+prefix_rule(pattern=[["pnpm", "npm"], ["atlas:deploy", "deploy"]], decision="prompt")
+prefix_rule(pattern=[["pnpm", "npm"], ["run", "run-script"], ["atlas:deploy", "deploy"]], decision="prompt")
+prefix_rule(pattern=["firebase", ["deploy", "hosting:clone", "hosting:channel:deploy"]], decision="prompt")
+prefix_rule(pattern=["npx", ["firebase", "firebase-tools"], "deploy"], decision="prompt")
+prefix_rule(pattern=["pnpm", ["exec", "dlx"], ["firebase", "firebase-tools"], "deploy"], decision="prompt")

@@ -1,0 +1,33 @@
+{
+  "source": "Martin, Milisavljevic & Drissen (2021), MNRAS 502, 1864",
+  "paperUrl": "https://doi.org/10.1093/mnras/staa4046",
+  "repository": "https://github.com/thomasorb/M1_paper",
+  "revision": "af491d4a13d408464ffb3ea75e6a424f6ef5d140",
+  "sourceFile": "3dmap_XYZflux.fits",
+  "sourceSha256": "da365348b258952cd9ea00292f5915c45785e1cb939ff580ad0b43ccf38d0f4e",
+  "sourceRows": 416573,
+  "runtimeRows": 108025,
+  "cellParsecs": 0.01,
+  "reduction": "Brightest original source row in each 0.01 pc voxel; no interpolated positions. Original row index retained.",
+  "sourceColumns": [
+    "image-right / west",
+    "image-up / north",
+    "receding line of sight",
+    "H-alpha flux"
+  ],
+  "sourceCentreRaDegrees": 83.63781644,
+  "sourceCentreDecDegrees": 22.01879988,
+  "frameBasis": "Author notebook sky plane; small detector rotation from the companion deep-frame WCS. Coordinates retain the source reconstruction scale.",
+  "detectorRotationRadians": -0.01492112057693204,
+  "observationEpoch": "2016-11-22/25/26",
+  "assumptions": "Line-of-sight depth is inferred from Doppler velocity under uniform expansion, not a directly photographed depth. Source astrometric registration and expansion differ from the 1999-2000 Hubble image; no image warping or invented rear-side knots.",
+  "displayColours": "Hubble colours projected onto the gas samples, with a warm line-emission floor; not spectroscopic abundance colours. Flux clipped at source 10th/90th percentiles for display.",
+  "fluxLow": 2.1523444652557373,
+  "fluxHigh": 12.682252883911133,
+  "license": "GPL-3.0",
+  "licenseFile": "SITELLE-LICENSE.txt",
+  "correspondingSource": "scripts/data/crab-sitelle/3dmap_XYZflux.fits",
+  "runtimeFile": "crab-sitelle.bin",
+  "bytes": 2160516,
+  "sha256": "fd0f10d4467d49aea5dba46f5701d7c7044f0d2c573ae4e8d9e16b12b3dc3542"
+}

@@ -1,0 +1,11 @@
+---
+name: atlas-integrate
+description: Integrate verified Atlas ready branches, check combined behavior, handle conflicts and update the local preview. Use from any thread when work is ready or the user requests integration.
+---
+
+1. From the primary checkout run `pnpm atlas:work status`. Choose the completed task or process the requested queue in dependency order. Inspect `git log --oneline HEAD..ready/SLUG` and `git diff --stat HEAD...ready/SLUG`. Confirm the entire delta is intended and all prerequisites are present. Defer incomplete groups. Leave any foreign primary edits untouched.
+2. Run `pnpm atlas:integrate prepare SLUG`. Git creates a detached two-parent merge in the shared review checkout. A busy review serializes integrations and releases. Recheck status after it finishes. If handed off, resume the review using $atlas-work and inspect both parents. Never trust checks on another SHA.
+3. In the printed review directory inspect the merge against its first parent, run `git diff --check HEAD^1 HEAD` and the focused combined checks. Use `pnpm install --frozen-lockfile` when needed. For docs check links or formatting. Confirm shared behavior even after a clean textual merge. Keep review edits out of this checkout.
+4. Return to the primary checkout. Run `pnpm atlas:integrate finish FULL_MERGE_SHA` only after success. This fast-forwards preview, then retires clean integrated worktrees. Check status and version policy. If the review remains after integration, run `pnpm atlas:work park` from primary. Preserve ignored local data, inspect ancestry and retry `pnpm atlas:integrate retire SLUG` for a remaining merged task. Never repeat an already completed merge.
+
+On a conflict the script leaves both inputs untouched. On failed checks or stale base run `pnpm atlas:work park` from primary to preserve your review and free the slot. Keep other tasks moving. In the task checkout reopen the branch and reconcile against the current integration tip. Before rebasing your own clean WIP preserve the original SHA on a local backup branch. Preserve both intents, stop on ambiguous behavior, then retest and queue the new SHA. Never resolve by discarding someone else's changes. Report deferred branches and reasons.

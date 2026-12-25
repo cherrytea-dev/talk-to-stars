@@ -1,0 +1,17 @@
+.visual-lab .comet-study__canvas {
+  width: 68%;
+}
+
+@media (max-width: 840px) {
+  .visual-lab .comet-study__canvas {
+    width: 100%;
+  }
+}
+
+.comet-study__error {
+  position: absolute;
+  z-index: 3;
+  top: 90px;
+  left: 24px;
+  color: #ffd2ca;
+}

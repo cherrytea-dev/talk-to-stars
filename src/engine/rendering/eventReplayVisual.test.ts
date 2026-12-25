@@ -1,0 +1,60 @@
+import { describe, expect, it, vi } from "vitest";
+import { Mesh, Sprite, Texture } from "three/webgpu";
+import { EVENT_REPLAYS } from "../../features/replay/eventReplay";
+import { createEventReplayVisual } from "./eventReplayVisual";
+
+vi.mock("./crabNebulaVisual", () => ({ createFlashTexture: () => new Texture() }));
+
+function createActor(id: Parameters<typeof createEventReplayVisual>[0]) {
+  const texture = new Texture();
+  texture.image = { width: 64, height: 64 };
+  return createEventReplayVisual(id, {
+    core: texture,
+    halo: texture,
+    sky: texture,
+    load: () => texture,
+  });
+}
+
+describe("Atlas event actors", () => {
+  it.each(EVENT_REPLAYS)("reproduces the same frame after seeking $id backwards", (event) => {
+    const actor = createActor(event.id);
+    try {
+      expect(actor.ready()).toBe(true);
+      function capture() {
+        const shot = actor.frame(event.milestones[2].timeMs / 1000, 0, 1);
+        return [
+          shot.eye.toArray(),
+          ...actor.root.children.map((node) => [
+            node.visible,
+            node.position.toArray(),
+            node.scale.toArray(),
+            node instanceof Sprite ? node.material.opacity : null,
+          ]),
+        ];
+      }
+      const before = capture();
+      for (let i = 0; i < event.views.length; i++) {
+        const shot = actor.frame(event.endTimeMs / 1000, i, 1, Boolean(event.comparison));
+        expect(shot.eye.length()).toBeGreaterThan(0);
+      }
+      expect(capture()).toEqual(before);
+    } finally {
+      actor.dispose();
+    }
+  });
+  it("keeps the lunar silhouette in front of the Sun at every supported camera fit", () => {
+    const actor = createActor("eclipse-2024");
+    try {
+      const [, moon, sun] = actor.root.children.filter((node) => node instanceof Mesh);
+      for (const fit of [0.8, 1, 2.4]) {
+        const { eye } = actor.frame(14, 3, fit);
+        const distance = eye.z * fit;
+        expect(moon.position.z - moon.scale.x).toBeGreaterThan(sun.scale.x);
+        expect((moon.scale.x * distance) / (distance - moon.position.z)).toBeCloseTo(1.0566);
+      }
+    } finally {
+      actor.dispose();
+    }
+  });
+});

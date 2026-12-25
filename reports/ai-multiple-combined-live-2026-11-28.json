@@ -1,0 +1,1603 @@
+{
+  "generatedAt": "2026-11-28T10:37:45.200Z",
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "plannerFingerprint": "c6f3b4c51b1032d575f45aa2369e399804a796eb59a3139387ecf0b48ae21fd0",
+  "plannerTemperature": 0,
+  "sourceSha256": {
+    "src/features/ai/aiQueryContract.ts": "6f2a6e21fc167201c274152642575a6c178406ab055942999d72ddd995777987",
+    "src/features/ai/aiQueryPresentation.ts": "645e9ffc4e8b23892db6617aab9882791156cb8bc2617f2f6a6e848ddb765d92",
+    "src/features/ai/fixtures/multipleSystemQueryEvaluation.ts": "fb467a28422cc6437442a4605f9e4c92f297f07a45253314a860a720c8cfbaa9",
+    "src/features/ai/skills/multiple-systems.ts": "c512c957eee8a1dfc85ebc914a97a3bc7de160ff431c6104d5d52bfd1ec6db3f",
+    "src/features/query/multipleSystemQueryDataset.ts": "c731d99330e79ed39dc6a1cab723e5b48401af56bf7c29967daa6461891462e7",
+    "src/features/query/multipleSystemQueryAdapter.ts": "1c16dbd8f92f3516eb645d42f93d9426c041661a81326b42e4f1f0c009659aef",
+    "public/catalog/query/multiple-systems-v1.json": "28acf4232e03ad8dfd7bb1053cb81345a09cee29d6bc740ff7ad9280a3428bef",
+    "scripts/build-multiple-system-query-catalog.mjs": "b3ee34d395422c28b24f408c90fde6d3ef935684aa86bf842d7ac4042a9227e6",
+    "src/features/stellar/data/multipleStarCatalog.snapshot.json": "86e6c9b7667c8ddf48450a4797751e5b6d65635f8d35eb326e5983cbd0e463d4",
+    "src/features/stellar/data/nearbyDwarfCatalog.snapshot.json": "098443d624d98f6e9db9e247d70ca22b385c6dcf61d925e4451ee15b82a05753",
+    "src/features/compact-objects/data/compactBinaryCatalog.snapshot.json": "8ad8a43e4e23ebd3f07b906bec0b3c6d424615f5716c0527b982de05ef63f4a8",
+    "src/features/stellar/knownStellarSystemTopologies.ts": "0af2f8ba453493c270b5fd9baef89cc5b7b4e3c981d2018322ef994cab04153e",
+    "src/features/ai/fixtures/constellationQueryEvaluation.ts": "3411d351eba6d03492f9d6847a4ba43d1980744c2ab2b78d4a66c95085945782",
+    "src/features/ai/skills/constellation-stars.ts": "883c0c65df8cf71a1069b1ac9f7279bc03286ac0abc82f56b57e321401aba6ca",
+    "src/features/cosmos/constellationNames.ts": "1ba773d3d42dbdf4feba4f8ecaa4862f41dc5db362ee668ba42d9d0f147d8a26",
+    "src/features/cosmos/data/constellationNames.snapshot.json": "417cd051145052acff18367655a77f2182e75ae245c297f5fab2f16d097ba351",
+    "src/features/query/constellationQueryDataset.ts": "73fabe74a1d6d3cf9707a4639a5856aa291d436d4a54ff0ffb35cd5893fb9186",
+    "public/catalog/query/constellation-figure-stars-v1.json": "72aee83465a3576e5e56c627fcd5e19087b302de1c5b58a063d7daae71327d82",
+    "src/features/ai/aiQueryCapabilities.ts": "b6894a2eecbbd6e2016683ee2bdfc8e3dea2cbbeee3498f872ac0740207f91e0",
+    "tools/aiQueryPlugin.ts": "8fa2fb42629550090a0c3e68b7ad538ae6b88d06b3d46a374311c61af4d3a2b7",
+    "src/features/ai/openAiQueryProvider.ts": "5b7dbd2f08dbdb8d85d8da1a8ec0e66342ae2ca6d0c2706dd2bd1be21c80c57a",
+    "src/features/ai/aiQueryLanguage.ts": "c73843a1b2eeae172f2df07311f90169dd1f39fd3176cb0df8a78affcab44bb5",
+    "src/features/ai/fixtures/aiQueryEvaluation.ts": "8aab593c3fedbedf9fed4de83012070e8fb14f242303b343341310d3482ef794",
+    "src/features/ai/fixtures/blackHoleQueryEvaluation.ts": "8bd140fb71f3694636d94cd0840f0820d5737be737ecaf15076608e430cae024",
+    "src/features/ai/querySkills.ts": "5b6a9f368260fafbe9269792024572173d446b7255aae4a2a8eb898f035af0f2",
+    "src/features/ai/skills/black-hole-objects.ts": "9a008c33f458ab26b257ce9b3fecd2bdf182458bc04dababa226fd5da99d4581",
+    "src/features/ai/skills/planetary-systems.ts": "9d98d43bc1e47d252bff75c44af35d5c68bb7a32272781b649e4db62372473e1",
+    "src/features/query/queryCapabilities.ts": "e495d4032d59ae6fac83dc2357f052a23484f566bbc5e8dfa5d2bc37a6b03932",
+    "src/features/query/queryEngine.ts": "f10675b9eba9a2794d633f770bd94c3e7897b3cfc696dc01c50d652d29d6a311",
+    "src/features/query/objectQueryDataset.ts": "160be218d3d834f7d9ea5f789bed7539a39b31049890d8efcd5fc8cd7f3c1a61",
+    "src/features/query/pulsarQueryDataset.ts": "fbc345d86613f909c3c2d20f11c515559fa8422c974ed4fe7e408c708b89c21d",
+    "src/features/ai/skills/pulsar-objects.ts": "461028c3775fd9495919a83a636142fefbaac25d86ce22e0fbd71eef03aa2b26",
+    "src/features/ai/fixtures/pulsarQueryEvaluation.ts": "e37f7face71ccbe08180e31d9f4740a290b390c12d180075ad8d044f2702ed56",
+    "public/catalog/query/atnf-objects-v1.json": "3969d69180ef41ea3310ea83441fb2e0262eb460b2e6de3b4a89f76bd4a7837c",
+    "src/features/cosmos/blackHoleCatalog.ts": "4030647cdce4e6e13e0e49ad48a82545fb73cf2d09637c8a3921405da265c6c3",
+    "public/catalog/query/black-hole-objects-v1.json": "d932e520c46bde43819169557ffcf1b9163a896292bdd798fb9c580995e2f28e",
+    "src/features/query/fixtures/exoplanetQueryFixture.ts": "fef7e38a4c4923844f013fe2244dfbbd6ef0031671d73db2cc920182c0c02de5"
+  },
+  "sourcesUnchanged": true,
+  "promptVersion": "atlas-query-planner:10",
+  "registryVersion": "atlas-query-capabilities:6",
+  "skills": [
+    {
+      "id": "multiple-systems",
+      "version": 2
+    },
+    {
+      "id": "constellation-stars",
+      "version": 2
+    },
+    {
+      "id": "planetary-systems",
+      "version": 3
+    },
+    {
+      "id": "pulsar-objects",
+      "version": 2
+    },
+    {
+      "id": "black-hole-objects",
+      "version": 5
+    }
+  ],
+  "evaluationScope": "subset",
+  "totalAvailableCases": 158,
+  "total": 18,
+  "passRate": 1,
+  "passed": true,
+  "fullGatePassed": false,
+  "cases": [
+    {
+      "id": "multiple-four-bh-combined-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 2810,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-four-bh-combined-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 2211,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-four-bh-after-max-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ],
+            "snapshotId": "atlas-multiple-systems@sha256:49157fc357b85ce1a267fa4042002eec2035a22e8253313119a4f3fd43c971a3"
+          }
+        }
+      },
+      "elapsedMs": 2196,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-four-bh-after-max-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ],
+            "snapshotId": "atlas-multiple-systems@sha256:49157fc357b85ce1a267fa4042002eec2035a22e8253313119a4f3fd43c971a3"
+          }
+        }
+      },
+      "elapsedMs": 2130,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-four-bh-after-refusal-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ],
+            "snapshotId": "atlas-multiple-systems@sha256:49157fc357b85ce1a267fa4042002eec2035a22e8253313119a4f3fd43c971a3"
+          }
+        }
+      },
+      "elapsedMs": 1626,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-four-bh-after-refusal-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ],
+            "snapshotId": "atlas-multiple-systems@sha256:49157fc357b85ce1a267fa4042002eec2035a22e8253313119a4f3fd43c971a3"
+          }
+        }
+      },
+      "elapsedMs": 1749,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-at-least-four-bh-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 1824,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-at-least-four-bh-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "field": "component_count",
+                    "value": 4,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 1632,
+      "expectedIds": [],
+      "ids": [],
+      "totalMatched": 0
+    },
+    {
+      "id": "multiple-three-bh-combined-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 3,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ],
+            "snapshotId": "atlas-multiple-systems@sha256:49157fc357b85ce1a267fa4042002eec2035a22e8253313119a4f3fd43c971a3"
+          }
+        }
+      },
+      "elapsedMs": 1899,
+      "expectedIds": [
+        "v404-cygni-system"
+      ],
+      "ids": [
+        "v404-cygni-system"
+      ],
+      "totalMatched": 1
+    },
+    {
+      "id": "multiple-three-bh-combined-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 3,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ],
+            "snapshotId": "atlas-multiple-systems@sha256:49157fc357b85ce1a267fa4042002eec2035a22e8253313119a4f3fd43c971a3"
+          }
+        }
+      },
+      "elapsedMs": 1822,
+      "expectedIds": [
+        "v404-cygni-system"
+      ],
+      "ids": [
+        "v404-cygni-system"
+      ],
+      "totalMatched": 1
+    },
+    {
+      "id": "multiple-three-bh-exact-one-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 3,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "eq",
+                    "field": "black_hole_count",
+                    "value": 1,
+                    "unit": "count"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 1758,
+      "expectedIds": [
+        "v404-cygni-system"
+      ],
+      "ids": [
+        "v404-cygni-system"
+      ],
+      "totalMatched": 1
+    },
+    {
+      "id": "multiple-three-bh-exact-one-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 3,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "eq",
+                    "field": "black_hole_count",
+                    "value": 1,
+                    "unit": "count"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 2082,
+      "expectedIds": [
+        "v404-cygni-system"
+      ],
+      "ids": [
+        "v404-cygni-system"
+      ],
+      "totalMatched": 1
+    },
+    {
+      "id": "multiple-bh-presence-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "contains",
+                "field": "component_kinds",
+                "value": "black-hole"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 1271,
+      "expectedIds": [
+        "gaia-bh1-system",
+        "gaia-bh2-system",
+        "gaia-bh3-system",
+        "lmc-x-1-system",
+        "lmc-x-3-system",
+        "m33-x-7-system",
+        "v404-cygni-system",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact-system",
+        "xrb:fortin-lmxb:granat1915+105-b8fff5a3:system",
+        "xrb:fortin-lmxb:gumus-22428249:compact-system",
+        "xrb:fortin-lmxb:illup-489aae21:compact-system",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact-system",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact-system",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact-system",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact-system",
+        "xrb:fortin-lmxb:maxij1659-152-498fa255:system",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact-system",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact-system",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact-system",
+        "xrb:fortin-lmxb:v1033sco-b07863bc:system",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact-system",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact-system",
+        "xrb:fortin-lmxb:v406vul-ba849aeb:system",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact-system",
+        "xrb:fortin-lmxb:v518per-e9a1bc8f:system",
+        "xrb:fortin-lmxb:v821ara-3c9ea101:system"
+      ],
+      "ids": [
+        "gaia-bh1-system",
+        "gaia-bh2-system",
+        "gaia-bh3-system",
+        "lmc-x-1-system",
+        "lmc-x-3-system",
+        "m33-x-7-system",
+        "v404-cygni-system",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact-system",
+        "xrb:fortin-lmxb:granat1915+105-b8fff5a3:system",
+        "xrb:fortin-lmxb:gumus-22428249:compact-system",
+        "xrb:fortin-lmxb:illup-489aae21:compact-system",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact-system",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact-system",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact-system",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact-system",
+        "xrb:fortin-lmxb:maxij1659-152-498fa255:system",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact-system",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact-system",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact-system",
+        "xrb:fortin-lmxb:v1033sco-b07863bc:system",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact-system",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact-system",
+        "xrb:fortin-lmxb:v406vul-ba849aeb:system",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact-system",
+        "xrb:fortin-lmxb:v518per-e9a1bc8f:system",
+        "xrb:fortin-lmxb:v821ara-3c9ea101:system"
+      ],
+      "totalMatched": 26
+    },
+    {
+      "id": "multiple-bh-presence-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "contains",
+                "field": "component_kinds",
+                "value": "black-hole"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 1763,
+      "expectedIds": [
+        "gaia-bh1-system",
+        "gaia-bh2-system",
+        "gaia-bh3-system",
+        "lmc-x-1-system",
+        "lmc-x-3-system",
+        "m33-x-7-system",
+        "v404-cygni-system",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact-system",
+        "xrb:fortin-lmxb:granat1915+105-b8fff5a3:system",
+        "xrb:fortin-lmxb:gumus-22428249:compact-system",
+        "xrb:fortin-lmxb:illup-489aae21:compact-system",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact-system",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact-system",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact-system",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact-system",
+        "xrb:fortin-lmxb:maxij1659-152-498fa255:system",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact-system",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact-system",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact-system",
+        "xrb:fortin-lmxb:v1033sco-b07863bc:system",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact-system",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact-system",
+        "xrb:fortin-lmxb:v406vul-ba849aeb:system",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact-system",
+        "xrb:fortin-lmxb:v518per-e9a1bc8f:system",
+        "xrb:fortin-lmxb:v821ara-3c9ea101:system"
+      ],
+      "ids": [
+        "gaia-bh1-system",
+        "gaia-bh2-system",
+        "gaia-bh3-system",
+        "lmc-x-1-system",
+        "lmc-x-3-system",
+        "m33-x-7-system",
+        "v404-cygni-system",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact-system",
+        "xrb:fortin-lmxb:granat1915+105-b8fff5a3:system",
+        "xrb:fortin-lmxb:gumus-22428249:compact-system",
+        "xrb:fortin-lmxb:illup-489aae21:compact-system",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact-system",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact-system",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact-system",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact-system",
+        "xrb:fortin-lmxb:maxij1659-152-498fa255:system",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact-system",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact-system",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact-system",
+        "xrb:fortin-lmxb:v1033sco-b07863bc:system",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact-system",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact-system",
+        "xrb:fortin-lmxb:v406vul-ba849aeb:system",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact-system",
+        "xrb:fortin-lmxb:v518per-e9a1bc8f:system",
+        "xrb:fortin-lmxb:v821ara-3c9ea101:system"
+      ],
+      "totalMatched": 26
+    },
+    {
+      "id": "multiple-bh-triple-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 3,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "black-hole"
+                  },
+                  {
+                    "op": "contains",
+                    "field": "component_kinds",
+                    "value": "star"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 1899,
+      "expectedIds": [
+        "v404-cygni-system"
+      ],
+      "ids": [
+        "v404-cygni-system"
+      ],
+      "totalMatched": 1
+    },
+    {
+      "id": "multiple-bh-triple-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "multiple_systems",
+          "select": [
+            "id",
+            "name",
+            "component_count",
+            "resolved_component_count",
+            "ordinary_star_count",
+            "white_dwarf_count",
+            "brown_dwarf_count",
+            "neutron_star_count",
+            "black_hole_count",
+            "without_brown_dwarf_count",
+            "component_kinds",
+            "classification_complete",
+            "membership_complete",
+            "distance_pc",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "component_count",
+                "value": 2,
+                "unit": "count"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "field": "component_count",
+                    "value": 3,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "eq",
+                    "field": "black_hole_count",
+                    "value": 1,
+                    "unit": "count"
+                  },
+                  {
+                    "op": "eq",
+                    "field": "ordinary_star_count",
+                    "value": 2,
+                    "unit": "count"
+                  }
+                ]
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": [
+              "atlas-multiple-systems"
+            ]
+          }
+        }
+      },
+      "elapsedMs": 2409,
+      "expectedIds": [
+        "v404-cygni-system"
+      ],
+      "ids": [
+        "v404-cygni-system"
+      ],
+      "totalMatched": 1
+    },
+    {
+      "id": "multiple-mass-gap-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос о кратных системах с чёрной дырой тяжелее 20 масс Солнца невозможен, так как в каталоге нет данных о массе компонентов систем. Массовые ограничения доступны только для отдельных объектов чёрных дыр.",
+        "alternatives": [
+          "Показать чёрные дыры тяжелее 20 масс Солнца как отдельные объекты",
+          "Запросить кратные системы с чёрной дырой без ограничения по массе"
+        ]
+      },
+      "elapsedMs": 1839
+    },
+    {
+      "id": "multiple-mass-gap-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "total": true,
+        "constraints": true,
+        "entity": true,
+        "extremum": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "The request for multiple systems containing a black hole heavier than 20 solar masses is unsupported because the multiple_systems projection does not include component mass fields or joins to black hole mass data. Component mass constraints cannot be applied in this context.",
+        "alternatives": [
+          "List multiple systems containing black holes without a mass constraint",
+          "List black hole objects heavier than 20 solar masses"
+        ]
+      },
+      "elapsedMs": 2057
+    }
+  ]
+}

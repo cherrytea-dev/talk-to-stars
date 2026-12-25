@@ -1,0 +1,11 @@
+{
+  "name": "talk-to-stars-ai-chat",
+  "private": true,
+  "type": "module",
+  "main": "dist/aiChat.js",
+  "engines": { "node": "24.x", "pnpm": "11.25.0" },
+  "scripts": { "start": "functions-framework --target=aiChat" },
+  "dependencies": {
+    "@google-cloud/functions-framework": "5.0.5"
+  }
+}

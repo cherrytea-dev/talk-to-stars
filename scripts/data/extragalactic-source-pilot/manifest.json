@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "extragalactic-source-pilot@2026-11-10+schema.1",
+  "generatedAt": "2026-11-10T14:44:34.465Z",
+  "purpose": "EXG-001 source-selection pilot; not a runtime galaxy catalogue",
+  "sources": [
+    {
+      "id": "mcconnachie-local-group",
+      "catalogue": "J/AJ/144/4/catalog",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F144%2F4%2Fcatalog&-out.all&-out.max=unlimited",
+      "role": "Local Group membership, distances and structure"
+    },
+    {
+      "id": "cosmicflows-4",
+      "catalogue": "J/ApJ/944/94/table2",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F944%2F94%2Ftable2&-out.all",
+      "query": "PGC in (2557, 5818, 17223, 3085, 3844, 63616)",
+      "role": "Distance-method and group enrichment"
+    },
+    {
+      "id": "ned-api",
+      "url": "https://ned.ipac.caltech.edu/NED::API/ConeSearchByTarget",
+      "query": "ConeSearchByTarget with RADIUS=0 for the named pilot objects",
+      "role": "Identity, redshift/type verification and provenance counts"
+    },
+    {
+      "id": "ned-lvs-metadata",
+      "url": "https://ned.ipac.caltech.edu/NED::LVS/",
+      "role": "Backbone release/access/coverage evaluation; the ~1 GB FITS file is not vendored"
+    }
+  ],
+  "files": [
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/mcconnachie-j-aj-144-4.tsv",
+      "bytes": 99214,
+      "sha256": "cd680e5e7f978207862827ee492b12bd04ce8e200449e1283d0b0285ea55b3dd"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-lvs.html",
+      "bytes": 79289,
+      "sha256": "e42dc864c0a4e24f1bdf53bebe75b70b47c77f8180e8c46ced977ab171c61584"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/cosmicflows4-pgc-2557.tsv",
+      "bytes": 5570,
+      "sha256": "d8bfd76a9bc9a6a049a937eb340e57f1c99c8f0a827e6c06aac51dc2543975db"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/cosmicflows4-pgc-5818.tsv",
+      "bytes": 5570,
+      "sha256": "9dc753f040fc5f622211436c501d8188e32ba9a441fc36c82362d5f60d245d38"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/cosmicflows4-pgc-17223.tsv",
+      "bytes": 5571,
+      "sha256": "ed2662d6af59f449723fa38e7df12620f1d4d95e96f8a71be6cba34297962164"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/cosmicflows4-pgc-3085.tsv",
+      "bytes": 5570,
+      "sha256": "1d9cb902478dddc4978a77f871dd739202358279d52782461184812a4ae238cc"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/cosmicflows4-pgc-3844.tsv",
+      "bytes": 5570,
+      "sha256": "85163deb799b9cc5a06b0959d10746df5ccf9e3418913d881e06170c413424eb"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/cosmicflows4-pgc-63616.tsv",
+      "bytes": 5571,
+      "sha256": "10f4a20f8b83d17c9e6d18e78565cf269fb10d5632ccaf161014292ad805bf14"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-m31.xml",
+      "bytes": 5970,
+      "sha256": "880059f38576311e0f9ce732bcbcef13f264cecd86dd1fc94e9c31fad40f49e8"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-m33.xml",
+      "bytes": 5981,
+      "sha256": "5e683c2cdd93f8c3d6d1ca23014082c39087186666a62605dacde58b0c4893ee"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-lmc.xml",
+      "bytes": 6013,
+      "sha256": "887088d1cba491942fb4d68b29da5cdf44c45195a74acc9efa18b6e72f0bddd8"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-smc.xml",
+      "bytes": 6024,
+      "sha256": "069803c84404c423bc2f2709eb5c67a56e24e9d947bbe0b68bd6140f8c7c3f81"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-ic-1613.xml",
+      "bytes": 5977,
+      "sha256": "60341596703540af7db5766ee477a68167f038b0d26e85667e3b8f76f95fc89d"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-ngc-6822.xml",
+      "bytes": 5988,
+      "sha256": "7ab8bb5d35ae15a936ead247cb6eb1f50240a56563a6a9539bb7c38c0a4f8264"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-virgo-cluster.xml",
+      "bytes": 5979,
+      "sha256": "a4ec22b6537ed0cfdcd42476698dd0761e0b845b6e081f68b143f7c6ae65039a"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-fornax-cluster.xml",
+      "bytes": 5984,
+      "sha256": "0d756ada72b4b10d0db9a491ee91c1efb36e108f6b3adf21b50f4b76e689283a"
+    },
+    {
+      "cachePath": ".data-cache/extragalactic-source-pilot/raw/ned-m81-group.xml",
+      "bytes": 5969,
+      "sha256": "3cbdc4131ea56b7ad589126d3d0c03920ab7e88d3310d59ddc1801179e608de0"
+    }
+  ],
+  "recordCounts": {
+    "galaxies": 6,
+    "structures": 3,
+    "mcconnachieRows": 102,
+    "cosmicflowsRowsFound": 6,
+    "nedObjectsFound": 9
+  }
+}

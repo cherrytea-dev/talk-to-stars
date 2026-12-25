@@ -1,0 +1,3493 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "gravity-2022-four-star-fit",
+      "label": "GRAVITY Collaboration 2022 · Table 1, four-star fit",
+      "url": "https://arxiv.org/html/2112.07478v1#A2.T1",
+      "doi": "10.1051/0004-6361/202142465",
+      "table": "1",
+      "sourceSha256": "f5c47b4e7275424f719ef209e83f1c5d8356dfed80c6578cae084c1db2e656cf",
+      "fullResponseSha256": "55120ae99ffbee91c8f0a82102d3c53473be8a930850e31d1af77d84f05e2680",
+      "excerpt": "sources/gravity2022-table1.html",
+      "retrievedOn": "2026-11-26"
+    },
+    {
+      "id": "gillessen-2017-table3",
+      "label": "Gillessen et al. 2017 · Table 3 (CDS)",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited",
+      "doi": "10.3847/1538-4357/aa5c41",
+      "datasetDoi": "10.26093/cds/vizier.18370030",
+      "table": "3; potential: Table 1 row 3",
+      "sourceSha256": "3930bc13595106d58fe0c980cec26278d2eeff03ef7d4dbc04cd40a6cab1f61e",
+      "fullResponseSha256": "3930bc13595106d58fe0c980cec26278d2eeff03ef7d4dbc04cd40a6cab1f61e",
+      "excerpt": "sources/gillessen2017-table3.tsv",
+      "retrievedOn": "2026-11-26",
+      "additionalExcerpts": [
+        {
+          "path": "sources/gillessen2017-s2-calibration.json",
+          "sha256": "66486e491094f70b6fa6f03d544cf7226efbced932ef8ee254b511e5b6647353",
+          "sourceUrl": "https://arxiv.org/pdf/1611.09144v1",
+          "fullResponseSha256": "3f738f8dfd4ee704a3fda0b8ed82923b32296ce30363e33f47c01574c3173e0f"
+        }
+      ]
+    }
+  ],
+  "potentials": [
+    {
+      "sourceId": "gravity-2022-four-star-fit",
+      "id": "gravity-2022-four-star-fit",
+      "centralObjectId": "sagittarius-a-star",
+      "massSolar": {
+        "value": 4297000,
+        "uncertainty": 12000,
+        "unit": "solar-mass",
+        "sourceRow": "A2.T1.2.2"
+      },
+      "distanceParsecs": {
+        "value": 8277,
+        "uncertainty": 9,
+        "unit": "pc",
+        "sourceRow": "A2.T1.2.3"
+      },
+      "assumption": "Point-mass Kepler approximation; star masses neglected; period derived from the same fit's mass and angular size. No GR, light-time, lensing or extended mass propagation.",
+      "periodConvention": "P_days = 2*pi*sqrt((a_arcsec*R0_pc*149597870700)^3/(1.3271244e20*M_solar))/86400"
+    },
+    {
+      "id": "gillessen-2017-table3",
+      "sourceId": "gillessen-2017-table3",
+      "centralObjectId": "sagittarius-a-star",
+      "massSolar": {
+        "value": 4350000,
+        "uncertainty": 130000,
+        "unit": "solar-mass",
+        "sourceRow": "Table1:3"
+      },
+      "distanceParsecs": {
+        "value": 8330,
+        "uncertainty": 120,
+        "unit": "pc",
+        "sourceRow": "Table1:3"
+      },
+      "assumption": "Published combined-S2 point-mass Keplerian potential. Angular sizes use this fit's R0. Published Table 3 periods are retained independently; rounded elements/calibration are not forced into a new orbital fit. No GR, lensing, light-time or extended-mass propagation.",
+      "periodConvention": "Published Table 3 period in Julian years, multiplied by 365.25 days/year; not re-derived from rounded a, M and R0."
+    }
+  ],
+  "stars": [
+    {
+      "objectId": "gc-s2",
+      "name": "S2",
+      "aliases": [
+        "[EG97] S2"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "selectedSolutionId": "gravity-2022-four-star-fit-s2",
+      "solutions": [
+        {
+          "id": "gravity-2022-four-star-fit-s2",
+          "sourceId": "gravity-2022-four-star-fit",
+          "potentialId": "gravity-2022-four-star-fit",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "relativistic-osculating",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": 2010.35,
+          "semimajorAxisArcsec": {
+            "value": 0.12495,
+            "uncertainty": 0.00004,
+            "unit": "arcsec",
+            "sourceRow": "A2.T1.2.12"
+          },
+          "eccentricity": {
+            "value": 0.88441,
+            "uncertainty": 0.00006,
+            "unit": "dimensionless",
+            "sourceRow": "A2.T1.2.13"
+          },
+          "inclinationDegrees": {
+            "value": 134.7,
+            "uncertainty": 0.03,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.14"
+          },
+          "ascendingNodeDegrees": {
+            "value": 228.19,
+            "uncertainty": 0.03,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.15"
+          },
+          "argumentPericentreDegrees": {
+            "value": 66.25,
+            "uncertainty": 0.03,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.16"
+          },
+          "pericentreJulianYear": {
+            "value": 2018.3789,
+            "uncertainty": 0.0001,
+            "unit": "yr",
+            "sourceRow": "A2.T1.2.17"
+          }
+        },
+        {
+          "id": "gillessen-2017-table3-s2",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.1255,
+            "uncertainty": 0.0009,
+            "unit": "arcsec",
+            "sourceRow": "table3:S2"
+          },
+          "eccentricity": {
+            "value": 0.8839,
+            "uncertainty": 0.0019,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S2"
+          },
+          "inclinationDegrees": {
+            "value": 134.18,
+            "uncertainty": 0.4,
+            "unit": "deg",
+            "sourceRow": "table3:S2"
+          },
+          "ascendingNodeDegrees": {
+            "value": 226.94,
+            "uncertainty": 0.6,
+            "unit": "deg",
+            "sourceRow": "table3:S2"
+          },
+          "argumentPericentreDegrees": {
+            "value": 65.51,
+            "uncertainty": 0.57,
+            "unit": "deg",
+            "sourceRow": "table3:S2"
+          },
+          "pericentreJulianYear": {
+            "value": 2002.33,
+            "uncertainty": 0.01,
+            "unit": "yr",
+            "sourceRow": "table3:S2"
+          },
+          "publishedPeriodYears": {
+            "value": 16,
+            "uncertainty": 0.02,
+            "unit": "yr",
+            "sourceRow": "table3:S2"
+          }
+        }
+      ],
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 13.95,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S2",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S2"
+      }
+    },
+    {
+      "objectId": "gc-s38",
+      "name": "S38",
+      "aliases": [
+        "[EG97] S38"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "selectedSolutionId": "gravity-2022-four-star-fit-s38",
+      "solutions": [
+        {
+          "id": "gravity-2022-four-star-fit-s38",
+          "sourceId": "gravity-2022-four-star-fit",
+          "potentialId": "gravity-2022-four-star-fit",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "relativistic-osculating",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": 2000,
+          "semimajorAxisArcsec": {
+            "value": 0.14254,
+            "uncertainty": 0.00004,
+            "unit": "arcsec",
+            "sourceRow": "A2.T1.2.12"
+          },
+          "eccentricity": {
+            "value": 0.8145,
+            "uncertainty": 0.0002,
+            "unit": "dimensionless",
+            "sourceRow": "A2.T1.2.13"
+          },
+          "inclinationDegrees": {
+            "value": 166.65,
+            "uncertainty": 0.4,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.14"
+          },
+          "ascendingNodeDegrees": {
+            "value": 109.45,
+            "uncertainty": 1,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.15"
+          },
+          "argumentPericentreDegrees": {
+            "value": 27.17,
+            "uncertainty": 1.02,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.16"
+          },
+          "pericentreJulianYear": {
+            "value": 2022.7044,
+            "uncertainty": 0.008,
+            "unit": "yr",
+            "sourceRow": "A2.T1.2.17"
+          }
+        },
+        {
+          "id": "gillessen-2017-table3-s38",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.1416,
+            "uncertainty": 0.0002,
+            "unit": "arcsec",
+            "sourceRow": "table3:S38"
+          },
+          "eccentricity": {
+            "value": 0.8201,
+            "uncertainty": 0.0007,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S38"
+          },
+          "inclinationDegrees": {
+            "value": 171.1,
+            "uncertainty": 2.1,
+            "unit": "deg",
+            "sourceRow": "table3:S38"
+          },
+          "ascendingNodeDegrees": {
+            "value": 101.06,
+            "uncertainty": 0.24,
+            "unit": "deg",
+            "sourceRow": "table3:S38"
+          },
+          "argumentPericentreDegrees": {
+            "value": 17.99,
+            "uncertainty": 0.25,
+            "unit": "deg",
+            "sourceRow": "table3:S38"
+          },
+          "pericentreJulianYear": {
+            "value": 2003.19,
+            "uncertainty": 0.01,
+            "unit": "yr",
+            "sourceRow": "table3:S38"
+          },
+          "publishedPeriodYears": {
+            "value": 19.2,
+            "uncertainty": 0.02,
+            "unit": "yr",
+            "sourceRow": "table3:S38"
+          }
+        }
+      ],
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S38",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S38"
+      }
+    },
+    {
+      "objectId": "gc-s29",
+      "name": "S29",
+      "aliases": [
+        "[EG97] S29"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "selectedSolutionId": "gravity-2022-four-star-fit-s29",
+      "solutions": [
+        {
+          "id": "gravity-2022-four-star-fit-s29",
+          "sourceId": "gravity-2022-four-star-fit",
+          "potentialId": "gravity-2022-four-star-fit",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "relativistic-osculating",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": 1977,
+          "semimajorAxisArcsec": {
+            "value": 0.3975,
+            "uncertainty": 0.0016,
+            "unit": "arcsec",
+            "sourceRow": "A2.T1.2.19"
+          },
+          "eccentricity": {
+            "value": 0.9693,
+            "uncertainty": 0.0001,
+            "unit": "dimensionless",
+            "sourceRow": "A2.T1.2.20"
+          },
+          "inclinationDegrees": {
+            "value": 144.37,
+            "uncertainty": 0.07,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.21"
+          },
+          "ascendingNodeDegrees": {
+            "value": 7,
+            "uncertainty": 0.33,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.22"
+          },
+          "argumentPericentreDegrees": {
+            "value": 205.79,
+            "uncertainty": 0.33,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.23"
+          },
+          "pericentreJulianYear": {
+            "value": 2021.4104,
+            "uncertainty": 0.0002,
+            "unit": "yr",
+            "sourceRow": "A2.T1.2.24"
+          }
+        },
+        {
+          "id": "gillessen-2017-table3-s29",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.428,
+            "uncertainty": 0.019,
+            "unit": "arcsec",
+            "sourceRow": "table3:S29"
+          },
+          "eccentricity": {
+            "value": 0.728,
+            "uncertainty": 0.052,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S29"
+          },
+          "inclinationDegrees": {
+            "value": 105.8,
+            "uncertainty": 1.7,
+            "unit": "deg",
+            "sourceRow": "table3:S29"
+          },
+          "ascendingNodeDegrees": {
+            "value": 161.96,
+            "uncertainty": 0.8,
+            "unit": "deg",
+            "sourceRow": "table3:S29"
+          },
+          "argumentPericentreDegrees": {
+            "value": 346.5,
+            "uncertainty": 5.9,
+            "unit": "deg",
+            "sourceRow": "table3:S29"
+          },
+          "pericentreJulianYear": {
+            "value": 2025.96,
+            "uncertainty": 0.94,
+            "unit": "yr",
+            "sourceRow": "table3:S29"
+          },
+          "publishedPeriodYears": {
+            "value": 101,
+            "uncertainty": 2,
+            "unit": "yr",
+            "sourceRow": "table3:S29"
+          }
+        }
+      ],
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.7,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S29",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S29"
+      }
+    },
+    {
+      "objectId": "gc-s55",
+      "name": "S55",
+      "aliases": [
+        "[EG97] S55"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "selectedSolutionId": "gravity-2022-four-star-fit-s55",
+      "solutions": [
+        {
+          "id": "gravity-2022-four-star-fit-s55",
+          "sourceId": "gravity-2022-four-star-fit",
+          "potentialId": "gravity-2022-four-star-fit",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "relativistic-osculating",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": 2012,
+          "semimajorAxisArcsec": {
+            "value": 0.1044,
+            "uncertainty": 0.00005,
+            "unit": "arcsec",
+            "sourceRow": "A2.T1.2.19"
+          },
+          "eccentricity": {
+            "value": 0.7267,
+            "uncertainty": 0.0002,
+            "unit": "dimensionless",
+            "sourceRow": "A2.T1.2.20"
+          },
+          "inclinationDegrees": {
+            "value": 158.52,
+            "uncertainty": 0.22,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.21"
+          },
+          "ascendingNodeDegrees": {
+            "value": 314.94,
+            "uncertainty": 1.14,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.22"
+          },
+          "argumentPericentreDegrees": {
+            "value": 322.78,
+            "uncertainty": 1.13,
+            "unit": "deg",
+            "sourceRow": "A2.T1.2.23"
+          },
+          "pericentreJulianYear": {
+            "value": 2021.694,
+            "uncertainty": 0.0083,
+            "unit": "yr",
+            "sourceRow": "A2.T1.2.24"
+          }
+        },
+        {
+          "id": "gillessen-2017-table3-s55",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.1078,
+            "uncertainty": 0.001,
+            "unit": "arcsec",
+            "sourceRow": "table3:S55"
+          },
+          "eccentricity": {
+            "value": 0.7209,
+            "uncertainty": 0.0077,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S55"
+          },
+          "inclinationDegrees": {
+            "value": 150.1,
+            "uncertainty": 2.2,
+            "unit": "deg",
+            "sourceRow": "table3:S55"
+          },
+          "ascendingNodeDegrees": {
+            "value": 325.5,
+            "uncertainty": 4,
+            "unit": "deg",
+            "sourceRow": "table3:S55"
+          },
+          "argumentPericentreDegrees": {
+            "value": 331.5,
+            "uncertainty": 3.9,
+            "unit": "deg",
+            "sourceRow": "table3:S55"
+          },
+          "pericentreJulianYear": {
+            "value": 2009.34,
+            "uncertainty": 0.04,
+            "unit": "yr",
+            "sourceRow": "table3:S55"
+          },
+          "publishedPeriodYears": {
+            "value": 12.8,
+            "uncertainty": 0.11,
+            "unit": "yr",
+            "sourceRow": "table3:S55"
+          }
+        }
+      ],
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S55",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": null
+    },
+    {
+      "objectId": "gc-s1",
+      "name": "S1",
+      "aliases": [
+        "[EG97] S1"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 14.7,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S1",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S1"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s1",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s1",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.595,
+            "uncertainty": 0.024,
+            "unit": "arcsec",
+            "sourceRow": "table3:S1"
+          },
+          "eccentricity": {
+            "value": 0.556,
+            "uncertainty": 0.018,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S1"
+          },
+          "inclinationDegrees": {
+            "value": 119.14,
+            "uncertainty": 0.21,
+            "unit": "deg",
+            "sourceRow": "table3:S1"
+          },
+          "ascendingNodeDegrees": {
+            "value": 342.04,
+            "uncertainty": 0.32,
+            "unit": "deg",
+            "sourceRow": "table3:S1"
+          },
+          "argumentPericentreDegrees": {
+            "value": 122.3,
+            "uncertainty": 1.4,
+            "unit": "deg",
+            "sourceRow": "table3:S1"
+          },
+          "pericentreJulianYear": {
+            "value": 2001.8,
+            "uncertainty": 0.15,
+            "unit": "yr",
+            "sourceRow": "table3:S1"
+          },
+          "publishedPeriodYears": {
+            "value": 166,
+            "uncertainty": 5.8,
+            "unit": "yr",
+            "sourceRow": "table3:S1"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s4",
+      "name": "S4",
+      "aliases": [
+        "[EG97] S4"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 14.4,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S4",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S4"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s4",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s4",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.357,
+            "uncertainty": 0.0037,
+            "unit": "arcsec",
+            "sourceRow": "table3:S4"
+          },
+          "eccentricity": {
+            "value": 0.3905,
+            "uncertainty": 0.0059,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S4"
+          },
+          "inclinationDegrees": {
+            "value": 80.33,
+            "uncertainty": 0.08,
+            "unit": "deg",
+            "sourceRow": "table3:S4"
+          },
+          "ascendingNodeDegrees": {
+            "value": 258.84,
+            "uncertainty": 0.07,
+            "unit": "deg",
+            "sourceRow": "table3:S4"
+          },
+          "argumentPericentreDegrees": {
+            "value": 290.8,
+            "uncertainty": 1.5,
+            "unit": "deg",
+            "sourceRow": "table3:S4"
+          },
+          "pericentreJulianYear": {
+            "value": 1957.4,
+            "uncertainty": 1.2,
+            "unit": "yr",
+            "sourceRow": "table3:S4"
+          },
+          "publishedPeriodYears": {
+            "value": 77,
+            "uncertainty": 1,
+            "unit": "yr",
+            "sourceRow": "table3:S4"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s6",
+      "name": "S6",
+      "aliases": [
+        "[EG97] S6"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.4,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S6",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S6"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s6",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s6",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.6574,
+            "uncertainty": 0.0006,
+            "unit": "arcsec",
+            "sourceRow": "table3:S6"
+          },
+          "eccentricity": {
+            "value": 0.84,
+            "uncertainty": 0.0003,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S6"
+          },
+          "inclinationDegrees": {
+            "value": 87.24,
+            "uncertainty": 0.06,
+            "unit": "deg",
+            "sourceRow": "table3:S6"
+          },
+          "ascendingNodeDegrees": {
+            "value": 85.07,
+            "uncertainty": 0.12,
+            "unit": "deg",
+            "sourceRow": "table3:S6"
+          },
+          "argumentPericentreDegrees": {
+            "value": 116.23,
+            "uncertainty": 0.07,
+            "unit": "deg",
+            "sourceRow": "table3:S6"
+          },
+          "pericentreJulianYear": {
+            "value": 2108.61,
+            "uncertainty": 0.03,
+            "unit": "yr",
+            "sourceRow": "table3:S6"
+          },
+          "publishedPeriodYears": {
+            "value": 192,
+            "uncertainty": 0.17,
+            "unit": "yr",
+            "sourceRow": "table3:S6"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s8",
+      "name": "S8",
+      "aliases": [
+        "[EG97] S8"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 14.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S8",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S8"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s8",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s8",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.4047,
+            "uncertainty": 0.0014,
+            "unit": "arcsec",
+            "sourceRow": "table3:S8"
+          },
+          "eccentricity": {
+            "value": 0.8031,
+            "uncertainty": 0.0075,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S8"
+          },
+          "inclinationDegrees": {
+            "value": 74.37,
+            "uncertainty": 0.3,
+            "unit": "deg",
+            "sourceRow": "table3:S8"
+          },
+          "ascendingNodeDegrees": {
+            "value": 315.43,
+            "uncertainty": 0.19,
+            "unit": "deg",
+            "sourceRow": "table3:S8"
+          },
+          "argumentPericentreDegrees": {
+            "value": 346.7,
+            "uncertainty": 0.41,
+            "unit": "deg",
+            "sourceRow": "table3:S8"
+          },
+          "pericentreJulianYear": {
+            "value": 1983.64,
+            "uncertainty": 0.24,
+            "unit": "yr",
+            "sourceRow": "table3:S8"
+          },
+          "publishedPeriodYears": {
+            "value": 92.9,
+            "uncertainty": 0.41,
+            "unit": "yr",
+            "sourceRow": "table3:S8"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s9",
+      "name": "S9",
+      "aliases": [
+        "[EG97] S9"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.1,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S9",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S9"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s9",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s9",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.2724,
+            "uncertainty": 0.0041,
+            "unit": "arcsec",
+            "sourceRow": "table3:S9"
+          },
+          "eccentricity": {
+            "value": 0.644,
+            "uncertainty": 0.02,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S9"
+          },
+          "inclinationDegrees": {
+            "value": 82.41,
+            "uncertainty": 0.24,
+            "unit": "deg",
+            "sourceRow": "table3:S9"
+          },
+          "ascendingNodeDegrees": {
+            "value": 156.6,
+            "uncertainty": 0.1,
+            "unit": "deg",
+            "sourceRow": "table3:S9"
+          },
+          "argumentPericentreDegrees": {
+            "value": 150.6,
+            "uncertainty": 1,
+            "unit": "deg",
+            "sourceRow": "table3:S9"
+          },
+          "pericentreJulianYear": {
+            "value": 1976.71,
+            "uncertainty": 0.92,
+            "unit": "yr",
+            "sourceRow": "table3:S9"
+          },
+          "publishedPeriodYears": {
+            "value": 51.3,
+            "uncertainty": 0.7,
+            "unit": "yr",
+            "sourceRow": "table3:S9"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s12",
+      "name": "S12",
+      "aliases": [
+        "[EG97] S12"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S12",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S12"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s12",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s12",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.2987,
+            "uncertainty": 0.0018,
+            "unit": "arcsec",
+            "sourceRow": "table3:S12"
+          },
+          "eccentricity": {
+            "value": 0.8883,
+            "uncertainty": 0.0017,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S12"
+          },
+          "inclinationDegrees": {
+            "value": 33.56,
+            "uncertainty": 0.49,
+            "unit": "deg",
+            "sourceRow": "table3:S12"
+          },
+          "ascendingNodeDegrees": {
+            "value": 230.1,
+            "uncertainty": 1.8,
+            "unit": "deg",
+            "sourceRow": "table3:S12"
+          },
+          "argumentPericentreDegrees": {
+            "value": 317.9,
+            "uncertainty": 1.5,
+            "unit": "deg",
+            "sourceRow": "table3:S12"
+          },
+          "pericentreJulianYear": {
+            "value": 1995.59,
+            "uncertainty": 0.04,
+            "unit": "yr",
+            "sourceRow": "table3:S12"
+          },
+          "publishedPeriodYears": {
+            "value": 58.9,
+            "uncertainty": 0.22,
+            "unit": "yr",
+            "sourceRow": "table3:S12"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s13",
+      "name": "S13",
+      "aliases": [
+        "[EG97] S13"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.8,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S13",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S13"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s13",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s13",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.2641,
+            "uncertainty": 0.0016,
+            "unit": "arcsec",
+            "sourceRow": "table3:S13"
+          },
+          "eccentricity": {
+            "value": 0.425,
+            "uncertainty": 0.0023,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S13"
+          },
+          "inclinationDegrees": {
+            "value": 24.7,
+            "uncertainty": 0.48,
+            "unit": "deg",
+            "sourceRow": "table3:S13"
+          },
+          "ascendingNodeDegrees": {
+            "value": 74.5,
+            "uncertainty": 1.7,
+            "unit": "deg",
+            "sourceRow": "table3:S13"
+          },
+          "argumentPericentreDegrees": {
+            "value": 245.2,
+            "uncertainty": 2.4,
+            "unit": "deg",
+            "sourceRow": "table3:S13"
+          },
+          "pericentreJulianYear": {
+            "value": 2004.86,
+            "uncertainty": 0.04,
+            "unit": "yr",
+            "sourceRow": "table3:S13"
+          },
+          "publishedPeriodYears": {
+            "value": 49,
+            "uncertainty": 0.14,
+            "unit": "yr",
+            "sourceRow": "table3:S13"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s14",
+      "name": "S14",
+      "aliases": [
+        "[EG97] S14"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.7,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S14",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S14"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s14",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s14",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.2863,
+            "uncertainty": 0.0036,
+            "unit": "arcsec",
+            "sourceRow": "table3:S14"
+          },
+          "eccentricity": {
+            "value": 0.9761,
+            "uncertainty": 0.0037,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S14"
+          },
+          "inclinationDegrees": {
+            "value": 100.59,
+            "uncertainty": 0.87,
+            "unit": "deg",
+            "sourceRow": "table3:S14"
+          },
+          "ascendingNodeDegrees": {
+            "value": 226.38,
+            "uncertainty": 0.64,
+            "unit": "deg",
+            "sourceRow": "table3:S14"
+          },
+          "argumentPericentreDegrees": {
+            "value": 334.59,
+            "uncertainty": 0.87,
+            "unit": "deg",
+            "sourceRow": "table3:S14"
+          },
+          "pericentreJulianYear": {
+            "value": 2000.12,
+            "uncertainty": 0.06,
+            "unit": "yr",
+            "sourceRow": "table3:S14"
+          },
+          "publishedPeriodYears": {
+            "value": 55.3,
+            "uncertainty": 0.48,
+            "unit": "yr",
+            "sourceRow": "table3:S14"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s17",
+      "name": "S17",
+      "aliases": [
+        "[EG97] S17"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.3,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S17",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S17"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s17",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s17",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.3559,
+            "uncertainty": 0.0096,
+            "unit": "arcsec",
+            "sourceRow": "table3:S17"
+          },
+          "eccentricity": {
+            "value": 0.397,
+            "uncertainty": 0.011,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S17"
+          },
+          "inclinationDegrees": {
+            "value": 96.83,
+            "uncertainty": 0.11,
+            "unit": "deg",
+            "sourceRow": "table3:S17"
+          },
+          "ascendingNodeDegrees": {
+            "value": 191.62,
+            "uncertainty": 0.21,
+            "unit": "deg",
+            "sourceRow": "table3:S17"
+          },
+          "argumentPericentreDegrees": {
+            "value": 326,
+            "uncertainty": 1.9,
+            "unit": "deg",
+            "sourceRow": "table3:S17"
+          },
+          "pericentreJulianYear": {
+            "value": 1991.19,
+            "uncertainty": 0.41,
+            "unit": "yr",
+            "sourceRow": "table3:S17"
+          },
+          "publishedPeriodYears": {
+            "value": 76.6,
+            "uncertainty": 1,
+            "unit": "yr",
+            "sourceRow": "table3:S17"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s18",
+      "name": "S18",
+      "aliases": [
+        "[EG97] S18"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.7,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S18",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S18"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s18",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s18",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.2379,
+            "uncertainty": 0.0015,
+            "unit": "arcsec",
+            "sourceRow": "table3:S18"
+          },
+          "eccentricity": {
+            "value": 0.471,
+            "uncertainty": 0.012,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S18"
+          },
+          "inclinationDegrees": {
+            "value": 110.67,
+            "uncertainty": 0.18,
+            "unit": "deg",
+            "sourceRow": "table3:S18"
+          },
+          "ascendingNodeDegrees": {
+            "value": 49.11,
+            "uncertainty": 0.18,
+            "unit": "deg",
+            "sourceRow": "table3:S18"
+          },
+          "argumentPericentreDegrees": {
+            "value": 349.46,
+            "uncertainty": 0.66,
+            "unit": "deg",
+            "sourceRow": "table3:S18"
+          },
+          "pericentreJulianYear": {
+            "value": 1993.86,
+            "uncertainty": 0.16,
+            "unit": "yr",
+            "sourceRow": "table3:S18"
+          },
+          "publishedPeriodYears": {
+            "value": 41.9,
+            "uncertainty": 0.18,
+            "unit": "yr",
+            "sourceRow": "table3:S18"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s19",
+      "name": "S19",
+      "aliases": [
+        "[EG97] S19"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S19",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S19"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s19",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s19",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.52,
+            "uncertainty": 0.094,
+            "unit": "arcsec",
+            "sourceRow": "table3:S19"
+          },
+          "eccentricity": {
+            "value": 0.75,
+            "uncertainty": 0.043,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S19"
+          },
+          "inclinationDegrees": {
+            "value": 71.96,
+            "uncertainty": 0.35,
+            "unit": "deg",
+            "sourceRow": "table3:S19"
+          },
+          "ascendingNodeDegrees": {
+            "value": 344.6,
+            "uncertainty": 0.62,
+            "unit": "deg",
+            "sourceRow": "table3:S19"
+          },
+          "argumentPericentreDegrees": {
+            "value": 155.2,
+            "uncertainty": 2.3,
+            "unit": "deg",
+            "sourceRow": "table3:S19"
+          },
+          "pericentreJulianYear": {
+            "value": 2005.39,
+            "uncertainty": 0.16,
+            "unit": "yr",
+            "sourceRow": "table3:S19"
+          },
+          "publishedPeriodYears": {
+            "value": 135,
+            "uncertainty": 14,
+            "unit": "yr",
+            "sourceRow": "table3:S19"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s21",
+      "name": "S21",
+      "aliases": [
+        "[EG97] S21"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.9,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S21",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S21"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s21",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s21",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.219,
+            "uncertainty": 0.0017,
+            "unit": "arcsec",
+            "sourceRow": "table3:S21"
+          },
+          "eccentricity": {
+            "value": 0.764,
+            "uncertainty": 0.014,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S21"
+          },
+          "inclinationDegrees": {
+            "value": 58.8,
+            "uncertainty": 1,
+            "unit": "deg",
+            "sourceRow": "table3:S21"
+          },
+          "ascendingNodeDegrees": {
+            "value": 259.64,
+            "uncertainty": 0.62,
+            "unit": "deg",
+            "sourceRow": "table3:S21"
+          },
+          "argumentPericentreDegrees": {
+            "value": 166.4,
+            "uncertainty": 1.1,
+            "unit": "deg",
+            "sourceRow": "table3:S21"
+          },
+          "pericentreJulianYear": {
+            "value": 2027.4,
+            "uncertainty": 0.17,
+            "unit": "yr",
+            "sourceRow": "table3:S21"
+          },
+          "publishedPeriodYears": {
+            "value": 37,
+            "uncertainty": 0.28,
+            "unit": "yr",
+            "sourceRow": "table3:S21"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s22",
+      "name": "S22",
+      "aliases": [
+        "[EG97] S22"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.6,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S22",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S22"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s22",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s22",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.31,
+            "uncertainty": 0.28,
+            "unit": "arcsec",
+            "sourceRow": "table3:S22"
+          },
+          "eccentricity": {
+            "value": 0.449,
+            "uncertainty": 0.088,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S22"
+          },
+          "inclinationDegrees": {
+            "value": 105.76,
+            "uncertainty": 0.95,
+            "unit": "deg",
+            "sourceRow": "table3:S22"
+          },
+          "ascendingNodeDegrees": {
+            "value": 291.7,
+            "uncertainty": 1.4,
+            "unit": "deg",
+            "sourceRow": "table3:S22"
+          },
+          "argumentPericentreDegrees": {
+            "value": 95,
+            "uncertainty": 20,
+            "unit": "deg",
+            "sourceRow": "table3:S22"
+          },
+          "pericentreJulianYear": {
+            "value": 1996.9,
+            "uncertainty": 10.2,
+            "unit": "yr",
+            "sourceRow": "table3:S22"
+          },
+          "publishedPeriodYears": {
+            "value": 540,
+            "uncertainty": 63,
+            "unit": "yr",
+            "sourceRow": "table3:S22"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s23",
+      "name": "S23",
+      "aliases": [
+        "[EG97] S23"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17.8,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S23",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S23"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s23",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s23",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.253,
+            "uncertainty": 0.012,
+            "unit": "arcsec",
+            "sourceRow": "table3:S23"
+          },
+          "eccentricity": {
+            "value": 0.56,
+            "uncertainty": 0.14,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S23"
+          },
+          "inclinationDegrees": {
+            "value": 48,
+            "uncertainty": 7.1,
+            "unit": "deg",
+            "sourceRow": "table3:S23"
+          },
+          "ascendingNodeDegrees": {
+            "value": 249,
+            "uncertainty": 13,
+            "unit": "deg",
+            "sourceRow": "table3:S23"
+          },
+          "argumentPericentreDegrees": {
+            "value": 39,
+            "uncertainty": 6.7,
+            "unit": "deg",
+            "sourceRow": "table3:S23"
+          },
+          "pericentreJulianYear": {
+            "value": 2024.7,
+            "uncertainty": 3.7,
+            "unit": "yr",
+            "sourceRow": "table3:S23"
+          },
+          "publishedPeriodYears": {
+            "value": 45.8,
+            "uncertainty": 1.6,
+            "unit": "yr",
+            "sourceRow": "table3:S23"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s24",
+      "name": "S24",
+      "aliases": [
+        "[EG97] S24"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.6,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S24",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S24"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s24",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s24",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.944,
+            "uncertainty": 0.048,
+            "unit": "arcsec",
+            "sourceRow": "table3:S24"
+          },
+          "eccentricity": {
+            "value": 0.897,
+            "uncertainty": 0.0049,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S24"
+          },
+          "inclinationDegrees": {
+            "value": 103.67,
+            "uncertainty": 0.42,
+            "unit": "deg",
+            "sourceRow": "table3:S24"
+          },
+          "ascendingNodeDegrees": {
+            "value": 7.93,
+            "uncertainty": 0.37,
+            "unit": "deg",
+            "sourceRow": "table3:S24"
+          },
+          "argumentPericentreDegrees": {
+            "value": 290,
+            "uncertainty": 15,
+            "unit": "deg",
+            "sourceRow": "table3:S24"
+          },
+          "pericentreJulianYear": {
+            "value": 2024.5,
+            "uncertainty": 0.03,
+            "unit": "yr",
+            "sourceRow": "table3:S24"
+          },
+          "publishedPeriodYears": {
+            "value": 331,
+            "uncertainty": 16,
+            "unit": "yr",
+            "sourceRow": "table3:S24"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s31",
+      "name": "S31",
+      "aliases": [
+        "[EG97] S31"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.7,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S31",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S31"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s31",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s31",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.449,
+            "uncertainty": 0.01,
+            "unit": "arcsec",
+            "sourceRow": "table3:S31"
+          },
+          "eccentricity": {
+            "value": 0.5497,
+            "uncertainty": 0.0025,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S31"
+          },
+          "inclinationDegrees": {
+            "value": 109.03,
+            "uncertainty": 0.27,
+            "unit": "deg",
+            "sourceRow": "table3:S31"
+          },
+          "ascendingNodeDegrees": {
+            "value": 137.16,
+            "uncertainty": 0.3,
+            "unit": "deg",
+            "sourceRow": "table3:S31"
+          },
+          "argumentPericentreDegrees": {
+            "value": 308,
+            "uncertainty": 3,
+            "unit": "deg",
+            "sourceRow": "table3:S31"
+          },
+          "pericentreJulianYear": {
+            "value": 2018.07,
+            "uncertainty": 0.14,
+            "unit": "yr",
+            "sourceRow": "table3:S31"
+          },
+          "publishedPeriodYears": {
+            "value": 108,
+            "uncertainty": 1.2,
+            "unit": "yr",
+            "sourceRow": "table3:S31"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s33",
+      "name": "S33",
+      "aliases": [
+        "[EG97] S33"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S33",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S33"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s33",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s33",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.657,
+            "uncertainty": 0.026,
+            "unit": "arcsec",
+            "sourceRow": "table3:S33"
+          },
+          "eccentricity": {
+            "value": 0.608,
+            "uncertainty": 0.064,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S33"
+          },
+          "inclinationDegrees": {
+            "value": 60.5,
+            "uncertainty": 2.5,
+            "unit": "deg",
+            "sourceRow": "table3:S33"
+          },
+          "ascendingNodeDegrees": {
+            "value": 100.1,
+            "uncertainty": 5.5,
+            "unit": "deg",
+            "sourceRow": "table3:S33"
+          },
+          "argumentPericentreDegrees": {
+            "value": 303.7,
+            "uncertainty": 1.6,
+            "unit": "deg",
+            "sourceRow": "table3:S33"
+          },
+          "pericentreJulianYear": {
+            "value": 1928,
+            "uncertainty": 12,
+            "unit": "yr",
+            "sourceRow": "table3:S33"
+          },
+          "publishedPeriodYears": {
+            "value": 192,
+            "uncertainty": 5.2,
+            "unit": "yr",
+            "sourceRow": "table3:S33"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s39",
+      "name": "S39",
+      "aliases": [
+        "[EG97] S39"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.8,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S39",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": null,
+      "selectedSolutionId": "gillessen-2017-table3-s39",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s39",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.37,
+            "uncertainty": 0.015,
+            "unit": "arcsec",
+            "sourceRow": "table3:S39"
+          },
+          "eccentricity": {
+            "value": 0.9236,
+            "uncertainty": 0.0021,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S39"
+          },
+          "inclinationDegrees": {
+            "value": 89.36,
+            "uncertainty": 0.73,
+            "unit": "deg",
+            "sourceRow": "table3:S39"
+          },
+          "ascendingNodeDegrees": {
+            "value": 159.03,
+            "uncertainty": 0.1,
+            "unit": "deg",
+            "sourceRow": "table3:S39"
+          },
+          "argumentPericentreDegrees": {
+            "value": 23.3,
+            "uncertainty": 3.8,
+            "unit": "deg",
+            "sourceRow": "table3:S39"
+          },
+          "pericentreJulianYear": {
+            "value": 2000.06,
+            "uncertainty": 0.06,
+            "unit": "yr",
+            "sourceRow": "table3:S39"
+          },
+          "publishedPeriodYears": {
+            "value": 81.1,
+            "uncertainty": 1.5,
+            "unit": "yr",
+            "sourceRow": "table3:S39"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s42",
+      "name": "S42",
+      "aliases": [
+        "[EG97] S42"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S42",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S42"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s42",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s42",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.95,
+            "uncertainty": 0.18,
+            "unit": "arcsec",
+            "sourceRow": "table3:S42"
+          },
+          "eccentricity": {
+            "value": 0.567,
+            "uncertainty": 0.083,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S42"
+          },
+          "inclinationDegrees": {
+            "value": 67.16,
+            "uncertainty": 0.66,
+            "unit": "deg",
+            "sourceRow": "table3:S42"
+          },
+          "ascendingNodeDegrees": {
+            "value": 196.14,
+            "uncertainty": 0.75,
+            "unit": "deg",
+            "sourceRow": "table3:S42"
+          },
+          "argumentPericentreDegrees": {
+            "value": 35.8,
+            "uncertainty": 3.2,
+            "unit": "deg",
+            "sourceRow": "table3:S42"
+          },
+          "pericentreJulianYear": {
+            "value": 2008.24,
+            "uncertainty": 0.75,
+            "unit": "yr",
+            "sourceRow": "table3:S42"
+          },
+          "publishedPeriodYears": {
+            "value": 335,
+            "uncertainty": 58,
+            "unit": "yr",
+            "sourceRow": "table3:S42"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s54",
+      "name": "S54",
+      "aliases": [
+        "[EG97] S54"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S54",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S54"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s54",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s54",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.2,
+            "uncertainty": 0.87,
+            "unit": "arcsec",
+            "sourceRow": "table3:S54"
+          },
+          "eccentricity": {
+            "value": 0.893,
+            "uncertainty": 0.078,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S54"
+          },
+          "inclinationDegrees": {
+            "value": 62.2,
+            "uncertainty": 1.4,
+            "unit": "deg",
+            "sourceRow": "table3:S54"
+          },
+          "ascendingNodeDegrees": {
+            "value": 288.35,
+            "uncertainty": 0.7,
+            "unit": "deg",
+            "sourceRow": "table3:S54"
+          },
+          "argumentPericentreDegrees": {
+            "value": 140.8,
+            "uncertainty": 2.3,
+            "unit": "deg",
+            "sourceRow": "table3:S54"
+          },
+          "pericentreJulianYear": {
+            "value": 2004.46,
+            "uncertainty": 0.07,
+            "unit": "yr",
+            "sourceRow": "table3:S54"
+          },
+          "publishedPeriodYears": {
+            "value": 477,
+            "uncertainty": 199,
+            "unit": "yr",
+            "sourceRow": "table3:S54"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s60",
+      "name": "S60",
+      "aliases": [
+        "[EG97] S60"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.3,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S60",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S60"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s60",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s60",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.3877,
+            "uncertainty": 0.007,
+            "unit": "arcsec",
+            "sourceRow": "table3:S60"
+          },
+          "eccentricity": {
+            "value": 0.7179,
+            "uncertainty": 0.0051,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S60"
+          },
+          "inclinationDegrees": {
+            "value": 126.87,
+            "uncertainty": 0.3,
+            "unit": "deg",
+            "sourceRow": "table3:S60"
+          },
+          "ascendingNodeDegrees": {
+            "value": 170.54,
+            "uncertainty": 0.85,
+            "unit": "deg",
+            "sourceRow": "table3:S60"
+          },
+          "argumentPericentreDegrees": {
+            "value": 29.37,
+            "uncertainty": 0.29,
+            "unit": "deg",
+            "sourceRow": "table3:S60"
+          },
+          "pericentreJulianYear": {
+            "value": 2023.89,
+            "uncertainty": 0.09,
+            "unit": "yr",
+            "sourceRow": "table3:S60"
+          },
+          "publishedPeriodYears": {
+            "value": 87.1,
+            "uncertainty": 1.4,
+            "unit": "yr",
+            "sourceRow": "table3:S60"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s66",
+      "name": "S66",
+      "aliases": [
+        "[EG97] S66"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 14.8,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S66",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S66"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s66",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s66",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.502,
+            "uncertainty": 0.095,
+            "unit": "arcsec",
+            "sourceRow": "table3:S66"
+          },
+          "eccentricity": {
+            "value": 0.128,
+            "uncertainty": 0.043,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S66"
+          },
+          "inclinationDegrees": {
+            "value": 128.5,
+            "uncertainty": 1.6,
+            "unit": "deg",
+            "sourceRow": "table3:S66"
+          },
+          "ascendingNodeDegrees": {
+            "value": 92.3,
+            "uncertainty": 3.2,
+            "unit": "deg",
+            "sourceRow": "table3:S66"
+          },
+          "argumentPericentreDegrees": {
+            "value": 134,
+            "uncertainty": 17,
+            "unit": "deg",
+            "sourceRow": "table3:S66"
+          },
+          "pericentreJulianYear": {
+            "value": 1771,
+            "uncertainty": 38,
+            "unit": "yr",
+            "sourceRow": "table3:S66"
+          },
+          "publishedPeriodYears": {
+            "value": 664,
+            "uncertainty": 37,
+            "unit": "yr",
+            "sourceRow": "table3:S66"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s67",
+      "name": "S67",
+      "aliases": [
+        "[EG97] S67"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 12.1,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S67",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S67"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s67",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s67",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.126,
+            "uncertainty": 0.026,
+            "unit": "arcsec",
+            "sourceRow": "table3:S67"
+          },
+          "eccentricity": {
+            "value": 0.293,
+            "uncertainty": 0.057,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S67"
+          },
+          "inclinationDegrees": {
+            "value": 136,
+            "uncertainty": 1.1,
+            "unit": "deg",
+            "sourceRow": "table3:S67"
+          },
+          "ascendingNodeDegrees": {
+            "value": 96.5,
+            "uncertainty": 6.4,
+            "unit": "deg",
+            "sourceRow": "table3:S67"
+          },
+          "argumentPericentreDegrees": {
+            "value": 213.5,
+            "uncertainty": 1.6,
+            "unit": "deg",
+            "sourceRow": "table3:S67"
+          },
+          "pericentreJulianYear": {
+            "value": 1705,
+            "uncertainty": 22,
+            "unit": "yr",
+            "sourceRow": "table3:S67"
+          },
+          "publishedPeriodYears": {
+            "value": 431,
+            "uncertainty": 10,
+            "unit": "yr",
+            "sourceRow": "table3:S67"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s71",
+      "name": "S71",
+      "aliases": [
+        "[EG97] S71"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 16.1,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S71",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S71"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s71",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s71",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.973,
+            "uncertainty": 0.04,
+            "unit": "arcsec",
+            "sourceRow": "table3:S71"
+          },
+          "eccentricity": {
+            "value": 0.899,
+            "uncertainty": 0.013,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S71"
+          },
+          "inclinationDegrees": {
+            "value": 74,
+            "uncertainty": 1.3,
+            "unit": "deg",
+            "sourceRow": "table3:S71"
+          },
+          "ascendingNodeDegrees": {
+            "value": 35.16,
+            "uncertainty": 0.86,
+            "unit": "deg",
+            "sourceRow": "table3:S71"
+          },
+          "argumentPericentreDegrees": {
+            "value": 337.8,
+            "uncertainty": 4.9,
+            "unit": "deg",
+            "sourceRow": "table3:S71"
+          },
+          "pericentreJulianYear": {
+            "value": 1695,
+            "uncertainty": 21,
+            "unit": "yr",
+            "sourceRow": "table3:S71"
+          },
+          "publishedPeriodYears": {
+            "value": 346,
+            "uncertainty": 11,
+            "unit": "yr",
+            "sourceRow": "table3:S71"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s83",
+      "name": "S83",
+      "aliases": [
+        "[EG97] S83"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 13.6,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S83",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S83"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s83",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s83",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.49,
+            "uncertainty": 0.19,
+            "unit": "arcsec",
+            "sourceRow": "table3:S83"
+          },
+          "eccentricity": {
+            "value": 0.365,
+            "uncertainty": 0.075,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S83"
+          },
+          "inclinationDegrees": {
+            "value": 127.2,
+            "uncertainty": 1.4,
+            "unit": "deg",
+            "sourceRow": "table3:S83"
+          },
+          "ascendingNodeDegrees": {
+            "value": 87.7,
+            "uncertainty": 1.2,
+            "unit": "deg",
+            "sourceRow": "table3:S83"
+          },
+          "argumentPericentreDegrees": {
+            "value": 203.6,
+            "uncertainty": 6,
+            "unit": "deg",
+            "sourceRow": "table3:S83"
+          },
+          "pericentreJulianYear": {
+            "value": 2046.8,
+            "uncertainty": 6.3,
+            "unit": "yr",
+            "sourceRow": "table3:S83"
+          },
+          "publishedPeriodYears": {
+            "value": 656,
+            "uncertainty": 69,
+            "unit": "yr",
+            "sourceRow": "table3:S83"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s85",
+      "name": "S85",
+      "aliases": [
+        "[EG97] S85"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.6,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S85",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S85"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s85",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s85",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 4.6,
+            "uncertainty": 3.3,
+            "unit": "arcsec",
+            "sourceRow": "table3:S85"
+          },
+          "eccentricity": {
+            "value": 0.78,
+            "uncertainty": 0.15,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S85"
+          },
+          "inclinationDegrees": {
+            "value": 84.78,
+            "uncertainty": 0.29,
+            "unit": "deg",
+            "sourceRow": "table3:S85"
+          },
+          "ascendingNodeDegrees": {
+            "value": 107.36,
+            "uncertainty": 0.43,
+            "unit": "deg",
+            "sourceRow": "table3:S85"
+          },
+          "argumentPericentreDegrees": {
+            "value": 156.3,
+            "uncertainty": 6.8,
+            "unit": "deg",
+            "sourceRow": "table3:S85"
+          },
+          "pericentreJulianYear": {
+            "value": 1930.2,
+            "uncertainty": 9.8,
+            "unit": "yr",
+            "sourceRow": "table3:S85"
+          },
+          "publishedPeriodYears": {
+            "value": 3580,
+            "uncertainty": 2550,
+            "unit": "yr",
+            "sourceRow": "table3:S85"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s87",
+      "name": "S87",
+      "aliases": [
+        "[EG97] S87"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 13.6,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S87",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S87"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s87",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s87",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 2.74,
+            "uncertainty": 0.16,
+            "unit": "arcsec",
+            "sourceRow": "table3:S87"
+          },
+          "eccentricity": {
+            "value": 0.224,
+            "uncertainty": 0.027,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S87"
+          },
+          "inclinationDegrees": {
+            "value": 119.54,
+            "uncertainty": 0.87,
+            "unit": "deg",
+            "sourceRow": "table3:S87"
+          },
+          "ascendingNodeDegrees": {
+            "value": 106.32,
+            "uncertainty": 0.99,
+            "unit": "deg",
+            "sourceRow": "table3:S87"
+          },
+          "argumentPericentreDegrees": {
+            "value": 336.1,
+            "uncertainty": 7.7,
+            "unit": "deg",
+            "sourceRow": "table3:S87"
+          },
+          "pericentreJulianYear": {
+            "value": 611,
+            "uncertainty": 154,
+            "unit": "yr",
+            "sourceRow": "table3:S87"
+          },
+          "publishedPeriodYears": {
+            "value": 1640,
+            "uncertainty": 105,
+            "unit": "yr",
+            "sourceRow": "table3:S87"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s89",
+      "name": "S89",
+      "aliases": [
+        "[EG97] S89"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 15.3,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S89",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S89"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s89",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s89",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.081,
+            "uncertainty": 0.055,
+            "unit": "arcsec",
+            "sourceRow": "table3:S89"
+          },
+          "eccentricity": {
+            "value": 0.639,
+            "uncertainty": 0.038,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S89"
+          },
+          "inclinationDegrees": {
+            "value": 87.61,
+            "uncertainty": 0.16,
+            "unit": "deg",
+            "sourceRow": "table3:S89"
+          },
+          "ascendingNodeDegrees": {
+            "value": 238.99,
+            "uncertainty": 0.18,
+            "unit": "deg",
+            "sourceRow": "table3:S89"
+          },
+          "argumentPericentreDegrees": {
+            "value": 126.4,
+            "uncertainty": 4,
+            "unit": "deg",
+            "sourceRow": "table3:S89"
+          },
+          "pericentreJulianYear": {
+            "value": 1783,
+            "uncertainty": 26,
+            "unit": "yr",
+            "sourceRow": "table3:S89"
+          },
+          "publishedPeriodYears": {
+            "value": 406,
+            "uncertainty": 27,
+            "unit": "yr",
+            "sourceRow": "table3:S89"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s91",
+      "name": "S91",
+      "aliases": [
+        "[EG97] S91"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 12.2,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S91",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S91"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s91",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s91",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.917,
+            "uncertainty": 0.089,
+            "unit": "arcsec",
+            "sourceRow": "table3:S91"
+          },
+          "eccentricity": {
+            "value": 0.303,
+            "uncertainty": 0.034,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S91"
+          },
+          "inclinationDegrees": {
+            "value": 114.49,
+            "uncertainty": 0.32,
+            "unit": "deg",
+            "sourceRow": "table3:S91"
+          },
+          "ascendingNodeDegrees": {
+            "value": 105.35,
+            "uncertainty": 0.74,
+            "unit": "deg",
+            "sourceRow": "table3:S91"
+          },
+          "argumentPericentreDegrees": {
+            "value": 356.4,
+            "uncertainty": 1.6,
+            "unit": "deg",
+            "sourceRow": "table3:S91"
+          },
+          "pericentreJulianYear": {
+            "value": 1108,
+            "uncertainty": 69,
+            "unit": "yr",
+            "sourceRow": "table3:S91"
+          },
+          "publishedPeriodYears": {
+            "value": 958,
+            "uncertainty": 50,
+            "unit": "yr",
+            "sourceRow": "table3:S91"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s96",
+      "name": "S96",
+      "aliases": [
+        "[EG97] S96"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 10,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S96",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S96"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s96",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s96",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.499,
+            "uncertainty": 0.057,
+            "unit": "arcsec",
+            "sourceRow": "table3:S96"
+          },
+          "eccentricity": {
+            "value": 0.174,
+            "uncertainty": 0.022,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S96"
+          },
+          "inclinationDegrees": {
+            "value": 126.36,
+            "uncertainty": 0.96,
+            "unit": "deg",
+            "sourceRow": "table3:S96"
+          },
+          "ascendingNodeDegrees": {
+            "value": 115.66,
+            "uncertainty": 0.59,
+            "unit": "deg",
+            "sourceRow": "table3:S96"
+          },
+          "argumentPericentreDegrees": {
+            "value": 233.6,
+            "uncertainty": 2.4,
+            "unit": "deg",
+            "sourceRow": "table3:S96"
+          },
+          "pericentreJulianYear": {
+            "value": 1646,
+            "uncertainty": 16,
+            "unit": "yr",
+            "sourceRow": "table3:S96"
+          },
+          "publishedPeriodYears": {
+            "value": 662,
+            "uncertainty": 29,
+            "unit": "yr",
+            "sourceRow": "table3:S96"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s97",
+      "name": "S97",
+      "aliases": [
+        "[EG97] S97"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 10.3,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S97",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S97"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s97",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s97",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 2.32,
+            "uncertainty": 0.46,
+            "unit": "arcsec",
+            "sourceRow": "table3:S97"
+          },
+          "eccentricity": {
+            "value": 0.35,
+            "uncertainty": 0.11,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S97"
+          },
+          "inclinationDegrees": {
+            "value": 113,
+            "uncertainty": 1.3,
+            "unit": "deg",
+            "sourceRow": "table3:S97"
+          },
+          "ascendingNodeDegrees": {
+            "value": 113.2,
+            "uncertainty": 1.4,
+            "unit": "deg",
+            "sourceRow": "table3:S97"
+          },
+          "argumentPericentreDegrees": {
+            "value": 28,
+            "uncertainty": 14,
+            "unit": "deg",
+            "sourceRow": "table3:S97"
+          },
+          "pericentreJulianYear": {
+            "value": 2132,
+            "uncertainty": 29,
+            "unit": "yr",
+            "sourceRow": "table3:S97"
+          },
+          "publishedPeriodYears": {
+            "value": 1270,
+            "uncertainty": 309,
+            "unit": "yr",
+            "sourceRow": "table3:S97"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s111",
+      "name": "S111",
+      "aliases": [
+        "[EG97] S111"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 13.8,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S111",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S111"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s111",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s111",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": -12.3,
+            "uncertainty": 8.4,
+            "unit": "arcsec",
+            "sourceRow": "table3:S111"
+          },
+          "eccentricity": {
+            "value": 1.092,
+            "uncertainty": 0.064,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S111"
+          },
+          "inclinationDegrees": {
+            "value": 102.68,
+            "uncertainty": 0.4,
+            "unit": "deg",
+            "sourceRow": "table3:S111"
+          },
+          "ascendingNodeDegrees": {
+            "value": 52.34,
+            "uncertainty": 0.75,
+            "unit": "deg",
+            "sourceRow": "table3:S111"
+          },
+          "argumentPericentreDegrees": {
+            "value": 132.4,
+            "uncertainty": 3.3,
+            "unit": "deg",
+            "sourceRow": "table3:S111"
+          },
+          "pericentreJulianYear": {
+            "value": 1947.7,
+            "uncertainty": 4.5,
+            "unit": "yr",
+            "sourceRow": "table3:S111"
+          },
+          "publishedPeriodYears": null
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s145",
+      "name": "S145",
+      "aliases": [
+        "[EG97] S145"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S145",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "late-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S145"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s145",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s145",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.12,
+            "uncertainty": 0.18,
+            "unit": "arcsec",
+            "sourceRow": "table3:S145"
+          },
+          "eccentricity": {
+            "value": 0.5,
+            "uncertainty": 0.25,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S145"
+          },
+          "inclinationDegrees": {
+            "value": 83.7,
+            "uncertainty": 1.6,
+            "unit": "deg",
+            "sourceRow": "table3:S145"
+          },
+          "ascendingNodeDegrees": {
+            "value": 263.92,
+            "uncertainty": 0.94,
+            "unit": "deg",
+            "sourceRow": "table3:S145"
+          },
+          "argumentPericentreDegrees": {
+            "value": 185,
+            "uncertainty": 16,
+            "unit": "deg",
+            "sourceRow": "table3:S145"
+          },
+          "pericentreJulianYear": {
+            "value": 1808,
+            "uncertainty": 58,
+            "unit": "yr",
+            "sourceRow": "table3:S145"
+          },
+          "publishedPeriodYears": {
+            "value": 426,
+            "uncertainty": 71,
+            "unit": "yr",
+            "sourceRow": "table3:S145"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-s175",
+      "name": "S175",
+      "aliases": [
+        "[EG97] S175"
+      ],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 17.5,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:S175",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:S175"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-s175",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-s175",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 0.414,
+            "uncertainty": 0.039,
+            "unit": "arcsec",
+            "sourceRow": "table3:S175"
+          },
+          "eccentricity": {
+            "value": 0.9867,
+            "uncertainty": 0.0018,
+            "unit": "dimensionless",
+            "sourceRow": "table3:S175"
+          },
+          "inclinationDegrees": {
+            "value": 88.53,
+            "uncertainty": 0.6,
+            "unit": "deg",
+            "sourceRow": "table3:S175"
+          },
+          "ascendingNodeDegrees": {
+            "value": 326.83,
+            "uncertainty": 0.78,
+            "unit": "deg",
+            "sourceRow": "table3:S175"
+          },
+          "argumentPericentreDegrees": {
+            "value": 68.52,
+            "uncertainty": 0.4,
+            "unit": "deg",
+            "sourceRow": "table3:S175"
+          },
+          "pericentreJulianYear": {
+            "value": 2009.51,
+            "uncertainty": 0.01,
+            "unit": "yr",
+            "sourceRow": "table3:S175"
+          },
+          "publishedPeriodYears": {
+            "value": 96.2,
+            "uncertainty": 5,
+            "unit": "yr",
+            "sourceRow": "table3:S175"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-r34",
+      "name": "R34",
+      "aliases": [],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 14,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:R34",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:R34"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-r34",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-r34",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 1.81,
+            "uncertainty": 0.15,
+            "unit": "arcsec",
+            "sourceRow": "table3:R34"
+          },
+          "eccentricity": {
+            "value": 0.641,
+            "uncertainty": 0.098,
+            "unit": "dimensionless",
+            "sourceRow": "table3:R34"
+          },
+          "inclinationDegrees": {
+            "value": 136,
+            "uncertainty": 8.3,
+            "unit": "deg",
+            "sourceRow": "table3:R34"
+          },
+          "ascendingNodeDegrees": {
+            "value": 330,
+            "uncertainty": 19,
+            "unit": "deg",
+            "sourceRow": "table3:R34"
+          },
+          "argumentPericentreDegrees": {
+            "value": 57,
+            "uncertainty": 8,
+            "unit": "deg",
+            "sourceRow": "table3:R34"
+          },
+          "pericentreJulianYear": {
+            "value": 1522,
+            "uncertainty": 52,
+            "unit": "yr",
+            "sourceRow": "table3:R34"
+          },
+          "publishedPeriodYears": {
+            "value": 877,
+            "uncertainty": 83,
+            "unit": "yr",
+            "sourceRow": "table3:R34"
+          }
+        }
+      ]
+    },
+    {
+      "objectId": "gc-r44",
+      "name": "R44",
+      "aliases": [],
+      "photometry": null,
+      "radiusSolar": null,
+      "temperatureKelvin": null,
+      "publishedPhotometry": [
+        {
+          "band": "K",
+          "apparentMagnitude": 14,
+          "sourceId": "gillessen-2017-table3",
+          "sourceRow": "table3:R44",
+          "sourceUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/837/30/table3&-out.all&-out.max=unlimited"
+        }
+      ],
+      "spectralPopulation": {
+        "value": "early-type",
+        "sourceId": "gillessen-2017-table3",
+        "sourceRow": "table3:R44"
+      },
+      "selectedSolutionId": "gillessen-2017-table3-r44",
+      "solutions": [
+        {
+          "id": "gillessen-2017-table3-r44",
+          "sourceId": "gillessen-2017-table3",
+          "potentialId": "gillessen-2017-table3",
+          "frame": "sky-north-east-toward-observer",
+          "nodeConvention": "north-through-east-receding-node",
+          "timeConvention": "julian-year-J2000",
+          "timeScale": "unspecified-in-source",
+          "fittedModel": "keplerian",
+          "displayModel": "keplerian-approximation",
+          "osculatingEpochJulianYear": null,
+          "semimajorAxisArcsec": {
+            "value": 3.9,
+            "uncertainty": 1.4,
+            "unit": "arcsec",
+            "sourceRow": "table3:R44"
+          },
+          "eccentricity": {
+            "value": 0.27,
+            "uncertainty": 0.27,
+            "unit": "dimensionless",
+            "sourceRow": "table3:R44"
+          },
+          "inclinationDegrees": {
+            "value": 131,
+            "uncertainty": 5.2,
+            "unit": "deg",
+            "sourceRow": "table3:R44"
+          },
+          "ascendingNodeDegrees": {
+            "value": 80.5,
+            "uncertainty": 7.1,
+            "unit": "deg",
+            "sourceRow": "table3:R44"
+          },
+          "argumentPericentreDegrees": {
+            "value": 217,
+            "uncertainty": 24,
+            "unit": "deg",
+            "sourceRow": "table3:R44"
+          },
+          "pericentreJulianYear": {
+            "value": 1963,
+            "uncertainty": 85,
+            "unit": "yr",
+            "sourceRow": "table3:R44"
+          },
+          "publishedPeriodYears": {
+            "value": 2730,
+            "uncertainty": 1350,
+            "unit": "yr",
+            "sourceRow": "table3:R44"
+          }
+        }
+      ]
+    }
+  ]
+}

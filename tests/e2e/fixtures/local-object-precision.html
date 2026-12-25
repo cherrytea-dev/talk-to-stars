@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><link rel="icon" href="data:," /><title>Local object precision regression</title>
+  <body>
+    <script type="module">
+      import { DataTexture, Euler, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Scene, PerspectiveCamera, Vector3, WebGPURenderer } from "three/webgpu";
+      import { createLensedNeutronStarVisual, createNeutronStarVisual } from "/src/engine/rendering/neutronStarVisual.ts";
+      import { PulsarCatalogueLayer } from "/src/engine/rendering/pulsarCatalogueLayer.ts";
+      import {
+        createNeutronStarObject,
+        getNeutronStarRecord,
+      } from "/src/features/neutron-stars/neutronStarCatalog.ts";
+      import { getStellarPosition } from "/src/features/stellar/stellarCatalog.ts";
+      import { pulsarMarkerDiameterPixels } from "/src/features/neutron-stars/pulsarMarkerPolicy.ts";
+
+      window.sampleJ0030Surface = async (forceWebGL) => {
+        const renderer = new WebGPURenderer({ forceWebGL, antialias: false });
+        await renderer.init();
+        const size = 320;
+        renderer.setSize(size, size);
+        renderer.setClearColor(0x010207, 1);
+        document.body.append(renderer.domElement);
+        const sky = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+        sky.needsUpdate = true;
+        const scene = new Scene();
+        const star = createLensedNeutronStarVisual(1, getNeutronStarRecord("J0030+0451"), sky);
+        scene.add(star.photosphere);
+        star.setOpacity(1);
+        const camera = new PerspectiveCamera(48, 1, 0.02, 100);
+        camera.position.set(0, -3.8, 0).applyEuler(new Euler(0.5, 0, 0.35));
+        camera.lookAt(0, 0, 0);
+        const copy = document.createElement("canvas");
+        copy.width = copy.height = size;
+        const ctx = copy.getContext("2d", { willReadFrequently: true });
+        const samples = [undefined, "xray", "xray", "optical"].map((surfaceBand, i) => {
+          const phaseSeconds = i === 1 ? 1.5 : 0;
+          star.updateNeutronStar(phaseSeconds, 0, 0, true, camera, { surfaceBand });
+          renderer.render(scene, camera);
+          ctx.drawImage(renderer.domElement, 0, 0);
+          const data = ctx.getImageData(0, 0, size, size).data;
+          if (i === 0 || i === 2) {
+            const frame = copy.cloneNode();
+            frame.dataset.band = surfaceBand ?? "optical";
+            frame.getContext("2d").drawImage(copy, 0, 0);
+            document.body.append(frame);
+          }
+          // Isolate the brightest surface regions inside the apparent limb.
+          const bright = new Set();
+          for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+            const p = y * size + x;
+            if (Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) < size / 3 &&
+                data[p * 4] > 232)
+              bright.add(p);
+          }
+          const regions = [];
+          while (bright.size) {
+            const first = bright.values().next().value;
+            bright.delete(first);
+            const queue = [first];
+            let xSum = 0, ySum = 0;
+            for (let i = 0; i < queue.length; i++) {
+              const p = queue[i];
+              xSum += p % size;
+              ySum += Math.floor(p / size);
+              for (const next of [p - 1, p + 1, p - size, p + size])
+                if (bright.delete(next)) queue.push(next);
+            }
+            if (queue.length > 4) regions.push({ area: queue.length, x: xSum / queue.length, y: ySum / queue.length });
+          }
+          return regions.sort((a, b) => a.area - b.area);
+        });
+        renderer.domElement.remove();
+        renderer.dispose();
+        sky.dispose();
+        return samples;
+      };
+
+      window.sampleCompactLens = async (forceWebGL) => {
+        const { uv, vec3 } = await import("three/tsl");
+        const renderer = new WebGPURenderer({ forceWebGL, antialias: false });
+        await renderer.init();
+        renderer.setSize(192, 192);
+        const scene = new Scene();
+        const camera = new PerspectiveCamera(60, 1, 0.01, 100);
+        camera.position.z = 10;
+        // Transparent emission behind the pulsar also exercises the companion corona/beam pass.
+        const material = new MeshBasicNodeMaterial({ toneMapped: false, transparent: true, depthWrite: false });
+        // Rays deflected across the optical axis sample the opposite colour.
+        material.colorNode = uv().x.greaterThan(0.5).select(vec3(1, 0, 0), vec3(0, 1, 0));
+        const field = new Mesh(new PlaneGeometry(100, 100), material);
+        field.position.z = -20;
+        field.renderOrder = 3;
+        scene.add(field);
+        const sky = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+        sky.needsUpdate = true;
+        const copy = document.createElement("canvas");
+        copy.width = copy.height = 192;
+        const pixels = copy.getContext("2d", { willReadFrequently: true });
+        const record = { periodSeconds: null, typeCodes: "XINS" };
+        const sample = (lensed) => {
+          const star = lensed ? createLensedNeutronStarVisual(1, record, sky) : createNeutronStarVisual(1, record);
+          scene.add(star.photosphere, star.corona);
+          // Atlas enables the shared corona slot when the photosphere resolves. The default
+          // unit sprite dwarfs a 12 km remnant; reproduce their size ratio on this fixture.
+          star.corona.visible = true;
+          star.corona.scale.setScalar(1e6 / 12);
+          star.setOpacity(1);
+          star.updateNeutronStar(0, 0, 0, true, camera);
+          renderer.render(scene, camera);
+          pixels.drawImage(renderer.domElement, 0, 0);
+          const row = pixels.getImageData(0, 96, 192, 1).data;
+          let surfacePixels = 0, reversedSkyPixels = 0;
+          for (let x = 0; x < 192; x++) {
+            if (row[4*x+2] > 100) surfacePixels++;
+            else if (x > 96 && row[4*x+1] > row[4*x] + 50) reversedSkyPixels++;
+          }
+          const outerFieldVisible = row[4 * 8 + 1] > 200 && row[4 * 184] > 200;
+          scene.remove(star.photosphere, star.corona);
+          return { surfacePixels, reversedSkyPixels, outerFieldVisible };
+        };
+        const flat = sample(false), curved = sample(true);
+        renderer.dispose();
+        return { flat, curved };
+      };
+
+      window.samplePulsarMarker = async (forceWebGL) => {
+        const renderer = new WebGPURenderer({ antialias: false, forceWebGL });
+        renderer.setSize(64, 64);
+        renderer.setClearColor(0, 1);
+        await renderer.init();
+        document.body.append(renderer.domElement);
+        const star = createNeutronStarObject(getNeutronStarRecord("J0534+2200"));
+        const layer = new PulsarCatalogueLayer([star]);
+        const scene = new Scene();
+        scene.add(layer.mesh);
+        const camera = new PerspectiveCamera(50, 1, 0.01, 100);
+        camera.position.set(0, 0, 10);
+        camera.lookAt(new Vector3());
+        const diameter = pulsarMarkerDiameterPixels(1, true);
+        layer.update(camera, getStellarPosition(star), 64, 64, true, diameter, () => ({
+          opacity: 1,
+        }));
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 64;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        const levels = [];
+        let maximumLitPixels = 0;
+        for (let sample = 0; sample < 36; sample++) {
+          renderer.render(scene, camera);
+          context.drawImage(renderer.domElement, 0, 0);
+          levels.push(context.getImageData(32, 32, 1, 1).data[1]);
+          const data = context.getImageData(0, 0, 64, 64).data;
+          let lit = 0;
+          for (let i = 1; i < data.length; i += 4) if (data[i] > 12) lit++;
+          maximumLitPixels = Math.max(maximumLitPixels, lit);
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+        const picked = layer.pick(32, 32)?.id === star.id;
+        layer.update(camera, getStellarPosition(star), 64, 64, true, 3, () => ({ opacity: 0 }));
+        renderer.render(scene, camera);
+        context.drawImage(renderer.domElement, 0, 0);
+        const hidden = context.getImageData(32, 32, 1, 1).data[1];
+        renderer.dispose();
+        return {
+          minimum: Math.min(...levels),
+          maximum: Math.max(...levels),
+          maximumLitPixels,
+          hidden,
+          picked,
+        };
+      };
+
+      window.compareLocalFrames = async (forceWebGL) => {
+        const radius = 12 / 1e6;
+        const renderer = new WebGPURenderer({ antialias: false, forceWebGL });
+        renderer.setSize(256, 256);
+        renderer.setClearColor(0, 1);
+        await renderer.init();
+        document.body.append(renderer.domElement);
+        const scene = new Scene();
+        const camera = new PerspectiveCamera(50, 1, radius / 10, radius * 100);
+        const visual = createNeutronStarVisual(radius, { periodSeconds: 0.033, typeCodes: "HE" });
+        visual.setOpacity(1);
+        scene.add(visual.photosphere);
+        const copy = document.createElement("canvas");
+        copy.width = copy.height = 256;
+        const pixels = copy.getContext("2d", { willReadFrequently: true });
+        const frame = (seconds, displacement) => {
+          visual.photosphere.position.copy(displacement);
+          camera.position.copy(displacement).add(new Vector3(8 * radius, -4 * radius, 36 * radius));
+          camera.lookAt(displacement);
+          visual.updateNeutronStar(seconds, 0, 0, true);
+          renderer.render(scene, camera);
+          pixels.drawImage(renderer.domElement, 0, 0);
+          return pixels.getImageData(0, 0, 256, 256).data.slice();
+        };
+        let maximumChangedPixels = 0;
+        let maximumMeanError = 0;
+        let referenceVisiblePixels = 0;
+        for (let step = 0; step < 24; step++) {
+          const local = frame(step / 8, new Vector3());
+          const distant = frame(step / 8, new Vector3(417.1289, -253.2174, 764.985));
+          let changed = 0,
+            error = 0,
+            visible = 0;
+          for (let p = 0; p < local.length; p += 4) {
+            const delta =
+              Math.abs(local[p] - distant[p]) +
+              Math.abs(local[p + 1] - distant[p + 1]) +
+              Math.abs(local[p + 2] - distant[p + 2]);
+            if (delta > 24) changed++;
+            if (local[p] + local[p + 1] + local[p + 2] > 24) visible++;
+            error += delta;
+          }
+          maximumChangedPixels = Math.max(maximumChangedPixels, changed);
+          maximumMeanError = Math.max(maximumMeanError, error / (256 * 256 * 3));
+          referenceVisiblePixels = Math.max(referenceVisiblePixels, visible);
+        }
+        visual.photosphere.position.set(0, 0, 0);
+        visual.updateNeutronStar(3, 0, 0, true);
+        const pole = visual.photosphere.getObjectsByProperty("visible", true)
+          .find((mesh) => mesh.geometry?.type === "ConeGeometry");
+        const axis = pole.getWorldPosition(new Vector3()).normalize();
+        const side = new Vector3(1, 0, 0).cross(axis).normalize();
+        camera.up.copy(axis);
+        camera.position.copy(side).multiplyScalar(20 * radius);
+        camera.lookAt(visual.photosphere.position);
+        renderer.render(scene, camera);
+        pixels.drawImage(renderer.domElement, 0, 0);
+        // Mirror samples about the centre between columns 127 and 128.
+        const sampleCut = () => [-13, -9, -5, 4, 8, 12].map(
+          (dx) => pixels.getImageData(128 + dx, 46, 1, 1).data[2],
+        );
+        const patchyCut = sampleCut();
+        visual.updateNeutronStar(3, 0, 0, false);
+        renderer.render(scene, camera);
+        pixels.drawImage(renderer.domElement, 0, 0);
+        const scientificCut = sampleCut();
+
+        camera.up.copy(side);
+        camera.position.copy(axis).multiplyScalar(5 * radius);
+        camera.lookAt(visual.photosphere.position);
+        const receiverSamples = [3, 3.1, 3.6].map((seconds) =>
+          visual.updateNeutronStar(seconds, 0, 0, true, camera),
+        );
+        renderer.dispose();
+        return { maximumChangedPixels, maximumMeanError, referenceVisiblePixels, patchyCut, scientificCut, receiverSamples };
+      };
+    </script>
+  </body>
+</html>

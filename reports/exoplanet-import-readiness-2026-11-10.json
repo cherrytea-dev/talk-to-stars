@@ -1,0 +1,265 @@
+{
+  "generatedAt": "2026-11-10T22:14:53.232Z",
+  "source": {
+    "snapshotDate": "2026-05-30",
+    "sourceUrl": "https://github.com/hannahrvs/Planetary-Composite-Data/blob/main/Planetary%20Data%20Composite%20Data%20-%20PSCompPars_2026.05.30_18.25.02.csv",
+    "originalCatalog": "NASA Exoplanet Archive PSCompPars",
+    "sha256": "d7a5234aa0b3552506498113b9424a09f69a4e6861be648ad1b997bfb10d24b1",
+    "liveArchiveStatus": "http-503",
+    "officialCurrentCount": 6464,
+    "officialCurrentCountDate": "2026-11-05",
+    "limitations": [
+      "The live NASA TAP endpoint was unavailable during generation; this is a preserved fallback snapshot.",
+      "This snapshot has no gaia_dr3_id column, so host matching uses names or a conservative 5 arcsec positional cross-match.",
+      "This snapshot has no cb_flag column; unresolved multiple hosts use an explicitly illustrative system barycentre.",
+      "Multiplicity alone does not identify the planet's actual component or barycentre."
+    ]
+  },
+  "localCatalog": {
+    "curatedStars": 29,
+    "gaiaCatalogue": "Gaia DR3 Small via Gaia Sky",
+    "gaiaSources": 8199560,
+    "gaiaTiles": 1245,
+    "gaiaSourcesNearSnapshotHosts": 2377,
+    "knownPhysicalSystems": 3,
+    "modeledNonfictionExoplanets": 8
+  },
+  "snapshot": {
+    "planets": 6291,
+    "distinctHosts": 4709,
+    "existingModeledPlanetsPresent": 8,
+    "notCoveredByFallbackSnapshot": 173
+  },
+  "hostCoverage": {
+    "distinctHosts": {
+      "gaia-pack-position": 2328,
+      "unmatched": 2368,
+      "curated-name": 5,
+      "curated-position": 8
+    },
+    "planets": {
+      "gaia-pack-position": 3067,
+      "unmatched": 3191,
+      "curated-name": 18,
+      "curated-position": 15
+    },
+    "positionalMatchQualityArcsec": {
+      "count": 2336,
+      "median": 0.5992466380731295,
+      "p95": 3.5142558367716945,
+      "maximum": 4.995570627486866,
+      "ambiguousWithinTolerance": 50
+    }
+  },
+  "multiplicity": { "binary": 491, "star": 5726, "multiple": 74 },
+  "geometry": {
+    "complete": 5129,
+    "missingRadius": 50,
+    "missingSemimajorAxis": 425,
+    "missingPeriod": 340,
+    "missingEccentricity": 1050
+  },
+  "admission": {
+    "automaticAdditions": 3092,
+    "rejected": 3199,
+    "locallyMatchedButRejected": 8,
+    "rejectionReasons": {
+      "missing-host-crossmatch": 3191,
+      "already-present": 8
+    },
+    "visualizationBasis": { "illustrative": 992, "real": 2056, "modelled": 44 },
+    "valueBasis": {
+      "orbitCentre": { "illustrative": 409, "real": 2683 },
+      "radius": { "real": 3062, "illustrative": 30 },
+      "semimajorAxis": { "real": 2754, "modelled": 337, "illustrative": 1 },
+      "orbitalPeriod": { "real": 3039, "modelled": 53 },
+      "eccentricity": { "real": 2502, "illustrative": 590 }
+    }
+  },
+  "samples": {
+    "automaticAdditions": [
+      {
+        "name": "11 Com b",
+        "hostObjectId": "gaia-catalog-3946945413106333696",
+        "semimajorAxisAu": 1.178,
+        "orbitalPeriodDays": 323.21,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "11 UMi b",
+        "hostObjectId": "gaia-catalog-1696798367260229376",
+        "semimajorAxisAu": 1.53,
+        "orbitalPeriodDays": 516.21997,
+        "visualizationBasis": "real"
+      },
+      {
+        "name": "14 And b",
+        "hostObjectId": "gaia-catalog-1920113512486282240",
+        "semimajorAxisAu": 0.775,
+        "orbitalPeriodDays": 186.76,
+        "visualizationBasis": "real"
+      },
+      {
+        "name": "16 Cyg B b",
+        "hostObjectId": "gaia-catalog-2135550755683407232",
+        "semimajorAxisAu": 1.66,
+        "orbitalPeriodDays": 798.5,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "17 Sco b",
+        "hostObjectId": "gaia-catalog-4342464209753404416",
+        "semimajorAxisAu": 1.45,
+        "orbitalPeriodDays": 578.38,
+        "visualizationBasis": "real"
+      },
+      {
+        "name": "18 Del b",
+        "hostObjectId": "gaia-catalog-1756741374681702784",
+        "semimajorAxisAu": 2.476,
+        "orbitalPeriodDays": 982.85,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "1RXS J160929.1-210524 b",
+        "hostObjectId": "gaia-catalog-6243841249531772800",
+        "semimajorAxisAu": 330,
+        "orbitalPeriodDays": 2374979.5464867637,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "24 Boo b",
+        "hostObjectId": "gaia-catalog-1603662211901473408",
+        "semimajorAxisAu": 0.194,
+        "orbitalPeriodDays": 30.33,
+        "visualizationBasis": "real"
+      },
+      {
+        "name": "24 Sex b",
+        "hostObjectId": "gaia-catalog-3830897080395058048",
+        "semimajorAxisAu": 1.333,
+        "orbitalPeriodDays": 452.8,
+        "visualizationBasis": "real"
+      },
+      {
+        "name": "24 Sex c",
+        "hostObjectId": "gaia-catalog-3830897080395058048",
+        "semimajorAxisAu": 2.08,
+        "orbitalPeriodDays": 883,
+        "visualizationBasis": "real"
+      },
+      {
+        "name": "2M0437 b",
+        "hostObjectId": "gaia-catalog-151499478104075008",
+        "semimajorAxisAu": 118,
+        "orbitalPeriodDays": 1135525.7240278653,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J01225093-2439505 b",
+        "hostObjectId": "gaia-catalog-5040416186560252416",
+        "semimajorAxisAu": 52,
+        "orbitalPeriodDays": 216557.60843058943,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J02192210-3925225 b",
+        "hostObjectId": "gaia-catalog-4963614887043956096",
+        "semimajorAxisAu": 156,
+        "orbitalPeriodDays": 2165576.0843058946,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J0249-0557 c",
+        "hostObjectId": "gaia-catalog-5183875103632956032",
+        "semimajorAxisAu": 1950,
+        "orbitalPeriodDays": 146646407.43635893,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J11550485-7919108 b",
+        "hostObjectId": "gaia-catalog-5199985216726016896",
+        "semimajorAxisAu": 587,
+        "orbitalPeriodDays": 6771690.57054073,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J19383260+4603591 b",
+        "hostObjectId": "gaia-catalog-2080063931448749824",
+        "semimajorAxisAu": 0.92,
+        "orbitalPeriodDays": 406,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J21252752-8138278 b",
+        "hostObjectId": "gaia-catalog-6348514275456913792",
+        "semimajorAxisAu": 7493,
+        "orbitalPeriodDays": 295220728.4097577,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J22362452+4751425 b",
+        "hostObjectId": "gaia-catalog-1986772848034988544",
+        "semimajorAxisAu": 230,
+        "orbitalPeriodDays": 1644805.5232367374,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "2MASS J22501512+2325342 b",
+        "hostObjectId": "gaia-catalog-2837047214379099904",
+        "semimajorAxisAu": 518,
+        "orbitalPeriodDays": 6542780.897178405,
+        "visualizationBasis": "illustrative"
+      },
+      {
+        "name": "4 UMa b",
+        "hostObjectId": "gaia-catalog-1092230803512999424",
+        "semimajorAxisAu": 0.877,
+        "orbitalPeriodDays": 270.27,
+        "visualizationBasis": "real"
+      }
+    ],
+    "locallyMatchedRejected": [
+      {
+        "name": "Kepler-16 b",
+        "hostObjectId": "kepler-16-a",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 b",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 c",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 d",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 e",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 f",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 g",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      },
+      {
+        "name": "TRAPPIST-1 h",
+        "hostObjectId": "gaia-trappist-1",
+        "reasons": ["already-present"]
+      }
+    ]
+  }
+}

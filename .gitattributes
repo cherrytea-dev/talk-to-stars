@@ -1,0 +1,2 @@
+# Preserve the pinned CDS response verbatim, including padded/empty TSV cells.
+src/features/galactic-centre/data/sources/gillessen2017-table3.tsv -whitespace

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "snapshotId": "l10-planck-zeldovich-lightcone-v3@10c05a7",
+  "generatedAt": "2026-11-14",
+  "provenance": "hybrid-model",
+  "scientificStatus": "Approximate Planck-2018-shaped Zel'dovich display light cone registered to a separate 2MRS transition bridge; not a precision N-body simulation or a unique reconstruction of unobserved space.",
+  "cosmology": {
+    "id": "planck-2018-base-lcdm-v1",
+    "model": "flat-lambda-cdm",
+    "hubbleConstantKmPerSecondPerMpc": 67.4,
+    "matterDensityParameter": 0.315,
+    "darkEnergyDensityParameter": 0.685,
+    "spectralIndex": 0.9649
+  },
+  "algorithm": {
+    "id": "planck18-zeldovich-lightcone-v2",
+    "seed": 17565095,
+    "description": "Continuous Monte Carlo volume samples displaced by Gaussian large-scale modes with a BBKS-like transfer shape, evolved radially with the normalized linear growth factor and Zel'dovich displacements.",
+    "modeCount": 84,
+    "statisticalParticleCount": 190000,
+    "sampling": "equal-volume radial stratification with independent isotropic directions",
+    "radialEpochMapping": "Planck-2018 flat-Lambda-CDM inverse comoving distance chi(z)",
+    "growthApproximation": "Carroll-Press-Turner normalized linear growth factor",
+    "explicitGraphEdges": false
+  },
+  "boundaryBridge": {
+    "provenance": "constrained",
+    "source": "NASA HEASARC 2MASS Redshift Survey (2MRS)",
+    "sourceRevision": "sha256:8292ad44849444c26787936a97cd42d4a0ee18894cf312ec171a4e682aab3e29",
+    "method": "Observed 2MRS HEALPix/redshift-bin density kernels provide a separately tagged L9-to-L10 transition bridge; the statistical field remains continuous through the overlap and the bridge fades out after the transition.",
+    "fullStrengthThroughMpc": 320,
+    "fadesOutAtMpc": 850,
+    "inputTiles": 15989,
+    "admittedSamples": 15506
+  },
+  "frame": {
+    "origin": "observer-centred",
+    "orientation": "ECLIPJ2000 axes; 2MRS Galactic anchors transformed into the same frame",
+    "radiusParsecs": 6952946894.50677,
+    "maximumRedshift": 3.5
+  },
+  "summary": {
+    "points": 205506,
+    "edges": 0,
+    "nodes": 3674,
+    "roleCounts": {
+      "diffuse": 129508,
+      "filament": 56818,
+      "node": 3674,
+      "constrained": 15506
+    }
+  },
+  "visualMeaning": {
+    "near": "late-time statistical structure plus a separately tagged 2MRS transition bridge",
+    "far": "earlier, lower-contrast statistical structure on the observer past light cone",
+    "observedOverlay": "DESI EDR tracers remain a separate observed layer",
+    "colour": "shared L8-L9 gold family; brightness and opacity distinguish provenance and epoch"
+  },
+  "limitations": [
+    "The statistical field is approximate and is not calibrated for precision clustering measurements.",
+    "The 2MRS bridge constrains only its admitted low-redshift density kernels, not unique filaments beyond the survey.",
+    "No displayed ridge is an individually catalogued physical filament unless separately labelled."
+  ],
+  "assets": {
+    "renderPack": {
+      "path": "evolving-web.bin",
+      "bytes": 4932272,
+      "sha256": "7d0826fbaf2b75a78d2ea0876d98bc120539129ce2061af938675959f7d542e9"
+    }
+  }
+}

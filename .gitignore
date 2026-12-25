@@ -1,0 +1,14 @@
+node_modules
+.pnpm-store/
+dist/
+coverage/
+test-results/
+playwright-report/
+.data-cache/
+public/catalog/gaia-dr3-pack
+*.tsbuildinfo
+.DS_Store
+pnpm-debug.log*
+.env
+.env.*
+!.env.example

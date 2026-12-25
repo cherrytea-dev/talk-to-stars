@@ -1,0 +1,2334 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "constellation-names:1",
+  "source": {
+    "url": "https://github.com/Stellarium/stellarium-skycultures/tree/2d80ce70984c14bba7da2d31a0f9b27e292861c9/western",
+    "revision": "2d80ce70984c14bba7da2d31a0f9b27e292861c9",
+    "translationsUrl": "https://github.com/Stellarium/stellarium/tree/61b5f160cc1ada854e094717fa4c8189db92bc09/po/stellarium-skycultures",
+    "translationsRevision": "61b5f160cc1ada854e094717fa4c8189db92bc09",
+    "retrievedOn": "2026-11-27",
+    "attribution": "Stellarium contributors and translation teams; Western/IAU constellation-name context only. Names are identifiers, not a statement of figure or boundary membership. Russian inflected aliases and common German bear-name variants are application-authored.",
+    "sourceDataLicense": "Western text and data: CC BY-SA; no illustrations are included.",
+    "sha256": {
+      "index.json": "a861accd345249a185a5ecfc2a516f34291c0aa52f4bb8d8337ffc53e9cef6b9",
+      "names-ru.po": "b0122889f0a369816168a418aac374cbb78e04f613525569cf109da3c37adf2e",
+      "names-de.po": "b6c9a09d48f89b01b17a3b88a0390753d5066212a682b7725bfa455164af3335",
+      "names-fr.po": "e14374f0c508297ae49b141c9171d1b30b5c918bc3712440b641cc8688e6aa3a",
+      "names-es.po": "f3bf68afc482eba4417b6b203cc5c920cf708275c9038dec4449a7921f7a9082",
+      "names-cs.po": "de561c314a30dbdb3fd4a9b96b52a4dfd9ee8c594823f73e7d0d694e697e99df",
+      "names-uk.po": "7ee9cccac5f11aa3c5fef73429dca47757ba27d91ba4de3cf15d3f606017a647"
+    },
+    "languageCoverage": {
+      "ru": 88,
+      "de": 88,
+      "fr": 88,
+      "es": 88,
+      "cs": 88,
+      "uk": 88
+    }
+  },
+  "constellations": [
+    {
+      "id": "And",
+      "latinName": "Andromeda",
+      "englishName": "Chained Maiden",
+      "localized": {
+        "ru": "Прикованная девушка",
+        "de": "Angekettete Jungfrau",
+        "fr": "Andromède",
+        "es": "Doncella Encadenada",
+        "cs": "Spoutaná dívka",
+        "uk": "Прикута Діва"
+      },
+      "aliases": [
+        "And",
+        "Andromeda",
+        "Chained Maiden",
+        "Прикованная девушка",
+        "Angekettete Jungfrau",
+        "Andromède",
+        "Doncella Encadenada",
+        "Spoutaná dívka",
+        "Прикута Діва",
+        "Андромеда",
+        "Andrómeda",
+        "Андромеды",
+        "Андромеде"
+      ]
+    },
+    {
+      "id": "Ant",
+      "latinName": "Antlia",
+      "englishName": "Air Pump",
+      "localized": {
+        "ru": "Насос",
+        "de": "Luftpumpe",
+        "fr": "La Machine pneumatique",
+        "es": "Bomba Neumática",
+        "cs": "Vývěva",
+        "uk": "Насос"
+      },
+      "aliases": [
+        "Ant",
+        "Antlia",
+        "Air Pump",
+        "Насос",
+        "Luftpumpe",
+        "La Machine pneumatique",
+        "Bomba Neumática",
+        "Vývěva",
+        "Machine pneumatique",
+        "Насоса",
+        "Насосе"
+      ]
+    },
+    {
+      "id": "Aps",
+      "latinName": "Apus",
+      "englishName": "Bird of Paradise",
+      "localized": {
+        "ru": "Райская Птица",
+        "de": "Paradiesvogel",
+        "fr": "L'Oiseau de Paradis",
+        "es": "Ave del Paraíso",
+        "cs": "Rajka",
+        "uk": "Райський Птах"
+      },
+      "aliases": [
+        "Aps",
+        "Apus",
+        "Bird of Paradise",
+        "Райская Птица",
+        "Paradiesvogel",
+        "L'Oiseau de Paradis",
+        "Ave del Paraíso",
+        "Rajka",
+        "Райський Птах",
+        "Райская птица",
+        "Oiseau de Paradis",
+        "Райской Птицы",
+        "Райской Птице"
+      ]
+    },
+    {
+      "id": "Aql",
+      "latinName": "Aquila",
+      "englishName": "Eagle",
+      "localized": {
+        "ru": "Орёл",
+        "de": "Adler",
+        "fr": "L'Aigle",
+        "es": "Águila",
+        "cs": "Orel",
+        "uk": "Орел"
+      },
+      "aliases": [
+        "Aql",
+        "Aquila",
+        "Eagle",
+        "Орёл",
+        "Adler",
+        "L'Aigle",
+        "Águila",
+        "Orel",
+        "Орел",
+        "Орла",
+        "Орле"
+      ]
+    },
+    {
+      "id": "Aqr",
+      "latinName": "Aquarius",
+      "englishName": "Water Bearer",
+      "localized": {
+        "ru": "Водолей",
+        "de": "Wassermann",
+        "fr": "Le Verseau",
+        "es": "Aguador",
+        "cs": "Vodnář",
+        "uk": "Водонос"
+      },
+      "aliases": [
+        "Aqr",
+        "Aquarius",
+        "Water Bearer",
+        "Водолей",
+        "Wassermann",
+        "Le Verseau",
+        "Aguador",
+        "Vodnář",
+        "Водонос",
+        "Acuario",
+        "Водолій",
+        "Водолея",
+        "Водолее"
+      ]
+    },
+    {
+      "id": "Ara",
+      "latinName": "Ara",
+      "englishName": "Altar",
+      "localized": {
+        "ru": "Жертвенник",
+        "de": "Altar",
+        "fr": "L'Autel",
+        "es": "Altar",
+        "cs": "Oltář",
+        "uk": "Вівтар"
+      },
+      "aliases": [
+        "Ara",
+        "Altar",
+        "Жертвенник",
+        "L'Autel",
+        "Oltář",
+        "Вівтар",
+        "Жертвенника",
+        "Жертвеннике"
+      ]
+    },
+    {
+      "id": "Ari",
+      "latinName": "Aries",
+      "englishName": "Ram",
+      "localized": {
+        "ru": "Овен",
+        "de": "Widder",
+        "fr": "Le Bélier",
+        "es": "Carnero",
+        "cs": "Beran",
+        "uk": "Овен"
+      },
+      "aliases": [
+        "Ari",
+        "Aries",
+        "Ram",
+        "Овен",
+        "Widder",
+        "Le Bélier",
+        "Carnero",
+        "Beran",
+        "Овна",
+        "Овне"
+      ]
+    },
+    {
+      "id": "Aur",
+      "latinName": "Auriga",
+      "englishName": "Charioteer",
+      "localized": {
+        "ru": "Возничий",
+        "de": "Fuhrmann",
+        "fr": "Le Cocher",
+        "es": "Auriga",
+        "cs": "Vozka",
+        "uk": "Колісничий"
+      },
+      "aliases": [
+        "Aur",
+        "Auriga",
+        "Charioteer",
+        "Возничий",
+        "Fuhrmann",
+        "Le Cocher",
+        "Vozka",
+        "Колісничий",
+        "Візничий",
+        "Возничего",
+        "Возничем"
+      ]
+    },
+    {
+      "id": "Boo",
+      "latinName": "Bootes",
+      "englishName": "Herdsman",
+      "localized": {
+        "ru": "Пастух",
+        "de": "Rinderhirte",
+        "fr": "Le Bouvier",
+        "es": "Pastor",
+        "cs": "Pastevec",
+        "uk": "Волопас"
+      },
+      "aliases": [
+        "Boo",
+        "Bootes",
+        "Herdsman",
+        "Пастух",
+        "Rinderhirte",
+        "Le Bouvier",
+        "Pastor",
+        "Pastevec",
+        "Волопас",
+        "Bärenhüter",
+        "Boyero",
+        "Pastýř",
+        "Волопаса",
+        "Волопасе"
+      ]
+    },
+    {
+      "id": "CMa",
+      "latinName": "Canis Major",
+      "englishName": "Great Dog",
+      "localized": {
+        "ru": "Большой Пёс",
+        "de": "Großer Hund",
+        "fr": "Canis Major",
+        "es": "Can Mayor",
+        "cs": "Velký pes",
+        "uk": "Великий Пес"
+      },
+      "aliases": [
+        "CMa",
+        "Canis Major",
+        "Great Dog",
+        "Большой Пёс",
+        "Großer Hund",
+        "Can Mayor",
+        "Velký pes",
+        "Великий Пес",
+        "Большого Пса",
+        "Большом Псе"
+      ]
+    },
+    {
+      "id": "CMi",
+      "latinName": "Canis Minor",
+      "englishName": "Lesser Dog",
+      "localized": {
+        "ru": "Малый Пёс",
+        "de": "Kleiner Hund",
+        "fr": "Le Petit Chien",
+        "es": "Can Menor",
+        "cs": "Malý pes",
+        "uk": "Малий Пес"
+      },
+      "aliases": [
+        "CMi",
+        "Canis Minor",
+        "Lesser Dog",
+        "Малый Пёс",
+        "Kleiner Hund",
+        "Le Petit Chien",
+        "Can Menor",
+        "Malý pes",
+        "Малий Пес",
+        "Малый Пес",
+        "Малого Пса",
+        "Малом Псе"
+      ]
+    },
+    {
+      "id": "CVn",
+      "latinName": "Canes Venatici",
+      "englishName": "Hunting Dogs",
+      "localized": {
+        "ru": "Гончие Псы",
+        "de": "Jagdhunde",
+        "fr": "Les Chiens de chasse",
+        "es": "Perros Cazadores",
+        "cs": "Honicí psi",
+        "uk": "Мисливські Пси"
+      },
+      "aliases": [
+        "CVn",
+        "Canes Venatici",
+        "Hunting Dogs",
+        "Гончие Псы",
+        "Jagdhunde",
+        "Les Chiens de chasse",
+        "Perros Cazadores",
+        "Honicí psi",
+        "Мисливські Пси",
+        "Гончие псы",
+        "Chiens de chasse",
+        "Perros de Caza",
+        "Гончі Пси",
+        "Гончих Псов",
+        "Гончих Псах"
+      ]
+    },
+    {
+      "id": "Cae",
+      "latinName": "Caelum",
+      "englishName": "Engraving Tool",
+      "localized": {
+        "ru": "Резец",
+        "de": "Grabstichel",
+        "fr": "Le Burin",
+        "es": "Cincel",
+        "cs": "Rydlo",
+        "uk": "Гравер"
+      },
+      "aliases": [
+        "Cae",
+        "Caelum",
+        "Engraving Tool",
+        "Резец",
+        "Grabstichel",
+        "Le Burin",
+        "Cincel",
+        "Rydlo",
+        "Гравер",
+        "Burin",
+        "Різець",
+        "Резца",
+        "Резце"
+      ]
+    },
+    {
+      "id": "Cam",
+      "latinName": "Camelopardalis",
+      "englishName": "Giraffe",
+      "localized": {
+        "ru": "Жираф",
+        "de": "Giraffe",
+        "fr": "La Girafe",
+        "es": "Jirafa",
+        "cs": "Žirafa",
+        "uk": "Жирафа"
+      },
+      "aliases": [
+        "Cam",
+        "Camelopardalis",
+        "Giraffe",
+        "Жираф",
+        "La Girafe",
+        "Jirafa",
+        "Žirafa",
+        "Жирафа",
+        "Girafe",
+        "Жирафе"
+      ]
+    },
+    {
+      "id": "Cap",
+      "latinName": "Capricornus",
+      "englishName": "Sea Goat",
+      "localized": {
+        "ru": "Морской козёл",
+        "de": "Steinbock",
+        "fr": "Le Capricorne",
+        "es": "Cabra Marina",
+        "cs": "Mořská koza",
+        "uk": "Морський Козел"
+      },
+      "aliases": [
+        "Cap",
+        "Capricornus",
+        "Sea Goat",
+        "Морской козёл",
+        "Steinbock",
+        "Le Capricorne",
+        "Cabra Marina",
+        "Mořská koza",
+        "Морський Козел",
+        "Козерог",
+        "Capricornio",
+        "Kozoroh",
+        "Козоріг",
+        "Козерога",
+        "Козероге"
+      ]
+    },
+    {
+      "id": "Car",
+      "latinName": "Carina",
+      "englishName": "Keel",
+      "localized": {
+        "ru": "Киль",
+        "de": "Schiffskiel",
+        "fr": "La Carène",
+        "es": "Quilla",
+        "cs": "Lodní kýl",
+        "uk": "Кіль"
+      },
+      "aliases": [
+        "Car",
+        "Carina",
+        "Keel",
+        "Киль",
+        "Schiffskiel",
+        "La Carène",
+        "Quilla",
+        "Lodní kýl",
+        "Кіль",
+        "Киля",
+        "Киле"
+      ]
+    },
+    {
+      "id": "Cas",
+      "latinName": "Cassiopeia",
+      "englishName": "Seated Queen",
+      "localized": {
+        "ru": "Сидящая королева",
+        "de": "Sitzende Königin",
+        "fr": "Cassiopée",
+        "es": "Reina Sentada",
+        "cs": "Sedící královna",
+        "uk": "Королева, Що Сидить"
+      },
+      "aliases": [
+        "Cas",
+        "Cassiopeia",
+        "Seated Queen",
+        "Сидящая королева",
+        "Sitzende Königin",
+        "Cassiopée",
+        "Reina Sentada",
+        "Sedící královna",
+        "Королева, Що Сидить",
+        "Кассиопея",
+        "Kassiopeia",
+        "Casiopea",
+        "Kasiopeja",
+        "Кассіопея",
+        "Кассиопеи",
+        "Кассиопее"
+      ]
+    },
+    {
+      "id": "Cen",
+      "latinName": "Centaurus",
+      "englishName": "Centaur",
+      "localized": {
+        "ru": "Кентавр",
+        "de": "Kentaur",
+        "fr": "Le Centaure",
+        "es": "Centauro",
+        "cs": "Kentaur",
+        "uk": "Кентавр"
+      },
+      "aliases": [
+        "Cen",
+        "Centaurus",
+        "Centaur",
+        "Кентавр",
+        "Kentaur",
+        "Le Centaure",
+        "Centauro",
+        "Центавра",
+        "Центавре",
+        "Кентавра",
+        "Кентавре"
+      ]
+    },
+    {
+      "id": "Cep",
+      "latinName": "Cepheus",
+      "englishName": "King",
+      "localized": {
+        "ru": "Король",
+        "de": "König",
+        "fr": "Céphée",
+        "es": "Rey",
+        "cs": "Král",
+        "uk": "Король"
+      },
+      "aliases": [
+        "Cep",
+        "Cepheus",
+        "King",
+        "Король",
+        "König",
+        "Céphée",
+        "Rey",
+        "Král",
+        "Цефей",
+        "Kepheus",
+        "Cefeo",
+        "Cefeus",
+        "Цефея",
+        "Цефее"
+      ]
+    },
+    {
+      "id": "Cet",
+      "latinName": "Cetus",
+      "englishName": "Sea Monster",
+      "localized": {
+        "ru": "Морской монстр",
+        "de": "Meeresungeheuer",
+        "fr": "La Baleine",
+        "es": "Monstruo Marino",
+        "cs": "Mořská obluda",
+        "uk": "Морське Чудовисько"
+      },
+      "aliases": [
+        "Cet",
+        "Cetus",
+        "Sea Monster",
+        "Морской монстр",
+        "Meeresungeheuer",
+        "La Baleine",
+        "Monstruo Marino",
+        "Mořská obluda",
+        "Морське Чудовисько",
+        "Кит",
+        "Walfisch",
+        "Velryba",
+        "Левіафан",
+        "Кита",
+        "Ките"
+      ]
+    },
+    {
+      "id": "Cha",
+      "latinName": "Chamaeleon",
+      "englishName": "Chameleon",
+      "localized": {
+        "ru": "Хамелеон",
+        "de": "Chamäleon",
+        "fr": "Le Caméléon",
+        "es": "Camaleón",
+        "cs": "Chameleón",
+        "uk": "Хамелеон"
+      },
+      "aliases": [
+        "Cha",
+        "Chamaeleon",
+        "Chameleon",
+        "Хамелеон",
+        "Chamäleon",
+        "Le Caméléon",
+        "Camaleón",
+        "Chameleón",
+        "Хамелеона",
+        "Хамелеоне"
+      ]
+    },
+    {
+      "id": "Cir",
+      "latinName": "Circinus",
+      "englishName": "Compass",
+      "localized": {
+        "ru": "Циркуль",
+        "de": "Zirkel",
+        "fr": "Compas",
+        "es": "Compás",
+        "cs": "Kružítko",
+        "uk": "Циркуль"
+      },
+      "aliases": [
+        "Cir",
+        "Circinus",
+        "Compass",
+        "Циркуль",
+        "Zirkel",
+        "Compas",
+        "Compás",
+        "Kružítko",
+        "Циркуля",
+        "Циркуле"
+      ]
+    },
+    {
+      "id": "Cnc",
+      "latinName": "Cancer",
+      "englishName": "Crab",
+      "localized": {
+        "ru": "Рак",
+        "de": "Krebs",
+        "fr": "Le Cancer",
+        "es": "Cangrejo",
+        "cs": "Rak",
+        "uk": "Краб"
+      },
+      "aliases": [
+        "Cnc",
+        "Cancer",
+        "Crab",
+        "Рак",
+        "Krebs",
+        "Le Cancer",
+        "Cangrejo",
+        "Rak",
+        "Краб",
+        "Cáncer",
+        "Рака",
+        "Раке"
+      ]
+    },
+    {
+      "id": "Col",
+      "latinName": "Columba",
+      "englishName": "Dove",
+      "localized": {
+        "ru": "Голубь",
+        "de": "Taube",
+        "fr": "La Colombe",
+        "es": "Paloma",
+        "cs": "Holubice",
+        "uk": "Голубка"
+      },
+      "aliases": [
+        "Col",
+        "Columba",
+        "Dove",
+        "Голубь",
+        "Taube",
+        "La Colombe",
+        "Paloma",
+        "Holubice",
+        "Голубка",
+        "Colombe",
+        "Голуб",
+        "Голубя",
+        "Голубе"
+      ]
+    },
+    {
+      "id": "Com",
+      "latinName": "Coma Berenices",
+      "englishName": "Bernice's Hair",
+      "localized": {
+        "ru": "Волосы Вероники",
+        "de": "Haar der Berenike",
+        "fr": "La Chevelure de Bérénice",
+        "es": "Cabello de Berenice",
+        "cs": "Vlasy Bereniky",
+        "uk": "Волосся Вероніки"
+      },
+      "aliases": [
+        "Com",
+        "Coma Berenices",
+        "Bernice's Hair",
+        "Волосы Вероники",
+        "Haar der Berenike",
+        "La Chevelure de Bérénice",
+        "Cabello de Berenice",
+        "Vlasy Bereniky",
+        "Волосся Вероніки",
+        "Cabellera de Berenice",
+        "Волос Вероники",
+        "Волосах Вероники"
+      ]
+    },
+    {
+      "id": "CrA",
+      "latinName": "Corona Australis",
+      "englishName": "Southern Crown",
+      "localized": {
+        "ru": "Южная Корона",
+        "de": "Südliche Krone",
+        "fr": "La Couronne australe",
+        "es": "Corona Austral",
+        "cs": "Jižní koruna",
+        "uk": "Південна Корона"
+      },
+      "aliases": [
+        "CrA",
+        "Corona Australis",
+        "Southern Crown",
+        "Южная Корона",
+        "Südliche Krone",
+        "La Couronne australe",
+        "Corona Austral",
+        "Jižní koruna",
+        "Південна Корона",
+        "Южная корона",
+        "Южной Короны",
+        "Южной Короне"
+      ]
+    },
+    {
+      "id": "CrB",
+      "latinName": "Corona Borealis",
+      "englishName": "Northern Crown",
+      "localized": {
+        "ru": "Северная Корона",
+        "de": "Nördliche Krone",
+        "fr": "La Couronne boréale",
+        "es": "Corona Boreal",
+        "cs": "Severní koruna",
+        "uk": "Північна Корона"
+      },
+      "aliases": [
+        "CrB",
+        "Corona Borealis",
+        "Northern Crown",
+        "Северная Корона",
+        "Nördliche Krone",
+        "La Couronne boréale",
+        "Corona Boreal",
+        "Severní koruna",
+        "Північна Корона",
+        "Северная корона",
+        "Северной Короны",
+        "Северной Короне"
+      ]
+    },
+    {
+      "id": "Crt",
+      "latinName": "Crater",
+      "englishName": "Cup",
+      "localized": {
+        "ru": "Чаша",
+        "de": "Becher",
+        "fr": "La Coupe",
+        "es": "Copa",
+        "cs": "Pohár",
+        "uk": "Чаша"
+      },
+      "aliases": [
+        "Crt",
+        "Crater",
+        "Cup",
+        "Чаша",
+        "Becher",
+        "La Coupe",
+        "Copa",
+        "Pohár",
+        "Cráter",
+        "Чаши",
+        "Чаше"
+      ]
+    },
+    {
+      "id": "Cru",
+      "latinName": "Crux",
+      "englishName": "Southern Cross",
+      "localized": {
+        "ru": "Южный Крест",
+        "de": "Kreuz des Südens",
+        "fr": "La Croix du Sud",
+        "es": "Cruz del Sur",
+        "cs": "Jižní kříž",
+        "uk": "Південний Хрест"
+      },
+      "aliases": [
+        "Cru",
+        "Crux",
+        "Southern Cross",
+        "Южный Крест",
+        "Kreuz des Südens",
+        "La Croix du Sud",
+        "Cruz del Sur",
+        "Jižní kříž",
+        "Південний Хрест",
+        "Южный крест",
+        "Croix du Sud",
+        "Cruz",
+        "Хрест (Південний)",
+        "Южного Креста",
+        "Южном Кресте"
+      ]
+    },
+    {
+      "id": "Crv",
+      "latinName": "Corvus",
+      "englishName": "Crow",
+      "localized": {
+        "ru": "Ворон",
+        "de": "Rabe",
+        "fr": "Le Corbeau",
+        "es": "Cuervo",
+        "cs": "Havran",
+        "uk": "Ворон"
+      },
+      "aliases": [
+        "Crv",
+        "Corvus",
+        "Crow",
+        "Ворон",
+        "Rabe",
+        "Le Corbeau",
+        "Cuervo",
+        "Havran",
+        "Ворона",
+        "Вороне"
+      ]
+    },
+    {
+      "id": "Cyg",
+      "latinName": "Cygnus",
+      "englishName": "Swan",
+      "localized": {
+        "ru": "Лебедь",
+        "de": "Schwan",
+        "fr": "Le Cygne",
+        "es": "Cisne",
+        "cs": "Labuť",
+        "uk": "Лебідь"
+      },
+      "aliases": [
+        "Cyg",
+        "Cygnus",
+        "Swan",
+        "Лебедь",
+        "Schwan",
+        "Le Cygne",
+        "Cisne",
+        "Labuť",
+        "Лебідь",
+        "Лебедя",
+        "Лебеде"
+      ]
+    },
+    {
+      "id": "Del",
+      "latinName": "Delphinus",
+      "englishName": "Dolphin",
+      "localized": {
+        "ru": "Дельфин",
+        "de": "Delphin",
+        "fr": "Le Dauphin",
+        "es": "Delfín",
+        "cs": "Delfín",
+        "uk": "Дельфін"
+      },
+      "aliases": [
+        "Del",
+        "Delphinus",
+        "Dolphin",
+        "Дельфин",
+        "Delphin",
+        "Le Dauphin",
+        "Delfín",
+        "Дельфін",
+        "Дельфина",
+        "Дельфине"
+      ]
+    },
+    {
+      "id": "Dor",
+      "latinName": "Dorado",
+      "englishName": "Swordfish",
+      "localized": {
+        "ru": "Золотая Рыба",
+        "de": "Goldfisch",
+        "fr": "La Dorade",
+        "es": "Pez espada",
+        "cs": "Mečoun",
+        "uk": "Риба-меч"
+      },
+      "aliases": [
+        "Dor",
+        "Dorado",
+        "Swordfish",
+        "Золотая Рыба",
+        "Goldfisch",
+        "La Dorade",
+        "Pez espada",
+        "Mečoun",
+        "Риба-меч",
+        "Золотая рыба",
+        "Schwertfisch",
+        "Dorade",
+        "Pez dorado",
+        "Золота Риба",
+        "Золотой Рыбы",
+        "Золотой Рыбе"
+      ]
+    },
+    {
+      "id": "Dra",
+      "latinName": "Draco",
+      "englishName": "Dragon",
+      "localized": {
+        "ru": "Дракон",
+        "de": "Drache",
+        "fr": "Le Dragon",
+        "es": "Dragón",
+        "cs": "Drak",
+        "uk": "Дракон"
+      },
+      "aliases": [
+        "Dra",
+        "Draco",
+        "Dragon",
+        "Дракон",
+        "Drache",
+        "Le Dragon",
+        "Dragón",
+        "Drak",
+        "Дракона",
+        "Драконе"
+      ]
+    },
+    {
+      "id": "Equ",
+      "latinName": "Equuleus",
+      "englishName": "Little Horse",
+      "localized": {
+        "ru": "Малый Конь",
+        "de": "Füllen",
+        "fr": "Le Petit Cheval",
+        "es": "Caballito",
+        "cs": "Koníček",
+        "uk": "Малий Кінь"
+      },
+      "aliases": [
+        "Equ",
+        "Equuleus",
+        "Little Horse",
+        "Малый Конь",
+        "Füllen",
+        "Le Petit Cheval",
+        "Caballito",
+        "Koníček",
+        "Малий Кінь",
+        "Potro",
+        "Малого Коня",
+        "Малом Коне"
+      ]
+    },
+    {
+      "id": "Eri",
+      "latinName": "Eridanus",
+      "englishName": "River",
+      "localized": {
+        "ru": "Река",
+        "de": "Fluß",
+        "fr": "Éridan",
+        "es": "Río",
+        "cs": "Řeka",
+        "uk": "Ріка"
+      },
+      "aliases": [
+        "Eri",
+        "Eridanus",
+        "River",
+        "Река",
+        "Fluß",
+        "Éridan",
+        "Río",
+        "Řeka",
+        "Ріка",
+        "Эридан",
+        "Erídano",
+        "Ерідан",
+        "Эридана",
+        "Эридане"
+      ]
+    },
+    {
+      "id": "For",
+      "latinName": "Fornax",
+      "englishName": "Furnace",
+      "localized": {
+        "ru": "Печь",
+        "de": "Chemischer Ofen",
+        "fr": "Le Fourneau",
+        "es": "Horno",
+        "cs": "Pec",
+        "uk": "Піч"
+      },
+      "aliases": [
+        "For",
+        "Fornax",
+        "Furnace",
+        "Печь",
+        "Chemischer Ofen",
+        "Le Fourneau",
+        "Horno",
+        "Pec",
+        "Піч",
+        "Печи"
+      ]
+    },
+    {
+      "id": "Gem",
+      "latinName": "Gemini",
+      "englishName": "Twins",
+      "localized": {
+        "ru": "Близнецы",
+        "de": "Zwillinge",
+        "fr": "Les Gémeaux",
+        "es": "Gemelos",
+        "cs": "Blíženci",
+        "uk": "Близнюки"
+      },
+      "aliases": [
+        "Gem",
+        "Gemini",
+        "Twins",
+        "Близнецы",
+        "Zwillinge",
+        "Les Gémeaux",
+        "Gemelos",
+        "Blíženci",
+        "Близнюки",
+        "Géminis",
+        "Близнецов",
+        "Близнецах"
+      ]
+    },
+    {
+      "id": "Gru",
+      "latinName": "Grus",
+      "englishName": "Crane",
+      "localized": {
+        "ru": "Журавль",
+        "de": "Kranich",
+        "fr": "La Grue",
+        "es": "Grulla",
+        "cs": "Jeřáb",
+        "uk": "Журавель"
+      },
+      "aliases": [
+        "Gru",
+        "Grus",
+        "Crane",
+        "Журавль",
+        "Kranich",
+        "La Grue",
+        "Grulla",
+        "Jeřáb",
+        "Журавель",
+        "Журавля",
+        "Журавле"
+      ]
+    },
+    {
+      "id": "Her",
+      "latinName": "Hercules",
+      "englishName": "Hercules",
+      "localized": {
+        "ru": "Геркулес",
+        "de": "Herkules",
+        "fr": "Hercule",
+        "es": "Hércules",
+        "cs": "Herkules",
+        "uk": "Геркулес"
+      },
+      "aliases": [
+        "Her",
+        "Hercules",
+        "Геркулес",
+        "Herkules",
+        "Hercule",
+        "Hércules",
+        "Геркулеса",
+        "Геркулесе"
+      ]
+    },
+    {
+      "id": "Hor",
+      "latinName": "Horologium",
+      "englishName": "Clock",
+      "localized": {
+        "ru": "Часы",
+        "de": "Pendeluhr",
+        "fr": "L'Horloge",
+        "es": "Reloj",
+        "cs": "Hodiny",
+        "uk": "Годинник"
+      },
+      "aliases": [
+        "Hor",
+        "Horologium",
+        "Clock",
+        "Часы",
+        "Pendeluhr",
+        "L'Horloge",
+        "Reloj",
+        "Hodiny",
+        "Годинник",
+        "Часов",
+        "Часах"
+      ]
+    },
+    {
+      "id": "Hya",
+      "latinName": "Hydra",
+      "englishName": "Female Water Snake",
+      "localized": {
+        "ru": "Гидра",
+        "de": "Wasserschlange",
+        "fr": "L'Hydre",
+        "es": "Serpiente Marina Hembra",
+        "cs": "Velký vodní had",
+        "uk": "Водяна Змія"
+      },
+      "aliases": [
+        "Hya",
+        "Hydra",
+        "Female Water Snake",
+        "Гидра",
+        "Wasserschlange",
+        "L'Hydre",
+        "Serpiente Marina Hembra",
+        "Velký vodní had",
+        "Водяна Змія",
+        "Гидры",
+        "Гидре"
+      ]
+    },
+    {
+      "id": "Hyi",
+      "latinName": "Hydrus",
+      "englishName": "Male Water Snake",
+      "localized": {
+        "ru": "Южная Гидра",
+        "de": "Kleine Wasserschlange",
+        "fr": "L'Hydre mâle",
+        "es": "Serpiente Marina Macho",
+        "cs": "Malý vodní had",
+        "uk": "Водяний Змій"
+      },
+      "aliases": [
+        "Hyi",
+        "Hydrus",
+        "Male Water Snake",
+        "Южная Гидра",
+        "Kleine Wasserschlange",
+        "L'Hydre mâle",
+        "Serpiente Marina Macho",
+        "Malý vodní had",
+        "Водяний Змій",
+        "L'Hydre Mâle",
+        "Hidra",
+        "Південний Змій",
+        "Южной Гидры",
+        "Южной Гидре"
+      ]
+    },
+    {
+      "id": "Ind",
+      "latinName": "Indus",
+      "englishName": "Indian",
+      "localized": {
+        "ru": "Индеец",
+        "de": "Indianer",
+        "fr": "L'Indien",
+        "es": "Indígena",
+        "cs": "Indián",
+        "uk": "Індус"
+      },
+      "aliases": [
+        "Ind",
+        "Indus",
+        "Indian",
+        "Индеец",
+        "Indianer",
+        "L'Indien",
+        "Indígena",
+        "Indián",
+        "Індус",
+        "Індієць",
+        "Индейца",
+        "Индейце"
+      ]
+    },
+    {
+      "id": "LMi",
+      "latinName": "Leo Minor",
+      "englishName": "Lesser Lion",
+      "localized": {
+        "ru": "Малый Лев",
+        "de": "Kleiner Löwe",
+        "fr": "Le Petit Lion",
+        "es": "León Menor",
+        "cs": "Malý lev",
+        "uk": "Малий Лев"
+      },
+      "aliases": [
+        "LMi",
+        "Leo Minor",
+        "Lesser Lion",
+        "Малый Лев",
+        "Kleiner Löwe",
+        "Le Petit Lion",
+        "León Menor",
+        "Malý lev",
+        "Малий Лев",
+        "Leo Menor",
+        "Малого Льва",
+        "Малом Льве"
+      ]
+    },
+    {
+      "id": "Lac",
+      "latinName": "Lacerta",
+      "englishName": "Lizard",
+      "localized": {
+        "ru": "Ящерица",
+        "de": "Eidechse",
+        "fr": "Le Lézard",
+        "es": "Lagarto",
+        "cs": "Ještěrka",
+        "uk": "Ящірка"
+      },
+      "aliases": [
+        "Lac",
+        "Lacerta",
+        "Lizard",
+        "Ящерица",
+        "Eidechse",
+        "Le Lézard",
+        "Lagarto",
+        "Ještěrka",
+        "Ящірка",
+        "Ящерицы",
+        "Ящерице"
+      ]
+    },
+    {
+      "id": "Leo",
+      "latinName": "Leo",
+      "englishName": "Lion",
+      "localized": {
+        "ru": "Лев",
+        "de": "Löwe",
+        "fr": "Le Lion",
+        "es": "León",
+        "cs": "Lev",
+        "uk": "Лев"
+      },
+      "aliases": ["Leo", "Lion", "Лев", "Löwe", "Le Lion", "León", "Lev", "Льва", "Льве"]
+    },
+    {
+      "id": "Lep",
+      "latinName": "Lepus",
+      "englishName": "Hare",
+      "localized": {
+        "ru": "Заяц",
+        "de": "Hase",
+        "fr": "Le Lièvre",
+        "es": "Liebre",
+        "cs": "Zajíc",
+        "uk": "Заєць"
+      },
+      "aliases": [
+        "Lep",
+        "Lepus",
+        "Hare",
+        "Заяц",
+        "Hase",
+        "Le Lièvre",
+        "Liebre",
+        "Zajíc",
+        "Заєць",
+        "Зайца",
+        "Зайце"
+      ]
+    },
+    {
+      "id": "Lib",
+      "latinName": "Libra",
+      "englishName": "Scales",
+      "localized": {
+        "ru": "Весы",
+        "de": "Waage",
+        "fr": "La Balance",
+        "es": "Balanza",
+        "cs": "Váhy",
+        "uk": "Терези"
+      },
+      "aliases": [
+        "Lib",
+        "Libra",
+        "Scales",
+        "Весы",
+        "Waage",
+        "La Balance",
+        "Balanza",
+        "Váhy",
+        "Терези",
+        "Весов",
+        "Весах"
+      ]
+    },
+    {
+      "id": "Lup",
+      "latinName": "Lupus",
+      "englishName": "Wolf",
+      "localized": {
+        "ru": "Волк",
+        "de": "Wolf",
+        "fr": "Le Loup",
+        "es": "Lobo",
+        "cs": "Vlk",
+        "uk": "Вовк"
+      },
+      "aliases": [
+        "Lup",
+        "Lupus",
+        "Wolf",
+        "Волк",
+        "Le Loup",
+        "Lobo",
+        "Vlk",
+        "Вовк",
+        "Волка",
+        "Волке"
+      ]
+    },
+    {
+      "id": "Lyn",
+      "latinName": "Lynx",
+      "englishName": "Lynx",
+      "localized": {
+        "ru": "Рысь",
+        "de": "Luchs",
+        "fr": "Le Lynx",
+        "es": "Lince",
+        "cs": "Rys",
+        "uk": "Рись"
+      },
+      "aliases": ["Lyn", "Lynx", "Рысь", "Luchs", "Le Lynx", "Lince", "Rys", "Рись", "Рыси"]
+    },
+    {
+      "id": "Lyr",
+      "latinName": "Lyra",
+      "englishName": "Lyre",
+      "localized": {
+        "ru": "Лира",
+        "de": "Leier",
+        "fr": "La Lyre",
+        "es": "Lira",
+        "cs": "Lyra",
+        "uk": "Ліра"
+      },
+      "aliases": ["Lyr", "Lyra", "Lyre", "Лира", "Leier", "La Lyre", "Lira", "Ліра", "Лиры", "Лире"]
+    },
+    {
+      "id": "Men",
+      "latinName": "Mensa",
+      "englishName": "Table Mountain",
+      "localized": {
+        "ru": "Столовая Гора",
+        "de": "Tafelberg",
+        "fr": "La Table",
+        "es": "Montaña de la Mesa",
+        "cs": "Tabulová hora",
+        "uk": "Столова Гора"
+      },
+      "aliases": [
+        "Men",
+        "Mensa",
+        "Table Mountain",
+        "Столовая Гора",
+        "Tafelberg",
+        "La Table",
+        "Montaña de la Mesa",
+        "Tabulová hora",
+        "Столова Гора",
+        "Table",
+        "Mesa",
+        "Столовой Горы",
+        "Столовой Горе"
+      ]
+    },
+    {
+      "id": "Mic",
+      "latinName": "Microscopium",
+      "englishName": "Microscope",
+      "localized": {
+        "ru": "Микроскоп",
+        "de": "Mikroskop",
+        "fr": "Le Microscope",
+        "es": "Microscopio",
+        "cs": "Mikroskop",
+        "uk": "Мікроскоп"
+      },
+      "aliases": [
+        "Mic",
+        "Microscopium",
+        "Microscope",
+        "Микроскоп",
+        "Mikroskop",
+        "Le Microscope",
+        "Microscopio",
+        "Мікроскоп",
+        "Микроскопа",
+        "Микроскопе"
+      ]
+    },
+    {
+      "id": "Mon",
+      "latinName": "Monoceros",
+      "englishName": "Unicorn",
+      "localized": {
+        "ru": "Единорог",
+        "de": "Einhorn",
+        "fr": "La Licorne",
+        "es": "Unicornio",
+        "cs": "Jednorožec",
+        "uk": "Єдиноріг"
+      },
+      "aliases": [
+        "Mon",
+        "Monoceros",
+        "Unicorn",
+        "Единорог",
+        "Einhorn",
+        "La Licorne",
+        "Unicornio",
+        "Jednorožec",
+        "Єдиноріг",
+        "Одноріг",
+        "Единорога",
+        "Единороге"
+      ]
+    },
+    {
+      "id": "Mus",
+      "latinName": "Musca",
+      "englishName": "Fly",
+      "localized": {
+        "ru": "Муха",
+        "de": "Fliege",
+        "fr": "La Mouche",
+        "es": "Mosca",
+        "cs": "Moucha",
+        "uk": "Муха"
+      },
+      "aliases": [
+        "Mus",
+        "Musca",
+        "Fly",
+        "Муха",
+        "Fliege",
+        "La Mouche",
+        "Mosca",
+        "Moucha",
+        "Мухи",
+        "Мухе"
+      ]
+    },
+    {
+      "id": "Nor",
+      "latinName": "Norma",
+      "englishName": "Carpenter's Square",
+      "localized": {
+        "ru": "Наугольник",
+        "de": "Winkelmaß",
+        "fr": "La Règle",
+        "es": "Escuadra de Carpintero",
+        "cs": "Pravítko",
+        "uk": "Теслярський Квадрат"
+      },
+      "aliases": [
+        "Nor",
+        "Norma",
+        "Carpenter's Square",
+        "Наугольник",
+        "Winkelmaß",
+        "La Règle",
+        "Escuadra de Carpintero",
+        "Pravítko",
+        "Теслярський Квадрат",
+        "Наугольника",
+        "Наугольнике"
+      ]
+    },
+    {
+      "id": "Oct",
+      "latinName": "Octans",
+      "englishName": "Octant",
+      "localized": {
+        "ru": "Октант",
+        "de": "Oktant",
+        "fr": "L'Octant",
+        "es": "Octante",
+        "cs": "Oktant",
+        "uk": "Октант"
+      },
+      "aliases": [
+        "Oct",
+        "Octans",
+        "Octant",
+        "Октант",
+        "Oktant",
+        "L'Octant",
+        "Octante",
+        "Октанта",
+        "Октанте"
+      ]
+    },
+    {
+      "id": "Oph",
+      "latinName": "Ophiuchus",
+      "englishName": "Serpent Bearer",
+      "localized": {
+        "ru": "Змееносец",
+        "de": "Schlangenträger",
+        "fr": "Le Serpentaire",
+        "es": "Portador de la Serpiente",
+        "cs": "Hadonoš",
+        "uk": "Змієносець"
+      },
+      "aliases": [
+        "Oph",
+        "Ophiuchus",
+        "Serpent Bearer",
+        "Змееносец",
+        "Schlangenträger",
+        "Le Serpentaire",
+        "Portador de la Serpiente",
+        "Hadonoš",
+        "Змієносець",
+        "Ofiuco",
+        "Змееносца",
+        "Змееносце"
+      ]
+    },
+    {
+      "id": "Ori",
+      "latinName": "Orion",
+      "englishName": "Hunter",
+      "localized": {
+        "ru": "Охотник",
+        "de": "Jäger",
+        "fr": "Orion",
+        "es": "Cazador",
+        "cs": "Lovec",
+        "uk": "Мисливець"
+      },
+      "aliases": [
+        "Ori",
+        "Orion",
+        "Hunter",
+        "Охотник",
+        "Jäger",
+        "Cazador",
+        "Lovec",
+        "Мисливець",
+        "Орион",
+        "Orión",
+        "Оріон",
+        "Ориона",
+        "Орионе"
+      ]
+    },
+    {
+      "id": "Pav",
+      "latinName": "Pavo",
+      "englishName": "Peacock",
+      "localized": {
+        "ru": "Павлин",
+        "de": "Pfau",
+        "fr": "Le Paon",
+        "es": "Pavo real",
+        "cs": "Páv",
+        "uk": "Павич"
+      },
+      "aliases": [
+        "Pav",
+        "Pavo",
+        "Peacock",
+        "Павлин",
+        "Pfau",
+        "Le Paon",
+        "Pavo real",
+        "Páv",
+        "Павич",
+        "Павлина",
+        "Павлине"
+      ]
+    },
+    {
+      "id": "Peg",
+      "latinName": "Pegasus",
+      "englishName": "Winged Horse",
+      "localized": {
+        "ru": "Крылатый конь",
+        "de": "Geflügeltes Pferd",
+        "fr": "Pégase",
+        "es": "Caballo Alado",
+        "cs": "Okřídlený kůň",
+        "uk": "Крилатий Кінь"
+      },
+      "aliases": [
+        "Peg",
+        "Pegasus",
+        "Winged Horse",
+        "Крылатый конь",
+        "Geflügeltes Pferd",
+        "Pégase",
+        "Caballo Alado",
+        "Okřídlený kůň",
+        "Крилатий Кінь",
+        "Пегас",
+        "Pegaso",
+        "Pegas",
+        "Пегаса",
+        "Пегасе"
+      ]
+    },
+    {
+      "id": "Per",
+      "latinName": "Perseus",
+      "englishName": "Hero",
+      "localized": {
+        "ru": "Герой",
+        "de": "Held",
+        "fr": "Persée",
+        "es": "Héroe",
+        "cs": "Hrdina",
+        "uk": "Герой"
+      },
+      "aliases": [
+        "Per",
+        "Perseus",
+        "Hero",
+        "Герой",
+        "Held",
+        "Persée",
+        "Héroe",
+        "Hrdina",
+        "Персей",
+        "Perseo",
+        "Персея",
+        "Персее"
+      ]
+    },
+    {
+      "id": "Phe",
+      "latinName": "Phoenix",
+      "englishName": "Phoenix",
+      "localized": {
+        "ru": "Феникс",
+        "de": "Phönix",
+        "fr": "Le Phénix",
+        "es": "Fénix",
+        "cs": "Fénix",
+        "uk": "Фенікс"
+      },
+      "aliases": [
+        "Phe",
+        "Phoenix",
+        "Феникс",
+        "Phönix",
+        "Le Phénix",
+        "Fénix",
+        "Фенікс",
+        "Феникса",
+        "Фениксе"
+      ]
+    },
+    {
+      "id": "Pic",
+      "latinName": "Pictor",
+      "englishName": "Painter's Easel",
+      "localized": {
+        "ru": "Живописец",
+        "de": "Staffelei",
+        "fr": "Le Peintre",
+        "es": "Caballete del Pintor",
+        "cs": "Malíř",
+        "uk": "Мольберт Художника"
+      },
+      "aliases": [
+        "Pic",
+        "Pictor",
+        "Painter's Easel",
+        "Живописец",
+        "Staffelei",
+        "Le Peintre",
+        "Caballete del Pintor",
+        "Malíř",
+        "Мольберт Художника",
+        "Malerstaffelei",
+        "Peintre",
+        "Живописець",
+        "Живописца",
+        "Живописце"
+      ]
+    },
+    {
+      "id": "PsA",
+      "latinName": "Piscis Austrinus",
+      "englishName": "Southern Fish",
+      "localized": {
+        "ru": "Южная Рыба",
+        "de": "Südlicher Fisch",
+        "fr": "Le Poisson austral",
+        "es": "Pez Austral",
+        "cs": "Jižní ryba",
+        "uk": "Південна Риба"
+      },
+      "aliases": [
+        "PsA",
+        "Piscis Austrinus",
+        "Southern Fish",
+        "Южная Рыба",
+        "Südlicher Fisch",
+        "Le Poisson austral",
+        "Pez Austral",
+        "Jižní ryba",
+        "Південна Риба",
+        "Южной Рыбы",
+        "Южной Рыбе"
+      ]
+    },
+    {
+      "id": "Psc",
+      "latinName": "Pisces",
+      "englishName": "Fishes",
+      "localized": {
+        "ru": "Рыбы",
+        "de": "Fische",
+        "fr": "Les Poissons",
+        "es": "Peces",
+        "cs": "Ryby",
+        "uk": "Риби"
+      },
+      "aliases": [
+        "Psc",
+        "Pisces",
+        "Fishes",
+        "Рыбы",
+        "Fische",
+        "Les Poissons",
+        "Peces",
+        "Ryby",
+        "Риби",
+        "Piscis",
+        "Рыб",
+        "Рыбах"
+      ]
+    },
+    {
+      "id": "Pup",
+      "latinName": "Puppis",
+      "englishName": "Stern",
+      "localized": {
+        "ru": "Корма",
+        "de": "Achterschiff",
+        "fr": "La Poupe",
+        "es": "Popa",
+        "cs": "Lodní záď",
+        "uk": "Стерно"
+      },
+      "aliases": [
+        "Pup",
+        "Puppis",
+        "Stern",
+        "Корма",
+        "Achterschiff",
+        "La Poupe",
+        "Popa",
+        "Lodní záď",
+        "Стерно",
+        "Кормы",
+        "Корме"
+      ]
+    },
+    {
+      "id": "Pyx",
+      "latinName": "Pyxis",
+      "englishName": "Compass",
+      "localized": {
+        "ru": "Компас",
+        "de": "Schiffskompass",
+        "fr": "La Boussole",
+        "es": "Brújula",
+        "cs": "Kompas",
+        "uk": "Компас"
+      },
+      "aliases": [
+        "Pyx",
+        "Pyxis",
+        "Compass",
+        "Компас",
+        "Schiffskompass",
+        "La Boussole",
+        "Brújula",
+        "Kompas",
+        "Компаса",
+        "Компасе"
+      ]
+    },
+    {
+      "id": "Ret",
+      "latinName": "Reticulum",
+      "englishName": "Reticle",
+      "localized": {
+        "ru": "Сетка",
+        "de": "Netz",
+        "fr": "Le Réticule",
+        "es": "Retículo",
+        "cs": "Síť",
+        "uk": "Сітка"
+      },
+      "aliases": [
+        "Ret",
+        "Reticulum",
+        "Reticle",
+        "Сетка",
+        "Netz",
+        "Le Réticule",
+        "Retículo",
+        "Síť",
+        "Сітка",
+        "Сетки",
+        "Сетке"
+      ]
+    },
+    {
+      "id": "Scl",
+      "latinName": "Sculptor",
+      "englishName": "Sculptor",
+      "localized": {
+        "ru": "Скульптор",
+        "de": "Bildhauer",
+        "fr": "Le Sculpteur",
+        "es": "Escultor",
+        "cs": "Sochař",
+        "uk": "Скульптор"
+      },
+      "aliases": [
+        "Scl",
+        "Sculptor",
+        "Скульптор",
+        "Bildhauer",
+        "Le Sculpteur",
+        "Escultor",
+        "Sochař",
+        "Скульптора",
+        "Скульпторе"
+      ]
+    },
+    {
+      "id": "Sco",
+      "latinName": "Scorpius",
+      "englishName": "Scorpion",
+      "localized": {
+        "ru": "Скорпион",
+        "de": "Skorpion",
+        "fr": "Le Scorpion",
+        "es": "Escorpión",
+        "cs": "Štír",
+        "uk": "Скорпіон"
+      },
+      "aliases": [
+        "Sco",
+        "Scorpius",
+        "Scorpion",
+        "Скорпион",
+        "Skorpion",
+        "Le Scorpion",
+        "Escorpión",
+        "Štír",
+        "Скорпіон",
+        "Escorpio",
+        "Скорпиона",
+        "Скорпионе"
+      ]
+    },
+    {
+      "id": "Sct",
+      "latinName": "Scutum",
+      "englishName": "Shield",
+      "localized": {
+        "ru": "Щит",
+        "de": "Schild",
+        "fr": "L'Écu de Sobieski",
+        "es": "Escudo",
+        "cs": "Štít",
+        "uk": "Щит"
+      },
+      "aliases": [
+        "Sct",
+        "Scutum",
+        "Shield",
+        "Щит",
+        "Schild",
+        "L'Écu de Sobieski",
+        "Escudo",
+        "Štít",
+        "Щита",
+        "Щите"
+      ]
+    },
+    {
+      "id": "Ser",
+      "latinName": "Serpens",
+      "englishName": "Serpent",
+      "localized": {
+        "ru": "Змея",
+        "de": "Schlange",
+        "fr": "Le Serpent",
+        "es": "Serpiente",
+        "cs": "Had",
+        "uk": "Змій"
+      },
+      "aliases": [
+        "Ser",
+        "Serpens",
+        "Serpent",
+        "Змея",
+        "Schlange",
+        "Le Serpent",
+        "Serpiente",
+        "Had",
+        "Змій",
+        "Змія",
+        "Змеи",
+        "Змее"
+      ]
+    },
+    {
+      "id": "Sex",
+      "latinName": "Sextans",
+      "englishName": "Sextant",
+      "localized": {
+        "ru": "Секстант",
+        "de": "Sextant",
+        "fr": "Le Sextant",
+        "es": "Sextante",
+        "cs": "Sextant",
+        "uk": "Секстант"
+      },
+      "aliases": [
+        "Sex",
+        "Sextans",
+        "Sextant",
+        "Секстант",
+        "Le Sextant",
+        "Sextante",
+        "Секстанта",
+        "Секстанте"
+      ]
+    },
+    {
+      "id": "Sge",
+      "latinName": "Sagitta",
+      "englishName": "Arrow",
+      "localized": {
+        "ru": "Стрела",
+        "de": "Pfeil",
+        "fr": "La Flèche",
+        "es": "Flecha",
+        "cs": "Šíp",
+        "uk": "Стріла"
+      },
+      "aliases": [
+        "Sge",
+        "Sagitta",
+        "Arrow",
+        "Стрела",
+        "Pfeil",
+        "La Flèche",
+        "Flecha",
+        "Šíp",
+        "Стріла",
+        "Стрелы",
+        "Стреле"
+      ]
+    },
+    {
+      "id": "Sgr",
+      "latinName": "Sagittarius",
+      "englishName": "Archer",
+      "localized": {
+        "ru": "Стрелец",
+        "de": "Schütze",
+        "fr": "Le Sagittaire",
+        "es": "Arquero",
+        "cs": "Střelec",
+        "uk": "Лучник"
+      },
+      "aliases": [
+        "Sgr",
+        "Sagittarius",
+        "Archer",
+        "Стрелец",
+        "Schütze",
+        "Le Sagittaire",
+        "Arquero",
+        "Střelec",
+        "Лучник",
+        "Sagitario",
+        "Стрілець",
+        "Стрельца",
+        "Стрельце"
+      ]
+    },
+    {
+      "id": "Tau",
+      "latinName": "Taurus",
+      "englishName": "Bull",
+      "localized": {
+        "ru": "Телец",
+        "de": "Stier",
+        "fr": "Le Taureau",
+        "es": "Toro",
+        "cs": "Býk",
+        "uk": "Бик"
+      },
+      "aliases": [
+        "Tau",
+        "Taurus",
+        "Bull",
+        "Телец",
+        "Stier",
+        "Le Taureau",
+        "Toro",
+        "Býk",
+        "Бик",
+        "Tauro",
+        "Телець",
+        "Тельца",
+        "Тельце"
+      ]
+    },
+    {
+      "id": "Tel",
+      "latinName": "Telescopium",
+      "englishName": "Telescope",
+      "localized": {
+        "ru": "Телескоп",
+        "de": "Teleskop",
+        "fr": "Le Télescope",
+        "es": "Telescopio",
+        "cs": "Dalekohled",
+        "uk": "Телескоп"
+      },
+      "aliases": [
+        "Tel",
+        "Telescopium",
+        "Telescope",
+        "Телескоп",
+        "Teleskop",
+        "Le Télescope",
+        "Telescopio",
+        "Dalekohled",
+        "Телескопа",
+        "Телескопе"
+      ]
+    },
+    {
+      "id": "Tra",
+      "latinName": "Triangulum Australe",
+      "englishName": "Southern Triangle",
+      "localized": {
+        "ru": "Южный Треугольник",
+        "de": "Südliches Dreieck",
+        "fr": "Le Triangle austral",
+        "es": "Triángulo Austral",
+        "cs": "Jižní trojúhelník",
+        "uk": "Південний Трикутник"
+      },
+      "aliases": [
+        "Tra",
+        "Triangulum Australe",
+        "Southern Triangle",
+        "Южный Треугольник",
+        "Südliches Dreieck",
+        "Le Triangle austral",
+        "Triángulo Austral",
+        "Jižní trojúhelník",
+        "Південний Трикутник",
+        "Южного Треугольника",
+        "Южном Треугольнике"
+      ]
+    },
+    {
+      "id": "Tri",
+      "latinName": "Triangulum",
+      "englishName": "Triangle",
+      "localized": {
+        "ru": "Треугольник",
+        "de": "Dreieck",
+        "fr": "Le Triangle",
+        "es": "Triángulo",
+        "cs": "Trojúhelník",
+        "uk": "Трикутник"
+      },
+      "aliases": [
+        "Tri",
+        "Triangulum",
+        "Triangle",
+        "Треугольник",
+        "Dreieck",
+        "Le Triangle",
+        "Triángulo",
+        "Trojúhelník",
+        "Трикутник",
+        "Треугольника",
+        "Треугольнике"
+      ]
+    },
+    {
+      "id": "Tuc",
+      "latinName": "Tucana",
+      "englishName": "Toucan",
+      "localized": {
+        "ru": "Тукан",
+        "de": "Tukan",
+        "fr": "Le Toucan",
+        "es": "Tucán",
+        "cs": "Tukan",
+        "uk": "Тукан"
+      },
+      "aliases": [
+        "Tuc",
+        "Tucana",
+        "Toucan",
+        "Тукан",
+        "Tukan",
+        "Le Toucan",
+        "Tucán",
+        "Тукана",
+        "Тукане"
+      ]
+    },
+    {
+      "id": "UMa",
+      "latinName": "Ursa Major",
+      "englishName": "Great Bear",
+      "localized": {
+        "ru": "Большая Медведица",
+        "de": "Große Bärin",
+        "fr": "La Grande Ourse",
+        "es": "Osa Mayor",
+        "cs": "Velká medvědice",
+        "uk": "Великий Ведмідь"
+      },
+      "aliases": [
+        "UMa",
+        "Ursa Major",
+        "Great Bear",
+        "Большая Медведица",
+        "Große Bärin",
+        "La Grande Ourse",
+        "Osa Mayor",
+        "Velká medvědice",
+        "Великий Ведмідь",
+        "Großer Bär",
+        "Велика Ведмедиця",
+        "Большой Медведицы",
+        "Большой Медведице"
+      ]
+    },
+    {
+      "id": "UMi",
+      "latinName": "Ursa Minor",
+      "englishName": "Little Bear",
+      "localized": {
+        "ru": "Малая Медведица",
+        "de": "Kleiner Bär",
+        "fr": "La Petite Ourse",
+        "es": "Osa Menor",
+        "cs": "Malý medvěd",
+        "uk": "Мала Ведмедиця"
+      },
+      "aliases": [
+        "UMi",
+        "Ursa Minor",
+        "Little Bear",
+        "Малая Медведица",
+        "Kleiner Bär",
+        "La Petite Ourse",
+        "Osa Menor",
+        "Malý medvěd",
+        "Мала Ведмедиця",
+        "Малой Медведицы",
+        "Малой Медведице"
+      ]
+    },
+    {
+      "id": "Vel",
+      "latinName": "Vela",
+      "englishName": "Sails",
+      "localized": {
+        "ru": "Паруса",
+        "de": "Segel",
+        "fr": "Les Voiles",
+        "es": "Velas",
+        "cs": "Plachty",
+        "uk": "Вітрила"
+      },
+      "aliases": [
+        "Vel",
+        "Vela",
+        "Sails",
+        "Паруса",
+        "Segel",
+        "Les Voiles",
+        "Velas",
+        "Plachty",
+        "Вітрила",
+        "Schiffssegel",
+        "Парусов",
+        "Парусах"
+      ]
+    },
+    {
+      "id": "Vir",
+      "latinName": "Virgo",
+      "englishName": "Maiden",
+      "localized": {
+        "ru": "Дева",
+        "de": "Jungfrau",
+        "fr": "La Vierge",
+        "es": "Doncella",
+        "cs": "Panna",
+        "uk": "Діва"
+      },
+      "aliases": [
+        "Vir",
+        "Virgo",
+        "Maiden",
+        "Дева",
+        "Jungfrau",
+        "La Vierge",
+        "Doncella",
+        "Panna",
+        "Діва",
+        "Девы",
+        "Деве"
+      ]
+    },
+    {
+      "id": "Vol",
+      "latinName": "Volans",
+      "englishName": "Flying Fish",
+      "localized": {
+        "ru": "Летучая Рыба",
+        "de": "Fliegender Fisch",
+        "fr": "Le Poisson volant",
+        "es": "Pez Volador",
+        "cs": "Létající ryba",
+        "uk": "Летюча Риба"
+      },
+      "aliases": [
+        "Vol",
+        "Volans",
+        "Flying Fish",
+        "Летучая Рыба",
+        "Fliegender Fisch",
+        "Le Poisson volant",
+        "Pez Volador",
+        "Létající ryba",
+        "Летюча Риба",
+        "Pez volador",
+        "Летучей Рыбы",
+        "Летучей Рыбе"
+      ]
+    },
+    {
+      "id": "Vul",
+      "latinName": "Vulpecula",
+      "englishName": "Fox",
+      "localized": {
+        "ru": "Лисичка",
+        "de": "Füchslein",
+        "fr": "Le Petit Renard",
+        "es": "Zorro",
+        "cs": "Lištička",
+        "uk": "Лисиця"
+      },
+      "aliases": [
+        "Vul",
+        "Vulpecula",
+        "Fox",
+        "Лисичка",
+        "Füchslein",
+        "Le Petit Renard",
+        "Zorro",
+        "Lištička",
+        "Лисиця",
+        "Zorrilla",
+        "Лисички",
+        "Лисичке"
+      ]
+    }
+  ]
+}

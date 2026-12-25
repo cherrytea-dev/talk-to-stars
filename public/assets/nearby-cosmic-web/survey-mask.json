@@ -1,0 +1,33 @@
+{
+  "id": "2mrs-published-sky-selection-v1",
+  "provenance": "coverage",
+  "coordinateFrame": "galactic",
+  "analyticRule": {
+    "general": {
+      "longitudeDegrees": {
+        "minimumInclusive": 30,
+        "maximumInclusive": 330
+      },
+      "minimumAbsoluteLatitudeDegrees": 5
+    },
+    "bulge": {
+      "longitudeDegrees": [
+        {
+          "minimumInclusive": 0,
+          "maximumExclusive": 30
+        },
+        {
+          "minimumExclusive": 330,
+          "maximumExclusive": 360
+        }
+      ],
+      "minimumAbsoluteLatitudeDegrees": 8
+    }
+  },
+  "healpixReference": {
+    "order": "RING",
+    "nside": 16,
+    "note": "Density tiles use HEALPix cell IDs; exact coverage remains the analytic longitude/latitude rule."
+  },
+  "syntheticFillInsideZoneOfAvoidance": false
+}

@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-11-10T17:09:42.834Z",
+  "service": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl",
+  "survey": "DSS2 Red",
+  "projection": "TAN",
+  "coordinateSystem": "ICRS/J2000",
+  "orientation": "north up, east left",
+  "imageSizePixels": 512,
+  "scaling": "Sqrt",
+  "assets": [
+    {
+      "id": "andromeda-pilot",
+      "file": "andromeda-pilot.jpg",
+      "raDegrees": 10.685417,
+      "decDegrees": 41.269167,
+      "angularMajorArcminutes": 190.55,
+      "fieldOfViewDegrees": 4.287375000000001,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=10.685417%2C41.269167&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=4.28737500&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 51210,
+      "sha256": "8eecd3dc040951053ad532aadc7c754695607219d8d15cd32b3b8e004b51641c"
+    },
+    {
+      "id": "triangulum-pilot",
+      "file": "triangulum-pilot.jpg",
+      "raDegrees": 23.461667,
+      "decDegrees": 30.660278,
+      "angularMajorArcminutes": 69.18,
+      "fieldOfViewDegrees": 1.55655,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=23.461667%2C30.660278&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=1.55655000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 45234,
+      "sha256": "e82c9338e11ed7f280e1edaf278381408c1d095e69f5116a0873472d6039d208"
+    },
+    {
+      "id": "ngc-55-pilot",
+      "file": "ngc-55-pilot.jpg",
+      "raDegrees": 3.785417,
+      "decDegrees": -39.220278,
+      "angularMajorArcminutes": 37.15,
+      "fieldOfViewDegrees": 0.835875,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=3.785417%2C-39.220278&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.83587500&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 46708,
+      "sha256": "557d80d6b571de717611e606be1862e02079a00d04aa69852232d05ffc886740"
+    },
+    {
+      "id": "ngc-247-pilot",
+      "file": "ngc-247-pilot.jpg",
+      "raDegrees": 11.784583,
+      "decDegrees": -20.76,
+      "angularMajorArcminutes": 25.12,
+      "fieldOfViewDegrees": 0.5652,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=11.784583%2C-20.76&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.56520000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 46092,
+      "sha256": "c4a066d4f8947ac2136c7b0d811fcd7defd4d805149e512645ffe51e0f02ec5d"
+    },
+    {
+      "id": "ngc-253-pilot",
+      "file": "ngc-253-pilot.jpg",
+      "raDegrees": 11.892917,
+      "decDegrees": -25.292222,
+      "angularMajorArcminutes": 37.15,
+      "fieldOfViewDegrees": 0.835875,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=11.892917%2C-25.292222&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.83587500&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 41169,
+      "sha256": "b2600114748fe17dbad96ca0b046ea1b4d3ac5bf8e9da0d2e21751892bf0007c"
+    },
+    {
+      "id": "ngc-300-pilot",
+      "file": "ngc-300-pilot.jpg",
+      "raDegrees": 13.722917,
+      "decDegrees": -37.6825,
+      "angularMajorArcminutes": 25.7,
+      "fieldOfViewDegrees": 0.57825,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=13.722917%2C-37.6825&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.57825000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 44034,
+      "sha256": "ebfbdbd17951fc43192cf804a6c5d2e5f7e6d52170cde489facd79049c42f39b"
+    },
+    {
+      "id": "ngc-2403-pilot",
+      "file": "ngc-2403-pilot.jpg",
+      "raDegrees": 114.214167,
+      "decDegrees": 65.599444,
+      "angularMajorArcminutes": 28.18,
+      "fieldOfViewDegrees": 0.63405,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=114.214167%2C65.599444&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.63405000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 51210,
+      "sha256": "41539f412063aa62d89b889c63306552afda06be2cf9c4b12635f377a3219f68"
+    },
+    {
+      "id": "m81-pilot",
+      "file": "m81-pilot.jpg",
+      "raDegrees": 148.889583,
+      "decDegrees": 69.066667,
+      "angularMajorArcminutes": 28.18,
+      "fieldOfViewDegrees": 0.63405,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=148.889583%2C69.066667&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.63405000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 55370,
+      "sha256": "5f0e20439db09d44d67b4ee306ef9fcbaea85e5a456b4a0968e63e62c12a02fa"
+    },
+    {
+      "id": "m82-pilot",
+      "file": "m82-pilot.jpg",
+      "raDegrees": 148.974583,
+      "decDegrees": 69.6825,
+      "angularMajorArcminutes": 11.48,
+      "fieldOfViewDegrees": 0.25830000000000003,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=148.974583%2C69.6825&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.25830000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 48734,
+      "sha256": "07bebf39548e32cd2df6f8fe934abb3178aa64196af4b87eb826e9913589fb42"
+    },
+    {
+      "id": "centaurus-a-pilot",
+      "file": "centaurus-a-pilot.jpg",
+      "raDegrees": 201.370417,
+      "decDegrees": -43.016667,
+      "angularMajorArcminutes": 34.67,
+      "fieldOfViewDegrees": 0.7800750000000001,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=201.370417%2C-43.016667&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.78007500&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 60397,
+      "sha256": "0a7cf6dea45fa6c147f64b599fcaa2037bd2080be7abb07203f68b4e4d8558a8"
+    },
+    {
+      "id": "m83-pilot",
+      "file": "m83-pilot.jpg",
+      "raDegrees": 204.250417,
+      "decDegrees": -29.867778,
+      "angularMajorArcminutes": 18.62,
+      "fieldOfViewDegrees": 0.41895000000000004,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=204.250417%2C-29.867778&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.41895000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 39111,
+      "sha256": "537432b62d9ccf8fd911c1eed4cb0a4dc47f42ae150529a4494fc9e1a5f7964c"
+    },
+    {
+      "id": "m94-pilot",
+      "file": "m94-pilot.jpg",
+      "raDegrees": 192.722917,
+      "decDegrees": 41.119444,
+      "angularMajorArcminutes": 15.14,
+      "fieldOfViewDegrees": 0.34065000000000006,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=192.722917%2C41.119444&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.34065000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 38724,
+      "sha256": "a1db4c292f102b780618d337f4a4c9559d7d7f89ddc8c26fd11047d755f09f09"
+    },
+    {
+      "id": "m106-pilot",
+      "file": "m106-pilot.jpg",
+      "raDegrees": 184.739583,
+      "decDegrees": 47.303889,
+      "angularMajorArcminutes": 18.62,
+      "fieldOfViewDegrees": 0.41895000000000004,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=184.739583%2C47.303889&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.41895000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 25898,
+      "sha256": "372a182a33d339e745f5913f25c0dc1c773d03cbd7998ab49e04721fbe09bba1"
+    },
+    {
+      "id": "m101-pilot",
+      "file": "m101-pilot.jpg",
+      "raDegrees": 210.803333,
+      "decDegrees": 54.350556,
+      "angularMajorArcminutes": 30.2,
+      "fieldOfViewDegrees": 0.6795,
+      "sourceUrl": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=210.803333%2C54.350556&Survey=DSS2+Red&Coordinates=J2000&Projection=Tan&Size=0.67950000&Pixels=512&Scaling=Sqrt&Return=JPEG",
+      "bytes": 35694,
+      "sha256": "3c7f300740c1b12e5968e0c164ea0b0fafe71e21926da13461482266846cd49d"
+    }
+  ]
+}

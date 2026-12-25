@@ -1,0 +1,148 @@
+import type { ReplayMilestone } from "./replayDirector";
+
+type Cue = [seconds: number, label: string, description: string, marker: ReplayMilestone["marker"]];
+
+function event<Id extends string>(
+  id: Id,
+  title: string,
+  subject: string,
+  aliases: string,
+  source: string,
+  sourceUrl: string,
+  note: string,
+  views: string[],
+  cues: Cue[],
+  comparison?: { label: string; primary: string; alternate: string; cues: Cue[] },
+) {
+  const markers = (steps: Cue[]): ReplayMilestone[] =>
+    steps.map(([seconds, label, description, marker], index) => ({
+      id: id + "-" + index,
+      timeMs: seconds * 1000,
+      label,
+      description,
+      marker,
+      sourceUrl,
+    }));
+  const milestones = markers(cues);
+  return {
+    id,
+    title,
+    subject,
+    aliases,
+    views,
+    milestones,
+    source,
+    sourceUrl,
+    note,
+    comparison: comparison && { ...comparison, milestones: markers(comparison.cues) },
+    endTimeMs: milestones[milestones.length - 1].timeMs,
+  };
+}
+
+// Presentation seconds, like the formation replay. The phases deliberately span
+// very different physical timescales. None of these IDs is a catalogue body.
+export const EVENT_REPLAYS = [
+  event(
+    "at2019qiz",
+    "Tidal disruption",
+    "AT2019qiz · Black hole",
+    "star spaghettification tde приливный разрыв чёрная дыра",
+    "ESO · AT2019qiz",
+    "https://www.eso.org/public/news/eso2018/",
+    "The flare and outflow were observed. The stellar encounter, debris trajectories, disc growth and sizes are illustrative. The lens uses the Atlas Schwarzschild model.",
+    ["Tour", "Above disc", "Edge on"],
+    [
+      [0, "Flyby", "A star approaches a massive black hole.", "start"],
+      [5, "Tidal stretch", "Gravity pulls harder on the near side of the star.", "flyby"],
+      [10, "Disruption", "The star separates into streams of gas.", "separation"],
+      [15, "Fallback", "Some gas escapes. Bound gas curls back around the hole.", "orbit"],
+      [23, "Hot disc", "Returning gas heats up and feeds a luminous disc.", "reference"],
+    ],
+    {
+      label: "Closest approach",
+      primary: "Close",
+      alternate: "Wide",
+      cues: [
+        [
+          0,
+          "Wider flyby",
+          "Compare an illustrative encounter at twice the minimum distance.",
+          "start",
+        ],
+        [5, "Weaker tide", "The difference in gravity across the star is smaller.", "flyby"],
+        [10, "Closest approach", "The star deforms slightly and stays intact.", "crossing"],
+        [15, "Escape", "The star moves away intact.", "separation"],
+        [23, "After the flyby", "No new stream of debris feeds the disc.", "reference"],
+      ],
+    },
+  ),
+  event(
+    "v838-mon",
+    "Light echo",
+    "V838 Monocerotis · 2002",
+    "v838 mon dust единорог световое эхо",
+    "NASA / Hubble · Light echoes",
+    "https://science.nasa.gov/mission/hubble/science/science-highlights/seeing-light-echoes/",
+    "Hubble recorded an expanding pattern. This model uses stationary synthetic dust and one flash. Brightness follows the extra light path to a distant observer on the original sightline. Blue guides trace equal arrival times.",
+    ["Tour", "Earth view", "Side view"],
+    [
+      [0, "Outburst", "A flash lights up the dust around V838 Mon.", "start"],
+      [3, "First echo", "Scattered light reaches Earth after the direct flash.", "crossing"],
+      [9, "Apparent expansion", "The bright rim moves across stationary dust.", "expansion"],
+      [15, "Side view", "Blue curves join paths with the same delay to Earth.", "orbit"],
+      [23, "Late echo", "Light from behind the star has farther to travel.", "reference"],
+    ],
+  ),
+  event(
+    "gw170817",
+    "Neutron star merger",
+    "GW170817 · Kilonova",
+    "binary gravitational waves слияние нейтронных звёзд килоновая",
+    "ESO · GW170817",
+    "https://www.eso.org/public/news/eso1733/",
+    "A model inspired by the gravitational wave detection and optical observations. The spirals illustrate the propagation of gravitational waves. The final orbits are slowed down and days of cooling are compressed. Ejecta and colours are illustrative. The remnant type is left open.",
+    ["Tour", "Above orbit", "Side view"],
+    [
+      [0, "Inspiral", "Two neutron stars lose orbital energy to gravitational waves.", "start"],
+      [6, "Last orbits", "The orbit shrinks and the stars circle faster.", "orbit"],
+      [10, "Contact", "The stars touch. The merger ejects neutron-rich matter.", "crossing"],
+      [12, "Ejecta", "Heavy elements form in the expanding debris.", "separation"],
+      [15, "Blue kilonova", "Radioactive decay heats the fast, blue ejecta.", "expansion"],
+      [22, "Red kilonova", "Over several days the light fades and reddens.", "reference"],
+    ],
+  ),
+  event(
+    "eclipse-2024",
+    "Total solar eclipse",
+    "Earth · 8 April 2024",
+    "moon sun corona shadow затмение солнце луна",
+    "Fred Espenak / NASA GSFC · Eclipse geometry",
+    "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2024Apr08Tbeselm.html",
+    "Approximate path from the shadow axis near greatest eclipse, 18:17 UT. Spherical Earth, enhanced shadow contrast, compressed distances in alignment view and a magnified sky near the centre line. The corona and timing of local contacts are illustrative.",
+    ["Tour", "Alignment", "Earth", "Local sky"],
+    [
+      [0, "Alignment", "The Moon passes between Earth and the Sun.", "start"],
+      [5, "Lunar shadow", "Only the dark centre of the shadow sees totality.", "crossing"],
+      [10, "Partial eclipse", "From the path on Earth the Moon covers the Sun.", "flyby"],
+      [14, "Totality", "The photosphere disappears and the corona emerges.", "reference"],
+      [17, "First light", "Sunlight returns at the opposite limb.", "separation"],
+      [23, "Departure", "The shadow continues northeast across Earth.", "orbit"],
+    ],
+  ),
+];
+export type EventReplay = (typeof EVENT_REPLAYS)[number];
+export type EventReplayId = EventReplay["id"];
+
+export function findEventReplay(id?: string | null) {
+  return EVENT_REPLAYS.find((item) => item.id === id);
+}
+
+export function eventTimeline(item: EventReplay) {
+  return {
+    ...item,
+    coverage: null,
+    interpolation: undefined,
+    formatTime: (timeMs: number) => (timeMs / 1000).toFixed(1) + " s",
+    note: item.note + " The timeline shows replay seconds.",
+  };
+}

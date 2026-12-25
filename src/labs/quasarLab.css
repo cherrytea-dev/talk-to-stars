@@ -1,0 +1,157 @@
+.quasar-lab {
+  height: 100%;
+  overflow: auto;
+  background: #071016;
+  color: #e3eff4;
+  padding: clamp(16px, 4vw, 56px);
+}
+.quasar-lab article {
+  max-width: 1110px;
+  margin: auto;
+}
+.quasar-lab header,
+.quasar-bar,
+.quasar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.quasar-lab header {
+  padding-bottom: 1.5rem;
+}
+.quasar-lab h1 {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  letter-spacing: -0.055em;
+  margin: 0;
+  line-height: 1.1;
+}
+.quasar-lab h2 {
+  margin: 0.3rem 0 1.3rem;
+  font: 500 clamp(1.1rem, 2vw, 1.6rem) var(--mono);
+}
+.quasar-lab a {
+  color: #a1e3ed;
+}
+.quasar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  border: 1px solid #29404c;
+}
+.quasar-field,
+.quasar-card {
+  padding: clamp(14px, 2vw, 28px);
+}
+.quasar-field {
+  background: #030a10;
+}
+.quasar-card {
+  border-left: 1px solid #29404c;
+  background: #0c1820;
+}
+.quasar-lab label,
+.quasar-lab dt,
+.quasar-lab figcaption,
+.quasar-lab footer,
+.quasar-bar,
+.quasar-legend {
+  color: #aabdc7;
+  font-size: 0.85rem;
+}
+.quasar-lab select {
+  border: 1px solid #40606f;
+  background: #101e28;
+  color: #eefaff;
+  border-radius: 4px;
+  padding: 0.45rem;
+  font: inherit;
+  max-width: 100%;
+}
+.quasar-card label {
+  display: grid;
+  gap: 0.4rem;
+}
+.quasar-lab dd {
+  margin: 0.2rem 0 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.quasar-lab dl {
+  margin: 1.25rem 0;
+}
+.quasar-chart {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.quasar-chart text {
+  fill: #9ab1bc;
+  font: 10px var(--mono);
+}
+.quasar-grid {
+  stroke: #20303c;
+  fill: none;
+  stroke-dasharray: 2 5;
+}
+.quasar-scale {
+  stroke: #91a8b5;
+  fill: none;
+}
+.quasar-cursor {
+  stroke: #fff6d9;
+  fill: none;
+  pointer-events: none;
+  animation: quasar-pulse 2.6s ease-in-out infinite;
+}
+@keyframes quasar-pulse {
+  0%,
+  100% {
+    transform: scale(0.87);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.13);
+    opacity: 0.95;
+  }
+}
+.quasar-legend {
+  justify-content: center;
+  gap: 0.7rem;
+  font-family: var(--mono);
+}
+.quasar-legend i {
+  width: min(9rem, 30%);
+  height: 4px;
+  background: linear-gradient(to right, hsl(195 78% 72%), hsl(245 78% 72%), hsl(295 78% 72%));
+}
+.quasar-image {
+  margin: 1.2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+.quasar-image img {
+  display: block;
+  background: #04090e;
+}
+.quasar-lab footer {
+  line-height: 1.65;
+  margin: 1rem 0;
+  max-width: 88ch;
+}
+@media (max-width: 740px) {
+  .quasar-lab header {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .quasar-lab header > div {
+    flex-basis: 100%;
+  }
+  .quasar-layout {
+    grid-template-columns: 1fr;
+  }
+  .quasar-card {
+    border-left: 0;
+    border-top: 1px solid #29404c;
+  }
+}

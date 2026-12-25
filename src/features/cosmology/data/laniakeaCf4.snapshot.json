@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "laniakea-cf4-ungrouped-z008-v1",
+  "generatedAt": "2026-11-13",
+  "basin": {
+    "id": "laniakea",
+    "label": 1,
+    "name": "Laniakea",
+    "representation": "inferred-watershed",
+    "volumeMpcH3": 1900000
+  },
+  "frame": {
+    "name": "supergalactic",
+    "spatialAxisOrder": ["SGZ", "SGY", "SGX"],
+    "vectorComponentOrder": ["SGZ", "SGY", "SGX"],
+    "cubeSideMpcH": 1000,
+    "watershedResolution": [128, 128, 128],
+    "fieldResolution": [64, 64, 64],
+    "hubbleParameterH": 0.74
+  },
+  "attractor": {
+    "id": "great-attractor",
+    "name": "Great Attractor",
+    "supergalacticMpcH": [-62, -8, 39],
+    "status": "inferred"
+  },
+  "display": {
+    "pointCount": 4888,
+    "sourceVoxelCount": 4079,
+    "displayExtentMpcH": 343.8,
+    "milkyWay": [0.045454545454545456, -0.36363636363636365, -0.36363636363636365],
+    "densityLow": -0.55971,
+    "densityHigh": 1.38506,
+    "boundaryResolution": 64,
+    "boundaryScale": 0.9927849927849928,
+    "boundaryOffset": 0.015512265512265477,
+    "flowPointCount": 2499,
+    "flowPositionBytes": 29988,
+    "flowOffsets": [
+      0, 4, 10, 16, 22, 26, 31, 36, 40, 44, 48, 55, 62, 66, 73, 79, 84, 90, 95, 101, 106, 110, 115,
+      119, 123, 131, 139, 143, 150, 157, 163, 167, 173, 180, 186, 192, 196, 202, 206, 211, 215, 220,
+      229, 238, 242, 250, 258, 266, 274, 279, 286, 294, 301, 308, 316, 320, 325, 330, 334, 338, 343,
+      347, 352, 356, 360, 366, 370, 374, 378, 382, 386, 391, 399, 408, 413, 417, 421, 426, 430, 435,
+      440, 444, 449, 453, 457, 461, 466, 470, 475, 481, 485, 490, 495, 500, 504, 508, 512, 516, 521,
+      525, 530, 537, 545, 549, 557, 561, 569, 573, 577, 584, 588, 592, 597, 602, 607, 613, 617, 621,
+      625, 629, 634, 641, 645, 649, 653, 658, 664, 669, 673, 677, 682, 690, 695, 699, 703, 707, 712,
+      718, 723, 727, 731, 735, 740, 745, 750, 756, 762, 766, 771, 776, 781, 786, 791, 797, 805, 810,
+      815, 820, 824, 828, 832, 837, 842, 848, 856, 863, 868, 873, 877, 881, 885, 889, 894, 900, 907,
+      917, 923, 928, 933, 937, 941, 945, 953, 959, 964, 971, 978, 985, 993, 998, 1004, 1010, 1016,
+      1023, 1030, 1036, 1041, 1045, 1051, 1057, 1063, 1069, 1075, 1081, 1088, 1099, 1105, 1109,
+      1116, 1122, 1128, 1133, 1138, 1143, 1149, 1155, 1162, 1171, 1181, 1189, 1195, 1201, 1206,
+      1211, 1216, 1221, 1227, 1233, 1238, 1245, 1251, 1256, 1261, 1266, 1273, 1282, 1291, 1300,
+      1304, 1312, 1320, 1328, 1336, 1345, 1352, 1358, 1363, 1368, 1375, 1382, 1389, 1396, 1403,
+      1411, 1420, 1426, 1432, 1439, 1446, 1453, 1459, 1466, 1473, 1480, 1488, 1499, 1503, 1514,
+      1521, 1528, 1534, 1540, 1546, 1552, 1559, 1566, 1571, 1579, 1586, 1592, 1598, 1604, 1610,
+      1616, 1623, 1630, 1636, 1640, 1650, 1660, 1670, 1681, 1688, 1695, 1699, 1708, 1717, 1726,
+      1735, 1745, 1755, 1767, 1774, 1780, 1793, 1802, 1810, 1818, 1827, 1836, 1845, 1855, 1862,
+      1867, 1878, 1887, 1895, 1903, 1911, 1919, 1927, 1936, 1940, 1945, 1956, 1964, 1972, 1979,
+      1986, 1994, 2002, 2006, 2015, 2023, 2030, 2037, 2044, 2051, 2056, 2065, 2073, 2080, 2087,
+      2092, 2096, 2108, 2120, 2132, 2136, 2140, 2145, 2152, 2162, 2173, 2184, 2195, 2207, 2211,
+      2215, 2220, 2227, 2239, 2249, 2259, 2269, 2280, 2284, 2289, 2295, 2301, 2312, 2321, 2330,
+      2339, 2343, 2347, 2352, 2358, 2368, 2377, 2386, 2395, 2399, 2404, 2411, 2421, 2430, 2439,
+      2443, 2449, 2459, 2468, 2476, 2480, 2485, 2490, 2494, 2499
+    ],
+    "flowSpeedLowKmS": 66.1,
+    "flowSpeedHighKmS": 1210.4,
+    "densityPositionBytes": 58656
+  },
+  "assets": {
+    "boundary": {
+      "url": "/assets/laniakea-cf4/boundary.bin",
+      "sha256": "7bb6699a5439520d825f61ad50ebc5c5160459ca2578ae5dabcdb8e4ae9e2904"
+    },
+    "density": {
+      "url": "/assets/laniakea-cf4/density.bin",
+      "sha256": "0a9b09cea093e2bca0cd9355e2274c40f694e8094845ddb1d67a4680638de5e8"
+    },
+    "velocity": {
+      "url": "/assets/laniakea-cf4/velocity.bin",
+      "sha256": "8604270ceb31a34fff792298becf0b1137eed13809770203225911cb44ebef1e"
+    }
+  },
+  "rights": {
+    "status": "source-site-citation-request",
+    "note": "The public Cosmicflows download page requests citation but does not state a standard redistribution licence. This pack contains only a compact derived display representation.",
+    "sourceTermsUrl": "https://projets.ip2i.in2p3.fr/cosmicflows/"
+  },
+  "sources": [
+    {
+      "title": "Dynamic cosmography of the local Universe: Laniakea and five more watershed superclusters",
+      "url": "https://doi.org/10.1051/0004-6361/202346802",
+      "role": "watershed and attractor"
+    },
+    {
+      "title": "Gravity in the local Universe: Density and velocity fields using CosmicFlows-4",
+      "url": "https://doi.org/10.1051/0004-6361/202245331",
+      "role": "density and velocity reconstruction"
+    },
+    {
+      "title": "Cosmicflows public data release",
+      "url": "https://projets.ip2i.in2p3.fr/cosmicflows/",
+      "role": "public FITS grids"
+    }
+  ]
+}

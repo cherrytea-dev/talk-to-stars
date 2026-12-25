@@ -1,0 +1,15 @@
+{
+  "sourceRows": 40,
+  "cataloguedObjects": 40,
+  "addedObjects": 36,
+  "preservedPrioritySolutions": [
+    "gc-s2",
+    "gc-s29",
+    "gc-s38",
+    "gc-s55"
+  ],
+  "orbitSolutions": 44,
+  "unsupportedBoundMotion": [
+    "gc-s111"
+  ]
+}

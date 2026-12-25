@@ -1,0 +1,6 @@
+{
+  "source": "Gillessen et al. 2017, Table 1, row 3",
+  "model": "Combined S2 Keplerian fit",
+  "distanceKpc": { "value": 8.33, "uncertainty": 0.12 },
+  "massMillionSolar": { "value": 4.35, "uncertainty": 0.13 }
+}

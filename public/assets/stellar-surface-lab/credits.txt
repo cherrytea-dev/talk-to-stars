@@ -1,0 +1,46 @@
+2D limb flames adapted from 2d Sun with Bloom filter Coronal flares by sidigrid.
+CC0 1.0. Atlas projects the animated coronal noise fields onto the 3D limb,
+with MaterialX noise, a thin bright rim and a shorter radial falloff.
+https://godotshaders.com/shader/2d-sun-with-bloom-filter-coronal-flares/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Better Sun Shader 3D by Fish_233, based on The Sun, a Mass of Incandescent Gas by Axiomata.
+CC0 1.0. Atlas adapts the domain-warped plasma, sunspots, granulation and limb
+shading to Three.js TSL with MaterialX noise and a procedural colour ramp.
+https://godotshaders.com/shader/better-sun-shader-3d/
+https://godotshaders.com/shader/the-sun-a-mass-of-incandescent-gas/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Solar System Scope Sun textures by INOVE, licensed under CC BY 4.0.
+The high-resolution source file is named 8k_sun.jpg and measures 4096 x 2048.
+Atlas stores the original JPEG and converts it to luminance for display.
+https://www.solarsystemscope.com/textures/download/8k_sun.jpg
+https://www.solarsystemscope.com/textures/
+https://creativecommons.org/licenses/by/4.0/
+
+Photosphere from TSL Textures by Pavel Boytchev.
+Atlas also applies this convection pattern in each stellar sample's display colours.
+The separate 3D plasma volume is generated in Atlas.
+https://github.com/boytchev/tsl-textures/blob/main/src/photosphere.js
+
+MIT License
+
+Copyright (c) 2024 Pavel Boytchev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

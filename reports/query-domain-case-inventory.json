@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Source inventory and reference oracles for planned cases, not query-engine or live-AI pass results.",
+  "casebookFingerprint": "sha256:d634dadea50ec06811dabf6e3e57c13d09d283e1380be0d0a90a2ee94c61a8b7",
+  "sourceFingerprint": "sha256:62d71ffaa97d2eaafbe27d8fe4943ab0c7070659e01e2f67d2501049835fdcf4",
+  "sourceSha256": {
+    "src/features/cosmos/blackHoleCatalog.ts": "2ea6590ed3cdbc0b201a5f488a3dcc17408750da3bae6e9bbf4e68a72999fec0",
+    "src/features/cosmos/blackHoleTypes.ts": "a882156868f1c12674ccde8fb4cf54db55972af23f521e2010755849f700338d",
+    "src/features/cosmos/galacticLandmarks.ts": "98248a994b6c521e7da3eb5eebd7638721538de862a6698c41340067a2d61c02",
+    "src/features/cosmos/galacticReference.ts": "167d355cb3f359d19a8924a4c3fde83046a45f84912e195f1c45d50d1799cf4b",
+    "src/features/stellar/multipleStarCatalog.ts": "a6d2b6b7f7476dbe0ea958ebf59f19e48422861e77db878425da86deaea5a0f8",
+    "src/features/stellar/data/multipleStarCatalog.snapshot.json": "86e6c9b7667c8ddf48450a4797751e5b6d65635f8d35eb326e5983cbd0e463d4",
+    "src/features/neutron-stars/neutronStarCatalog.ts": "821446e2372295c9ff26ab3e548ec18f88ca2c06c54dd8e196c38c3286d3c1d3",
+    "src/features/neutron-stars/data/neutronStarCatalog.snapshot.json": "b27b046ba7603ba29155b1ac695266c549dd4c4e39ade2ac16362b5d59876676",
+    "src/features/neutron-stars/data/sources/psrcat-2.9.0-data.tar.gz": "565441e5690df0c2e25a18eb6c3c15c0c4ad943d263b40e926bbdd6f512de1f1",
+    "public/catalog/query/planetary-systems-v1.json": "eed9c44086bf3579a5bae7cad8c580f7486de324cb3fd9f5413fd09673c3b5ed",
+    "public/catalog/query/atnf-objects-v1.json": "15bab4da37d166b6d7cca970fd901318f454bf7796983733cdf2bbd92c3a339a",
+    "src/features/query/pulsarQueryDataset.ts": "d30b0d4b4de77b0426f6c5f14c73ae310f3ac00b45f796eda33ce74f542cd789",
+    "src/features/query/queryCapabilities.ts": "e495d4032d59ae6fac83dc2357f052a23484f566bbc5e8dfa5d2bc37a6b03932",
+    "src/features/compact-objects/blackHolePairCatalog.ts": "9b2ded9704e877737f4a70c79bd9eb493de983e0bd03e4c9b801e3455e630c06",
+    "src/features/compact-objects/importedBlackHolePairs.ts": "96d803a9e96b195cf2a4c7390ff8c166fe7ed2e1454f8ca6af9465f50a10d9f0",
+    "public/catalog/query/multiple-systems-v1.json": "28acf4232e03ad8dfd7bb1053cb81345a09cee29d6bc740ff7ad9280a3428bef",
+    "src/features/query/multipleSystemQueryDataset.ts": "c731d99330e79ed39dc6a1cab723e5b48401af56bf7c29967daa6461891462e7",
+    "src/features/query/multipleSystemQueryAdapter.ts": "1c16dbd8f92f3516eb645d42f93d9426c041661a81326b42e4f1f0c009659aef",
+    "src/features/compact-objects/observedPairLandmarks.ts": "19431cd5a698ad983b860115db8662bb1eab71c8ed284623750e5582332ee35a"
+  },
+  "counts": {
+    "multipleQueryRows": 6384,
+    "maximumCatalogueComponents": 8,
+    "plannedCases": 44,
+    "connectedCases": 26,
+    "utterances": 88,
+    "multipleSourceRecords": 6120,
+    "multipleSpatial": 5211,
+    "multipleInspectionOnly": 909,
+    "blackHoleObjects": 32,
+    "atnfSourceRecords": 4503,
+    "atnfSpatial": 4429,
+    "atnfInspectionOnly": 74,
+    "atnfWithBinaryTimingModel": 515,
+    "atnfWithPeriod": 4440
+  },
+  "atnfSource": {
+    "catalogue": "ATNF Pulsar Catalogue",
+    "version": "2.9.0",
+    "retrievedOn": "2026-11-27",
+    "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/",
+    "archiveUrl": "https://doi.org/10.25919/qkn0-vm25",
+    "archiveFile": "sources/psrcat-2.9.0-data.tar.gz",
+    "licenseUrl": "/catalog/query/ATNF-LICENSE.txt",
+    "archiveSha256": "565441e5690df0c2e25a18eb6c3c15c0c4ad943d263b40e926bbdd6f512de1f1",
+    "citation": "Manchester, Hobbs, Teoh & Hobbs (2005), AJ 129, 1993–2006; doi:10.1086/428488",
+    "scope": "Published rotation-powered pulsars and selected coherently pulsed AXP/SGR/XINS; excludes accretion-powered systems. Not a census of every neutron star."
+  },
+  "fieldAvailability": {
+    "PB": { "rawArchiveRows": 585, "normalizedSnapshotRows": 0 },
+    "BINCOMP": { "rawArchiveRows": 560, "normalizedSnapshotRows": 0 },
+    "M2": { "rawArchiveRows": 90, "normalizedSnapshotRows": 0 },
+    "A1": { "rawArchiveRows": 598, "normalizedSnapshotRows": 0 }
+  },
+  "sourcePredicateOracles": {
+    "BH-OBJ-01": [
+      "bh-pair:ngc-7727:nucleus-1",
+      "bh-pair:ngc-7727:nucleus-2",
+      "centaurus-a-black-hole",
+      "cygnus-x-1",
+      "gaia-bh1",
+      "gaia-bh2",
+      "gaia-bh27",
+      "gaia-bh3",
+      "lmc-x-1",
+      "lmc-x-3",
+      "m31-star",
+      "m32-black-hole",
+      "m33-x-7",
+      "m81-star",
+      "m87-star",
+      "ngc-4258-black-hole",
+      "ngc-4945-black-hole",
+      "sagittarius-a-star",
+      "v404-cygni",
+      "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact",
+      "xrb:fortin-lmxb:gumus-22428249:compact",
+      "xrb:fortin-lmxb:illup-489aae21:compact",
+      "xrb:fortin-lmxb:kvuma-2fad73e2:compact",
+      "xrb:fortin-lmxb:kytra-53e85fc9:compact",
+      "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact",
+      "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact",
+      "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact",
+      "xrb:fortin-lmxb:mmvel-30b9e936:compact",
+      "xrb:fortin-lmxb:qzvul-fa016b8f:compact",
+      "xrb:fortin-lmxb:v2107oph-d3580ff2:compact",
+      "xrb:fortin-lmxb:v381nor-8b31181a:compact",
+      "xrb:fortin-lmxb:v4641sgr-75730ea0:compact"
+    ],
+    "BH-OBJ-02": ["cygnus-x-1", "gaia-bh3"],
+    "BH-OBJ-03": ["gaia-bh1", "gaia-bh2", "gaia-bh27", "gaia-bh3"],
+    "BH-OBJ-04": ["gaia-bh1", "gaia-bh27", "gaia-bh3"]
+  },
+  "controls": {
+    "SOLAR": { "kind": "catalogue-system", "systemId": "sun", "cataloguedPlanetCount": 8 },
+    "ALPHA_CENTAURI": {
+      "kind": "curated-system",
+      "systemId": "alpha-centauri",
+      "starObjectIds": ["alpha-centauri-a", "alpha-centauri-b", "gaia-proxima-centauri"]
+    },
+    "CASTOR": {
+      "kind": "catalogue-system",
+      "systemId": "wds:system:07346+3153",
+      "declaredStarCount": 7,
+      "rawComponentRows": 10,
+      "physicalBodyNodeIds": [
+        "msc:07346+3153:Aa",
+        "msc:07346+3153:Ab",
+        "msc:07346+3153:Ba",
+        "msc:07346+3153:Bb",
+        "msc:07346+3153:Ca",
+        "msc:07346+3153:Cb",
+        "msc:07346+3153:Cc"
+      ]
+    },
+    "MULTIPLE_INSPECTION_ONLY": {
+      "kind": "catalogue-system",
+      "systemId": "wds:system:00017-3059",
+      "capabilities": {
+        "spatialNavigation": false,
+        "topology": "complete",
+        "reasons": ["insufficient-spatial-geometry"]
+      }
+    },
+    "SAGITTARIUS_A": {
+      "kind": "catalogue-object",
+      "objectId": "sagittarius-a-star",
+      "name": "Sagittarius A*"
+    },
+    "CYGNUS_X1": { "kind": "catalogue-object", "objectId": "cygnus-x-1", "name": "Cygnus X-1" },
+    "GAIA_BH27": { "kind": "catalogue-object", "objectId": "gaia-bh27", "name": "Gaia BH27" },
+    "GAIA_BH1": { "kind": "catalogue-object", "objectId": "gaia-bh1", "name": "Gaia BH1" },
+    "GAIA_BH2": { "kind": "catalogue-object", "objectId": "gaia-bh2", "name": "Gaia BH2" },
+    "GAIA_BH3": { "kind": "catalogue-object", "objectId": "gaia-bh3", "name": "Gaia BH3" },
+    "V404": {
+      "kind": "catalogue-object",
+      "objectId": "v404-cygni",
+      "name": "V404 Cygni",
+      "membershipEvidenceNow": "Close evolved donor and a distant third star",
+      "reviewedCompanionRelationsStillRequired": true
+    },
+    "M87": { "kind": "catalogue-object", "objectId": "m87-star", "name": "M87*" },
+    "M33_X7": { "kind": "catalogue-object", "objectId": "m33-x-7", "name": "M33 X-7" },
+    "CENTAURUS_A": {
+      "kind": "catalogue-object",
+      "objectId": "centaurus-a-black-hole",
+      "name": "Centaurus A central black hole"
+    },
+    "M33_NUCLEUS_LIMIT": {
+      "kind": "nondetection-evidence",
+      "hostGalaxyId": "triangulum-galaxy",
+      "canonicalBlackHoleId": null,
+      "evidence": "No central supermassive black hole is established in M33. Published stellar-dynamical upper limits are approximately 1,500–3,000 solar masses; M33 X-7 is a separate disk binary.",
+      "source": {
+        "label": "Gebhardt et al. 2001 · nuclear upper limit",
+        "url": "https://arxiv.org/abs/astro-ph/0107135"
+      }
+    },
+    "CRAB": {
+      "kind": "atnf-record",
+      "psrj": "J0534+2200",
+      "psrb": "B0531+21",
+      "canonicalObjectId": "atnf:J0534+2200",
+      "existingPlanetHostSystemId": null,
+      "currentNavigationSystemId": "atnf:J0534+2200",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 0.033392412302258895,
+      "binaryTimingModel": null,
+      "typeCodes": "HE[cdt69],HE[fhm+69],HE[hjm+70]",
+      "spatial": true,
+      "rawArchiveFields": { "PSRJ": ["J0534+2200"] },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "LICH": {
+      "kind": "atnf-record",
+      "psrj": "J1300+1240",
+      "psrb": "B1257+12",
+      "canonicalObjectId": "nea:host:psr b1257+12",
+      "existingPlanetHostSystemId": "nea:system:psr b1257+12",
+      "currentNavigationSystemId": "nea:system:psr b1257+12",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 0.00621853194840048,
+      "binaryTimingModel": "BT2P",
+      "typeCodes": "",
+      "spatial": true,
+      "rawArchiveFields": {
+        "PSRJ": ["J1300+1240"],
+        "BINARY": ["BT2P", "kw03"],
+        "A1": ["3.00E-6", "10", "kw03"],
+        "PB": ["25.262", "3", "kw03"],
+        "M2": ["6.0E-8", "6", "kw03"],
+        "BINCOMP": ["ULT[wol94]"]
+      },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "J0437": {
+      "kind": "atnf-record",
+      "psrj": "J0437-4715",
+      "psrb": null,
+      "canonicalObjectId": "atnf:J0437-4715",
+      "existingPlanetHostSystemId": null,
+      "currentNavigationSystemId": "atnf:J0437-4715",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 0.005757451941593412,
+      "binaryTimingModel": "T2",
+      "typeCodes": "HE[bt93],HE[aaa+09f]",
+      "spatial": true,
+      "rawArchiveFields": {
+        "PSRJ": ["J0437-4715", "jlh+93"],
+        "BINARY": ["T2", "rhc+16"],
+        "A1": ["3.36671463", "3", "rbs+24"],
+        "PB": ["5.7410459", "4", "rhc+16"],
+        "M2": ["0.224", "4", "rbs+24"],
+        "BINCOMP": ["He[vbv+08]"]
+      },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "GEMINGA": {
+      "kind": "atnf-record",
+      "psrj": "J0633+1746",
+      "psrb": null,
+      "canonicalObjectId": "atnf:J0633+1746",
+      "existingPlanetHostSystemId": null,
+      "currentNavigationSystemId": "atnf:J0633+1746",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 0.23709944169214436,
+      "binaryTimingModel": null,
+      "typeCodes": "HE[aab+22]",
+      "spatial": true,
+      "rawArchiveFields": { "PSRJ": ["J0633+1746", "hh92"] },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "DOUBLE_PULSAR_A": {
+      "kind": "atnf-record",
+      "psrj": "J0737-3039A",
+      "psrb": null,
+      "canonicalObjectId": "atnf:J0737-3039A",
+      "existingPlanetHostSystemId": null,
+      "currentNavigationSystemId": "atnf:J0737-3039A",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 0.022699378599623916,
+      "binaryTimingModel": "DDS",
+      "typeCodes": "HE[cgm+07],HE[gkj+13]",
+      "spatial": true,
+      "rawArchiveFields": {
+        "PSRJ": ["J0737-3039A", "bdp+03"],
+        "BINARY": ["DDS", "ksm+06"],
+        "A1": ["1.4150320", "10", "ksm+06"],
+        "PB": ["0.10225156248", "5", "ksm+06"],
+        "M2": ["1.2489", "7", "ksm+06"],
+        "BINCOMP": ["NS[bdp+03]"]
+      },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "DOUBLE_PULSAR_B": {
+      "kind": "atnf-record",
+      "psrj": "J0737-3039B",
+      "psrb": null,
+      "canonicalObjectId": "atnf:J0737-3039B",
+      "existingPlanetHostSystemId": null,
+      "currentNavigationSystemId": "atnf:J0737-3039B",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 2.773460770066061,
+      "binaryTimingModel": "DD",
+      "typeCodes": "",
+      "spatial": true,
+      "rawArchiveFields": {
+        "PSRJ": ["J0737-3039B", "lbk+04"],
+        "BINARY": ["DD", "ksm+06"],
+        "A1": ["1.5161", "16", "ksm+06"],
+        "PB": ["0.10225156248", "5", "ksm+06"],
+        "BINCOMP": ["NS[lbk+04]"]
+      },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "ATNF_INSPECTION_ONLY": {
+      "kind": "atnf-record",
+      "psrj": "J0359+5414",
+      "psrb": null,
+      "canonicalObjectId": "atnf:J0359+5414",
+      "existingPlanetHostSystemId": null,
+      "currentNavigationSystemId": "atnf:J0359+5414",
+      "physicalSystemMembershipEstablishedByThisRecordAlone": false,
+      "periodSeconds": 0.07942723229200248,
+      "binaryTimingModel": null,
+      "typeCodes": "NRAD[aab+22]",
+      "spatial": false,
+      "rawArchiveFields": { "PSRJ": ["J0359+5414", "cwp+17"] },
+      "note": "Raw source references are retained; BINCOMP is not a canonical companion object ID."
+    },
+    "S_STAR_POPULATION": {
+      "kind": "orbital-population",
+      "systemId": "sgr-a-star-system",
+      "catalogueRecords": 40,
+      "notAHierarchicalMultipleStarMultiplicity": true
+    },
+    "HIERARCHICAL_QUAD": {
+      "kind": "synthetic-fixture-design",
+      "physicalComponents": 4,
+      "outerSystems": 1,
+      "innerPairs": 2,
+      "repeatedReferencesMustNotDuplicateBodies": true
+    },
+    "UNRELATED_GALACTIC_STAR": {
+      "kind": "synthetic-fixture-design",
+      "sharesGalaxyWithBlackHole": true,
+      "directBlackHoleMembership": false
+    },
+    "BH_PAIR_UNRESOLVED": {
+      "kind": "synthetic-fixture-design",
+      "twoConfirmedMemberBlackHoles": null,
+      "expected": "unknown; not a fabricated binary"
+    },
+    "BH_PSR_UNRESOLVED": {
+      "kind": "synthetic-fixture-design",
+      "verifiedBlackHolePulsarRelation": null,
+      "expected": "data gap without a global absence claim"
+    },
+    "UNKNOWN_COMPANION": {
+      "kind": "synthetic-fixture-design",
+      "timingModel": null,
+      "membershipComplete": false,
+      "companionAbsent": null
+    },
+    "FAST_SPIN_BOUNDARY": {
+      "kind": "synthetic-fixture-design",
+      "periodsSeconds": [0.001999, 0.002, 0.002001, null],
+      "frequencyGreaterThan500HzMatchesIndices": [0]
+    }
+  },
+  "limitations": [
+    "Multiple-source record count is not the deduplicated number of all Atlas physical systems.",
+    "ATNF records and navigation system descriptors are not a physical-system membership catalogue.",
+    "BINARY is a timing-model label; PB/BINCOMP/M2/A1 are not retained in the current normalized snapshot.",
+    "Controls describing future relations are not implemented members or executable ResultSet IDs.",
+    "Fingerprint covers the listed files; it is not a hash of the entire dependency graph."
+  ]
+}

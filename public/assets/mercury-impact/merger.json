@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "particleCount": 2962,
+  "frameCount": 209,
+  "positionScale": 256,
+  "heatReferenceJkg": 750000,
+  "heatCeilingJkg": 160000000,
+  "timeStartHours": -0.32,
+  "timeEndHours": 8,
+  "impactAngleDegrees": 0,
+  "impactSpeedKmS": 5.601970261,
+  "coreMassFraction": 0.3,
+  "smoothingLengthKm": 748.27395,
+  "steps": 6814,
+  "maxRelativeEnergyDrift": 2.925784269e-06,
+  "relativeMomentumDrift": 2.90969974e-16,
+  "relativeAngularMomentumDrift": 9.865264988e-10,
+  "massEarthByFateAndMaterial": [
+    [0.13830087, 0.06, 0.13830087, 0.06],
+    [0, 0, 0, 0],
+    [0.001699130042, 0, 0.001699130042, 0]
+  ]
+}

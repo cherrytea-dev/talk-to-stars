@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "local-group-identity-crosswalk@2026-11-10+schema.1",
+  "generatedAt": "2026-11-10T14:35:31",
+  "sources": {
+    "normalizedCatalogueSnapshotId": "mcconnachie-local-group@2026-11-10+schema.1",
+    "sourceAudit": "scripts/data/extragalactic-source-pilot/audit.json",
+    "sourceAuditSchemaVersion": 1,
+    "identityAuthorities": ["PGC via Cosmicflows-4", "NED preferred name", "SIMBAD name"]
+  },
+  "policy": {
+    "automaticJoin": "stable catalogue ID plus position validation",
+    "nameOnlyJoin": "forbidden",
+    "extendedObjectCentreOffset": "Accepted only as an explicit reviewed decision; source centres remain separate measurements."
+  },
+  "summary": {
+    "accepted": 6,
+    "acceptedWithCentreOffset": 2,
+    "forbiddenNameOnlyMatches": 6
+  },
+  "entries": [
+    {
+      "atlasId": "andromeda-galaxy",
+      "localGroupRecordId": "mcconnachie-andromeda",
+      "identifiers": {
+        "pgc": 2557,
+        "nedPreferredName": "Messier 031",
+        "simbadName": "Andromeda"
+      },
+      "aliases": ["M31", "NGC 224", "UGC 454"],
+      "match": {
+        "method": "curated-pgc-with-position-validation",
+        "reviewState": "accepted",
+        "mcconnachieToNedArcsec": 0.6749441776192675,
+        "cosmicflowsToNedArcsec": 0.5943077079352889,
+        "largestCentreOffsetArcsec": 0.6749441776192675,
+        "nameOnlyMatchAllowed": false
+      }
+    },
+    {
+      "atlasId": "triangulum-galaxy",
+      "localGroupRecordId": "mcconnachie-triangulum",
+      "identifiers": {
+        "pgc": 5818,
+        "nedPreferredName": "Messier 033",
+        "simbadName": "M 33"
+      },
+      "aliases": ["M33", "NGC 598", "UGC 1117"],
+      "match": {
+        "method": "curated-pgc-with-position-validation",
+        "reviewState": "accepted",
+        "mcconnachieToNedArcsec": 0.23799950730442815,
+        "cosmicflowsToNedArcsec": 1.1739807747184698,
+        "largestCentreOffsetArcsec": 1.1739807747184698,
+        "nameOnlyMatchAllowed": false
+      }
+    },
+    {
+      "atlasId": "large-magellanic-cloud",
+      "localGroupRecordId": "mcconnachie-lmc",
+      "identifiers": {
+        "pgc": 17223,
+        "nedPreferredName": "Large Magellanic Cloud",
+        "simbadName": "LMC"
+      },
+      "aliases": ["Nubecula Major"],
+      "match": {
+        "method": "curated-pgc-with-position-validation",
+        "reviewState": "accepted",
+        "mcconnachieToNedArcsec": 0.5190265199487624,
+        "cosmicflowsToNedArcsec": 0.09210504397604916,
+        "largestCentreOffsetArcsec": 0.5190265199487624,
+        "nameOnlyMatchAllowed": false
+      }
+    },
+    {
+      "atlasId": "small-magellanic-cloud",
+      "localGroupRecordId": "mcconnachie-smc",
+      "identifiers": {
+        "pgc": 3085,
+        "nedPreferredName": "Small Magellanic Cloud",
+        "simbadName": "SMC"
+      },
+      "aliases": ["Nubecula Minor", "NGC 292"],
+      "match": {
+        "method": "curated-pgc-with-position-validation",
+        "reviewState": "accepted-extended-object-centre-offset",
+        "mcconnachieToNedArcsec": 0,
+        "cosmicflowsToNedArcsec": 106.63779087483648,
+        "largestCentreOffsetArcsec": 106.63779087483648,
+        "nameOnlyMatchAllowed": false
+      }
+    },
+    {
+      "atlasId": "ic-1613",
+      "localGroupRecordId": "mcconnachie-ic-1613",
+      "identifiers": {
+        "pgc": 3844,
+        "nedPreferredName": "IC 1613",
+        "simbadName": "IC 1613"
+      },
+      "aliases": ["DDO 8", "UGC 668"],
+      "match": {
+        "method": "curated-pgc-with-position-validation",
+        "reviewState": "accepted",
+        "mcconnachieToNedArcsec": 0.20001932311412682,
+        "cosmicflowsToNedArcsec": 0.25283857510413166,
+        "largestCentreOffsetArcsec": 0.25283857510413166,
+        "nameOnlyMatchAllowed": false
+      }
+    },
+    {
+      "atlasId": "ngc-6822",
+      "localGroupRecordId": "mcconnachie-ngc-6822",
+      "identifiers": {
+        "pgc": 63616,
+        "nedPreferredName": "NGC 6822",
+        "simbadName": "NGC 6822"
+      },
+      "aliases": ["IC 4895", "DDO 209", "Barnard's Galaxy"],
+      "match": {
+        "method": "curated-pgc-with-position-validation",
+        "reviewState": "accepted-extended-object-centre-offset",
+        "mcconnachieToNedArcsec": 53.43682062425517,
+        "cosmicflowsToNedArcsec": 15.148871095223889,
+        "largestCentreOffsetArcsec": 53.43682062425517,
+        "nameOnlyMatchAllowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "sample": {
+    "galaxies": 6,
+    "structures": 3,
+    "mcconnachieRows": 102,
+    "cosmicflowsRowsFound": 6,
+    "nedObjectsFound": 9
+  },
+  "sourceCoverage": {
+    "mcconnachie": {
+      "Name": {
+        "present": 102,
+        "total": 102,
+        "fraction": 1
+      },
+      "MType": {
+        "present": 102,
+        "total": 102,
+        "fraction": 1
+      },
+      "RAJ2000": {
+        "present": 102,
+        "total": 102,
+        "fraction": 1
+      },
+      "DEJ2000": {
+        "present": 102,
+        "total": 102,
+        "fraction": 1
+      },
+      "D": {
+        "present": 101,
+        "total": 102,
+        "fraction": 0.9901960784313726
+      },
+      "E_D": {
+        "present": 99,
+        "total": 102,
+        "fraction": 0.9705882352941176
+      },
+      "e_D": {
+        "present": 99,
+        "total": 102,
+        "fraction": 0.9705882352941176
+      },
+      "HRV": {
+        "present": 86,
+        "total": 102,
+        "fraction": 0.8431372549019608
+      },
+      "R1": {
+        "present": 93,
+        "total": 102,
+        "fraction": 0.9117647058823529
+      },
+      "PA": {
+        "present": 88,
+        "total": 102,
+        "fraction": 0.8627450980392157
+      },
+      "Ell": {
+        "present": 91,
+        "total": 102,
+        "fraction": 0.8921568627450981
+      },
+      "SimbadName": {
+        "present": 101,
+        "total": 102,
+        "fraction": 0.9901960784313726
+      }
+    },
+    "cosmicflows4Sample": {
+      "PGC": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "1PGC": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "T17": {
+        "present": 0,
+        "total": 6,
+        "fraction": 0
+      },
+      "Vcmb": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "DM": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "e_DM": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "RAJ2000": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "DEJ2000": {
+        "present": 6,
+        "total": 6,
+        "fraction": 1
+      }
+    },
+    "nedApiSample": {
+      "prefname": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "ra": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "dec": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "z": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "zflag": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "ptype": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "n_ref": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "n_dist": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      },
+      "n_ddf": {
+        "present": 9,
+        "total": 9,
+        "fraction": 1
+      }
+    }
+  },
+  "nedLvs": {
+    "releaseDate": "2026-04-24",
+    "downloadSize": "1 GB",
+    "downloadPath": "/NED::LVS/fits/Current/",
+    "coverageMpc": 1000,
+    "statedObjectCount": "over 2 million",
+    "completenessNotes": {
+      "below30Mpc": "roughly 100% relative to NIR luminosity",
+      "at300Mpc": "roughly 70% relative to NIR luminosity",
+      "brightGalaxiesTo400Mpc": "roughly 100% for >L* galaxies"
+    },
+    "mutable": true
+  },
+  "comparisons": [
+    {
+      "id": "m31",
+      "identity": {
+        "mcconnachieName": "Andromeda",
+        "aliases": [
+          "M31",
+          "NGC 224",
+          "UGC 454"
+        ],
+        "simbadName": "Andromeda",
+        "pgc": 2557,
+        "nedPreferredName": "Messier 031"
+      },
+      "mcconnachie": {
+        "subgroup": "M31",
+        "association": "A",
+        "morphology": "Sb",
+        "raDegrees": 10.684583333333332,
+        "decDegrees": 41.26916666666666,
+        "heliocentricDistanceKpc": 783,
+        "distanceErrorPlusKpc": 25,
+        "distanceErrorMinusKpc": 25,
+        "heliocentricVelocityKmS": -300,
+        "halfLightRadiusArcmin": null,
+        "positionAngleDegrees": null,
+        "ellipticity": null
+      },
+      "cosmicflows4": {
+        "pgc": 2557,
+        "groupPrincipalPgc": 2557,
+        "tempelGroupId": null,
+        "raDegrees": 10.6848,
+        "decDegrees": 41.2689,
+        "cmbVelocityKmS": -585,
+        "distanceModulus": 24.366,
+        "distanceModulusError": 0.045,
+        "distanceMpc": 0.746792589930883,
+        "availableMethods": [
+          "surface-brightness-fluctuation",
+          "trgb",
+          "cepheid"
+        ]
+      },
+      "ned": {
+        "preferredName": "Messier 031",
+        "raDegrees": 10.68479291667,
+        "decDegrees": 41.269065,
+        "redshift": -0.000991,
+        "redshiftFlag": "SUN",
+        "physicalType": "G",
+        "referenceCount": 5792,
+        "redshiftMeasurementCount": 52,
+        "redshiftIndependentDistanceCount": 407,
+        "diameterMeasurementCount": 13
+      },
+      "checks": {
+        "mcconnachieToNedArcsec": 0.6749441776192675,
+        "cosmicflowsToNedArcsec": 0.5943077079352889,
+        "distanceDifferencePercent": 4.733636482152506
+      }
+    },
+    {
+      "id": "m33",
+      "identity": {
+        "mcconnachieName": "Triangulum",
+        "aliases": [
+          "M33",
+          "NGC 598",
+          "UGC 1117"
+        ],
+        "simbadName": "M 33",
+        "pgc": 5818,
+        "nedPreferredName": "Messier 033"
+      },
+      "mcconnachie": {
+        "subgroup": "M31",
+        "association": "A",
+        "morphology": "Sc",
+        "raDegrees": 23.462083333333336,
+        "decDegrees": 30.660277777777775,
+        "heliocentricDistanceKpc": 809,
+        "distanceErrorPlusKpc": 22,
+        "distanceErrorMinusKpc": 22,
+        "heliocentricVelocityKmS": -179.2,
+        "halfLightRadiusArcmin": null,
+        "positionAngleDegrees": 23,
+        "ellipticity": 0.41
+      },
+      "cosmicflows4": {
+        "pgc": 5818,
+        "groupPrincipalPgc": 2557,
+        "tempelGroupId": null,
+        "raDegrees": 23.4621,
+        "decDegrees": 30.6599,
+        "cmbVelocityKmS": -456,
+        "distanceModulus": 24.654,
+        "distanceModulusError": 0.04,
+        "distanceMpc": 0.8527073373436287,
+        "availableMethods": [
+          "trgb",
+          "cepheid"
+        ]
+      },
+      "ned": {
+        "preferredName": "Messier 033",
+        "raDegrees": 23.46204166667,
+        "decDegrees": 30.66022222222,
+        "redshift": -0.000597680145776049,
+        "redshiftFlag": "UUN",
+        "physicalType": "G",
+        "referenceCount": 3004,
+        "redshiftMeasurementCount": 28,
+        "redshiftIndependentDistanceCount": 137,
+        "diameterMeasurementCount": 13
+      },
+      "checks": {
+        "mcconnachieToNedArcsec": 0.23799950730442815,
+        "cosmicflowsToNedArcsec": 1.1739807747184698,
+        "distanceDifferencePercent": 5.2605337126931495
+      }
+    },
+    {
+      "id": "lmc",
+      "identity": {
+        "mcconnachieName": "LMC",
+        "aliases": [
+          "Nubecula Major"
+        ],
+        "simbadName": "LMC",
+        "pgc": 17223,
+        "nedPreferredName": "Large Magellanic Cloud"
+      },
+      "mcconnachie": {
+        "subgroup": "MW",
+        "association": "G",
+        "morphology": "Irr",
+        "raDegrees": 80.89375000000001,
+        "decDegrees": -69.75611111111111,
+        "heliocentricDistanceKpc": 51,
+        "distanceErrorPlusKpc": 2,
+        "distanceErrorMinusKpc": 2,
+        "heliocentricVelocityKmS": 262.2,
+        "halfLightRadiusArcmin": null,
+        "positionAngleDegrees": null,
+        "ellipticity": null
+      },
+      "cosmicflows4": {
+        "pgc": 17223,
+        "groupPrincipalPgc": 17223,
+        "tempelGroupId": null,
+        "raDegrees": 80.8941,
+        "decDegrees": -69.7561,
+        "cmbVelocityKmS": 322,
+        "distanceModulus": 18.469,
+        "distanceModulusError": 0.07,
+        "distanceMpc": 0.04940831009106557,
+        "availableMethods": [
+          "cepheid"
+        ]
+      },
+      "ned": {
+        "preferredName": "Large Magellanic Cloud",
+        "raDegrees": 80.89416666667,
+        "decDegrees": -69.75611111111,
+        "redshift": 0.000927308184650863,
+        "redshiftFlag": "UUN",
+        "physicalType": "G",
+        "referenceCount": 8867,
+        "redshiftMeasurementCount": 23,
+        "redshiftIndependentDistanceCount": 824,
+        "diameterMeasurementCount": 6
+      },
+      "checks": {
+        "mcconnachieToNedArcsec": 0.5190265199487624,
+        "cosmicflowsToNedArcsec": 0.09210504397604916,
+        "distanceDifferencePercent": 3.1704346134116608
+      }
+    },
+    {
+      "id": "smc",
+      "identity": {
+        "mcconnachieName": "SMC",
+        "aliases": [
+          "Nubecula Minor",
+          "NGC 292"
+        ],
+        "simbadName": "SMC",
+        "pgc": 3085,
+        "nedPreferredName": "Small Magellanic Cloud"
+      },
+      "mcconnachie": {
+        "subgroup": "MW",
+        "association": "G",
+        "morphology": "dIrr",
+        "raDegrees": 13.186666666666667,
+        "decDegrees": -72.8286111111111,
+        "heliocentricDistanceKpc": 64,
+        "distanceErrorPlusKpc": 4,
+        "distanceErrorMinusKpc": 4,
+        "heliocentricVelocityKmS": 145.6,
+        "halfLightRadiusArcmin": null,
+        "positionAngleDegrees": null,
+        "ellipticity": null
+      },
+      "cosmicflows4": {
+        "pgc": 3085,
+        "groupPrincipalPgc": 3085,
+        "tempelGroupId": null,
+        "raDegrees": 13.1583,
+        "decDegrees": -72.8002,
+        "cmbVelocityKmS": 100,
+        "distanceModulus": 19.029,
+        "distanceModulusError": 0.05,
+        "distanceMpc": 0.06394402945292843,
+        "availableMethods": [
+          "cepheid"
+        ]
+      },
+      "ned": {
+        "preferredName": "Small Magellanic Cloud",
+        "raDegrees": 13.1866666666667,
+        "decDegrees": -72.8286111111111,
+        "redshift": 0.000485669322608509,
+        "redshiftFlag": "UUN",
+        "physicalType": "G",
+        "referenceCount": 4910,
+        "redshiftMeasurementCount": 7,
+        "redshiftIndependentDistanceCount": 294,
+        "diameterMeasurementCount": 3
+      },
+      "checks": {
+        "mcconnachieToNedArcsec": 0,
+        "cosmicflowsToNedArcsec": 106.63779087483648,
+        "distanceDifferencePercent": 0.08749223752119359
+      }
+    },
+    {
+      "id": "ic-1613",
+      "identity": {
+        "mcconnachieName": "IC 1613",
+        "aliases": [
+          "DDO 8",
+          "UGC 668"
+        ],
+        "simbadName": "IC 1613",
+        "pgc": 3844,
+        "nedPreferredName": "IC 1613"
+      },
+      "mcconnachie": {
+        "subgroup": "Rest",
+        "association": "L",
+        "morphology": "dIrr",
+        "raDegrees": 16.199166666666667,
+        "decDegrees": 2.117777777777778,
+        "heliocentricDistanceKpc": 755,
+        "distanceErrorPlusKpc": 42,
+        "distanceErrorMinusKpc": 42,
+        "heliocentricVelocityKmS": -233,
+        "halfLightRadiusArcmin": 6.81,
+        "positionAngleDegrees": 50,
+        "ellipticity": 0.11
+      },
+      "cosmicflows4": {
+        "pgc": 3844,
+        "groupPrincipalPgc": 3844,
+        "tempelGroupId": null,
+        "raDegrees": 16.1991,
+        "decDegrees": 2.1177,
+        "cmbVelocityKmS": -557,
+        "distanceModulus": 24.277,
+        "distanceModulusError": 0.028,
+        "distanceMpc": 0.716803306516052,
+        "availableMethods": [
+          "trgb",
+          "cepheid"
+        ]
+      },
+      "ned": {
+        "preferredName": "IC 1613",
+        "raDegrees": 16.19916666667,
+        "decDegrees": 2.11772222222,
+        "redshift": -0.000781,
+        "redshiftFlag": "SUN",
+        "physicalType": "G",
+        "referenceCount": 847,
+        "redshiftMeasurementCount": 19,
+        "redshiftIndependentDistanceCount": 106,
+        "diameterMeasurementCount": 7
+      },
+      "checks": {
+        "mcconnachieToNedArcsec": 0.20001932311412682,
+        "cosmicflowsToNedArcsec": 0.25283857510413166,
+        "distanceDifferencePercent": 5.190461702979122
+      }
+    },
+    {
+      "id": "ngc-6822",
+      "identity": {
+        "mcconnachieName": "NGC 6822",
+        "aliases": [
+          "IC 4895",
+          "DDO 209",
+          "Barnard's Galaxy"
+        ],
+        "simbadName": "NGC 6822",
+        "pgc": 63616,
+        "nedPreferredName": "NGC 6822"
+      },
+      "mcconnachie": {
+        "subgroup": "Rest",
+        "association": "L,G",
+        "morphology": "dIrr",
+        "raDegrees": 296.23583333333335,
+        "decDegrees": -14.789166666666667,
+        "heliocentricDistanceKpc": 459,
+        "distanceErrorPlusKpc": 17,
+        "distanceErrorMinusKpc": 17,
+        "heliocentricVelocityKmS": -57,
+        "halfLightRadiusArcmin": 2.65,
+        "positionAngleDegrees": 330,
+        "ellipticity": 0.24
+      },
+      "cosmicflows4": {
+        "pgc": 63616,
+        "groupPrincipalPgc": 63616,
+        "tempelGroupId": null,
+        "raDegrees": 296.2374,
+        "decDegrees": -14.8003,
+        "cmbVelocityKmS": -256,
+        "distanceModulus": 23.315,
+        "distanceModulusError": 0.019,
+        "distanceMpc": 0.4602565735813563,
+        "availableMethods": [
+          "trgb",
+          "cepheid"
+        ]
+      },
+      "ned": {
+        "preferredName": "NGC 6822",
+        "raDegrees": 296.240416666667,
+        "decDegrees": -14.8033333333333,
+        "redshift": -0.000183460252358984,
+        "redshiftFlag": "UUN",
+        "physicalType": "G",
+        "referenceCount": 1051,
+        "redshiftMeasurementCount": 24,
+        "redshiftIndependentDistanceCount": 127,
+        "diameterMeasurementCount": 6
+      },
+      "checks": {
+        "mcconnachieToNedArcsec": 53.43682062425517,
+        "cosmicflowsToNedArcsec": 15.148871095223889,
+        "distanceDifferencePercent": 0.27338908798024925
+      }
+    }
+  ],
+  "structures": [
+    {
+      "id": "virgo-cluster",
+      "query": "Virgo Cluster",
+      "recordsReturned": 1,
+      "preferredName": "Virgo cluster",
+      "physicalType": "GClstr",
+      "raDegrees": 187.697166666667,
+      "decDegrees": 12.3389722222222,
+      "redshift": 0.00436
+    },
+    {
+      "id": "fornax-cluster",
+      "query": "Fornax Cluster",
+      "recordsReturned": 1,
+      "preferredName": "NGC 1399 Group",
+      "physicalType": "GClstr",
+      "raDegrees": 54.6208333333333,
+      "decDegrees": -35.4502777777778,
+      "redshift": 0.004753
+    },
+    {
+      "id": "m81-group",
+      "query": "M81 Group",
+      "recordsReturned": 1,
+      "preferredName": "Messier 081 Group",
+      "physicalType": "GGroup",
+      "raDegrees": 144.27072748249,
+      "decDegrees": 68.31639392387,
+      "redshift": 0.0000170000003
+    }
+  ],
+  "decision": {
+    "broadBackbone": "NED-LVS is the broad upstream galaxy census candidate, but its ~1 GB mutable release must be imported into an immutable local snapshot rather than queried from the render loop.",
+    "localGroupAuthority": "McConnachie J/AJ/144/4 is the authority layer for Local Group membership, dwarf-galaxy distances, asymmetric uncertainties and structural parameters.",
+    "distanceEnrichment": "Cosmicflows-4 J/ApJ/944/94 supplies method-aware distance moduli and group identifiers; it enriches matched PGC identities and is not the sole identity catalogue.",
+    "identityAndVerification": "The current NED API supplies preferred names, positions, redshift method flags, physical types and literature counts for verification and provenance links.",
+    "crossmatchRule": "Cross-match by stable catalogue identifiers and verified sky position. Names are aliases only; ambiguous name-only joins are rejected.",
+    "radialCoordinateRule": "Prefer redshift-independent distance with uncertainty. Otherwise retain redshift and its frame/method without silently converting it into an exact 3D distance."
+  }
+}

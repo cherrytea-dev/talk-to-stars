@@ -1,0 +1,16 @@
+{
+  "id": "crab-hubble-heic0515a",
+  "file": "crab-hubble.jpg",
+  "sourceUrl": "https://esahubble.org/images/heic0515a/",
+  "downloadUrl": "https://cdn.esahubble.org/archives/images/screen/heic0515a.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://esahubble.org/copyright/",
+  "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+  "evidenceKind": "observation",
+  "resolution": [1280, 1280],
+  "fieldArcminutes": [6.41, 6.41],
+  "orientation": "north up, east left",
+  "processing": "Original screen JPEG retained. SITELLE kinematic gas positions provide the arbitrary-view geometry; Hubble colours are projected for display. No mirrored surface copies, periodic filament warp or generated depth. See crab-sitelle-manifest.json for source, assumptions and GPL-3.0 data terms. Original composite colours retained in Visual and Scientific.",
+  "bytes": 451157,
+  "sha256": "9b9162b9a679c04fe9224dd3338691fa1eb56599e111ebd750f6eafe9d028bdc"
+}

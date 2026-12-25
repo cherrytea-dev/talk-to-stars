@@ -1,0 +1,11 @@
+{
+  "scale": 0.8048125,
+  "offsetField": [-0.04025735, 0.04157475],
+  "rotationDegrees": 0,
+  "sourceImageSha256": "9b9162b9a679c04fe9224dd3338691fa1eb56599e111ebd750f6eafe9d028bdc",
+  "sourceGasSha256": "fd0f10d4467d49aea5dba46f5701d7c7044f0d2c573ae4e8d9e16b12b3dc3542",
+  "method": "Global display scale and translation from common gas-line morphology; north-up orientation preserved. No gas-coordinate changes or per-filament deformation.",
+  "analysisResolution": 256,
+  "baselineCorrelation": 0.47999090627111973,
+  "registeredCorrelation": 0.7841695175923781
+}

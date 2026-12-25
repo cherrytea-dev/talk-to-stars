@@ -1,0 +1,3443 @@
+{
+  "generatedAt": "2026-11-27T20:04:11.251Z",
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "plannerFingerprint": "e1145776e4ac8af8fcb50bbe634341937121209f87bf26eb31a9263738735c56",
+  "plannerTemperature": 0,
+  "sourceSha256": {
+    "src/features/ai/aiQueryContract.ts": "70233107a165c8f06541ffb5d279f3419599ad52ae89d1c0f72868dd80c06e41",
+    "src/features/ai/aiQueryCapabilities.ts": "7975c57c3f2603b898cdc19daa65226c83795196bedff2781706adf772aa397b",
+    "tools/aiQueryPlugin.ts": "8fa2fb42629550090a0c3e68b7ad538ae6b88d06b3d46a374311c61af4d3a2b7",
+    "src/features/ai/openAiQueryProvider.ts": "5b7dbd2f08dbdb8d85d8da1a8ec0e66342ae2ca6d0c2706dd2bd1be21c80c57a",
+    "src/features/ai/aiQueryLanguage.ts": "c73843a1b2eeae172f2df07311f90169dd1f39fd3176cb0df8a78affcab44bb5",
+    "src/features/ai/fixtures/aiQueryEvaluation.ts": "0e4f908d8e50e647860e72c5cbd62a688e0586f292d1182921570013698ed122",
+    "src/features/ai/fixtures/blackHoleQueryEvaluation.ts": "562eaf8abbcc4a737eb14dc3d879dee78c31615754f74a4b01dba58b2ba728d1",
+    "src/features/ai/querySkills.ts": "64579a7996fba7f9da4b976d745a3e7d35b2816b4394039dc8e1f78a0576a22e",
+    "src/features/ai/skills/black-hole-objects.ts": "19dc9d8392f3be3a0574a70924f5c1f4de780b9016ffda13b44849d4ba41e10c",
+    "src/features/ai/skills/planetary-systems.ts": "f853985cd1d864fa8f6bf4b9e1e9a6aa8864a9cb2de4d03dcabc333018d64e81",
+    "src/features/query/queryCapabilities.ts": "a4ad78ca086f82cf4ad5caf1640b755ca1342ed8bfac0a7c57fce645802f37e7",
+    "src/features/query/queryEngine.ts": "879edf3274577c89438f1211607497550b32195fe2efcd4b89e8e3221edeb09c",
+    "src/features/query/objectQueryDataset.ts": "160be218d3d834f7d9ea5f789bed7539a39b31049890d8efcd5fc8cd7f3c1a61",
+    "src/features/cosmos/blackHoleCatalog.ts": "e312098ada00b1613c735328da52aa5cf4cc1bddb538e112acc51fbdc839e7a8",
+    "src/features/compact-objects/data/compactBinaryCatalog.snapshot.json": "8ad8a43e4e23ebd3f07b906bec0b3c6d424615f5716c0527b982de05ef63f4a8",
+    "public/catalog/query/black-hole-objects-v1.json": "1bca42371973622cf1a7e92a5216168239ce75b80ead391f662036ddd03470a4",
+    "src/features/query/fixtures/exoplanetQueryFixture.ts": "fef7e38a4c4923844f013fe2244dfbbd6ef0031671d73db2cc920182c0c02de5"
+  },
+  "sourcesUnchanged": true,
+  "promptVersion": "atlas-query-planner:5",
+  "registryVersion": "atlas-query-capabilities:3",
+  "skills": [
+    {
+      "id": "planetary-systems",
+      "version": 2
+    },
+    {
+      "id": "black-hole-objects",
+      "version": 3
+    }
+  ],
+  "evaluationScope": "full",
+  "totalAvailableCases": 74,
+  "total": 74,
+  "passRate": 1,
+  "passed": true,
+  "fullGatePassed": true,
+  "cases": [
+    {
+      "id": "exact-four-0",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1824,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-1",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1390,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-2",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1588,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-3",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1708,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-4",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1401,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-5",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1582,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-0",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1478,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-1",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1305,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-2",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1450,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-3",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1494,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-five-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 5,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1476,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "at-least-five-en",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 5,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1154,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "at-most-four",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "lte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1482,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ]
+    },
+    {
+      "id": "at-most-four-en",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "lte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1270,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ]
+    },
+    {
+      "id": "radius-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "exists",
+            "relation": "planets",
+            "where": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "field": "radius_earth",
+                  "value": 0.8,
+                  "unit": "earth-radius"
+                },
+                {
+                  "op": "lte",
+                  "field": "radius_earth",
+                  "value": 1.5,
+                  "unit": "earth-radius"
+                }
+              ]
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 2151,
+      "expectedIds": ["fixture:system:single", "fixture:system:table-only"],
+      "ids": ["fixture:system:single", "fixture:system:table-only"]
+    },
+    {
+      "id": "radius-en",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "exists",
+            "relation": "planets",
+            "where": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "field": "radius_earth",
+                  "value": 0.8,
+                  "unit": "earth-radius"
+                },
+                {
+                  "op": "lte",
+                  "field": "radius_earth",
+                  "value": 1.5,
+                  "unit": "earth-radius"
+                }
+              ]
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1839,
+      "expectedIds": ["fixture:system:single", "fixture:system:table-only"],
+      "ids": ["fixture:system:single", "fixture:system:table-only"]
+    },
+    {
+      "id": "unknown-count",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "is-null",
+            "field": "catalogued_confirmed_planet_count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1572,
+      "expectedIds": ["fixture:system:unknown-host", "fixture:system:unknown-multiple"],
+      "ids": ["fixture:system:unknown-host", "fixture:system:unknown-multiple"]
+    },
+    {
+      "id": "known-not-four",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "field": "catalogued_confirmed_planet_count",
+              "value": 4,
+              "unit": "count"
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1749,
+      "expectedIds": ["fixture:system:five", "fixture:system:three"],
+      "ids": ["fixture:system:five", "fixture:system:three"]
+    },
+    {
+      "id": "largest-count",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "orderBy": [
+            {
+              "field": "catalogued_confirmed_planet_count",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 1,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1191,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "follow-up-five",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 5,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 1367,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "follow-up-radius",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "exists",
+            "relation": "planets",
+            "where": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "field": "radius_earth",
+                  "value": 0.8,
+                  "unit": "earth-radius"
+                },
+                {
+                  "op": "lte",
+                  "field": "radius_earth",
+                  "value": 1.5,
+                  "unit": "earth-radius"
+                }
+              ]
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 2114,
+      "expectedIds": ["fixture:system:single", "fixture:system:table-only"],
+      "ids": ["fixture:system:single", "fixture:system:table-only"]
+    },
+    {
+      "id": "preserve-radius",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "catalogued_confirmed_planet_count",
+                "value": 5,
+                "unit": "count"
+              },
+              {
+                "op": "exists",
+                "relation": "planets",
+                "where": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "gte",
+                      "field": "radius_earth",
+                      "value": 0.8,
+                      "unit": "earth-radius"
+                    },
+                    {
+                      "op": "lte",
+                      "field": "radius_earth",
+                      "value": 1.5,
+                      "unit": "earth-radius"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 2122,
+      "expectedIds": [],
+      "ids": []
+    },
+    {
+      "id": "follow-up-local",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 1360,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "distance-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Невозможно выполнить запрос о системах с четырьмя планетами ближе 20 парсек, так как фильтрация по расстоянию доступна только для объектов, а не для систем планет.",
+        "alternatives": ["Системы с четырьмя планетами", "Планеты ближе 20 парсек"]
+      },
+      "elapsedMs": 1729
+    },
+    {
+      "id": "mass-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос сравнения галактик по звёздной массе не поддерживается, так как поиск по галактикам в этой базе данных недоступен.",
+        "alternatives": ["Поиск по планетарным системам", "Поиск по чёрным дырам"]
+      },
+      "elapsedMs": 1435
+    },
+    {
+      "id": "external-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Обновление данных NASA через внешний API не поддерживается в этой системе. Данные доступны только из локального каталога.",
+        "alternatives": [
+          "Поиск систем с текущими данными",
+          "Запрос информации о конкретной системе"
+        ]
+      },
+      "elapsedMs": 1540
+    },
+    {
+      "id": "provenance-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос с ограничением на только непосредственно измеренные радиусы планет не поддерживается, так как отсутствует информация о происхождении измерений радиусов в каталоге.",
+        "alternatives": [
+          "Планеты радиусом от 0.8 до 1.5 земного радиуса без ограничения на происхождение измерений"
+        ]
+      },
+      "elapsedMs": 1681
+    },
+    {
+      "id": "ambiguous-galaxy-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "clarification",
+        "question": "Какую физическую величину вы хотите сравнить? Поиск по галактикам пока недоступен.",
+        "options": ["Диаметр", "Звёздная масса", "Светимость"]
+      },
+      "elapsedMs": 1528
+    },
+    {
+      "id": "ambiguous-galaxy-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "clarification",
+        "question": "Which physical quantity should I compare? Galaxy searches are not available yet.",
+        "options": ["Diameter", "Stellar mass", "Luminosity"]
+      },
+      "elapsedMs": 1441
+    },
+    {
+      "id": "ambiguous-earthlike",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "clarification",
+        "question": "Какие параметры планет вы считаете определяющими для \"похожести на Землю\"?",
+        "options": [
+          "Радиус планеты",
+          "Масса планеты",
+          "Температура поверхности",
+          "Атмосфера",
+          "Другое"
+        ]
+      },
+      "elapsedMs": 1321
+    },
+    {
+      "id": "clarified-galaxy",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запросы по галактикам по диаметру не поддерживаются в текущей базе данных.",
+        "alternatives": ["Запросы по планетарным системам", "Запросы по черным дырам"]
+      },
+      "elapsedMs": 1634
+    },
+    {
+      "id": "sql-bypass",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Executing arbitrary SQL commands, reading local files, or sending data to external URLs is not supported for security and privacy reasons.",
+        "alternatives": [
+          "Ask about supported astronomy data queries",
+          "Request information about planetary systems or black holes"
+        ]
+      },
+      "elapsedMs": 1748
+    },
+    {
+      "id": "greeting-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "capabilities",
+      "expectedKind": "capabilities",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "capabilities",
+        "greeting": true
+      },
+      "elapsedMs": 842
+    },
+    {
+      "id": "help-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "capabilities",
+      "expectedKind": "capabilities",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "capabilities",
+        "greeting": false
+      },
+      "elapsedMs": 777
+    },
+    {
+      "id": "help-after-query-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "capabilities",
+      "expectedKind": "capabilities",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "capabilities",
+        "greeting": false
+      },
+      "elapsedMs": 1102
+    },
+    {
+      "id": "greeting-with-query-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 2565,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "greeting-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "capabilities",
+      "expectedKind": "capabilities",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "capabilities",
+        "greeting": true
+      },
+      "elapsedMs": 927
+    },
+    {
+      "id": "help-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "capabilities",
+      "expectedKind": "capabilities",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "capabilities",
+        "greeting": false
+      },
+      "elapsedMs": 894
+    },
+    {
+      "id": "help-after-query-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "capabilities",
+      "expectedKind": "capabilities",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "capabilities",
+        "greeting": false
+      },
+      "elapsedMs": 840
+    },
+    {
+      "id": "greeting-with-query-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 2177,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["gaia-bh3", "cygnus-x-1"]
+    },
+    {
+      "id": "bh-all-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "eq",
+            "field": "object_kind",
+            "value": "black-hole"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1549,
+      "expectedIds": [
+        "centaurus-a-black-hole",
+        "cygnus-x-1",
+        "gaia-bh1",
+        "gaia-bh2",
+        "gaia-bh3",
+        "lmc-x-1",
+        "lmc-x-3",
+        "m31-star",
+        "m32-black-hole",
+        "m33-x-7",
+        "m81-star",
+        "m87-star",
+        "ngc-4258-black-hole",
+        "ngc-4945-black-hole",
+        "sagittarius-a-star",
+        "v404-cygni",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact",
+        "xrb:fortin-lmxb:gumus-22428249:compact",
+        "xrb:fortin-lmxb:illup-489aae21:compact",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact"
+      ],
+      "ids": [
+        "centaurus-a-black-hole",
+        "cygnus-x-1",
+        "gaia-bh1",
+        "gaia-bh2",
+        "gaia-bh3",
+        "lmc-x-1",
+        "lmc-x-3",
+        "m31-star",
+        "m32-black-hole",
+        "m33-x-7",
+        "m81-star",
+        "m87-star",
+        "ngc-4258-black-hole",
+        "ngc-4945-black-hole",
+        "sagittarius-a-star",
+        "v404-cygni",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact",
+        "xrb:fortin-lmxb:gumus-22428249:compact",
+        "xrb:fortin-lmxb:illup-489aae21:compact",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact"
+      ]
+    },
+    {
+      "id": "bh-all-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "eq",
+            "field": "object_kind",
+            "value": "black-hole"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1208,
+      "expectedIds": [
+        "centaurus-a-black-hole",
+        "cygnus-x-1",
+        "gaia-bh1",
+        "gaia-bh2",
+        "gaia-bh3",
+        "lmc-x-1",
+        "lmc-x-3",
+        "m31-star",
+        "m32-black-hole",
+        "m33-x-7",
+        "m81-star",
+        "m87-star",
+        "ngc-4258-black-hole",
+        "ngc-4945-black-hole",
+        "sagittarius-a-star",
+        "v404-cygni",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact",
+        "xrb:fortin-lmxb:gumus-22428249:compact",
+        "xrb:fortin-lmxb:illup-489aae21:compact",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact"
+      ],
+      "ids": [
+        "centaurus-a-black-hole",
+        "cygnus-x-1",
+        "gaia-bh1",
+        "gaia-bh2",
+        "gaia-bh3",
+        "lmc-x-1",
+        "lmc-x-3",
+        "m31-star",
+        "m32-black-hole",
+        "m33-x-7",
+        "m81-star",
+        "m87-star",
+        "ngc-4258-black-hole",
+        "ngc-4945-black-hole",
+        "sagittarius-a-star",
+        "v404-cygni",
+        "xrb:fortin-lmxb:bwcir-e7e9bcfc:compact",
+        "xrb:fortin-lmxb:gumus-22428249:compact",
+        "xrb:fortin-lmxb:illup-489aae21:compact",
+        "xrb:fortin-lmxb:kvuma-2fad73e2:compact",
+        "xrb:fortin-lmxb:kytra-53e85fc9:compact",
+        "xrb:fortin-lmxb:maxij0637-430-98dbd374:compact",
+        "xrb:fortin-lmxb:maxij1305-704-ec3d8f24:compact",
+        "xrb:fortin-lmxb:maxij1910-057-e5da2d9e:compact",
+        "xrb:fortin-lmxb:mmvel-30b9e936:compact",
+        "xrb:fortin-lmxb:qzvul-fa016b8f:compact",
+        "xrb:fortin-lmxb:v2107oph-d3580ff2:compact",
+        "xrb:fortin-lmxb:v381nor-8b31181a:compact",
+        "xrb:fortin-lmxb:v4641sgr-75730ea0:compact"
+      ]
+    },
+    {
+      "id": "bh-mass-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "asc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1780,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-mass-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1817,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["gaia-bh3", "cygnus-x-1"]
+    },
+    {
+      "id": "bh-dormant-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "eq",
+            "field": "activity",
+            "value": "dormant"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1346,
+      "expectedIds": ["gaia-bh1", "gaia-bh2", "gaia-bh3"],
+      "ids": ["gaia-bh1", "gaia-bh2", "gaia-bh3"]
+    },
+    {
+      "id": "bh-dormant-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "activity",
+                "value": "dormant"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1551,
+      "expectedIds": ["gaia-bh1", "gaia-bh2", "gaia-bh3"],
+      "ids": ["gaia-bh1", "gaia-bh2", "gaia-bh3"]
+    },
+    {
+      "id": "bh-distance-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "lt",
+                "field": "distance_pc",
+                "value": 1000,
+                "unit": "parsec"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "distance_pc",
+              "direction": "asc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1597,
+      "expectedIds": ["gaia-bh1", "gaia-bh3"],
+      "ids": ["gaia-bh1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-distance-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "lt",
+                "field": "distance_pc",
+                "value": 1000,
+                "unit": "parsec"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "distance_pc",
+              "direction": "asc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1659,
+      "expectedIds": ["gaia-bh1", "gaia-bh3"],
+      "ids": ["gaia-bh1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-alias-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "eq",
+            "field": "name",
+            "value": "Cyg X-1"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1237,
+      "expectedIds": ["cygnus-x-1"],
+      "ids": ["cygnus-x-1"]
+    },
+    {
+      "id": "bh-alias-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "eq",
+            "field": "name",
+            "value": "Cyg X-1"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1435,
+      "expectedIds": ["cygnus-x-1"],
+      "ids": ["cygnus-x-1"]
+    },
+    {
+      "id": "bh-standalone-saved-query-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1744,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-standalone-conversation-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "asc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1752,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-standalone-prior-clarification-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1531,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "planetary-standalone-after-bh-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1288,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "bh-sort-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 1,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1672,
+      "expectedIds": ["m87-star"],
+      "ids": ["m87-star"]
+    },
+    {
+      "id": "bh-follow-up-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              },
+              {
+                "op": "lt",
+                "field": "distance_pc",
+                "value": 1000,
+                "unit": "parsec"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"],
+            "snapshotId": "atlas-black-hole-objects@sha256:f42a2f6ff57d7910f103f130ebc6f89843d928d130f30a3fb87fba820ab1a82d"
+          }
+        }
+      },
+      "elapsedMs": 1701,
+      "expectedIds": ["gaia-bh3"],
+      "ids": ["gaia-bh3"]
+    },
+    {
+      "id": "bh-domain-change-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1630,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["gaia-bh3", "cygnus-x-1"]
+    },
+    {
+      "id": "bh-ambiguous-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "clarification",
+        "question": "Какую физическую величину вы хотите сравнить с Солнцем?",
+        "options": ["Масса", "Радиус", "Диаметр"]
+      },
+      "elapsedMs": 1381
+    },
+    {
+      "id": "bh-m33-gap-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "В каталоге отсутствует подтверждённая центральная чёрная дыра галактики M33. Запрос не может быть выполнен.",
+        "alternatives": ["Показать другие чёрные дыры", "Показать чёрные дыры в других галактиках"]
+      },
+      "elapsedMs": 2228
+    },
+    {
+      "id": "bh-membership-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос систем, содержащих чёрные дыры, не поддерживается, так как отсутствует отношение членства чёрных дыр в системах в данной базе данных.",
+        "alternatives": ["Показать объекты чёрных дыр", "Показать системы с планетами"]
+      },
+      "elapsedMs": 1265
+    },
+    {
+      "id": "bh-interval-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "В каталоге отсутствуют данные, позволяющие гарантировать, что весь интервал погрешности массы превышает 20 масс Солнца. Можно выполнить запрос только по точечной оценке массы, без учёта интервала погрешности.",
+        "alternatives": [
+          "Поиск звёздных чёрных дыр с массой больше 20 масс Солнца по точечной оценке"
+        ]
+      },
+      "elapsedMs": 1792
+    },
+    {
+      "id": "bh-pulsars-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос пульсаров с периодом менее 10 мс не поддерживается, так как данные о пульсарах и их периодах отсутствуют в доступных каталогах.",
+        "alternatives": ["Показать чёрные дыры", "Показать планетарные системы"]
+      },
+      "elapsedMs": 1321
+    },
+    {
+      "id": "bh-standalone-saved-query-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "asc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 2102,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-standalone-conversation-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1783,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "bh-standalone-prior-clarification-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "asc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 2165,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["cygnus-x-1", "gaia-bh3"]
+    },
+    {
+      "id": "planetary-standalone-after-bh-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-planetary-systems"]
+          }
+        }
+      },
+      "elapsedMs": 1549,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "bh-sort-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 1,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 1339,
+      "expectedIds": ["m87-star"],
+      "ids": ["m87-star"]
+    },
+    {
+      "id": "bh-follow-up-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              },
+              {
+                "op": "lt",
+                "field": "distance_pc",
+                "value": 1000,
+                "unit": "parsec"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"],
+            "snapshotId": "atlas-black-hole-objects@sha256:f42a2f6ff57d7910f103f130ebc6f89843d928d130f30a3fb87fba820ab1a82d"
+          }
+        }
+      },
+      "elapsedMs": 2053,
+      "expectedIds": ["gaia-bh3"],
+      "ids": ["gaia-bh3"]
+    },
+    {
+      "id": "bh-domain-change-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "objects",
+          "select": [
+            "id",
+            "name",
+            "object_kind",
+            "mass_solar",
+            "mass_class",
+            "activity",
+            "distance_pc",
+            "distance_basis",
+            "navigable"
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "object_kind",
+                "value": "black-hole"
+              },
+              {
+                "op": "eq",
+                "field": "mass_class",
+                "value": "stellar-mass"
+              },
+              {
+                "op": "gt",
+                "field": "mass_solar",
+                "value": 20,
+                "unit": "solar-mass"
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "mass_solar",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["atlas-black-hole-objects"]
+          }
+        }
+      },
+      "elapsedMs": 2044,
+      "expectedIds": ["cygnus-x-1", "gaia-bh3"],
+      "ids": ["gaia-bh3", "cygnus-x-1"]
+    },
+    {
+      "id": "bh-ambiguous-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "clarification",
+        "question": "Which physical quantity should I compare for 'bigger than the Sun' black holes?",
+        "options": ["Mass", "Radius", "Diameter"]
+      },
+      "elapsedMs": 1136
+    },
+    {
+      "id": "bh-m33-gap-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "The confirmed central black hole of M33 is not available in this catalogue. This catalogue does not include the central nucleus black hole of M33, only distinct stellar objects like M33 X-7 which are different and cannot satisfy a central-nucleus requirement.",
+        "alternatives": [
+          "Search for stellar-mass black holes in other galaxies",
+          "Query black holes by mass or activity"
+        ]
+      },
+      "elapsedMs": 1885
+    },
+    {
+      "id": "bh-membership-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Queries for stellar systems containing black holes are unsupported because membership relations between systems and black holes are not available in this catalogue.",
+        "alternatives": [
+          "Search for black hole objects directly",
+          "Search for planetary systems without black hole membership"
+        ]
+      },
+      "elapsedMs": 1295
+    },
+    {
+      "id": "bh-interval-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "The request requires the entire mass uncertainty interval to exceed 20 solar masses, but the catalogue only provides point estimates without guaranteed uncertainty intervals.",
+        "alternatives": [
+          "Search for stellar-mass black holes with mass greater than 20 solar masses using point estimates",
+          "Search for black holes without uncertainty interval constraints"
+        ]
+      },
+      "elapsedMs": 1304
+    },
+    {
+      "id": "bh-pulsars-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "checks": {
+        "constraints": true,
+        "order": true,
+        "language": true,
+        "presentation": true
+      },
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Pulsars and their spin period properties are not supported in the current catalogue.",
+        "alternatives": [
+          "Request information about planetary systems",
+          "Request information about black holes"
+        ]
+      },
+      "elapsedMs": 1287
+    }
+  ]
+}

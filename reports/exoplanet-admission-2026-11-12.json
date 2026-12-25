@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-11-27T17:07:35.366Z",
+  "source": {
+    "retrievedAt": "2026-11-12T00:00:00.000Z",
+    "sourceRevision": "sha256:562cce7f00a3b19c8b4556017e61ffe14a4153d95ab6cbb25be7a8f39a727b4e",
+    "sourceUrl": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "hostSnapshotRevision": "sha256:069d3f5132c1d755b2f1d63de869896d5367f5211c2337dcc15691b1c18aec9a"
+  },
+  "cohort": {
+    "pinnedPlanets": 6464,
+    "sourcePlanets": 6470,
+    "deferredNewPlanets": [
+      { "name": "HIP 105707 b", "hostName": "HIP 105707" },
+      { "name": "KMT-2026-BLG-0083L b", "hostName": "KMT-2026-BLG-0083L" },
+      { "name": "KMT-2026-BLG-0083L c", "hostName": "KMT-2026-BLG-0083L" },
+      { "name": "TIC 220432308 b", "hostName": "TIC 220432308" },
+      { "name": "TOI-4596 b", "hostName": "TOI-4596" },
+      { "name": "TYC 4998-437-1 b", "hostName": "TYC 4998-437-1" }
+    ]
+  },
+  "hosts": {
+    "hosts": 4857,
+    "systems": 4851,
+    "generatedTopologies": 4845,
+    "threeDimensional": 4838,
+    "skyPositionOnly": 19,
+    "navigable": 4838,
+    "visualizationEligible": 4557,
+    "automaticPlanetImportEligible": 4538,
+    "multipleTopologies": 273,
+    "resolvedMultiplePlanetCentres": 259
+  },
+  "admission": {
+    "sourcePlanets": 6470,
+    "pinnedPlanets": 6464,
+    "deferredNewPlanets": 6,
+    "additions": 6119,
+    "rejected": 345,
+    "rejectionReasons": {
+      "already-present": 12,
+      "host-not-admission-eligible": 333,
+      "orbit-centre-not-visualizable": 12
+    },
+    "visualizationBasis": { "illustrative": 945, "modelled": 499, "real": 4675 }
+  },
+  "geometryBasis": {
+    "radius": { "illustrative": 49, "real": 6070 },
+    "semimajorAxis": { "illustrative": 2, "modelled": 485, "real": 5632 },
+    "orbitalPeriod": { "illustrative": 1, "modelled": 70, "real": 6048 },
+    "eccentricity": { "illustrative": 766, "real": 5353 },
+    "overall": { "illustrative": 945, "modelled": 499, "real": 4675 }
+  },
+  "rejectionsByReason": {
+    "host-not-admission-eligible": {
+      "count": 333,
+      "examples": [
+        "2MASS J01033563-5515561 AB b",
+        "2MASS J11011926-7732383 b",
+        "AT2021ueyL b",
+        "CFHTWIR-Oph 98 b",
+        "Gaia22dkvL b",
+        "HD 41004 A b",
+        "HD 41004 B b",
+        "K2-2016-BLG-0005L b",
+        "Kepler-1031 b",
+        "Kepler-1063 b",
+        "Kepler-108 b",
+        "Kepler-108 c",
+        "Kepler-14 b",
+        "Kepler-1433 b",
+        "Kepler-1493 b",
+        "Kepler-1653 b",
+        "Kepler-1676 b",
+        "Kepler-1737 b",
+        "Kepler-1813 b",
+        "Kepler-1855 b"
+      ]
+    },
+    "orbit-centre-not-visualizable": {
+      "count": 12,
+      "examples": [
+        "2MASS J01033563-5515561 AB b",
+        "HD 41004 A b",
+        "Kepler-1063 b",
+        "Kepler-636 b",
+        "KMT-2016-BLG-1337L b",
+        "MXB 1658-298 b",
+        "OGLE-2007-BLG-349L AB c",
+        "OGLE-2016-BLG-0613L AB b",
+        "OGLE-2018-BLG-1700L b",
+        "OGLE-2019-BLG-1470L AB c",
+        "OGLE-2023-BLG-0836L b",
+        "PSR B1620-26 b"
+      ]
+    },
+    "already-present": {
+      "count": 12,
+      "examples": [
+        "AU Mic d",
+        "eps Ind A b",
+        "GJ 887 b",
+        "GJ 887 d",
+        "Kepler-16 b",
+        "TRAPPIST-1 b",
+        "TRAPPIST-1 c",
+        "TRAPPIST-1 d",
+        "TRAPPIST-1 e",
+        "TRAPPIST-1 f",
+        "TRAPPIST-1 g",
+        "TRAPPIST-1 h"
+      ]
+    }
+  },
+  "rejectedHostSubtypes": {
+    "cns5": 1,
+    "crowded-field": 3,
+    "gaia-external-best-neighbour": 2,
+    "microlensing-lens": 290,
+    "multiple-gaia-counterparts": 19,
+    "multiple-positional-counterparts": 1,
+    "nasa-pscomppars": 22,
+    "optically-faint-host": 1,
+    "pulsar-system": 2,
+    "simbad-alias": 4
+  }
+}

@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": 1,
+  "inputs": {
+    "planets": {
+      "path": "src/features/stellar/data/nasaExoplanetCatalog.snapshot.json",
+      "sha256": "b1a34bd23650326ab8f400b35fdc65c023710f1daaa45f9351477fb99dc95355"
+    },
+    "hosts": {
+      "path": "src/features/stellar/data/exoplanetHostCrosswalk.snapshot.json",
+      "sha256": "f781bea71016ad836b36a5737231f20b8bc7610daa1ee729f1d915b543256f7b"
+    },
+    "multiples": {
+      "path": "src/features/stellar/data/exoplanetMultipleTopology.snapshot.json",
+      "sha256": "362114650f77618aa7721b6ab04e9ae78772988b82cff9bdea373da6e3682385"
+    },
+    "localGroup": {
+      "path": "src/features/extragalactic/data/localGroupCatalog.snapshot.json",
+      "sha256": "a82ae0e912c8311b2188d361812d29cbdab3e33396ee9ad9bae262110ae83114"
+    },
+    "localVolume": {
+      "path": "src/features/extragalactic/data/localVolumeCatalog.snapshot.json",
+      "sha256": "2fdc5e69d278e53b31eb3a45ffbbe26d6d9d33e2458d417336206bb25c158e1d"
+    }
+  },
+  "source": {
+    "retrievedAt": "2026-12-22T00:00:00.000Z",
+    "sourceRevision": "sha256:1bc2511de7a04ed857016c31cd8677dbad0fa884e6306f49bfa4ead487bc9229",
+    "hostSnapshotRevision": "sha256:1bc2511de7a04ed857016c31cd8677dbad0fa884e6306f49bfa4ead487bc9229",
+    "sourcePlanetsAtRetrieval": 6488,
+    "pinnedRows": 6488,
+    "uniquePlanetIds": 6488,
+    "duplicateRows": 0,
+    "deferred": [],
+    "columnNonNullCounts": {
+      "pl_name": 6488,
+      "hostname": 6488,
+      "sy_snum": 6488,
+      "cb_flag": 6488,
+      "pl_rade": 6438,
+      "pl_bmasse": 6457,
+      "st_mass": 6476,
+      "pl_orbsmax": 5982,
+      "pl_orbper": 6130,
+      "pl_orbeccen": 5414
+    },
+    "radiusBasis": { "missing": 50, "source-published": 6438 },
+    "planetsWithoutHostBinding": [],
+    "publishedSystemPlanetCountAvailable": false
+  },
+  "systems": {
+    "total": 4871,
+    "establishedBoundary": 4707,
+    "unresolvedBoundary": 164,
+    "planetMembershipBasis": {
+      "catalogue-hierarchy": 383,
+      "curated-system": 19,
+      "source-single-host": 5888,
+      "unresolved-host": 3,
+      "unresolved-multiple": 195
+    },
+    "sharedHostSystems": [
+      {
+        "id": "wds:system:03201-2851:ab",
+        "hostNames": ["HD 20781", "HD 20782"],
+        "planetIds": [
+          "nea:pscomppars:hd 20781 b",
+          "nea:pscomppars:hd 20781 c",
+          "nea:pscomppars:hd 20781 d",
+          "nea:pscomppars:hd 20781 e",
+          "nea:pscomppars:hd 20782 b"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 5,
+        "cataloguedConfirmedPlanetCount": 5,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:05598-4814",
+        "hostNames": ["HD 41004 A", "HD 41004 B"],
+        "planetIds": ["nea:pscomppars:hd 41004 a b", "nea:pscomppars:hd 41004 b b"],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 2,
+        "cataloguedConfirmedPlanetCount": 2,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:07481+5013:ab",
+        "hostNames": ["XO-2 N", "XO-2 S"],
+        "planetIds": [
+          "nea:pscomppars:xo-2 n b",
+          "nea:pscomppars:xo-2 s b",
+          "nea:pscomppars:xo-2 s c",
+          "nea:pscomppars:xo-2 s d"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:08526+2820:ab",
+        "hostNames": ["55 Cnc", "55 Cnc B"],
+        "planetIds": [
+          "nea:pscomppars:55 cnc b",
+          "nea:pscomppars:55 cnc b b",
+          "nea:pscomppars:55 cnc b c",
+          "nea:pscomppars:55 cnc c",
+          "nea:pscomppars:55 cnc d",
+          "nea:pscomppars:55 cnc e",
+          "nea:pscomppars:55 cnc f"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 7,
+        "cataloguedConfirmedPlanetCount": 7,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:18428+5938:ab",
+        "hostNames": ["Gl 725 A", "Gl 725 B"],
+        "planetIds": ["nea:pscomppars:gl 725 a b", "nea:pscomppars:gl 725 b c"],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 2,
+        "cataloguedConfirmedPlanetCount": 2,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:20551-3408:ab",
+        "hostNames": ["WASP-94 A", "WASP-94 B"],
+        "planetIds": ["nea:pscomppars:wasp-94 a b", "nea:pscomppars:wasp-94 b b"],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 2,
+        "cataloguedConfirmedPlanetCount": 2,
+        "navigable": true
+      }
+    ],
+    "exactFour": [
+      {
+        "id": "nea:system:au mic",
+        "hostNames": ["AU Mic"],
+        "planetIds": [
+          "nea:pscomppars:au mic b",
+          "nea:pscomppars:au mic c",
+          "nea:pscomppars:au mic d",
+          "nea:pscomppars:au mic e"
+        ],
+        "membershipBases": ["curated-system"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:barnard's star",
+        "hostNames": ["Barnard's star"],
+        "planetIds": [
+          "nea:pscomppars:barnard b",
+          "nea:pscomppars:barnard c",
+          "nea:pscomppars:barnard d",
+          "nea:pscomppars:barnard e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:dmpp-1",
+        "hostNames": ["DMPP-1"],
+        "planetIds": [
+          "nea:pscomppars:dmpp-1 b",
+          "nea:pscomppars:dmpp-1 c",
+          "nea:pscomppars:dmpp-1 d",
+          "nea:pscomppars:dmpp-1 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:gj 3293",
+        "hostNames": ["GJ 3293"],
+        "planetIds": [
+          "nea:pscomppars:gj 3293 b",
+          "nea:pscomppars:gj 3293 c",
+          "nea:pscomppars:gj 3293 d",
+          "nea:pscomppars:gj 3293 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:gj 876",
+        "hostNames": ["GJ 876"],
+        "planetIds": [
+          "nea:pscomppars:gj 876 b",
+          "nea:pscomppars:gj 876 c",
+          "nea:pscomppars:gj 876 d",
+          "nea:pscomppars:gj 876 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:gj 887",
+        "hostNames": ["GJ 887"],
+        "planetIds": [
+          "nea:pscomppars:gj 887 b",
+          "nea:pscomppars:gj 887 c",
+          "nea:pscomppars:gj 887 d",
+          "nea:pscomppars:gj 887 e"
+        ],
+        "membershipBases": ["curated-system"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hd 141399",
+        "hostNames": ["HD 141399"],
+        "planetIds": [
+          "nea:pscomppars:hd 141399 b",
+          "nea:pscomppars:hd 141399 c",
+          "nea:pscomppars:hd 141399 d",
+          "nea:pscomppars:hd 141399 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hd 160691",
+        "hostNames": ["HD 160691"],
+        "planetIds": [
+          "nea:pscomppars:hd 160691 b",
+          "nea:pscomppars:hd 160691 c",
+          "nea:pscomppars:hd 160691 d",
+          "nea:pscomppars:hd 160691 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hd 164922",
+        "hostNames": ["HD 164922"],
+        "planetIds": [
+          "nea:pscomppars:hd 164922 b",
+          "nea:pscomppars:hd 164922 c",
+          "nea:pscomppars:hd 164922 d",
+          "nea:pscomppars:hd 164922 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hd 20794",
+        "hostNames": ["HD 20794"],
+        "planetIds": [
+          "nea:pscomppars:hd 20794 b",
+          "nea:pscomppars:hd 20794 d",
+          "nea:pscomppars:hd 20794 e",
+          "nea:pscomppars:hd 20794 f"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hd 215152",
+        "hostNames": ["HD 215152"],
+        "planetIds": [
+          "nea:pscomppars:hd 215152 b",
+          "nea:pscomppars:hd 215152 c",
+          "nea:pscomppars:hd 215152 d",
+          "nea:pscomppars:hd 215152 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hd 3167",
+        "hostNames": ["HD 3167"],
+        "planetIds": [
+          "nea:pscomppars:hd 3167 b",
+          "nea:pscomppars:hd 3167 c",
+          "nea:pscomppars:hd 3167 d",
+          "nea:pscomppars:hd 3167 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:hr 8799",
+        "hostNames": ["HR 8799"],
+        "planetIds": [
+          "nea:pscomppars:hr 8799 b",
+          "nea:pscomppars:hr 8799 c",
+          "nea:pscomppars:hr 8799 d",
+          "nea:pscomppars:hr 8799 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:k2-133",
+        "hostNames": ["K2-133"],
+        "planetIds": [
+          "nea:pscomppars:k2-133 b",
+          "nea:pscomppars:k2-133 c",
+          "nea:pscomppars:k2-133 d",
+          "nea:pscomppars:k2-133 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:k2-187",
+        "hostNames": ["K2-187"],
+        "planetIds": [
+          "nea:pscomppars:k2-187 b",
+          "nea:pscomppars:k2-187 c",
+          "nea:pscomppars:k2-187 d",
+          "nea:pscomppars:k2-187 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:k2-285",
+        "hostNames": ["K2-285"],
+        "planetIds": [
+          "nea:pscomppars:k2-285 b",
+          "nea:pscomppars:k2-285 c",
+          "nea:pscomppars:k2-285 d",
+          "nea:pscomppars:k2-285 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:k2-72",
+        "hostNames": ["K2-72"],
+        "planetIds": [
+          "nea:pscomppars:k2-72 b",
+          "nea:pscomppars:k2-72 c",
+          "nea:pscomppars:k2-72 d",
+          "nea:pscomppars:k2-72 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-100",
+        "hostNames": ["Kepler-100"],
+        "planetIds": [
+          "nea:pscomppars:kepler-100 b",
+          "nea:pscomppars:kepler-100 c",
+          "nea:pscomppars:kepler-100 d",
+          "nea:pscomppars:kepler-100 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-106",
+        "hostNames": ["Kepler-106"],
+        "planetIds": [
+          "nea:pscomppars:kepler-106 b",
+          "nea:pscomppars:kepler-106 c",
+          "nea:pscomppars:kepler-106 d",
+          "nea:pscomppars:kepler-106 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-107",
+        "hostNames": ["Kepler-107"],
+        "planetIds": [
+          "nea:pscomppars:kepler-107 b",
+          "nea:pscomppars:kepler-107 c",
+          "nea:pscomppars:kepler-107 d",
+          "nea:pscomppars:kepler-107 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-138",
+        "hostNames": ["Kepler-138"],
+        "planetIds": [
+          "nea:pscomppars:kepler-138 b",
+          "nea:pscomppars:kepler-138 c",
+          "nea:pscomppars:kepler-138 d",
+          "nea:pscomppars:kepler-138 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-1388",
+        "hostNames": ["Kepler-1388"],
+        "planetIds": [
+          "nea:pscomppars:kepler-1388 b",
+          "nea:pscomppars:kepler-1388 c",
+          "nea:pscomppars:kepler-1388 d",
+          "nea:pscomppars:kepler-1388 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-1542",
+        "hostNames": ["Kepler-1542"],
+        "planetIds": [
+          "nea:pscomppars:kepler-1542 b",
+          "nea:pscomppars:kepler-1542 c",
+          "nea:pscomppars:kepler-1542 d",
+          "nea:pscomppars:kepler-1542 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-164",
+        "hostNames": ["Kepler-164"],
+        "planetIds": [
+          "nea:pscomppars:kepler-164 b",
+          "nea:pscomppars:kepler-164 c",
+          "nea:pscomppars:kepler-164 d",
+          "nea:pscomppars:kepler-164 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-172",
+        "hostNames": ["Kepler-172"],
+        "planetIds": [
+          "nea:pscomppars:kepler-172 b",
+          "nea:pscomppars:kepler-172 c",
+          "nea:pscomppars:kepler-172 d",
+          "nea:pscomppars:kepler-172 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-176",
+        "hostNames": ["Kepler-176"],
+        "planetIds": [
+          "nea:pscomppars:kepler-176 b",
+          "nea:pscomppars:kepler-176 c",
+          "nea:pscomppars:kepler-176 d",
+          "nea:pscomppars:kepler-176 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-1987",
+        "hostNames": ["Kepler-1987"],
+        "planetIds": [
+          "nea:pscomppars:kepler-1987 b",
+          "nea:pscomppars:kepler-1987 c",
+          "nea:pscomppars:kepler-1987 d",
+          "nea:pscomppars:kepler-1987 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-208",
+        "hostNames": ["Kepler-208"],
+        "planetIds": [
+          "nea:pscomppars:kepler-208 b",
+          "nea:pscomppars:kepler-208 c",
+          "nea:pscomppars:kepler-208 d",
+          "nea:pscomppars:kepler-208 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-215",
+        "hostNames": ["Kepler-215"],
+        "planetIds": [
+          "nea:pscomppars:kepler-215 b",
+          "nea:pscomppars:kepler-215 c",
+          "nea:pscomppars:kepler-215 d",
+          "nea:pscomppars:kepler-215 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-220",
+        "hostNames": ["Kepler-220"],
+        "planetIds": [
+          "nea:pscomppars:kepler-220 b",
+          "nea:pscomppars:kepler-220 c",
+          "nea:pscomppars:kepler-220 d",
+          "nea:pscomppars:kepler-220 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-221",
+        "hostNames": ["Kepler-221"],
+        "planetIds": [
+          "nea:pscomppars:kepler-221 b",
+          "nea:pscomppars:kepler-221 c",
+          "nea:pscomppars:kepler-221 d",
+          "nea:pscomppars:kepler-221 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-223",
+        "hostNames": ["Kepler-223"],
+        "planetIds": [
+          "nea:pscomppars:kepler-223 b",
+          "nea:pscomppars:kepler-223 c",
+          "nea:pscomppars:kepler-223 d",
+          "nea:pscomppars:kepler-223 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-224",
+        "hostNames": ["Kepler-224"],
+        "planetIds": [
+          "nea:pscomppars:kepler-224 b",
+          "nea:pscomppars:kepler-224 c",
+          "nea:pscomppars:kepler-224 d",
+          "nea:pscomppars:kepler-224 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-235",
+        "hostNames": ["Kepler-235"],
+        "planetIds": [
+          "nea:pscomppars:kepler-235 b",
+          "nea:pscomppars:kepler-235 c",
+          "nea:pscomppars:kepler-235 d",
+          "nea:pscomppars:kepler-235 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-24",
+        "hostNames": ["Kepler-24"],
+        "planetIds": [
+          "nea:pscomppars:kepler-24 b",
+          "nea:pscomppars:kepler-24 c",
+          "nea:pscomppars:kepler-24 d",
+          "nea:pscomppars:kepler-24 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-245",
+        "hostNames": ["Kepler-245"],
+        "planetIds": [
+          "nea:pscomppars:kepler-245 b",
+          "nea:pscomppars:kepler-245 c",
+          "nea:pscomppars:kepler-245 d",
+          "nea:pscomppars:kepler-245 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-247",
+        "hostNames": ["Kepler-247"],
+        "planetIds": [
+          "nea:pscomppars:kepler-247 b",
+          "nea:pscomppars:kepler-247 c",
+          "nea:pscomppars:kepler-247 d",
+          "nea:pscomppars:koi-884 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-251",
+        "hostNames": ["Kepler-251"],
+        "planetIds": [
+          "nea:pscomppars:kepler-251 b",
+          "nea:pscomppars:kepler-251 c",
+          "nea:pscomppars:kepler-251 d",
+          "nea:pscomppars:kepler-251 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-256",
+        "hostNames": ["Kepler-256"],
+        "planetIds": [
+          "nea:pscomppars:kepler-256 b",
+          "nea:pscomppars:kepler-256 c",
+          "nea:pscomppars:kepler-256 d",
+          "nea:pscomppars:kepler-256 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-26",
+        "hostNames": ["Kepler-26"],
+        "planetIds": [
+          "nea:pscomppars:kepler-26 b",
+          "nea:pscomppars:kepler-26 c",
+          "nea:pscomppars:kepler-26 d",
+          "nea:pscomppars:kepler-26 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-265",
+        "hostNames": ["Kepler-265"],
+        "planetIds": [
+          "nea:pscomppars:kepler-265 b",
+          "nea:pscomppars:kepler-265 c",
+          "nea:pscomppars:kepler-265 d",
+          "nea:pscomppars:kepler-265 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-279",
+        "hostNames": ["Kepler-279"],
+        "planetIds": [
+          "nea:pscomppars:kepler-279 b",
+          "nea:pscomppars:kepler-279 c",
+          "nea:pscomppars:kepler-279 d",
+          "nea:pscomppars:kepler-279 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-282",
+        "hostNames": ["Kepler-282"],
+        "planetIds": [
+          "nea:pscomppars:kepler-282 b",
+          "nea:pscomppars:kepler-282 c",
+          "nea:pscomppars:kepler-282 d",
+          "nea:pscomppars:kepler-282 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-286",
+        "hostNames": ["Kepler-286"],
+        "planetIds": [
+          "nea:pscomppars:kepler-286 b",
+          "nea:pscomppars:kepler-286 c",
+          "nea:pscomppars:kepler-286 d",
+          "nea:pscomppars:kepler-286 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-289",
+        "hostNames": ["Kepler-289"],
+        "planetIds": [
+          "nea:pscomppars:kepler-289 b",
+          "nea:pscomppars:kepler-289 c",
+          "nea:pscomppars:kepler-289 d",
+          "nea:pscomppars:kepler-289 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-299",
+        "hostNames": ["Kepler-299"],
+        "planetIds": [
+          "nea:pscomppars:kepler-299 b",
+          "nea:pscomppars:kepler-299 c",
+          "nea:pscomppars:kepler-299 d",
+          "nea:pscomppars:kepler-299 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-304",
+        "hostNames": ["Kepler-304"],
+        "planetIds": [
+          "nea:pscomppars:kepler-304 b",
+          "nea:pscomppars:kepler-304 c",
+          "nea:pscomppars:kepler-304 d",
+          "nea:pscomppars:kepler-304 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-305",
+        "hostNames": ["Kepler-305"],
+        "planetIds": [
+          "nea:pscomppars:kepler-305 b",
+          "nea:pscomppars:kepler-305 c",
+          "nea:pscomppars:kepler-305 d",
+          "nea:pscomppars:kepler-305 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-306",
+        "hostNames": ["Kepler-306"],
+        "planetIds": [
+          "nea:pscomppars:kepler-306 b",
+          "nea:pscomppars:kepler-306 c",
+          "nea:pscomppars:kepler-306 d",
+          "nea:pscomppars:kepler-306 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-324",
+        "hostNames": ["Kepler-324"],
+        "planetIds": [
+          "nea:pscomppars:kepler-324 b",
+          "nea:pscomppars:kepler-324 c",
+          "nea:pscomppars:kepler-324 e",
+          "nea:pscomppars:koi-1831 d"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-338",
+        "hostNames": ["Kepler-338"],
+        "planetIds": [
+          "nea:pscomppars:kepler-338 b",
+          "nea:pscomppars:kepler-338 c",
+          "nea:pscomppars:kepler-338 d",
+          "nea:pscomppars:kepler-338 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-341",
+        "hostNames": ["Kepler-341"],
+        "planetIds": [
+          "nea:pscomppars:kepler-341 b",
+          "nea:pscomppars:kepler-341 c",
+          "nea:pscomppars:kepler-341 d",
+          "nea:pscomppars:kepler-341 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-342",
+        "hostNames": ["Kepler-342"],
+        "planetIds": [
+          "nea:pscomppars:kepler-342 b",
+          "nea:pscomppars:kepler-342 c",
+          "nea:pscomppars:kepler-342 d",
+          "nea:pscomppars:kepler-342 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-37",
+        "hostNames": ["Kepler-37"],
+        "planetIds": [
+          "nea:pscomppars:kepler-37 b",
+          "nea:pscomppars:kepler-37 c",
+          "nea:pscomppars:kepler-37 d",
+          "nea:pscomppars:kepler-37 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-402",
+        "hostNames": ["Kepler-402"],
+        "planetIds": [
+          "nea:pscomppars:kepler-402 b",
+          "nea:pscomppars:kepler-402 c",
+          "nea:pscomppars:kepler-402 d",
+          "nea:pscomppars:kepler-402 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-49",
+        "hostNames": ["Kepler-49"],
+        "planetIds": [
+          "nea:pscomppars:kepler-49 b",
+          "nea:pscomppars:kepler-49 c",
+          "nea:pscomppars:kepler-49 d",
+          "nea:pscomppars:kepler-49 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-51",
+        "hostNames": ["Kepler-51"],
+        "planetIds": [
+          "nea:pscomppars:kepler-51 b",
+          "nea:pscomppars:kepler-51 c",
+          "nea:pscomppars:kepler-51 d",
+          "nea:pscomppars:kepler-51 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-58",
+        "hostNames": ["Kepler-58"],
+        "planetIds": [
+          "nea:pscomppars:kepler-58 b",
+          "nea:pscomppars:kepler-58 c",
+          "nea:pscomppars:kepler-58 d",
+          "nea:pscomppars:kepler-58 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-65",
+        "hostNames": ["Kepler-65"],
+        "planetIds": [
+          "nea:pscomppars:kepler-65 b",
+          "nea:pscomppars:kepler-65 c",
+          "nea:pscomppars:kepler-65 d",
+          "nea:pscomppars:kepler-65 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-758",
+        "hostNames": ["Kepler-758"],
+        "planetIds": [
+          "nea:pscomppars:kepler-758 b",
+          "nea:pscomppars:kepler-758 c",
+          "nea:pscomppars:kepler-758 d",
+          "nea:pscomppars:kepler-758 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-79",
+        "hostNames": ["Kepler-79"],
+        "planetIds": [
+          "nea:pscomppars:kepler-79 b",
+          "nea:pscomppars:kepler-79 c",
+          "nea:pscomppars:kepler-79 d",
+          "nea:pscomppars:kepler-79 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:kepler-85",
+        "hostNames": ["Kepler-85"],
+        "planetIds": [
+          "nea:pscomppars:kepler-85 b",
+          "nea:pscomppars:kepler-85 c",
+          "nea:pscomppars:kepler-85 d",
+          "nea:pscomppars:kepler-85 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:lhs 1903",
+        "hostNames": ["LHS 1903"],
+        "planetIds": [
+          "nea:pscomppars:lhs 1903 b",
+          "nea:pscomppars:lhs 1903 c",
+          "nea:pscomppars:lhs 1903 d",
+          "nea:pscomppars:lhs 1903 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-1203",
+        "hostNames": ["TOI-1203"],
+        "planetIds": [
+          "nea:pscomppars:toi-1203 b",
+          "nea:pscomppars:toi-1203 c",
+          "nea:pscomppars:toi-1203 e",
+          "nea:pscomppars:toi-1203.01"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-1246",
+        "hostNames": ["TOI-1246"],
+        "planetIds": [
+          "nea:pscomppars:toi-1246 b",
+          "nea:pscomppars:toi-1246 c",
+          "nea:pscomppars:toi-1246 d",
+          "nea:pscomppars:toi-1246 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-2076",
+        "hostNames": ["TOI-2076"],
+        "planetIds": [
+          "nea:pscomppars:toi-2076 b",
+          "nea:pscomppars:toi-2076 c",
+          "nea:pscomppars:toi-2076 d",
+          "nea:pscomppars:toi-2076 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-4010",
+        "hostNames": ["TOI-4010"],
+        "planetIds": [
+          "nea:pscomppars:toi-4010 b",
+          "nea:pscomppars:toi-4010 c",
+          "nea:pscomppars:toi-4010 d",
+          "nea:pscomppars:toi-4010 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-500",
+        "hostNames": ["TOI-500"],
+        "planetIds": [
+          "nea:pscomppars:toi-500 b",
+          "nea:pscomppars:toi-500 c",
+          "nea:pscomppars:toi-500 d",
+          "nea:pscomppars:toi-500 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-561",
+        "hostNames": ["TOI-561"],
+        "planetIds": [
+          "nea:pscomppars:toi-561 b",
+          "nea:pscomppars:toi-561 c",
+          "nea:pscomppars:toi-561 d",
+          "nea:pscomppars:toi-561 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-5789",
+        "hostNames": ["TOI-5789"],
+        "planetIds": [
+          "nea:pscomppars:toi-5789 b",
+          "nea:pscomppars:toi-5789 c",
+          "nea:pscomppars:toi-5789 d",
+          "nea:pscomppars:toi-5789 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:toi-700",
+        "hostNames": ["TOI-700"],
+        "planetIds": [
+          "nea:pscomppars:toi-700 b",
+          "nea:pscomppars:toi-700 c",
+          "nea:pscomppars:toi-700 d",
+          "nea:pscomppars:toi-700 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "nea:system:wasp-47",
+        "hostNames": ["WASP-47"],
+        "planetIds": [
+          "nea:pscomppars:wasp-47 b",
+          "nea:pscomppars:wasp-47 c",
+          "nea:pscomppars:wasp-47 d",
+          "nea:pscomppars:wasp-47 e"
+        ],
+        "membershipBases": ["source-single-host"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:04052+2008",
+        "hostNames": ["V1298 Tau"],
+        "planetIds": [
+          "nea:pscomppars:v1298 tau b",
+          "nea:pscomppars:v1298 tau c",
+          "nea:pscomppars:v1298 tau d",
+          "nea:pscomppars:v1298 tau e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:07481+5013:ab",
+        "hostNames": ["XO-2 N", "XO-2 S"],
+        "planetIds": [
+          "nea:pscomppars:xo-2 n b",
+          "nea:pscomppars:xo-2 s b",
+          "nea:pscomppars:xo-2 s c",
+          "nea:pscomppars:xo-2 s d"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:10317+0056:ab",
+        "hostNames": ["K2-266"],
+        "planetIds": [
+          "nea:pscomppars:k2-266 b",
+          "nea:pscomppars:k2-266 c",
+          "nea:pscomppars:k2-266 d",
+          "nea:pscomppars:k2-266 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:17302-5138:ab",
+        "hostNames": ["GJ 676 A"],
+        "planetIds": [
+          "nea:pscomppars:gj 676 a b",
+          "nea:pscomppars:gj 676 a c",
+          "nea:pscomppars:gj 676 a d",
+          "nea:pscomppars:gj 676 a e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:18529+4121:ab",
+        "hostNames": ["Kepler-132"],
+        "planetIds": [
+          "nea:pscomppars:kepler-132 b",
+          "nea:pscomppars:kepler-132 c",
+          "nea:pscomppars:kepler-132 d",
+          "nea:pscomppars:kepler-132 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:19104+4931:ab",
+        "hostNames": ["Kepler-411"],
+        "planetIds": [
+          "nea:pscomppars:kepler-411 b",
+          "nea:pscomppars:kepler-411 c",
+          "nea:pscomppars:kepler-411 d",
+          "nea:pscomppars:kepler-411 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:19241+4902:ab",
+        "hostNames": ["Kepler-68"],
+        "planetIds": [
+          "nea:pscomppars:kepler-68 b",
+          "nea:pscomppars:kepler-68 c",
+          "nea:pscomppars:kepler-68 d",
+          "nea:pscomppars:kepler-68 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:19306+3821:ab",
+        "hostNames": ["Kepler-167"],
+        "planetIds": [
+          "nea:pscomppars:kepler-167 b",
+          "nea:pscomppars:kepler-167 c",
+          "nea:pscomppars:kepler-167 d",
+          "nea:pscomppars:kepler-167 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:19409+5034:ab",
+        "hostNames": ["Kepler-197"],
+        "planetIds": [
+          "nea:pscomppars:kepler-197 b",
+          "nea:pscomppars:kepler-197 c",
+          "nea:pscomppars:kepler-197 d",
+          "nea:pscomppars:kepler-197 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      },
+      {
+        "id": "wds:system:19493+4153:ab",
+        "hostNames": ["KOI-94"],
+        "planetIds": [
+          "nea:pscomppars:koi-94 b",
+          "nea:pscomppars:koi-94 c",
+          "nea:pscomppars:koi-94 d",
+          "nea:pscomppars:koi-94 e"
+        ],
+        "membershipBases": ["catalogue-hierarchy"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": 4,
+        "navigable": true
+      }
+    ],
+    "exactFourCount": 82,
+    "exactFourTableOnly": 0,
+    "unresolvedListedFour": [
+      {
+        "id": "nea:system:k2-32",
+        "hostNames": ["K2-32"],
+        "planetIds": [
+          "nea:pscomppars:k2-32 b",
+          "nea:pscomppars:k2-32 c",
+          "nea:pscomppars:k2-32 d",
+          "nea:pscomppars:k2-32 e"
+        ],
+        "membershipBases": ["unresolved-multiple"],
+        "listedPlanetCount": 4,
+        "cataloguedConfirmedPlanetCount": null,
+        "navigable": true
+      }
+    ]
+  },
+  "galaxies": {
+    "localGroup": {
+      "snapshotId": "mcconnachie-local-group@2026-11-10+schema.1",
+      "records": 102,
+      "stellarMass": 98,
+      "halfLightRadius": 93,
+      "milkyWayRecords": [
+        { "id": "mcconnachie-the-galaxy", "stellarMassSolar": null, "halfLightRadiusParsecs": null }
+      ]
+    },
+    "localVolume": {
+      "snapshotId": "ungc-local-volume@2026-11-11+schema.1",
+      "records": 561,
+      "a26LinearMajorDiameter": 553,
+      "stellarMass": 0,
+      "totalMass": 0,
+      "maximumDistanceMpc": 8
+    },
+    "populationUnion": "Not computed: overlapping source records are not distinct galaxies.",
+    "comparisonPolicy": "Clarify quantity and operator; no cross-definition size substitution."
+  }
+}

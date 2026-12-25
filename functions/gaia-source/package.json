@@ -1,0 +1,11 @@
+{
+  "name": "talk-to-stars-gaia-source",
+  "private": true,
+  "type": "module",
+  "main": "dist/gaiaSource.js",
+  "engines": { "node": "24.x", "pnpm": "11.25.0" },
+  "scripts": { "start": "functions-framework --target=gaiaSource" },
+  "dependencies": {
+    "@google-cloud/functions-framework": "5.0.5"
+  }
+}

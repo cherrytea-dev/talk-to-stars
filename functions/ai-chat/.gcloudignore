@@ -1,0 +1,7 @@
+*
+# The functions deploy archiver visits "." before the root-level manifests.
+!.
+!package.json
+!pnpm-lock.yaml
+!dist/
+!dist/**

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "title": "Gaia Sky 2.2.0 particle-based Milky Way",
+  "sourceUrl": "https://gaia.ari.uni-heidelberg.de/gaiasky/repository/basedata/004_20190614_v020200/gaiasky_data.tar.gz",
+  "sourceRadius": 2.75,
+  "coordinateFrame": "Gaia Sky galactic X/Y plane with Z thickness",
+  "encoding": "gzip-compressed little-endian signed Int16 XYZ triples",
+  "layers": [
+    {
+      "id": "stars",
+      "url": "/assets/gaia-sky-milky-way-2.2/stars.positions.i16.gz",
+      "count": 200000,
+      "coordinateScale": 0.00008352576067384868,
+      "color": "#b9cbe8",
+      "sha256": "84b903b184194b2039b724a36d191cb14b14bfbf42b89edd2cd556c45b64faa3"
+    },
+    {
+      "id": "bulge",
+      "url": "/assets/gaia-sky-milky-way-2.2/bulge.positions.i16.gz",
+      "count": 5000,
+      "coordinateScale": 0.000018778589611669325,
+      "color": "#ffbb78",
+      "sha256": "89d3e7e3880f377bc3673e33c3600ec9dffc82a46e98a7f40b6009da37d5a1fc"
+    },
+    {
+      "id": "gas",
+      "url": "/assets/gaia-sky-milky-way-2.2/gas.positions.i16.gz",
+      "count": 4000,
+      "coordinateScale": 0.00008070790583646276,
+      "color": "#6654b8",
+      "sha256": "d276d4f19706adc8c2010ec0a8dfaf11ebde6b8e71d36e54e48ac9c37a352346"
+    },
+    {
+      "id": "hii",
+      "url": "/assets/gaia-sky-milky-way-2.2/hii.positions.i16.gz",
+      "count": 400,
+      "coordinateScale": 0.00007404130577717413,
+      "color": "#ff6aa8",
+      "sha256": "49956fb54e9e7178ae1daef8a2fc5fdd842939c9b59ecd6a87548e50ba75b177"
+    },
+    {
+      "id": "dust",
+      "url": "/assets/gaia-sky-milky-way-2.2/dust.positions.i16.gz",
+      "count": 525000,
+      "coordinateScale": 0.00005113240455336161,
+      "color": "#130d1d",
+      "sha256": "f12aa73deb11f41e6eef4904a347eaeb27bc6f84eee698427884cd592bf857d4"
+    }
+  ]
+}

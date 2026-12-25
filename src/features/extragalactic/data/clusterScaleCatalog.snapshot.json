@@ -1,0 +1,2928 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "nearby-cluster-scale@2026-11-12+schema.1",
+  "generatedAt": "2026-11-12T14:50:24",
+  "scope": {
+    "frame": "heliocentric ICRS",
+    "name": "Galaxy cluster scale",
+    "rule": "Bright high-confidence VCC/FCC members; catalogue directions are retained and cluster mean distance is used only as an explicitly unresolved display plane."
+  },
+  "clusters": {
+    "virgo": {
+      "id": "virgo-cluster",
+      "name": "Virgo Cluster",
+      "meanDistanceMpc": 16.5,
+      "catalogue": "J/AJ/90/1681/vcc",
+      "title": "Virgo Cluster Catalog",
+      "sourceUrl": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/90/1681",
+      "catalogueDoi": "10.26093/cds/vizier.50901681",
+      "publicationBibcode": "1985AJ.....90.1681B",
+      "magnitudeLimit": 12.5,
+      "retrievedAt": "2026-11-12T14:50:24",
+      "sha256": "28de723946243b3347a4a096bea367b58aec73e9a448721cb727f52e73ae894e"
+    },
+    "fornax": {
+      "id": "fornax-cluster",
+      "name": "Fornax Cluster",
+      "meanDistanceMpc": 20,
+      "catalogue": "VII/180/p2tbl2",
+      "title": "Fornax Cluster Catalog · likely members",
+      "sourceUrl": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/180",
+      "catalogueDoi": "10.26093/cds/vizier.7180",
+      "publicationBibcode": "1989AJ.....98..367F",
+      "magnitudeLimit": 12.5,
+      "retrievedAt": "2026-11-12T14:50:24",
+      "sha256": "84484c4f5aa9b2834c10bd5d3661f49f4a44109b6755206dfde1455cbbf94bc0"
+    }
+  },
+  "summary": {
+    "records": 86,
+    "byCluster": {
+      "virgo-cluster": 70,
+      "fornax-cluster": 16
+    }
+  },
+  "records": [
+    {
+      "id": "fcc-121",
+      "name": "NGC1365",
+      "aliases": [
+        "FCC 121",
+        "NGC1365",
+        "ESO358-G17",
+        "G117",
+        "D73"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 53.40083333333333,
+        "decDegrees": -36.13972222222222
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "SBbc(s)I",
+      "photometry": {
+        "apparentBMagnitude": 10.2
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1638
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-13",
+      "name": "NGC1310",
+      "aliases": [
+        "FCC 13",
+        "NGC1310",
+        "ESO357-G19",
+        "D11"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 50.25333333333334,
+        "decDegrees": -37.1375
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "SBcII",
+      "photometry": {
+        "apparentBMagnitude": 12
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1713
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-147",
+      "name": "NGC1374",
+      "aliases": [
+        "FCC 147",
+        "NGC1374",
+        "ESO358-G23",
+        "G83",
+        "D90"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 53.82,
+        "decDegrees": -35.226111111111116
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "E0",
+      "photometry": {
+        "apparentBMagnitude": 11.9
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1386
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-161",
+      "name": "NGC1379",
+      "aliases": [
+        "FCC 161",
+        "NGC1379",
+        "ESO358-G37",
+        "G81",
+        "D97"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 54.01666666666667,
+        "decDegrees": -35.44166666666666
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "E0",
+      "photometry": {
+        "apparentBMagnitude": 11.7
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1405
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-167",
+      "name": "NGC1380",
+      "aliases": [
+        "FCC 167",
+        "NGC1380",
+        "ESO358-G28",
+        "G57",
+        "D103"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 54.114583333333336,
+        "decDegrees": -34.97527777777778
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "S0/a",
+      "photometry": {
+        "apparentBMagnitude": 11.3
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1827
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-179",
+      "name": "NGC1386",
+      "aliases": [
+        "FCC 179",
+        "NGC1386",
+        "ESO358-G35",
+        "G98",
+        "D107"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 54.19291666666667,
+        "decDegrees": -35.99916666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "Sa",
+      "photometry": {
+        "apparentBMagnitude": 12.4
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 839
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-184",
+      "name": "NGC1387",
+      "aliases": [
+        "FCC 184",
+        "NGC1387",
+        "ESO358-G36",
+        "G78",
+        "D112"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 54.23708333333334,
+        "decDegrees": -35.50666666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "SB0",
+      "photometry": {
+        "apparentBMagnitude": 12.3
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1337
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-21",
+      "name": "NGC1316",
+      "aliases": [
+        "FCC 21",
+        "NGC1316",
+        "ESO357-G22",
+        "G129"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 50.67541666666666,
+        "decDegrees": -37.20861111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "S0  (pec)",
+      "photometry": {
+        "apparentBMagnitude": 9.4
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1786
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-213",
+      "name": "NGC1399",
+      "aliases": [
+        "FCC 213",
+        "NGC1399",
+        "ESO358-G45",
+        "G74"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 54.62166666666666,
+        "decDegrees": -35.45055555555556
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "E0",
+      "photometry": {
+        "apparentBMagnitude": 10.6
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1430
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-219",
+      "name": "NGC1404",
+      "aliases": [
+        "FCC 219",
+        "NGC1404",
+        "ESO358-G46",
+        "G73",
+        "D137"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 54.717083333333335,
+        "decDegrees": -35.59388888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "E2",
+      "photometry": {
+        "apparentBMagnitude": 10.9
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1944
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-22",
+      "name": "NGC1317",
+      "aliases": [
+        "FCC 22",
+        "NGC1317",
+        "ESO357-G23",
+        "G128",
+        "D14"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 50.685,
+        "decDegrees": -37.10333333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "Sa pec",
+      "photometry": {
+        "apparentBMagnitude": 11.9
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1931
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-276",
+      "name": "NGC1427",
+      "aliases": [
+        "FCC 276",
+        "NGC1427",
+        "ESO358-G52",
+        "G67",
+        "D172"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 55.58,
+        "decDegrees": -35.39333333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "E4",
+      "photometry": {
+        "apparentBMagnitude": 11.8
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1454
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-29",
+      "name": "NGC1326",
+      "aliases": [
+        "FCC 29",
+        "NGC1326",
+        "ESO357-G26",
+        "G127",
+        "D20"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 50.98416666666667,
+        "decDegrees": -36.46472222222223
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "SBa(r)",
+      "photometry": {
+        "apparentBMagnitude": 11.8
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1363
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-322",
+      "name": "ESO302-G09",
+      "aliases": [
+        "FCC 322",
+        "ESO302-G09",
+        "D207"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 56.88791666666666,
+        "decDegrees": -38.58027777777778
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "Sd",
+      "photometry": {
+        "apparentBMagnitude": 12.5
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": null
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-83",
+      "name": "NGC1351",
+      "aliases": [
+        "FCC 83",
+        "NGC1351",
+        "ESO358-G12",
+        "G61",
+        "D47"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 52.64625,
+        "decDegrees": -34.85388888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "E5",
+      "photometry": {
+        "apparentBMagnitude": 12.3
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1543
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "fcc-88",
+      "name": "NGC1350",
+      "aliases": [
+        "FCC 88",
+        "NGC1350",
+        "ESO358-G13",
+        "G28",
+        "D51"
+      ],
+      "clusterId": "fornax-cluster",
+      "clusterName": "Fornax Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 52.78333333333333,
+        "decDegrees": -33.62833333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 20,
+        "exactIndividualDepth": false,
+        "note": "Fornax Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "definite FCC member (class 1)",
+      "morphology": "SBb(r)I",
+      "photometry": {
+        "apparentBMagnitude": 11.8
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1884
+      },
+      "provenance": {
+        "catalogue": "VII/180/p2tbl2"
+      }
+    },
+    {
+      "id": "vcc-1002",
+      "name": "NGC 4430",
+      "aliases": [
+        "VCC 1002",
+        "NGC 4430"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.85958333333332,
+        "decDegrees": 6.261666666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBc(r)II",
+      "photometry": {
+        "apparentBMagnitude": 12.48
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1451
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1003",
+      "name": "NGC 4429",
+      "aliases": [
+        "VCC 1003",
+        "NGC 4429"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.85916666666665,
+        "decDegrees": 11.108333333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S036 / Sapec",
+      "photometry": {
+        "apparentBMagnitude": 11.15
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1130
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1030",
+      "name": "NGC 4435",
+      "aliases": [
+        "VCC 1030",
+        "NGC 4435"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.91833333333332,
+        "decDegrees": 13.08
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB016",
+      "photometry": {
+        "apparentBMagnitude": 11.84
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 775
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1043",
+      "name": "NGC 4438",
+      "aliases": [
+        "VCC 1043",
+        "NGC 4438"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.94083333333333,
+        "decDegrees": 13.008611111111112
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sb(tides)",
+      "photometry": {
+        "apparentBMagnitude": 10.91
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 30
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1062",
+      "name": "NGC 4442",
+      "aliases": [
+        "VCC 1062",
+        "NGC 4442"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.01749999999998,
+        "decDegrees": 9.803611111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB016",
+      "photometry": {
+        "apparentBMagnitude": 11.4
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 517
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1110",
+      "name": "NGC 4450",
+      "aliases": [
+        "VCC 1110",
+        "NGC 4450"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.12291666666667,
+        "decDegrees": 17.085277777777776
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sabpec",
+      "photometry": {
+        "apparentBMagnitude": 10.93
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1954
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1154",
+      "name": "NGC 4459",
+      "aliases": [
+        "VCC 1154",
+        "NGC 4459"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.25208333333333,
+        "decDegrees": 13.97861111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S032",
+      "photometry": {
+        "apparentBMagnitude": 11.37
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1210
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1158",
+      "name": "NGC 4461",
+      "aliases": [
+        "VCC 1158",
+        "NGC 4461"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.2625,
+        "decDegrees": 13.185277777777777
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sa",
+      "photometry": {
+        "apparentBMagnitude": 12.09
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1919
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1190",
+      "name": "NGC 4469",
+      "aliases": [
+        "VCC 1190",
+        "NGC 4469"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.36791666666667,
+        "decDegrees": 8.750277777777777
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sa",
+      "photometry": {
+        "apparentBMagnitude": 12.22
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 508
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1226",
+      "name": "NGC 4472",
+      "aliases": [
+        "VCC 1226",
+        "NGC 4472"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.44583333333333,
+        "decDegrees": 8.002222222222223
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E2 / S012",
+      "photometry": {
+        "apparentBMagnitude": 9.31
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 969
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1231",
+      "name": "NGC 4473",
+      "aliases": [
+        "VCC 1231",
+        "NGC 4473"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.4525,
+        "decDegrees": 13.430555555555555
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E5",
+      "photometry": {
+        "apparentBMagnitude": 11.1
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2240
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1253",
+      "name": "NGC 4477",
+      "aliases": [
+        "VCC 1253",
+        "NGC 4477"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.51208333333332,
+        "decDegrees": 13.635555555555555
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB01/2 / SBa",
+      "photometry": {
+        "apparentBMagnitude": 11.31
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1353
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1279",
+      "name": "NGC 4478",
+      "aliases": [
+        "VCC 1279",
+        "NGC 4478"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.57541666666668,
+        "decDegrees": 12.328888888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E2",
+      "photometry": {
+        "apparentBMagnitude": 12.15
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1378
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1316",
+      "name": "NGC 4486",
+      "aliases": [
+        "VCC 1316",
+        "NGC 4486"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.70749999999998,
+        "decDegrees": 12.392222222222221
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E0",
+      "photometry": {
+        "apparentBMagnitude": 9.58
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1258
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1401",
+      "name": "NGC 4501",
+      "aliases": [
+        "VCC 1401",
+        "NGC 4501"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 187.99583333333334,
+        "decDegrees": 14.419166666666666
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sbc(s)II",
+      "photometry": {
+        "apparentBMagnitude": 10.27
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2281
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1412",
+      "name": "NGC 4503",
+      "aliases": [
+        "VCC 1412",
+        "NGC 4503"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.0233333333333,
+        "decDegrees": 11.1775
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sa",
+      "photometry": {
+        "apparentBMagnitude": 12.12
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1342
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1508",
+      "name": "NGC 4519",
+      "aliases": [
+        "VCC 1508",
+        "NGC 4519"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.37458333333333,
+        "decDegrees": 8.654444444444445
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBc(rs)II.2",
+      "photometry": {
+        "apparentBMagnitude": 12.34
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1220
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1535",
+      "name": "NGC 4526",
+      "aliases": [
+        "VCC 1535",
+        "NGC 4526"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.5125,
+        "decDegrees": 7.6994444444444445
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S036",
+      "photometry": {
+        "apparentBMagnitude": 10.61
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 533
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1554",
+      "name": "NGC 4532",
+      "aliases": [
+        "VCC 1554",
+        "NGC 4532"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.58083333333335,
+        "decDegrees": 6.469444444444445
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SmIII",
+      "photometry": {
+        "apparentBMagnitude": 12.3
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2012
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1555",
+      "name": "NGC 4535",
+      "aliases": [
+        "VCC 1555",
+        "NGC 4535"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.58499999999998,
+        "decDegrees": 8.20111111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBc(s)I.3",
+      "photometry": {
+        "apparentBMagnitude": 10.51
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1961
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-157",
+      "name": "NGC 4212",
+      "aliases": [
+        "VCC 157",
+        "NGC 4212"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 183.91375,
+        "decDegrees": 13.902222222222223
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)II-III",
+      "photometry": {
+        "apparentBMagnitude": 11.86
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": -82
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1588",
+      "name": "NGC 4540",
+      "aliases": [
+        "VCC 1588",
+        "NGC 4540"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.70916666666665,
+        "decDegrees": 15.55638888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Scd(s)III-IV",
+      "photometry": {
+        "apparentBMagnitude": 12.49
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1286
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1615",
+      "name": "NGC 4548",
+      "aliases": [
+        "VCC 1615",
+        "NGC 4548"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.86,
+        "decDegrees": 14.498055555555554
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBb(rs)I-II",
+      "photometry": {
+        "apparentBMagnitude": 10.98
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 486
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1619",
+      "name": "NGC 4550",
+      "aliases": [
+        "VCC 1619",
+        "NGC 4550"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.87666666666667,
+        "decDegrees": 12.221388888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E7 / S017",
+      "photometry": {
+        "apparentBMagnitude": 12.5
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 378
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1632",
+      "name": "NGC 4552",
+      "aliases": [
+        "VCC 1632",
+        "NGC 4552"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 188.91375000000002,
+        "decDegrees": 12.558055555555557
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S010",
+      "photometry": {
+        "apparentBMagnitude": 10.78
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 321
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1664",
+      "name": "NGC 4564",
+      "aliases": [
+        "VCC 1664",
+        "NGC 4564"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.11208333333335,
+        "decDegrees": 11.44
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E6",
+      "photometry": {
+        "apparentBMagnitude": 12.02
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1111
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-167",
+      "name": "NGC 4216",
+      "aliases": [
+        "VCC 167",
+        "NGC 4216"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 183.97625,
+        "decDegrees": 13.148888888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sb(s)",
+      "photometry": {
+        "apparentBMagnitude": 10.97
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 121
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1673",
+      "name": "NGC 4567",
+      "aliases": [
+        "VCC 1673",
+        "NGC 4567"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.13708333333335,
+        "decDegrees": 11.258333333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)II-III",
+      "photometry": {
+        "apparentBMagnitude": 12.08
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2274
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1676",
+      "name": "NGC 4568",
+      "aliases": [
+        "VCC 1676",
+        "NGC 4568"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.14208333333332,
+        "decDegrees": 11.239999999999998
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)III",
+      "photometry": {
+        "apparentBMagnitude": 11.7
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2255
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1690",
+      "name": "NGC 4569",
+      "aliases": [
+        "VCC 1690",
+        "NGC 4569"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.20791666666668,
+        "decDegrees": 13.165000000000001
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sab(s)I-II",
+      "photometry": {
+        "apparentBMagnitude": 10.25
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": -241
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1692",
+      "name": "NGC 4570",
+      "aliases": [
+        "VCC 1692",
+        "NGC 4570"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.2225,
+        "decDegrees": 7.248333333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S017 / E7",
+      "photometry": {
+        "apparentBMagnitude": 11.82
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1730
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1696",
+      "name": "NGC 4571",
+      "aliases": [
+        "VCC 1696",
+        "NGC 4571"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.23458333333332,
+        "decDegrees": 14.221666666666668
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)II-III",
+      "photometry": {
+        "apparentBMagnitude": 11.81
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 342
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1720",
+      "name": "NGC 4578",
+      "aliases": [
+        "VCC 1720",
+        "NGC 4578"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.37833333333333,
+        "decDegrees": 9.555000000000001
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S01/24",
+      "photometry": {
+        "apparentBMagnitude": 12.22
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2284
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1727",
+      "name": "NGC 4579",
+      "aliases": [
+        "VCC 1727",
+        "NGC 4579"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.43125,
+        "decDegrees": 11.81861111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sab(s)II",
+      "photometry": {
+        "apparentBMagnitude": 10.56
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1567
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1813",
+      "name": "NGC 4596",
+      "aliases": [
+        "VCC 1813",
+        "NGC 4596"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 189.98458333333335,
+        "decDegrees": 10.177222222222222
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBa",
+      "photometry": {
+        "apparentBMagnitude": 11.51
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1834
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1869",
+      "name": "NGC 4608",
+      "aliases": [
+        "VCC 1869",
+        "NGC 4608"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.30708333333334,
+        "decDegrees": 10.154166666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB03/a",
+      "photometry": {
+        "apparentBMagnitude": 12.05
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1864
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1903",
+      "name": "NGC 4621",
+      "aliases": [
+        "VCC 1903",
+        "NGC 4621"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.51041666666666,
+        "decDegrees": 11.64611111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E4",
+      "photometry": {
+        "apparentBMagnitude": 10.76
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 424
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1938",
+      "name": "NGC 4638",
+      "aliases": [
+        "VCC 1938",
+        "NGC 4638"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.69791666666666,
+        "decDegrees": 11.44111111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S017",
+      "photometry": {
+        "apparentBMagnitude": 12.11
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1147
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1943",
+      "name": "NGC 4639",
+      "aliases": [
+        "VCC 1943",
+        "NGC 4639"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.71625,
+        "decDegrees": 13.257777777777777
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBb(r)II",
+      "photometry": {
+        "apparentBMagnitude": 12.19
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 972
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1972",
+      "name": "NGC 4647",
+      "aliases": [
+        "VCC 1972",
+        "NGC 4647"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.88500000000002,
+        "decDegrees": 11.579722222222221
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(rs)III",
+      "photometry": {
+        "apparentBMagnitude": 12.03
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1422
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1978",
+      "name": "NGC 4649",
+      "aliases": [
+        "VCC 1978",
+        "NGC 4649"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.9175,
+        "decDegrees": 11.551388888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S012",
+      "photometry": {
+        "apparentBMagnitude": 9.81
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1144
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-1987",
+      "name": "NGC 4654",
+      "aliases": [
+        "VCC 1987",
+        "NGC 4654"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 190.98833333333332,
+        "decDegrees": 13.12638888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBc(rs)II",
+      "photometry": {
+        "apparentBMagnitude": 11.14
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1036
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-2000",
+      "name": "NGC 4660",
+      "aliases": [
+        "VCC 2000",
+        "NGC 4660"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 191.135,
+        "decDegrees": 11.186666666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E3 / S013",
+      "photometry": {
+        "apparentBMagnitude": 11.94
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1097
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-2058",
+      "name": "NGC 4689",
+      "aliases": [
+        "VCC 2058",
+        "NGC 4689"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 191.93916666666667,
+        "decDegrees": 13.762222222222222
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)II.3",
+      "photometry": {
+        "apparentBMagnitude": 11.55
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1613
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-2066",
+      "name": "NGC 4694",
+      "aliases": [
+        "VCC 2066",
+        "NGC 4694"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 192.06208333333333,
+        "decDegrees": 10.984166666666665
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Amorphu",
+      "photometry": {
+        "apparentBMagnitude": 12.19
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1177
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-2070",
+      "name": "NGC 4698",
+      "aliases": [
+        "VCC 2070",
+        "NGC 4698"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 192.09708333333333,
+        "decDegrees": 8.487499999999999
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sa",
+      "photometry": {
+        "apparentBMagnitude": 11.53
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1002
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-2092",
+      "name": "NGC 4754",
+      "aliases": [
+        "VCC 2092",
+        "NGC 4754"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 193.07333333333335,
+        "decDegrees": 11.315277777777778
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB015",
+      "photometry": {
+        "apparentBMagnitude": 11.51
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1377
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-2095",
+      "name": "NGC 4762",
+      "aliases": [
+        "VCC 2095",
+        "NGC 4762"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 193.23333333333335,
+        "decDegrees": 11.230277777777777
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S019",
+      "photometry": {
+        "apparentBMagnitude": 11.18
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 984
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-307",
+      "name": "NGC 4254",
+      "aliases": [
+        "VCC 307",
+        "NGC 4254"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 184.705,
+        "decDegrees": 14.417499999999999
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)I.3",
+      "photometry": {
+        "apparentBMagnitude": 10.43
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2413
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-355",
+      "name": "NGC 4262",
+      "aliases": [
+        "VCC 355",
+        "NGC 4262"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 184.87708333333333,
+        "decDegrees": 14.877500000000001
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB02/3",
+      "photometry": {
+        "apparentBMagnitude": 12.41
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1366
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-369",
+      "name": "NGC 4267",
+      "aliases": [
+        "VCC 369",
+        "NGC 4267"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 184.93791666666667,
+        "decDegrees": 12.799166666666666
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB01",
+      "photometry": {
+        "apparentBMagnitude": 11.8
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1009
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-460",
+      "name": "NGC 4293",
+      "aliases": [
+        "VCC 460",
+        "NGC 4293"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 185.30499999999998,
+        "decDegrees": 18.384444444444444
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sapec",
+      "photometry": {
+        "apparentBMagnitude": 11.2
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 933
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-483",
+      "name": "NGC 4298",
+      "aliases": [
+        "VCC 483",
+        "NGC 4298"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 185.38666666666666,
+        "decDegrees": 14.607777777777777
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)III",
+      "photometry": {
+        "apparentBMagnitude": 12.08
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1135
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-596",
+      "name": "NGC 4321",
+      "aliases": [
+        "VCC 596",
+        "NGC 4321"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 185.72833333333335,
+        "decDegrees": 15.822777777777777
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sc(s)I",
+      "photometry": {
+        "apparentBMagnitude": 10.11
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1568
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-654",
+      "name": "NGC 4340",
+      "aliases": [
+        "VCC 654",
+        "NGC 4340"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 185.89749999999998,
+        "decDegrees": 16.72472222222222
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "RSB025",
+      "photometry": {
+        "apparentBMagnitude": 12.03
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 930
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-66",
+      "name": "NGC 4178",
+      "aliases": [
+        "VCC 66",
+        "NGC 4178"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 183.19541666666666,
+        "decDegrees": 10.868611111111111
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBc(s)II",
+      "photometry": {
+        "apparentBMagnitude": 11.89
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 355
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-685",
+      "name": "NGC 4350",
+      "aliases": [
+        "VCC 685",
+        "NGC 4350"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 185.9925,
+        "decDegrees": 16.69472222222222
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S018",
+      "photometry": {
+        "apparentBMagnitude": 11.99
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1241
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-731",
+      "name": "NGC 4365",
+      "aliases": [
+        "VCC 731",
+        "NGC 4365"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.11958333333334,
+        "decDegrees": 7.3180555555555555
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E3",
+      "photometry": {
+        "apparentBMagnitude": 10.51
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1240
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-759",
+      "name": "NGC 4371",
+      "aliases": [
+        "VCC 759",
+        "NGC 4371"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.22958333333332,
+        "decDegrees": 11.703055555555554
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB02(r)3",
+      "photometry": {
+        "apparentBMagnitude": 11.8
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 943
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-763",
+      "name": "NGC 4374",
+      "aliases": [
+        "VCC 763",
+        "NGC 4374"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.26416666666665,
+        "decDegrees": 12.886388888888888
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "E1",
+      "photometry": {
+        "apparentBMagnitude": 10.26
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1000
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-792",
+      "name": "NGC 4380",
+      "aliases": [
+        "VCC 792",
+        "NGC 4380"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.34291666666667,
+        "decDegrees": 10.016388888888889
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sab(s)",
+      "photometry": {
+        "apparentBMagnitude": 12.36
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 967
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-798",
+      "name": "NGC 4382",
+      "aliases": [
+        "VCC 798",
+        "NGC 4382"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.35083333333333,
+        "decDegrees": 18.189722222222223
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S013pec",
+      "photometry": {
+        "apparentBMagnitude": 10.09
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 760
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-836",
+      "name": "NGC 4388",
+      "aliases": [
+        "VCC 836",
+        "NGC 4388"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.44125,
+        "decDegrees": 12.661666666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sab",
+      "photometry": {
+        "apparentBMagnitude": 11.83
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 2529
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-857",
+      "name": "NGC 4394",
+      "aliases": [
+        "VCC 857",
+        "NGC 4394"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.48333333333335,
+        "decDegrees": 18.21333333333333
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SBb(sr)I-II",
+      "photometry": {
+        "apparentBMagnitude": 11.76
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 944
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-881",
+      "name": "NGC 4406",
+      "aliases": [
+        "VCC 881",
+        "NGC 4406"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.55125,
+        "decDegrees": 12.946666666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S013 / E3",
+      "photometry": {
+        "apparentBMagnitude": 10.06
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": -227
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-92",
+      "name": "NGC 4192",
+      "aliases": [
+        "VCC 92",
+        "NGC 4192"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 183.45166666666665,
+        "decDegrees": 14.901944444444444
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SbII:",
+      "photometry": {
+        "apparentBMagnitude": 10.92
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": -131
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-944",
+      "name": "NGC 4417",
+      "aliases": [
+        "VCC 944",
+        "NGC 4417"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.71041666666667,
+        "decDegrees": 9.585
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "S017",
+      "photometry": {
+        "apparentBMagnitude": 12.08
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 832
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-958",
+      "name": "NGC 4419",
+      "aliases": [
+        "VCC 958",
+        "NGC 4419"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.73708333333335,
+        "decDegrees": 15.046666666666667
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sa",
+      "photometry": {
+        "apparentBMagnitude": 12.13
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": -196
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-966",
+      "name": "NGC 4421",
+      "aliases": [
+        "VCC 966",
+        "NGC 4421"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.76208333333332,
+        "decDegrees": 15.461666666666666
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "SB023",
+      "photometry": {
+        "apparentBMagnitude": 12.45
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 1603
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    },
+    {
+      "id": "vcc-979",
+      "name": "NGC 4424",
+      "aliases": [
+        "VCC 979",
+        "NGC 4424"
+      ],
+      "clusterId": "virgo-cluster",
+      "clusterName": "Virgo Cluster",
+      "astrometry": {
+        "frame": "ICRS",
+        "epoch": "J2000",
+        "raDegrees": 186.80291666666668,
+        "decDegrees": 9.42
+      },
+      "radialCoordinate": {
+        "kind": "cluster-mean-plane",
+        "distanceMpc": 16.5,
+        "exactIndividualDepth": false,
+        "note": "Virgo Cluster mean distance; not an individual galaxy distance"
+      },
+      "membership": "certain VCC member (M)",
+      "morphology": "Sapec",
+      "photometry": {
+        "apparentBMagnitude": 12.32
+      },
+      "kinematics": {
+        "heliocentricVelocityKmS": 439
+      },
+      "provenance": {
+        "catalogue": "J/AJ/90/1681/vcc"
+      }
+    }
+  ]
+}

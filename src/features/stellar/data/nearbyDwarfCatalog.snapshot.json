@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "label": "20-pc census · Kirkpatrick et al. (2024)",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/docs/20pcCensus.html",
+    "tableUrl": "https://exoplanetarchive.ipac.caltech.edu/data/Contributed/20pcCensus/Kirkpatrick2024_20pcCensus_Table4_Parameters.csv",
+    "citation": "Kirkpatrick et al. 2024, ApJS 271, 55; 2024ApJS..271...55K",
+    "retrievedOn": "2026-11-27",
+    "archiveSha256": "64bc92ab44451822eea9c0703bfe334358ad10e581b239011832f49760eb574d",
+    "selection": "Nearest 20 operational L/T/Y substellar records (including explicitly reviewed WISE 0855 and unresolved Luhman 16 AB) and 10 D-class white dwarfs with published coordinates and positive parallax S/N >= 5. Ambiguous Gaia assignments excluded. Partial pilot, not a complete or spectroscopically uniform census."
+  },
+  "records": [
+    {
+      "sourceRow": 1997,
+      "sourceName": "WISE J104915.57-531906.1 AB",
+      "sourceSystemCode": "12300000",
+      "id": "nearby-dwarf:12300000",
+      "systemId": "nearby-dwarf-system:12300000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "Luhman 16 AB",
+      "aliases": [
+        "WISE J104915.57-531906.1 AB",
+        "Luhman 16",
+        "Луман 16",
+        "2MASS J10491891-5319100",
+        "WISEA J104915.52-531906.1"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 2,
+      "gaiaSourceId": null,
+      "spectralType": "L8",
+      "spectralTypeOptical": "L8",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Luhman2013"
+      ],
+      "raDegrees": 162.31073,
+      "decDegrees": -53.31815,
+      "positionEpochYear": 2013.57,
+      "parallaxMas": 501.557,
+      "parallaxErrorMas": 0.082,
+      "astrometryReference": "Lazorenko2018",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 10.73
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 7.919
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 7.321
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1633,
+      "sourceName": "WISE J085510.83-071442.5",
+      "sourceSystemCode": "10020000",
+      "id": "nearby-dwarf:10020000",
+      "systemId": "nearby-dwarf-system:10020000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE 0855-0714",
+      "aliases": [
+        "WISE J085510.83-071442.5",
+        "WISE 0855",
+        "WISEA J085510.74-071442.5"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": null,
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Explicit WISE 0855 selection: adopted 250 K and extrapolated ~Y4 in the source notes; no measured spectral type asserted.",
+      "spectralReferences": [],
+      "raDegrees": 133.780984,
+      "decDegrees": -7.243932,
+      "positionEpochYear": 2016.67,
+      "parallaxMas": 439,
+      "parallaxErrorMas": 2.4,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 250,
+      "temperatureUncertaintyKelvin": 50,
+      "infraredPhotometry": [
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 17.966
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 13.82
+        }
+      ],
+      "notes": "Extrapolated spectral type is ~Y4 (Kirkpatrick2019)."
+    },
+    {
+      "sourceRow": 3028,
+      "sourceName": "WISE J163940.86-684744.6",
+      "sourceSystemCode": "18970000",
+      "id": "nearby-dwarf:18970000",
+      "systemId": "nearby-dwarf-system:18970000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J163940.86-684744.6",
+      "aliases": [
+        "WISE J163940.86-684744.6",
+        "WISEA J163940.84-684739.4"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y0 pec",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y0 pec",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Schneider2015"
+      ],
+      "raDegrees": 249.922582,
+      "decDegrees": -68.798903,
+      "positionEpochYear": 2015.89,
+      "parallaxMas": 219.6,
+      "parallaxErrorMas": 2.3,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 412,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 21
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 17.632
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 13.633
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 529,
+      "sourceName": "DENIS-P J0255-4700",
+      "sourceSystemCode": "03260000",
+      "id": "gaia-catalog-4752399493622045696",
+      "systemId": "nearby-dwarf-system:03260000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "DENIS-P J0255-4700",
+      "aliases": [
+        "DENIS-P J0255-4700",
+        "NAME DENIS 0255-4700",
+        "2MASS J02550357-4700509",
+        "WISEA J025504.75-470057.3",
+        "Gaia EDR3 4752399493622045696"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "4752399493622045696",
+      "spectralType": "L9",
+      "spectralTypeOptical": "L8",
+      "spectralTypeInfrared": "L9",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Kirkpatrick2008",
+        "Burgasser2006"
+      ],
+      "raDegrees": 43.77198593,
+      "decDegrees": -47.016728,
+      "positionEpochYear": 2016,
+      "parallaxMas": 205.4251,
+      "parallaxErrorMas": 0.1857,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 18.598,
+      "bpRp": 4.873000000000001,
+      "adoptedTemperatureKelvin": 1290,
+      "temperatureUncertaintyKelvin": 78,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 13.25
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 10.773
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 10.212
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 2767,
+      "sourceName": "WISEPC J150649.97+702736.0",
+      "sourceSystemCode": "17220000",
+      "id": "gaia-catalog-1695191332232990720",
+      "systemId": "nearby-dwarf-system:17220000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISEPC J150649.97+702736.0",
+      "aliases": [
+        "WISEPC J150649.97+702736.0",
+        "Thompson's Dwarf",
+        "2MASS J15065257+7027247",
+        "WISEA J150649.92+702736.1",
+        "Gaia EDR3 1695191332232990720"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "1695191332232990720",
+      "spectralType": "T6",
+      "spectralTypeOptical": "T6",
+      "spectralTypeInfrared": "T6",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Pineda2016",
+        "Kirkpatrick2011"
+      ],
+      "raDegrees": 226.7026361,
+      "decDegrees": 70.461619,
+      "positionEpochYear": 2016,
+      "parallaxMas": 193.9412,
+      "parallaxErrorMas": 0.6277,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 20.225,
+      "bpRp": 3.4399999999999977,
+      "adoptedTemperatureKelvin": 921,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 14.33
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 13.443
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 11.315
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1517,
+      "sourceName": "DENIS J081730.0-615520",
+      "sourceSystemCode": "09280000",
+      "id": "gaia-catalog-5278042880077383040",
+      "systemId": "nearby-dwarf-system:09280000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "DENIS J081730.0-615520",
+      "aliases": [
+        "DENIS J081730.0-615520",
+        "2MASS J08173001-6155158",
+        "WISEA J081729.76-615503.8",
+        "Gaia EDR3 5278042880077383040"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "5278042880077383040",
+      "spectralType": "T6",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "T6",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Artigau2010"
+      ],
+      "raDegrees": 124.3735181,
+      "decDegrees": -61.91613,
+      "positionEpochYear": 2016,
+      "parallaxMas": 191.8362,
+      "parallaxErrorMas": 0.4186,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 20.035,
+      "bpRp": 3.5109999999999992,
+      "adoptedTemperatureKelvin": 1004,
+      "temperatureUncertaintyKelvin": 91,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 13.61
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 12.972
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 11.282
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 2068,
+      "sourceName": "2MASS J11145133-2618235",
+      "sourceSystemCode": "12810000",
+      "id": "nearby-dwarf:12810000",
+      "systemId": "nearby-dwarf-system:12810000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "2MASS J11145133-2618235",
+      "aliases": [
+        "2MASS J11145133-2618235",
+        "WISEA J111448.74-261827.9"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "T7.5",
+      "spectralTypeOptical": "T8",
+      "spectralTypeInfrared": "T7.5",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Pineda2016",
+        "Burgasser2006"
+      ],
+      "raDegrees": 168.7033,
+      "decDegrees": -26.3075,
+      "positionEpochYear": 2010.23,
+      "parallaxMas": 179.2,
+      "parallaxErrorMas": 1.4,
+      "astrometryReference": "Dupuy2012",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 669,
+      "temperatureUncertaintyKelvin": 55,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 15.86
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 15.256
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.304
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 673,
+      "sourceName": "WISE J035000.32-565830.2",
+      "sourceSystemCode": "04300000",
+      "id": "nearby-dwarf:04300000",
+      "systemId": "nearby-dwarf-system:04300000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J035000.32-565830.2",
+      "aliases": [
+        "WISE J035000.32-565830.2",
+        "WISEA J035000.31-565830.5"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y1",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y1",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Kirkpatrick2012"
+      ],
+      "raDegrees": 57.500868,
+      "decDegrees": -56.975831,
+      "positionEpochYear": 2015.21,
+      "parallaxMas": 176.4,
+      "parallaxErrorMas": 2.3,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 388,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 18.577
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 14.733
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 749,
+      "sourceName": "2MASSI J0415195-093506",
+      "sourceSystemCode": "04780000",
+      "id": "nearby-dwarf:04780000",
+      "systemId": "nearby-dwarf-system:04780000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "2MASSI J0415195-093506",
+      "aliases": [
+        "2MASSI J0415195-093506",
+        "2MASS J04151954-0935066",
+        "WISEA J041521.26-093500.4"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "T8",
+      "spectralTypeOptical": "T8",
+      "spectralTypeInfrared": "T8",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Burgasser2003",
+        "Burgasser2006"
+      ],
+      "raDegrees": 63.8381,
+      "decDegrees": -9.58353,
+      "positionEpochYear": 2009.65,
+      "parallaxMas": 175.2,
+      "parallaxErrorMas": 1.7,
+      "astrometryReference": "Dupuy2012",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 677,
+      "temperatureUncertaintyKelvin": 56,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 15.7
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 15.148
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.305
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 2859,
+      "sourceName": "WISEPA J154151.66-225025.2",
+      "sourceSystemCode": "17860000",
+      "id": "nearby-dwarf:17860000",
+      "systemId": "nearby-dwarf-system:17860000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISEPA J154151.66-225025.2",
+      "aliases": [
+        "WISEPA J154151.66-225025.2",
+        "CWISE J154151.41-225026.1"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y1",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y1",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Schneider2015"
+      ],
+      "raDegrees": 235.463692,
+      "decDegrees": -22.840586,
+      "positionEpochYear": 2015.36,
+      "parallaxMas": 166.9,
+      "parallaxErrorMas": 2,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 395,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 17.605
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 14.218
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 297,
+      "sourceName": "SIMP J013656.57+093347.3",
+      "sourceSystemCode": "01840000",
+      "id": "gaia-catalog-2572901021957789568",
+      "systemId": "nearby-dwarf-system:01840000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "SIMP J013656.57+093347.3",
+      "aliases": [
+        "SIMP J013656.57+093347.3",
+        "2MASS J01365662+0933473",
+        "WISEA J013657.44+093347.0",
+        "Gaia EDR3 2572901021957789568"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "2572901021957789568",
+      "spectralType": "T2",
+      "spectralTypeOptical": "T2",
+      "spectralTypeInfrared": "T2",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Pineda2016",
+        "Burgasser2010b"
+      ],
+      "raDegrees": 24.24124979,
+      "decDegrees": 9.56307,
+      "positionEpochYear": 2016,
+      "parallaxMas": 163.4478,
+      "parallaxErrorMas": 0.4629,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 19.487,
+      "bpRp": 3.466000000000001,
+      "adoptedTemperatureKelvin": 1051,
+      "temperatureUncertaintyKelvin": 198,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 13.46
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 11.944
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 11.001
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 4079,
+      "sourceName": "WISE J220905.73+271143.9",
+      "sourceSystemCode": "25420000",
+      "id": "nearby-dwarf:25420000",
+      "systemId": "nearby-dwarf-system:25420000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J220905.73+271143.9",
+      "aliases": [
+        "WISE J220905.73+271143.9",
+        "WISEA J220905.75+271143.6"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y0:",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y0:",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Cushing2014"
+      ],
+      "raDegrees": 332.275805,
+      "decDegrees": 27.193641,
+      "positionEpochYear": 2015.41,
+      "parallaxMas": 161.7,
+      "parallaxErrorMas": 2,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 389,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 18.52
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 14.739
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 2576,
+      "sourceName": "WISEPC J140518.40+553421.4",
+      "sourceSystemCode": "16070000",
+      "id": "nearby-dwarf:16070000",
+      "systemId": "nearby-dwarf-system:16070000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISEPC J140518.40+553421.4",
+      "aliases": [
+        "WISEPC J140518.40+553421.4",
+        "WISEA J140518.32+553421.3"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y0.5 (pec?)",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y0.5 (pec?)",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Schneider2015 | Cushing2016"
+      ],
+      "raDegrees": 211.32062,
+      "decDegrees": 55.572896,
+      "positionEpochYear": 2015.62,
+      "parallaxMas": 158.2,
+      "parallaxErrorMas": 2.6,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 411,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 18.27
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 14.098
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 2756,
+      "sourceName": "2MASS J15031961+2525196",
+      "sourceSystemCode": "17170000",
+      "id": "gaia-catalog-1267906854386665088",
+      "systemId": "nearby-dwarf-system:17170000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "2MASS J15031961+2525196",
+      "aliases": [
+        "2MASS J15031961+2525196",
+        "WISEA J150319.68+252525.7",
+        "Gaia EDR3 1267906854386665088"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "1267906854386665088",
+      "spectralType": "T5",
+      "spectralTypeOptical": "T6",
+      "spectralTypeInfrared": "T5",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Burgasser2003",
+        "Burgasser2006"
+      ],
+      "raDegrees": 225.8321423,
+      "decDegrees": 25.424644,
+      "positionEpochYear": 2016,
+      "parallaxMas": 155.7758,
+      "parallaxErrorMas": 0.7557,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 20.3,
+      "bpRp": 3.2830000000000013,
+      "adoptedTemperatureKelvin": 1016,
+      "temperatureUncertaintyKelvin": 85,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 13.94
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 13.325
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 11.714
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1532,
+      "sourceName": "WISE J082507.35+280548.5",
+      "sourceSystemCode": "09390000",
+      "id": "nearby-dwarf:09390000",
+      "systemId": "nearby-dwarf-system:09390000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J082507.35+280548.5",
+      "aliases": [
+        "WISE J082507.35+280548.5",
+        "WISEA J082507.37+280548.2"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y0.5",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y0.5",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Schneider2015"
+      ],
+      "raDegrees": 126.280525,
+      "decDegrees": 28.096445,
+      "positionEpochYear": 2015.53,
+      "parallaxMas": 152.6,
+      "parallaxErrorMas": 2,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 376,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 19.65
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 18.302
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 14.655
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 730,
+      "sourceName": "WISEPA J041022.71+150248.5",
+      "sourceSystemCode": "04670000",
+      "id": "nearby-dwarf:04670000",
+      "systemId": "nearby-dwarf-system:04670000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISEPA J041022.71+150248.5",
+      "aliases": [
+        "WISEPA J041022.71+150248.5",
+        "WISEA J041022.75+150247.9"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y0",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y0",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Cushing2011"
+      ],
+      "raDegrees": 62.596159,
+      "decDegrees": 15.043733,
+      "positionEpochYear": 2015.12,
+      "parallaxMas": 151.3,
+      "parallaxErrorMas": 2,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 451,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 18.018
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 14.104
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 935,
+      "sourceName": "WISE J052126.29+102528.4",
+      "sourceSystemCode": "05960000",
+      "id": "nearby-dwarf:05960000",
+      "systemId": "nearby-dwarf-system:05960000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J052126.29+102528.4",
+      "aliases": [
+        "WISE J052126.29+102528.4",
+        "2MASS J05212615+1025328",
+        "WISEA J052126.30+102528.3"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "T7.5",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "T7.5",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Bihain2013"
+      ],
+      "raDegrees": 80.359997,
+      "decDegrees": 10.423818,
+      "positionEpochYear": 2016.77,
+      "parallaxMas": 150.2,
+      "parallaxErrorMas": 3,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 727,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 15.47
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 14.398
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.383
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 3595,
+      "sourceName": "WISE J192841.35+235604.9",
+      "sourceSystemCode": "22520000",
+      "id": "gaia-catalog-2019802555283940608",
+      "systemId": "nearby-dwarf-system:22520000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J192841.35+235604.9",
+      "aliases": [
+        "WISE J192841.35+235604.9",
+        "2MASS J19284155+2356016",
+        "WISEA J192841.39+235604.5",
+        "Gaia EDR3 2019802555283940608"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "2019802555283940608",
+      "spectralType": "T6",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "T6",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Mace2013a"
+      ],
+      "raDegrees": 292.1717533,
+      "decDegrees": 23.935005,
+      "positionEpochYear": 2016,
+      "parallaxMas": 146.4067,
+      "parallaxErrorMas": 1.2001,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 20.663,
+      "bpRp": 3.478999999999999,
+      "adoptedTemperatureKelvin": 941,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 14.34
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 13.75
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.064
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 3860,
+      "sourceName": "WISEPC J205628.90+145953.3",
+      "sourceSystemCode": "24110000",
+      "id": "nearby-dwarf:24110000",
+      "systemId": "nearby-dwarf-system:24110000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISEPC J205628.90+145953.3",
+      "aliases": [
+        "WISEPC J205628.90+145953.3",
+        "WISEA J205628.88+145953.6"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "Y0",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "Y0",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Cushing2011"
+      ],
+      "raDegrees": 314.121593,
+      "decDegrees": 14.998858,
+      "positionEpochYear": 2015.3,
+      "parallaxMas": 140.8,
+      "parallaxErrorMas": 2,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 464,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 18.51
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 17.5
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 13.925
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 188,
+      "sourceName": "WISE J004945.61+215120.0",
+      "sourceSystemCode": "01090000",
+      "id": "nearby-dwarf:01090000",
+      "systemId": "nearby-dwarf-system:01090000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "WISE J004945.61+215120.0",
+      "aliases": [
+        "WISE J004945.61+215120.0",
+        "2MASS J00494608+2151204",
+        "WISEA J004945.65+215119.6"
+      ],
+      "bodyKind": "brown-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": null,
+      "spectralType": "T8.5",
+      "spectralTypeOptical": null,
+      "spectralTypeInfrared": "T8.5",
+      "classificationBasis": "Published spectral classification; L/T/Y is an operational substellar selection, not a measured mass boundary.",
+      "spectralReferences": [
+        "Mace2013a"
+      ],
+      "raDegrees": 12.439534,
+      "decDegrees": 21.855377,
+      "positionEpochYear": 2015.44,
+      "parallaxMas": 140.4,
+      "parallaxErrorMas": 2.1,
+      "astrometryReference": "Kirkpatrick2021a",
+      "apparentMagnitudeG": null,
+      "bpRp": null,
+      "adoptedTemperatureKelvin": 640,
+      "temperatureUncertaintyKelvin": 88,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 16.72
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 16.068
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 13.059
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1192,
+      "sourceName": "--alpha CMa B",
+      "sourceSystemCode": "07452000",
+      "id": "gaia-sirius-b",
+      "systemId": "wds:system:06451-1643:ab",
+      "existingSystem": true,
+      "existingObject": false,
+      "name": "Sirius B",
+      "aliases": [
+        "alpha CMa B",
+        "Сириус B",
+        "WD 0642-166",
+        "EGGR 49",
+        "Gaia EDR3 2947050466531873024",
+        "GJ 244 B"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "2947050466531873024",
+      "spectralType": "DA2",
+      "spectralTypeOptical": "DA2",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 101.2866255,
+      "decDegrees": -16.720933,
+      "positionEpochYear": 2016,
+      "parallaxMas": 374.4896,
+      "parallaxErrorMas": 0.2313,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 8.524,
+      "bpRp": -0.2789999999999999,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [],
+      "notes": ""
+    },
+    {
+      "sourceRow": 181,
+      "sourceName": "Wolf 28",
+      "sourceSystemCode": "01040000",
+      "id": "gaia-van-maanens-star",
+      "systemId": "nearby-dwarf-system:01040000",
+      "existingSystem": false,
+      "existingObject": true,
+      "name": "Van Maanen's Star",
+      "aliases": [
+        "Wolf 28",
+        "van Maanen 2",
+        "Звезда ван Маанена",
+        "NAME van Maanen's Star",
+        "NAME van Maanen Star",
+        "NAME van Maanen 2",
+        "NAME vMA 2",
+        "WD 0046+051",
+        "LAWD 6",
+        "EGGR 5",
+        "2MASS J00490996+0523173",
+        "WISEA J004910.78+052249.8",
+        "Gaia EDR3 2552928187080872832",
+        "HIP 3829",
+        "GJ 35"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "2552928187080872832",
+      "spectralType": "DZ7.4",
+      "spectralTypeOptical": "DZ7.4",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 12.29674025,
+      "decDegrees": 5.376557,
+      "positionEpochYear": 2016,
+      "parallaxMas": 231.78,
+      "parallaxErrorMas": 0.0183,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 12.299,
+      "bpRp": 0.5970000000000013,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 11.688
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 11.41
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 11.357
+        }
+      ],
+      "notes": "See comments in Lindegren2021."
+    },
+    {
+      "sourceRow": 2159,
+      "sourceName": "LAWD 37",
+      "sourceSystemCode": "13400000",
+      "id": "gaia-catalog-5332606522595645952",
+      "systemId": "nearby-dwarf-system:13400000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "LAWD 37",
+      "aliases": [
+        "LAWD 37",
+        "Gliese 440",
+        "GJ 440",
+        "WD 1142-645",
+        "EGGR 82",
+        "2MASS J11454297-6450297",
+        "WISEA J114547.32-645033.2",
+        "Gaia EDR3 5332606522595645952",
+        "HIP 57367"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "5332606522595645952",
+      "spectralType": "DQ6.4",
+      "spectralTypeOptical": "DQ6.4",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 176.4566466,
+      "decDegrees": -64.843053,
+      "positionEpochYear": 2016,
+      "parallaxMas": 215.6753,
+      "parallaxErrorMas": 0.0181,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 11.423,
+      "bpRp": 0.2859999999999996,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 11.188
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 11.038
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 11.091
+        }
+      ],
+      "notes": "See commentary in Lindegren2021."
+    },
+    {
+      "sourceRow": 747,
+      "sourceName": "----omicron02 Eri B",
+      "sourceSystemCode": "04772100",
+      "id": "msc:04153-0739:B",
+      "systemId": "wds:system:04153-0739",
+      "existingSystem": true,
+      "existingObject": false,
+      "name": "40 Eridani B",
+      "aliases": [
+        "omicron02 Eri B",
+        "40 Eri B",
+        "WD 0413-077",
+        "EGGR 33",
+        "2MASS J04152196-0739254",
+        "Gaia EDR3 3195919254111315712",
+        "GJ 166 B"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "3195919254111315712",
+      "spectralType": "DA3.1",
+      "spectralTypeOptical": "DA3.1",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 63.83078752,
+      "decDegrees": -7.672952,
+      "positionEpochYear": 2016,
+      "parallaxMas": 199.6911,
+      "parallaxErrorMas": 0.0512,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 9.542,
+      "bpRp": -0.19100000000000072,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 9.849
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 791,
+      "sourceName": "--EGGR 180",
+      "sourceSystemCode": "05082000",
+      "id": "gaia-catalog-470826482637310848",
+      "systemId": "nearby-dwarf-system:05082000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "Stein 2051 B",
+      "aliases": [
+        "EGGR 180",
+        "Stein 2051B",
+        "WD 0426+588",
+        "Gaia EDR3 470826482637310848",
+        "GJ 169.1 B"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "470826482637310848",
+      "spectralType": "DC7.1",
+      "spectralTypeOptical": "DC7.1",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 67.81389197,
+      "decDegrees": 58.969481,
+      "positionEpochYear": 2016,
+      "parallaxMas": 181.273,
+      "parallaxErrorMas": 0.0203,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 12.336,
+      "bpRp": 0.44200000000000017,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [],
+      "notes": ""
+    },
+    {
+      "sourceRow": 3285,
+      "sourceName": "EGGR 372",
+      "sourceSystemCode": "20440000",
+      "id": "gaia-catalog-1638979384378696704",
+      "systemId": "nearby-dwarf-system:20440000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "EGGR 372",
+      "aliases": [
+        "EGGR 372",
+        "WD 1748+708",
+        "2MASS J17480817+7052353",
+        "WISEA J174805.31+705247.5",
+        "Gaia EDR3 1638979384378696704",
+        "GJ 1221"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "1638979384378696704",
+      "spectralType": "DQ9.0",
+      "spectralTypeOptical": "DQ9.0",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 267.0161229,
+      "decDegrees": 70.881574,
+      "positionEpochYear": 2016,
+      "parallaxMas": 160.9952,
+      "parallaxErrorMas": 0.0119,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 13.778,
+      "bpRp": 1.0030000000000001,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 12.709
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 12.403
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.397
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1038,
+      "sourceName": "EGGR 45",
+      "sourceSystemCode": "06590000",
+      "id": "gaia-catalog-3022956969731332096",
+      "systemId": "nearby-dwarf-system:06590000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "EGGR 45",
+      "aliases": [
+        "EGGR 45",
+        "HL 4",
+        "WD 0552-041",
+        "2MASS J05550948-0410042",
+        "WISEA J055509.90-041031.2",
+        "Gaia EDR3 3022956969731332096",
+        "GJ 223.2"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "3022956969731332096",
+      "spectralType": "DZ10.0",
+      "spectralTypeOptical": "DZ10.0",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 88.79209556,
+      "decDegrees": -4.178927,
+      "positionEpochYear": 2016,
+      "parallaxMas": 155.2373,
+      "parallaxErrorMas": 0.0175,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 14.237,
+      "bpRp": 1.1340000000000003,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 13.047
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 12.543
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.498
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1042,
+      "sourceName": "EGGR 290",
+      "sourceSystemCode": "06630000",
+      "id": "gaia-catalog-3320184202856435840",
+      "systemId": "nearby-dwarf-system:06630000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "EGGR 290",
+      "aliases": [
+        "EGGR 290",
+        "WD 0553+053",
+        "2MASS J05562547+0521486",
+        "WISEA J055625.14+052138.7",
+        "Gaia EDR3 3320184202856435840",
+        "GJ 1087"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "3320184202856435840",
+      "spectralType": "DAP8.7",
+      "spectralTypeOptical": "DAP8.7",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 89.10409822,
+      "decDegrees": 5.359345,
+      "positionEpochYear": 2016,
+      "parallaxMas": 123.1989,
+      "parallaxErrorMas": 0.017,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 13.967,
+      "bpRp": 0.8309999999999995,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 12.93
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 12.573
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.561
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 1445,
+      "sourceName": "LAWD 26",
+      "sourceSystemCode": "08800000",
+      "id": "gaia-catalog-5273943488410008832",
+      "systemId": "nearby-dwarf-system:08800000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "LAWD 26",
+      "aliases": [
+        "LAWD 26",
+        "WD 0752-676",
+        "EGGR 56",
+        "2MASS J07530814-6747314",
+        "WISEA J075310.87-674747.0",
+        "Gaia EDR3 5273943488410008832",
+        "GJ 293"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "5273943488410008832",
+      "spectralType": "DA8.8",
+      "spectralTypeOptical": "DA8.8",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 118.3011845,
+      "decDegrees": -67.798672,
+      "positionEpochYear": 2016,
+      "parallaxMas": 122.413,
+      "parallaxErrorMas": 0.0114,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 13.778,
+      "bpRp": 0.859,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 12.726
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 12.294
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.291
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sourceRow": 12,
+      "sourceName": "LAWD 96",
+      "sourceSystemCode": "00040000",
+      "id": "gaia-catalog-4994877094997259264",
+      "systemId": "nearby-dwarf-system:00040000",
+      "existingSystem": false,
+      "existingObject": false,
+      "name": "LAWD 96",
+      "aliases": [
+        "LAWD 96",
+        "WD 2359-434",
+        "EGGR 165",
+        "2MASS J00021076-4309560",
+        "WISEA J000211.31-431002.6",
+        "Gaia EDR3 4994877094997259264",
+        "GJ 915"
+      ],
+      "bodyKind": "white-dwarf",
+      "componentCount": 1,
+      "gaiaSourceId": "4994877094997259264",
+      "spectralType": "DA5.9",
+      "spectralTypeOptical": "DA5.9",
+      "spectralTypeInfrared": null,
+      "classificationBasis": "Published D-class white-dwarf spectral classification.",
+      "spectralReferences": [
+        "Sion2014"
+      ],
+      "raDegrees": 0.54842422,
+      "decDegrees": -43.16844,
+      "positionEpochYear": 2016,
+      "parallaxMas": 120.0143,
+      "parallaxErrorMas": 0.0215,
+      "astrometryReference": "Gaia EDR3",
+      "apparentMagnitudeG": 12.895,
+      "bpRp": 0.30900000000000105,
+      "adoptedTemperatureKelvin": null,
+      "temperatureUncertaintyKelvin": null,
+      "infraredPhotometry": [
+        {
+          "band": "2MASS J",
+          "apparentMagnitude": 12.597
+        },
+        {
+          "band": "WISE W1",
+          "apparentMagnitude": 12.471
+        },
+        {
+          "band": "WISE W2",
+          "apparentMagnitude": 12.515
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

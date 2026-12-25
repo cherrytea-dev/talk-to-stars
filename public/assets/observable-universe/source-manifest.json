@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "planck-pr3-smica-l11@r3.00+60952c645eb3",
+  "auditedAt": "2026-11-16",
+  "publishable": true,
+  "blockedBy": [],
+  "source": {
+    "authority": "Planck Collaboration via NASA/IPAC IRSA",
+    "release": "PR3 (2018)",
+    "product": "Planck full-mission SMICA CMB temperature and polarization map",
+    "sourceFile": "COM_CMB_IQU-smica_2048_R3.00_full.fits",
+    "sourceUrl": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+    "previewUrl": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/previews/COM_CMB_IQU-smica_2048_R3.00_full/index.html",
+    "documentationUrl": "https://irsa.ipac.caltech.edu/data/Planck/release_3/docs/README.html",
+    "termsUrl": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+    "mapPaperDoi": "10.1051/0004-6361/201833881",
+    "cosmologyPaperDoi": "10.1051/0004-6361/201833910",
+    "sourceByteSize": 2013312960,
+    "sourceMd5": "ee2fc49a2eb70c2eca0d582e4aae5d05",
+    "sourceMd5Provenance": "Zenodo record 14173099 mirror metadata",
+    "sourceSha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+    "retrieval": {
+      "checkedAt": "2026-11-16T14:11:28Z",
+      "lastModified": "2018-06-04T09:47:13Z",
+      "etag": "\"7800b7c0-56dcdd16f2a40\"",
+      "method": "complete HTTP byte-range stream from the official IRSA source"
+    },
+    "access": "public",
+    "usageTerms": "IRSA public data; no usage restrictions",
+    "acknowledgementRequiredByProject": true
+  },
+  "product": {
+    "component": "CMB",
+    "componentSeparationMethod": "SMICA",
+    "missionCoverage": "full mission",
+    "healpix": {
+      "frame": "Galactic",
+      "ordering": "NESTED",
+      "nside": 2048,
+      "pixelCount": 50331648
+    },
+    "temperature": {
+      "observedComponentSeparatedField": "I_STOKES",
+      "observedUnit": "K_CMB",
+      "confidenceMaskField": "TMASK",
+      "inpaintedField": "I_STOKES_INP",
+      "inpaintingMaskField": "TMASKINP"
+    },
+    "effectiveIntensityBeam": {
+      "field": "INT_BEAM",
+      "minimumMultipole": 0,
+      "maximumMultipole": 4096,
+      "disclosure": "Use the embedded SMICA intensity beam transfer function; do not replace it with an undocumented nominal FWHM."
+    }
+  },
+  "admission": {
+    "scientificPilotField": "I_STOKES",
+    "scientificPilotMask": "TMASK",
+    "continuousDisplayCandidate": "I_STOKES_INP",
+    "continuousDisplayProvenance": "derived-inpainted",
+    "polarizationAdmitted": false,
+    "rawSourceBundled": false,
+    "runtimeAssetBuilt": true,
+    "note": "The source gate and separately checksummed downsampled runtime asset are complete."
+  }
+}

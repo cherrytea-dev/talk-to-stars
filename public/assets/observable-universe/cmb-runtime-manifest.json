@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "planck-pr3-smica-l11@nside-256+60952c645eb3",
+  "generatedAt": "2026-11-16",
+  "publishable": true,
+  "blockedBy": [],
+  "source": {
+    "authority": "Planck Collaboration via NASA/IPAC IRSA",
+    "release": "PR3 (2018)",
+    "product": "Planck full-mission SMICA CMB temperature map",
+    "file": "COM_CMB_IQU-smica_2048_R3.00_full.fits",
+    "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/maps/component-maps/cmb/COM_CMB_IQU-smica_2048_R3.00_full.fits",
+    "byteSize": 2013312960,
+    "sha256": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+    "bundled": false,
+    "fields": {
+      "observedTemperature": "I_STOKES (K_CMB)",
+      "confidenceMask": "TMASK",
+      "inpaintedTemperature": "I_STOKES_INP (K_CMB)",
+      "embeddedIntensityBeam": "INT_BEAM, multipoles 0..4096"
+    }
+  },
+  "frame": {
+    "angular": "Galactic",
+    "ordering": "NESTED",
+    "sourceNside": 2048,
+    "runtimeNside": 256,
+    "sourcePixelCount": 50331648,
+    "runtimePixelCount": 786432
+  },
+  "transform": {
+    "method": "exact NESTED parent aggregation",
+    "childrenPerRuntimePixel": 64,
+    "observedTemperature": "arithmetic mean of finite I_STOKES children admitted by TMASK >= 0.5",
+    "confidence": "fraction of source children admitted by TMASK >= 0.5, quantized to uint8",
+    "inpaintedTemperature": "arithmetic mean of finite I_STOKES_INP children",
+    "temperatureQuantization": "nearest integer microkelvin in signed int16",
+    "polarizationIncluded": false,
+    "beamSamplesIncluded": false,
+    "beamDisclosure": "Runtime angular sampling does not replace the embedded SMICA INT_BEAM provenance recorded by the source manifest."
+  },
+  "provenance": {
+    "observedTemperature": "observed-component-separated",
+    "confidence": "quality-mask",
+    "inpaintedTemperature": "derived-inpainted"
+  },
+  "binarySchema": {
+    "schemaVersion": 1,
+    "magic": "ATL11CMB",
+    "byteOrder": "little-endian",
+    "headerBytes": 128,
+    "pixelStrideBytes": 6,
+    "ordering": "NESTED",
+    "frame": "Galactic",
+    "record": {
+      "observedTemperatureMicrokelvin": "int16; -32768 means unavailable",
+      "inpaintedTemperatureMicrokelvin": "int16; -32768 means unavailable",
+      "confidence": "uint8; 0..255 maps to admitted-child fraction 0..1",
+      "flags": "uint8; bit 0 observed, bit 1 inpainted"
+    }
+  },
+  "summary": {
+    "pixelCount": 786432,
+    "observedPixels": 666379,
+    "inpaintedPixels": 786432,
+    "fullConfidencePixels": 657796,
+    "minimumObservedMicrokelvin": -466,
+    "maximumObservedMicrokelvin": 464,
+    "minimumInpaintedMicrokelvin": -457,
+    "maximumInpaintedMicrokelvin": 482
+  },
+  "assets": {
+    "renderPack": {
+      "file": "cmb-temperature.bin",
+      "byteSize": 4718720,
+      "sha256": "d9c13302449931162943bb5c9e1b5db4c0568edb247e3818eb331ea061d6b32e"
+    }
+  }
+}

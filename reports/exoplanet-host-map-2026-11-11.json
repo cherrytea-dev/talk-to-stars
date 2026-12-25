@@ -1,0 +1,1126 @@
+{
+  "generatedAt": "2026-11-11T12:32:53.862Z",
+  "sources": {
+    "nasa": {
+      "catalog": "NASA Exoplanet Archive PSCompPars",
+      "retrievedAt": "2026-11-11",
+      "sourceUrl": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "sha256": "069d3f5132c1d755b2f1d63de869896d5367f5211c2337dcc15691b1c18aec9a"
+    },
+    "simbad": {
+      "catalog": "SIMBAD",
+      "retrievedAt": "2026-11-11T09:07:52.200Z",
+      "sourceUrl": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "queriedHosts": 384
+    },
+    "nasaAliases": {
+      "service": "NASA Exoplanet Archive System Aliases",
+      "retrievedAt": "2026-11-11T12:14:55.753Z",
+      "sourceUrl": "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Lookup/nph-aliaslookup.py",
+      "queriedHosts": 370
+    },
+    "gaiaExternalCrossmatches": {
+      "catalog": "Gaia DR3 external-catalogue best-neighbour tables",
+      "retrievedAt": "2026-11-11T12:23:45.249Z",
+      "sourceUrl": "https://gaia.ari.uni-heidelberg.de/tap/sync",
+      "records": 147
+    },
+    "gaiaPositionCandidates": {
+      "catalog": "Gaia DR3 gaia_source",
+      "retrievedAt": "2026-11-11T12:26:06.731Z",
+      "sourceUrl": "https://gaia.ari.uni-heidelberg.de/tap/sync",
+      "queriedHosts": 19,
+      "radiusArcsec": 5
+    },
+    "cns5": {
+      "catalog": "Fifth Catalogue of Nearby Stars (CNS5)",
+      "sourceUrl": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/670/A19",
+      "sha256": "20ab6c6bf19365428648a3e4bae5218f1539ea42c0f52a59c86f2c24f220dff1",
+      "records": 5909
+    }
+  },
+  "summary": {
+    "hosts": 4857,
+    "planets": 6464,
+    "identityBasis": {
+      "gaia-dr3": 4487,
+      "nasa-catalog-id": 10,
+      "cns5": 15,
+      "nasa-position": 284,
+      "simbad": 61
+    },
+    "gaiaDr3Identifiers": 4541,
+    "localGaiaStatus": {
+      "present": 2687,
+      "not-applicable": 316,
+      "external-only": 1854
+    },
+    "mappingStatus": { "three-dimensional": 4838, "sky-position-only": 19 },
+    "simbadMatched": 77,
+    "cns5Matched": 258,
+    "catalogueClassification": {
+      "gaia-dr3-source": 4541,
+      "system-component-or-barycenter": 16,
+      "non-gaia-catalogued-object": 297,
+      "unresolved": 3
+    },
+    "catalogueSubtype": {
+      "nasa-pscomppars": 4487,
+      "multiple-positional-counterparts": 1,
+      "gaia-dr3-no-source": 6,
+      "microlensing-lens": 281,
+      "cns5": 7,
+      "optically-faint-host": 5,
+      "nasa-alias-service": 2,
+      "simbad-alias": 34,
+      "gaia-external-best-neighbour": 7,
+      "gaia-position-astrometry": 4,
+      "multiple-gaia-counterparts": 15,
+      "pulsar-system": 5,
+      "crowded-field": 3
+    }
+  },
+  "skyPositionOnlyHosts": [
+    {
+      "name": "2MASS J11011926-7732383",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "5201185574182015744",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "5201185574182015744",
+        "hip": null,
+        "hd": null,
+        "tic": "454227159",
+        "simbadMain": "2MASS J11011926-7732383",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "CFHTWIR-Oph 98 A",
+      "identityBasis": "nasa-catalog-id",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "175744063",
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "optically-faint-host",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "Kepler-1676",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": "2106000590407501696",
+        "gaiaDr3Basis": "gaia-external-best-neighbour",
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "158422963",
+        "simbadMain": "Kepler-1676",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "gaia-external-best-neighbour",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1737",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": "2086388876392486144",
+        "gaiaDr3Basis": "simbad-alias",
+        "gaiaDr2": "2086388872088420352",
+        "hip": null,
+        "hd": null,
+        "tic": "272842268",
+        "simbadMain": "Kepler-1737",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "simbad-alias",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 1
+    },
+    {
+      "name": "Kepler-1813",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": "2129660087777589248",
+        "gaiaDr3Basis": "simbad-alias",
+        "gaiaDr2": "2129660087777589248",
+        "hip": null,
+        "hd": null,
+        "tic": "424864367",
+        "simbadMain": "Kepler-1813",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "simbad-alias",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 1
+    },
+    {
+      "name": "Kepler-1855",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "2104475013729123072",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "2104475013729123072",
+        "hip": null,
+        "hd": null,
+        "tic": "237189544",
+        "simbadMain": "Kepler-1855",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "Kepler-1910",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "2076834463947219584",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "2076834463947219584",
+        "hip": null,
+        "hd": null,
+        "tic": "360023069",
+        "simbadMain": "Kepler-1910",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "Kepler-1945",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": "2104707083701743744",
+        "gaiaDr3Basis": "simbad-alias",
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "123408849",
+        "simbadMain": "Kepler-1945",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "simbad-alias",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 1
+    },
+    {
+      "name": "Kepler-1964",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "27991150",
+        "simbadMain": "Kepler-1964",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1984",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "2101508501301083520",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "2101508501301083520",
+        "hip": null,
+        "hd": null,
+        "tic": "137089954",
+        "simbadMain": "Kepler-1984",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "Kepler-1985",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": "2077726678964445696",
+        "gaiaDr3Basis": "simbad-alias",
+        "gaiaDr2": "2077726678964445696",
+        "hip": null,
+        "hd": null,
+        "tic": "270609465",
+        "simbadMain": "Kepler-1985",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "simbad-alias",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 1
+    },
+    {
+      "name": "Luhman 16 A",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "5353625852001928960",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "5353625852001928960",
+        "hip": null,
+        "hd": null,
+        "tic": "119862115",
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "M62H",
+      "identityBasis": "nasa-position",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "pulsar-system",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "mu2 Sco",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "5971244451311982336",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "5971244451257058176",
+        "hip": null,
+        "hd": "151985",
+        "tic": "338105219",
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "MXB 1658-298",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": "MXB 1658-298",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "unresolved",
+        "subtype": "crowded-field",
+        "confidence": "unresolved"
+      },
+      "gaiaCandidateCount": 6
+    },
+    {
+      "name": "OGLE-2016-BLG-1227L",
+      "identityBasis": "nasa-position",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "microlensing-lens",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "OGLE-2017-BLG-1140L",
+      "identityBasis": "nasa-position",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "microlensing-lens",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "PSR B1620-26",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": "PSR B1620-26",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "pulsar-system",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "V2376 Ori",
+      "identityBasis": "gaia-dr3",
+      "identifiers": {
+        "gaiaDr3": "3017365673931541376",
+        "gaiaDr3Basis": "nasa-pscomppars",
+        "gaiaDr2": "3017365673931541376",
+        "hip": null,
+        "hd": null,
+        "tic": "427394299",
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "gaia-dr3-source",
+        "subtype": "nasa-pscomppars",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 0
+    }
+  ],
+  "nonGaiaNearbyHosts": [
+    {
+      "name": "alf Ari",
+      "identityBasis": "cns5",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": "9884",
+        "hd": "12929",
+        "tic": "306349516",
+        "simbadMain": null,
+        "cns5": "534",
+        "gj": "84.3"
+      },
+      "distanceParsecs": 20.21019,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "gaia-dr3-no-source",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "alf Tau",
+      "identityBasis": "cns5",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": "21421",
+        "hd": "29139",
+        "tic": "245873777",
+        "simbadMain": null,
+        "cns5": "1142",
+        "gj": "171.1"
+      },
+      "distanceParsecs": 20.4332,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "gaia-dr3-no-source",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "CFBDSIR J145829+101343",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": "CFBDS J145829+101343",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 23.1,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "optically-faint-host",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "CWISEP J193518.59-154620.3",
+      "identityBasis": "cns5",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": "CWISE J193518.61-154620.7",
+        "cns5": "4856",
+        "gj": "12847"
+      },
+      "distanceParsecs": 14.43,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "optically-faint-host",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "HD 62509",
+      "identityBasis": "cns5",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": "37826",
+        "hd": "62509",
+        "tic": "423088367",
+        "simbadMain": null,
+        "cns5": "1912",
+        "gj": "286"
+      },
+      "distanceParsecs": 10.34,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "gaia-dr3-no-source",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "WISE J033605.05-014350.4",
+      "identityBasis": "cns5",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": "WISE J033605.05-014350.4",
+        "cns5": "920",
+        "gj": "10507"
+      },
+      "distanceParsecs": 10.02004008016032,
+      "distanceBasis": "cns5-parallax",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "optically-faint-host",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    },
+    {
+      "name": "WISEP J121756.91+162640.2 A",
+      "identityBasis": "cns5",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": null,
+        "cns5": "3020",
+        "gj": "11765"
+      },
+      "distanceParsecs": 10.1,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "non-gaia-catalogued-object",
+        "subtype": "optically-faint-host",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 0
+    }
+  ],
+  "componentOrBarycenterHosts": [
+    {
+      "name": "2MASS J01033563-5515561 A",
+      "identityBasis": "nasa-catalog-id",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "206502540",
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 47.2,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-positional-counterparts",
+        "confidence": "high"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1031",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "27769737",
+        "simbadMain": "Kepler-1031",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 682.882,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1063",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "122451550",
+        "simbadMain": "Kepler-1063",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 343.226,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-108",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": "2080062630075994624",
+        "hip": null,
+        "hd": null,
+        "tic": "271164755",
+        "simbadMain": "Kepler-108",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 338.732,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-14",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "158561566",
+        "simbadMain": "Kepler-14",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 798,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1433",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "399951196",
+        "simbadMain": "Kepler-1433",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 1328,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1493",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": "2099457980832215552",
+        "hip": null,
+        "hd": null,
+        "tic": "121656582",
+        "simbadMain": "Kepler-1493",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 555.051,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1653",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "184561612",
+        "simbadMain": "Kepler-1653",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 755,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-1964",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "27991150",
+        "simbadMain": "Kepler-1964",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-383",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": "2052634109935669376",
+        "hip": null,
+        "hd": null,
+        "tic": "137150599",
+        "simbadMain": "Kepler-383",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 470,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-397",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "271963778",
+        "simbadMain": "Kepler-397",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 969,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-477",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "158633329",
+        "simbadMain": "Kepler-477",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 367,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-515",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "406997913",
+        "simbadMain": "Kepler-515",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 255,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-565",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "164556745",
+        "simbadMain": "Kepler-565",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 1041,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "Kepler-636",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "138297607",
+        "simbadMain": "Kepler-636",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 310.301,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    },
+    {
+      "name": "KOI-984",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": "122784501",
+        "simbadMain": "Kepler-1973",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 252.667,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "system-component-or-barycenter",
+        "subtype": "multiple-gaia-counterparts",
+        "confidence": "confirmed"
+      },
+      "gaiaCandidateCount": 2
+    }
+  ],
+  "unresolvedHosts": [
+    {
+      "name": "MXB 1658-298",
+      "identityBasis": "simbad",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": "MXB 1658-298",
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": null,
+      "distanceBasis": "unknown",
+      "catalogueClassification": {
+        "category": "unresolved",
+        "subtype": "crowded-field",
+        "confidence": "unresolved"
+      },
+      "gaiaCandidateCount": 6
+    },
+    {
+      "name": "SWEEPS-11",
+      "identityBasis": "nasa-position",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 8500,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "unresolved",
+        "subtype": "crowded-field",
+        "confidence": "unresolved"
+      },
+      "gaiaCandidateCount": 8
+    },
+    {
+      "name": "SWEEPS-4",
+      "identityBasis": "nasa-position",
+      "identifiers": {
+        "gaiaDr3": null,
+        "gaiaDr3Basis": null,
+        "gaiaDr2": null,
+        "hip": null,
+        "hd": null,
+        "tic": null,
+        "simbadMain": null,
+        "cns5": null,
+        "gj": null
+      },
+      "distanceParsecs": 8500,
+      "distanceBasis": "nasa-pscomppars",
+      "catalogueClassification": {
+        "category": "unresolved",
+        "subtype": "crowded-field",
+        "confidence": "unresolved"
+      },
+      "gaiaCandidateCount": 11
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "2mrs-nearby-cosmic-web@2026-11-13T16:37:15Z+8292ad448494",
+  "generatedAt": "2026-11-13T16:37:15Z",
+  "publishable": true,
+  "blockedBy": [],
+  "source": {
+    "catalogue": "NASA HEASARC 2MASS Redshift Survey (2MRS)",
+    "table": "twomassrsc",
+    "requestUrl": "https://heasarc.gsfc.nasa.gov/xamin/query?table=twomassrsc&format=stream&messages=none&colfilters=dec%2Cnoround&resultmax=50000&fields=name%2Cra%2Cdec%2Clii%2Cbii%2Cks_mag_0%2Cks_mag_0_error%2Cradial_velocity%2Cradial_velocity_error%2Cradial_velocity_source%2Cref_radial_velocity",
+    "rightsUri": "https://www.usa.gov/government-works",
+    "accessLevel": "public",
+    "revision": "sha256:8292ad44849444c26787936a97cd42d4a0ee18894cf312ec171a4e682aab3e29",
+    "byteSize": 4900528
+  },
+  "frame": {
+    "angular": "FK5/J2000",
+    "radial": "solar-system-barycentric-cz",
+    "derivedComovingDistanceIncluded": false
+  },
+  "tiling": {
+    "angular": "HEALPix RING",
+    "nside": 16,
+    "pixelCount": 3072,
+    "radial": "observed barycentric cz bins",
+    "radialBinEdgesKmS": [
+      -1000,
+      0,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      12000,
+      14000,
+      16000,
+      18000,
+      20000,
+      22500,
+      25000,
+      27500,
+      30000,
+      32500,
+      35000,
+      37500,
+      40000,
+      42500,
+      45000,
+      47500,
+      50000,
+      52500,
+      55000,
+      60000
+    ]
+  },
+  "binarySchema": {
+    "magic": "AT2MRS1\\0",
+    "version": 1,
+    "byteOrder": "little-endian",
+    "headerBytes": 128,
+    "tracerStrideBytes": 40,
+    "densityTileStrideBytes": 40,
+    "missingInt32": -2147483648,
+    "missingUint16": 65535,
+    "radialMeaning": "observed solar-system-barycentric cz; no derived distance"
+  },
+  "summary": {
+    "tracers": 44599,
+    "tracersWithCz": 43533,
+    "tracersWithoutCz": 1066,
+    "populatedDensityTiles": 15989
+  },
+  "assets": {
+    "renderPack": {
+      "file": "nearby-cosmic-web.bin",
+      "byteSize": 3449425,
+      "sha256": "e619ccb90dbb140752fb9a144cd3c3eab0d4f4b7f1b9888602d0f03a05e31882"
+    },
+    "surveyMask": {
+      "file": "survey-mask.json",
+      "byteSize": 800,
+      "sha256": "2337cb7a11622f28556df241b98fee8ec4f8c5ceb84443abcf1a81c58c7ed562"
+    }
+  }
+}

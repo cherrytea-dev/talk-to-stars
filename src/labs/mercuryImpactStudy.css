@@ -1,0 +1,331 @@
+.visual-lab__canvas.mercury-impact {
+  width: auto;
+  right: min(426px, 51%);
+}
+
+.mercury-impact__stage {
+  position: absolute;
+  inset: 62px 0 160px;
+}
+
+.mercury-impact__stage--paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #29404e;
+}
+
+.mercury-impact__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #020306;
+}
+
+.mercury-impact__render {
+  position: absolute;
+  inset: 0;
+}
+
+.mercury-impact__viewport-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 4px 7px;
+  border: 1px solid #293e4c;
+  border-radius: 4px;
+  background: #0a131c;
+  color: #d3e2ef;
+  font: 11px var(--mono);
+  pointer-events: none;
+}
+
+.mercury-impact__viewport-label small {
+  display: block;
+  margin-top: 3px;
+  color: #a4bbc8;
+  font: inherit;
+}
+
+.mercury-impact__controls {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 50%;
+  display: grid;
+  width: min(580px, calc(100% - 36px));
+  transform: translateX(-50%);
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font: 11px var(--mono);
+  color: #b7c8d6;
+}
+
+.mercury-impact__controls-row,
+.mercury-impact__views,
+.mercury-impact__sources {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mercury-impact__controls-row:first-child {
+  justify-content: space-between;
+}
+
+.mercury-impact__controls button {
+  min-height: 28px;
+  padding: 3px 7px;
+  line-height: 1.15;
+  border-radius: 4px;
+}
+
+.mercury-impact__controls button[aria-pressed="true"] {
+  color: #bfeafb;
+  border-color: #629bad;
+  background: #19313e;
+}
+
+.mercury-impact__controls button:disabled {
+  opacity: 0.5;
+}
+
+.mercury-impact__controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #73c2d8;
+}
+
+.mercury-impact__controls .mercury-impact__play {
+  min-width: 101px;
+  color: #ffe2c8;
+  border-color: #9c6144;
+  background: #47281f;
+}
+
+.mercury-impact__controls .mercury-impact__play:hover:enabled {
+  background: #623728;
+}
+
+.mercury-impact__progress {
+  min-width: 4ch;
+  text-align: right;
+}
+
+.mercury-impact__storyboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mercury-impact__storyboard span {
+  min-width: 13ch;
+  text-align: center;
+}
+
+.mercury-impact__phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mercury-impact--physics .mercury-impact__phases {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.mercury-impact--physics .mercury-impact__epochs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mercury-impact__chapters {
+  display: grid;
+  gap: 5px;
+}
+
+.mercury-impact__layers[inert] {
+  opacity: 0.4;
+}
+
+.mercury-impact__comparison {
+  margin: 0;
+  color: #b7c8d6;
+}
+
+.mercury-impact__radii {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 460px) {
+  .mercury-impact--physics .mercury-impact__phases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mercury-impact__sources {
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+
+.mercury-impact__sources a,
+.mercury-impact__parameters {
+  color: var(--cyan);
+}
+
+@media (max-width: 840px) {
+  .visual-lab__canvas.mercury-impact {
+    position: relative;
+    inset: auto;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .mercury-impact__stage {
+    position: relative;
+    inset: auto;
+  }
+
+  .mercury-impact__controls {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: calc(100% - 8px);
+    transform: none;
+    padding: 5px;
+  }
+
+  .mercury-impact__gesture {
+    display: none;
+  }
+}
+
+@media (max-width: 840px) and (orientation: portrait), (max-width: 599px) {
+  .visual-lab:has(> .mercury-impact) {
+    grid-template-rows: auto minmax(0, 1fr) min(186px, 30%);
+  }
+}
+
+.visual-lab__canvas.mercury-impact--physics .mercury-impact__stage {
+  bottom: 195px;
+}
+
+@media (min-width: 841px) {
+  .mercury-impact__stage--paired {
+    top: 96px;
+  }
+
+  .visual-lab__canvas.mercury-impact:has(.mercury-impact__storyboard) .mercury-impact__stage {
+    bottom: 230px;
+  }
+
+  .visual-lab__canvas.mercury-impact:has(.mercury-impact__storyboard):has(.mercury-impact__epochs)
+    .mercury-impact__stage {
+    bottom: 263px;
+  }
+}
+
+.mercury-impact__mode-row {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.mercury-impact__mode-row .mercury-impact__views {
+  flex-wrap: wrap;
+}
+
+.mercury-impact__particle-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 0;
+  padding: 1px 0;
+  list-style: none;
+}
+
+.mercury-impact__particle-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mercury-impact__particle-key span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.mercury-impact--physics .mercury-impact__progress {
+  min-width: 7ch;
+}
+
+.mercury-impact__follow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.mercury-impact__controls-row:has(.mercury-impact__follow) {
+  flex-wrap: wrap;
+}
+
+.mercury-impact__follow select {
+  min-width: 0;
+  padding: 3px 4px;
+  border: 1px solid #416073;
+  border-radius: 4px;
+  background: #101d26;
+  color: #d3e2ef;
+  font: inherit;
+}
+
+.visual-lab__group-copy .mercury-impact__result {
+  color: #c0e9fb;
+}
+
+.mercury-impact__fates {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  color: #d3e2ef;
+  font: 10px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mercury-impact__fates caption {
+  padding: 6px 0;
+  text-align: left;
+  color: #eef4fa;
+  font-size: 11px;
+}
+
+.mercury-impact__fates th,
+.mercury-impact__fates td {
+  border-bottom: 1px solid #283743;
+  padding: 5px 2px;
+  text-align: right;
+}
+
+.mercury-impact__fates tr > :first-child {
+  text-align: left;
+}
+
+@media (max-width: 840px) {
+  .mercury-impact .mercury-impact__stage,
+  .visual-lab__canvas.mercury-impact--physics .mercury-impact__stage {
+    bottom: auto;
+  }
+}

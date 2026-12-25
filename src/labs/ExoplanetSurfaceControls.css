@@ -1,0 +1,37 @@
+.exoplanet-surface-controls select,
+.exoplanet-surface-controls input[type="search"] {
+  min-width: 0;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #345365;
+  border-radius: 5px;
+  background: #0d1b25;
+  color: #dcebf5;
+  font: inherit;
+}
+
+.exoplanet-surface-controls label:not(.visual-lab__toggle) {
+  grid-template-columns: 1fr;
+}
+
+.exoplanet-surface-controls [data-testid="exoplanet-auto-decision"],
+.exoplanet-surface-controls .source-links {
+  grid-column: 1 / -1;
+}
+
+.exoplanet-surface-controls summary {
+  cursor: pointer;
+  color: #94d4df;
+}
+
+.exoplanet-surface-controls dl > div {
+  margin-top: 8px;
+}
+
+.exoplanet-surface-controls dd {
+  margin: 2px 0 0;
+}
+
+.exoplanet-surface-controls ul {
+  padding-left: 16px;
+}

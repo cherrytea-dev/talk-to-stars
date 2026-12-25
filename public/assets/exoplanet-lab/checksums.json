@@ -1,0 +1,30 @@
+[
+  {
+    "file": "arid-02.png",
+    "sha256": "eab1eec60865b082db4a32bab4b49539352e249b9c3a1c75c1a5a5eb987b69c1"
+  },
+  {
+    "file": "barren-01.png",
+    "sha256": "237424ce7f62df2138f32552bed622893acb12b8ef4c08cef7805869abfcbfba"
+  },
+  {
+    "file": "gaseous-05.png",
+    "sha256": "cfda16139170094166148daf8d90315aad31c365f116bc0d19a77cd51dfa9baa"
+  },
+  {
+    "file": "gaseous-19.png",
+    "sha256": "a26d6d2564c6d2378b9470bb6c1bca94d2de0ef1e81d94abd1a03d112befad6d"
+  },
+  {
+    "file": "martian-03.png",
+    "sha256": "16adacb67a26e4c8d03c47b73fa9087653d2dde61063579e08d0bb7ef1e4dae4"
+  },
+  {
+    "file": "methane-03.png",
+    "sha256": "0c520bb93555c586b7b8098b852df358899f2d78e1b40079a0b19927cfdd5aa2"
+  },
+  {
+    "file": "snowy-02.png",
+    "sha256": "b2b69e4cc7b3d03280319d274352bf8f2d9536f5e54f75294fdccb419b2715fd"
+  }
+]

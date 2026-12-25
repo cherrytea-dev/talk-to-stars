@@ -1,0 +1,56 @@
+[
+  {
+    "hip": 5165,
+    "distanceParsecs": 56.72,
+    "distanceLowParsecs": 50.71,
+    "distanceHighParsecs": 64.35,
+    "label": "Hipparcos double-star special solution",
+    "url": "https://cdsarc.cds.unistra.fr/ftp/more/HIP/cdroms/docs/vol5not.pdf",
+    "basis": "HIP 5165 special double-star solution: 17.63 ± 2.09 mas; the failed 0.12 ± 14.62 mas five-parameter solution is not inverted."
+  },
+  {
+    "hip": 26311,
+    "distanceParsecs": 606.06,
+    "distanceLowParsecs": 476.19,
+    "distanceHighParsecs": 833.33,
+    "label": "Reviewed Hipparcos estimate",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/311",
+    "basis": "Alnilam has no usable Gaia DR3 parallax; retain the published Hipparcos estimate with its broad 1σ interval instead of treating it as precise."
+  },
+  {
+    "hip": 33152,
+    "distanceParsecs": 782.7,
+    "distanceLowParsecs": 709.7,
+    "distanceHighParsecs": 855.7,
+    "label": "Bailer-Jones et al. 2021 Gaia EDR3 geometric distance",
+    "url": "https://doi.org/10.3847/1538-3881/abd806",
+    "basis": "Gaia EDR3 source 2921973698674974592 geometric distance posterior for ο¹ Canis Majoris."
+  },
+  {
+    "hip": 33977,
+    "distanceParsecs": 1449.3,
+    "distanceLowParsecs": 1030,
+    "distanceHighParsecs": 2100,
+    "label": "Bailer-Jones et al. 2021 Gaia EDR3 geometric distance",
+    "url": "https://doi.org/10.3847/1538-3881/abd806",
+    "basis": "Gaia EDR3 source 2921635736292220800 geometric distance posterior for ο² Canis Majoris; broad bounds disclose the elevated-RUWE solution."
+  },
+  {
+    "hip": 35904,
+    "distanceParsecs": 609.76,
+    "distanceLowParsecs": 490.2,
+    "distanceHighParsecs": 806.45,
+    "label": "Reviewed Hipparcos estimate",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/311",
+    "basis": "Aludra has no official Hipparcos2 best-neighbour with a usable Gaia parallax; retain the Hipparcos estimate with its broad interval."
+  },
+  {
+    "hip": 89341,
+    "distanceParsecs": 1500,
+    "distanceLowParsecs": 1400,
+    "distanceHighParsecs": 1600,
+    "label": "Gaia EDR3 distances of resolved μ Sagittarii components",
+    "url": "https://doi.org/10.3847/1538-3881/abd806",
+    "basis": "The integrated bright μ Sagittarii entry has no usable parallax; resolved components D and E place the physical system at about 1.5 kpc."
+  }
+]

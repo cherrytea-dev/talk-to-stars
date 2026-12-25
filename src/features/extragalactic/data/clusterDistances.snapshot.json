@@ -1,0 +1,7002 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "cluster-sbf-distances@2026-11-27+schema.1",
+  "sources": [
+    {
+      "id": "ngvs-2024",
+      "title": "NGVS SBF distances · Cantiello et al. 2024",
+      "method": "SBF",
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/966/145",
+      "publicationUrl": "https://arxiv.org/abs/2403.16235",
+      "downloadUrl": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F966%2F145&-out.all=&-out.max=unlimited",
+      "bibcode": "2024ApJ...966..145C",
+      "sha256": "f0e55f26ca9307957daec5c19a67ad7deee49f2769e49191130e9bb071c92fbf",
+      "retrievedAt": "2026-11-27",
+      "rows": 278,
+      "zeroPointSystematicMag": 0.09,
+      "calibration": "Published dRef; ACS-based calibration adjusted to the revised LMC distance. Zero-point systematic is separate from quoted errors."
+    },
+    {
+      "id": "acs-2009",
+      "title": "ACS Virgo/Fornax SBF distances · Blakeslee et al. 2009",
+      "method": "SBF",
+      "url": "https://arxiv.org/html/0901.1138v1",
+      "publicationUrl": "https://doi.org/10.1088/0004-637X/694/1/556",
+      "downloadUrl": "https://arxiv.org/html/0901.1138v1",
+      "bibcode": "2009ApJ...694..556B",
+      "sha256": "cef0f07f97c789c2dc9583cf64ded746b5b78e9ab32a2e4d1ba3c90172462346",
+      "retrievedAt": "2026-11-27",
+      "rows": 134,
+      "zeroPointSystematicMag": 0.15,
+      "calibration": "Published Tables 1 and 2 on the original Cepheid zero point. No silent recalibration or averaging with NGVS; random errors include intrinsic SBF scatter."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "acs-2009:fcc-100",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-100",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.6,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.568,
+      "modulusUncertainty": 0.078,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-106",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-106",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.9,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.493,
+      "modulusUncertainty": 0.068,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-119",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-119",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.3,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.539,
+      "modulusUncertainty": 0.1,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-136",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-136",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.9,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.388,
+      "modulusUncertainty": 0.075,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-143",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-143",
+      "aliases": [
+        "NGC1373"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.3,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.427,
+      "modulusUncertainty": 0.086,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-147",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-147",
+      "aliases": [
+        "NGC1374"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.6,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.458,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-148",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-148",
+      "aliases": [
+        "NGC1375"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.9,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.5,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-152",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-152",
+      "aliases": [
+        "ESO358-25"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.7,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.357,
+      "modulusUncertainty": 0.065,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-153",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-153",
+      "aliases": [
+        "ESO358-26"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.8,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.588,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-167",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-167",
+      "aliases": [
+        "NGC1380"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 21.2,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.632,
+      "modulusUncertainty": 0.075,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-170",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-170",
+      "aliases": [
+        "NGC1381"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 21.9,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.705,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-177",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-177",
+      "aliases": [
+        "NGC1380A"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.509,
+      "modulusUncertainty": 0.065,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-182",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-182",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.6,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.458,
+      "modulusUncertainty": 0.086,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-184",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-184",
+      "aliases": [
+        "NGC1387"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.3,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.43,
+      "modulusUncertainty": 0.087,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-19",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-19",
+      "aliases": [
+        "ESO301-08"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.3,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.534,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-190",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-190",
+      "aliases": [
+        "NGC1382 a a Also known as NGC1380B."
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.3,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.54,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-193",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-193",
+      "aliases": [
+        "NGC1389"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 21.2,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.627,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-202",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-202",
+      "aliases": [
+        "NGC1396"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.1,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.511,
+      "modulusUncertainty": 0.083,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-203",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-203",
+      "aliases": [
+        "ESO358-42"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.7,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.579,
+      "modulusUncertainty": 0.082,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-204",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-204",
+      "aliases": [
+        "ESO358-43"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 21.1,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.619,
+      "modulusUncertainty": 0.075,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-21",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-21",
+      "aliases": [
+        "NGC1316"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 21,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.606,
+      "modulusUncertainty": 0.065,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-213",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-213",
+      "aliases": [
+        "NGC1399"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.9,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.596,
+      "modulusUncertainty": 0.091,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-219",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-219",
+      "aliases": [
+        "NGC1404"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.2,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.526,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-249",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-249",
+      "aliases": [
+        "NGC1419"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 22.9,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.799,
+      "modulusUncertainty": 0.082,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-255",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-255",
+      "aliases": [
+        "ESO358-50"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.502,
+      "modulusUncertainty": 0.067,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-26",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-26",
+      "aliases": [
+        "ESO357-25"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.9,
+      "uncertaintyMpc": 1.3,
+      "distanceModulus": 31.489,
+      "modulusUncertainty": 0.139,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:fcc-276",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-276",
+      "aliases": [
+        "NGC1427"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.6,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.459,
+      "modulusUncertainty": 0.068,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-277",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-277",
+      "aliases": [
+        "NGC1428"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.7,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.579,
+      "modulusUncertainty": 0.078,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-288",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-288",
+      "aliases": [
+        "ESO358-56"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 21.7,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.68,
+      "modulusUncertainty": 0.079,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-301",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-301",
+      "aliases": [
+        "ESO358-59"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.7,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.473,
+      "modulusUncertainty": 0.078,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-303",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-303",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.7,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.471,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-310",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-310",
+      "aliases": [
+        "NGC1460"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.9,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.499,
+      "modulusUncertainty": 0.065,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-324",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-324",
+      "aliases": [
+        "ESO358-66"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.1,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.514,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-335",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-335",
+      "aliases": [
+        "ESO359-02"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.4,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.442,
+      "modulusUncertainty": 0.068,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-43",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-43",
+      "aliases": [
+        "ESO358-01"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.8,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.485,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-47",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-47",
+      "aliases": [
+        "NGC1336"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.314,
+      "modulusUncertainty": 0.075,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-55",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-55",
+      "aliases": [
+        "ESO358-06"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.9,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.598,
+      "modulusUncertainty": 0.08,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-63",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-63",
+      "aliases": [
+        "NGC1339"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.7,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.47,
+      "modulusUncertainty": 0.083,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-83",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-83",
+      "aliases": [
+        "NGC1351"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.2,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.422,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-90",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-90",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.5,
+      "uncertaintyMpc": 1.7,
+      "distanceModulus": 31.445,
+      "modulusUncertainty": 0.193,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:fcc-95",
+      "sourceId": "acs-2009",
+      "catalogueId": "fcc-95",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.7,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.476,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:ic-2006",
+      "sourceId": "acs-2009",
+      "catalogueId": "ic-2006",
+      "aliases": [
+        "ESO359-07"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.2,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.525,
+      "modulusUncertainty": 0.086,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:ngc-1340",
+      "sourceId": "acs-2009",
+      "catalogueId": "ngc-1340",
+      "aliases": [
+        "NGC1344 b b Due to an apparent error in the catalogue",
+        "this galaxy has two NGC numbers."
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 20.9,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.603,
+      "modulusUncertainty": 0.068,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:ngc-4697",
+      "sourceId": "acs-2009",
+      "catalogueId": "ngc-4697",
+      "aliases": [
+        "NGC4697"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 12.5,
+      "uncertaintyMpc": 0.4,
+      "distanceModulus": 30.491,
+      "modulusUncertainty": 0.065,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1025",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1025",
+      "aliases": [
+        "NGC4434"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 22.5,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.759,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": [
+        "Published Virgo W-prime group assignment."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-1030",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1030",
+      "aliases": [
+        "NGC4435"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.7,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.107,
+      "modulusUncertainty": 0.067,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1049",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1049",
+      "aliases": [
+        "UGC7580"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.023,
+      "modulusUncertainty": 0.077,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1062",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1062",
+      "aliases": [
+        "NGC4442"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.3,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.925,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1075",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1075",
+      "aliases": [
+        "IC3383"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.2,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.054,
+      "modulusUncertainty": 0.098,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1087",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1087",
+      "aliases": [
+        "IC3381"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.7,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.11,
+      "modulusUncertainty": 0.075,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1146",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1146",
+      "aliases": [
+        "NGC4458"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.3,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.063,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1154",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1154",
+      "aliases": [
+        "NGC4459"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.022,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1178",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1178",
+      "aliases": [
+        "NGC4464"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.993,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1185",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1185",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.9,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.145,
+      "modulusUncertainty": 0.109,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1226",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1226",
+      "aliases": [
+        "NGC4472",
+        "M49"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.7,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.116,
+      "modulusUncertainty": 0.075,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1231",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1231",
+      "aliases": [
+        "NGC4473"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.2,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.916,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1242",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1242",
+      "aliases": [
+        "NGC4474"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.5,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 30.946,
+      "modulusUncertainty": 0.08,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1250",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1250",
+      "aliases": [
+        "NGC4476"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.7,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.237,
+      "modulusUncertainty": 0.079,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1261",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1261",
+      "aliases": [
+        "NGC4482"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.2,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.298,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1279",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1279",
+      "aliases": [
+        "NGC4478"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.1,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.159,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1283",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1283",
+      "aliases": [
+        "NGC4479"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.4,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.203,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1297",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1297",
+      "aliases": [
+        "NGC4486B"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.055,
+      "modulusUncertainty": 0.084,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1303",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1303",
+      "aliases": [
+        "NGC4483"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.7,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.12,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1316",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1316",
+      "aliases": [
+        "NGC4486",
+        "M87"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.7,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.111,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1321",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1321",
+      "aliases": [
+        "NGC4489"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.4,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.935,
+      "modulusUncertainty": 0.069,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1327",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1327",
+      "aliases": [
+        "NGC4486A"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.4,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.319,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1355",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1355",
+      "aliases": [
+        "IC3442"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.9,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.145,
+      "modulusUncertainty": 0.088,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-140",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-140",
+      "aliases": [
+        "IC3065"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.5,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.084,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1407",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1407",
+      "aliases": [
+        "IC3461"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.8,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.128,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1422",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1422",
+      "aliases": [
+        "IC3468"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.4,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.937,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1431",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1431",
+      "aliases": [
+        "IC3470"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.025,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1440",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1440",
+      "aliases": [
+        "IC798"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.1,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.03,
+      "modulusUncertainty": 0.079,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1475",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1475",
+      "aliases": [
+        "NGC4515"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.7,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.111,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1488",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1488",
+      "aliases": [
+        "IC3487"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.2,
+      "uncertaintyMpc": 1,
+      "distanceModulus": 31.053,
+      "modulusUncertainty": 0.134,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-1489",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1489",
+      "aliases": [
+        "IC3490"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.2,
+      "uncertaintyMpc": 1.3,
+      "distanceModulus": 31.299,
+      "modulusUncertainty": 0.156,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-1512",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1512",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.312,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1528",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1528",
+      "aliases": [
+        "IC3501"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.066,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1537",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1537",
+      "aliases": [
+        "NGC4528"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.7,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.976,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1539",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1539",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.147,
+      "modulusUncertainty": 0.119,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1545",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1545",
+      "aliases": [
+        "IC3509"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.8,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.124,
+      "modulusUncertainty": 0.081,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1619",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1619",
+      "aliases": [
+        "NGC4550"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.3,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.929,
+      "modulusUncertainty": 0.068,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1627",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1627",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.6,
+      "uncertaintyMpc": 1.6,
+      "distanceModulus": 30.963,
+      "modulusUncertainty": 0.217,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1630",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1630",
+      "aliases": [
+        "NGC4551"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.2,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.045,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1632",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1632",
+      "aliases": [
+        "NGC4552",
+        "M89"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.021,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1661",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1661",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 1.2,
+      "distanceModulus": 31,
+      "modulusUncertainty": 0.168,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1664",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1664",
+      "aliases": [
+        "NGC4564"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.9,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.013,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1692",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1692",
+      "aliases": [
+        "NGC4570"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.1,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.168,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1695",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1695",
+      "aliases": [
+        "IC3586"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.5,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.093,
+      "modulusUncertainty": 0.08,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1720",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1720",
+      "aliases": [
+        "NGC4578"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.4,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.068,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1743",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1743",
+      "aliases": [
+        "IC3602"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.6,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.234,
+      "modulusUncertainty": 0.094,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1779",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1779",
+      "aliases": [
+        "IC3612"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 14.7,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 30.841,
+      "modulusUncertainty": 0.135,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-1826",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1826",
+      "aliases": [
+        "IC3633"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.06,
+      "modulusUncertainty": 0.086,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1828",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1828",
+      "aliases": [
+        "IC3635"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.9,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.145,
+      "modulusUncertainty": 0.086,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1833",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1833",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.059,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1861",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1861",
+      "aliases": [
+        "IC3652"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.1,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.034,
+      "modulusUncertainty": 0.078,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1871",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1871",
+      "aliases": [
+        "IC3653"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.5,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.95,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1883",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1883",
+      "aliases": [
+        "NGC4612"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.5,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.092,
+      "modulusUncertainty": 0.068,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1886",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1886",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.7,
+      "uncertaintyMpc": 1.3,
+      "distanceModulus": 30.985,
+      "modulusUncertainty": 0.184,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-1895",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1895",
+      "aliases": [
+        "UGC7854"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.9,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.005,
+      "modulusUncertainty": 0.069,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1903",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1903",
+      "aliases": [
+        "NGC4621",
+        "M59"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 14.9,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.859,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1910",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1910",
+      "aliases": [
+        "IC809"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.027,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1913",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1913",
+      "aliases": [
+        "NGC4623"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.3,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.191,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1938",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1938",
+      "aliases": [
+        "NGC4638"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.3,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.189,
+      "modulusUncertainty": 0.069,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1948",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1948",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.9,
+      "uncertaintyMpc": 1.2,
+      "distanceModulus": 31.14,
+      "modulusUncertainty": 0.158,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-1978",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1978",
+      "aliases": [
+        "NGC4649",
+        "M60"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.5,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.082,
+      "modulusUncertainty": 0.079,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-1993",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-1993",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.6,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.097,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-200",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-200",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.3,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.307,
+      "modulusUncertainty": 0.08,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-2000",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-2000",
+      "aliases": [
+        "NGC4660"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.876,
+      "modulusUncertainty": 0.069,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-2019",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-2019",
+      "aliases": [
+        "IC3735"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.2,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.172,
+      "modulusUncertainty": 0.077,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-2050",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-2050",
+      "aliases": [
+        "IC3779"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31,
+      "modulusUncertainty": 0.084,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-2092",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-2092",
+      "aliases": [
+        "NGC4754"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.1,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.028,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-21",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-21",
+      "aliases": [
+        "IC3025"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 19.2,
+      "uncertaintyMpc": 1.1,
+      "distanceModulus": 31.421,
+      "modulusUncertainty": 0.13,
+      "quality": "blue-calibration",
+      "notes": [
+        "Distance calibration less well constrained at these blue colors."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-230",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-230",
+      "aliases": [
+        "IC3101"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.9,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.263,
+      "modulusUncertainty": 0.11,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-33",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-33",
+      "aliases": [
+        "IC3032"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 30.886,
+      "modulusUncertainty": 0.133,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-355",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-355",
+      "aliases": [
+        "NGC4262"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.5,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.95,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-369",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-369",
+      "aliases": [
+        "NGC4267"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 30.996,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-437",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-437",
+      "aliases": [
+        "UGC7399A"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.2,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.18,
+      "modulusUncertainty": 0.08,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-538",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-538",
+      "aliases": [
+        "NGC4309A"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 23,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.812,
+      "modulusUncertainty": 0.089,
+      "quality": "published",
+      "notes": [
+        "Published Virgo W-prime group assignment."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-543",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-543",
+      "aliases": [
+        "UGC7436"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 30.989,
+      "modulusUncertainty": 0.077,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-571",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-571",
+      "aliases": [],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 23.8,
+      "uncertaintyMpc": 1.1,
+      "distanceModulus": 31.885,
+      "modulusUncertainty": 0.1,
+      "quality": "published",
+      "notes": [
+        "Published Virgo W-prime group assignment."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-575",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-575",
+      "aliases": [
+        "NGC4318"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 22,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.716,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": [
+        "Published Virgo W-prime group assignment."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-698",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-698",
+      "aliases": [
+        "NGC4352"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.5,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.337,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-731",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-731",
+      "aliases": [
+        "NGC4365"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 23.1,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 31.816,
+      "modulusUncertainty": 0.074,
+      "quality": "published",
+      "notes": [
+        "Published Virgo W-prime group assignment."
+      ]
+    },
+    {
+      "id": "acs-2009:vcc-751",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-751",
+      "aliases": [
+        "IC3292"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 30.992,
+      "modulusUncertainty": 0.078,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-759",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-759",
+      "aliases": [
+        "NGC4371"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.9,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.139,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-763",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-763",
+      "aliases": [
+        "NGC4374",
+        "M84"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18.5,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.337,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-778",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-778",
+      "aliases": [
+        "NGC4377"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.7,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.236,
+      "modulusUncertainty": 0.071,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-784",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-784",
+      "aliases": [
+        "NGC4379"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 15.9,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.004,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-798",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-798",
+      "aliases": [
+        "NGC4382",
+        "M85"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.9,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.262,
+      "modulusUncertainty": 0.067,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-828",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-828",
+      "aliases": [
+        "NGC4387"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 18,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.276,
+      "modulusUncertainty": 0.073,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-856",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-856",
+      "aliases": [
+        "IC3328"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16.9,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.14,
+      "modulusUncertainty": 0.076,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-881",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-881",
+      "aliases": [
+        "NGC4406",
+        "M86"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.9,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.261,
+      "modulusUncertainty": 0.072,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-9",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-9",
+      "aliases": [
+        "IC3019"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 17.1,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.17,
+      "modulusUncertainty": 0.091,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "acs-2009:vcc-944",
+      "sourceId": "acs-2009",
+      "catalogueId": "vcc-944",
+      "aliases": [
+        "NGC4417"
+      ],
+      "raDegrees": null,
+      "decDegrees": null,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.5,
+      "distanceModulus": 31.024,
+      "modulusUncertainty": 0.07,
+      "quality": "published",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:NGVSJ12:29:33.61+13:11:44.6",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "NGVSJ12:29:33.61+13:11:44.6",
+      "aliases": [
+        "NGVSJ12:29:33.61+13:11:44.6"
+      ],
+      "raDegrees": 187.390051,
+      "decDegrees": 13.1957155,
+      "distanceMpc": 17.22,
+      "uncertaintyMpc": 1.58,
+      "distanceModulus": 31.18,
+      "modulusUncertainty": 0.199,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:NGVSJ12:31:52.90+12:15:59.1",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "NGVSJ12:31:52.90+12:15:59.1",
+      "aliases": [
+        "NGVSJ12:31:52.90+12:15:59.1"
+      ],
+      "raDegrees": 187.9703966,
+      "decDegrees": 12.2664053,
+      "distanceMpc": 19.13,
+      "uncertaintyMpc": 1.12,
+      "distanceModulus": 31.409,
+      "modulusUncertainty": 0.127,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:NGVSJ12:33:40.31+12:44:13.6",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "NGVSJ12:33:40.31+12:44:13.6",
+      "aliases": [
+        "NGVSJ12:33:40.31+12:44:13.6"
+      ],
+      "raDegrees": 188.4179553,
+      "decDegrees": 12.7371155,
+      "distanceMpc": 23.17,
+      "uncertaintyMpc": 2.4,
+      "distanceModulus": 31.825,
+      "modulusUncertainty": 0.225,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1000",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1000",
+      "aliases": [
+        "PGC040846",
+        "NGVSJ12:27:24.71+11:14:17.8"
+      ],
+      "raDegrees": 186.8529524,
+      "decDegrees": 11.2382779,
+      "distanceMpc": 19.4,
+      "uncertaintyMpc": 1.94,
+      "distanceModulus": 31.439,
+      "modulusUncertainty": 0.217,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1003",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1003",
+      "aliases": [
+        "NGC4429",
+        "NGVSJ12:27:26.52+11:06:27.7"
+      ],
+      "raDegrees": 186.8604863,
+      "decDegrees": 11.1076843,
+      "distanceMpc": 16.65,
+      "uncertaintyMpc": 0.68,
+      "distanceModulus": 31.107,
+      "modulusUncertainty": 0.088,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1010",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1010",
+      "aliases": [
+        "NGC4431",
+        "NGVSJ12:27:27.38+12:17:25.0"
+      ],
+      "raDegrees": 186.8640813,
+      "decDegrees": 12.290279,
+      "distanceMpc": 17.46,
+      "uncertaintyMpc": 0.96,
+      "distanceModulus": 31.211,
+      "modulusUncertainty": 0.119,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1017",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1017",
+      "aliases": [
+        "PGC040869",
+        "NGVSJ12:27:31.55+09:35:44.3"
+      ],
+      "raDegrees": 186.8814384,
+      "decDegrees": 9.5956422,
+      "distanceMpc": 13.78,
+      "uncertaintyMpc": 1.08,
+      "distanceModulus": 30.697,
+      "modulusUncertainty": 0.17,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1020",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1020",
+      "aliases": [
+        "PGC040872",
+        "NGVSJ12:27:32.01+11:36:54.7"
+      ],
+      "raDegrees": 186.8833845,
+      "decDegrees": 11.6151815,
+      "distanceMpc": 18.74,
+      "uncertaintyMpc": 1.78,
+      "distanceModulus": 31.363,
+      "modulusUncertainty": 0.207,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1025",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1025",
+      "aliases": [
+        "NGC4434",
+        "NGVSJ12:27:36.68+08:09:15.6"
+      ],
+      "raDegrees": 186.9028317,
+      "decDegrees": 8.154342,
+      "distanceMpc": 21.61,
+      "uncertaintyMpc": 0.91,
+      "distanceModulus": 31.673,
+      "modulusUncertainty": 0.092,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1027",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1027",
+      "aliases": [
+        "PGC040890",
+        "NGVSJ12:27:39.24+12:52:47.6"
+      ],
+      "raDegrees": 186.9134916,
+      "decDegrees": 12.8798909,
+      "distanceMpc": 20.49,
+      "uncertaintyMpc": 4.42,
+      "distanceModulus": 31.558,
+      "modulusUncertainty": 0.468,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1030",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1030",
+      "aliases": [
+        "NGC4435",
+        "NGVSJ12:27:40.49+13:04:44.3"
+      ],
+      "raDegrees": 186.9187168,
+      "decDegrees": 13.0789836,
+      "distanceMpc": 17.14,
+      "uncertaintyMpc": 0.81,
+      "distanceModulus": 31.17,
+      "modulusUncertainty": 0.103,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1035",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1035",
+      "aliases": [
+        "PGC040906",
+        "NGVSJ12:27:42.11+12:05:22.7"
+      ],
+      "raDegrees": 186.9254486,
+      "decDegrees": 12.0896455,
+      "distanceMpc": 15.2,
+      "uncertaintyMpc": 0.94,
+      "distanceModulus": 30.91,
+      "modulusUncertainty": 0.135,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1036",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1036",
+      "aliases": [
+        "NGC4436",
+        "NGVSJ12:27:41.24+12:18:57.2"
+      ],
+      "raDegrees": 186.9218156,
+      "decDegrees": 12.3158886,
+      "distanceMpc": 16.33,
+      "uncertaintyMpc": 0.95,
+      "distanceModulus": 31.065,
+      "modulusUncertainty": 0.127,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1040",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1040",
+      "aliases": [
+        "PGC040913",
+        "NGVSJ12:27:44.52+12:59:01.3"
+      ],
+      "raDegrees": 186.9355189,
+      "decDegrees": 12.9836833,
+      "distanceMpc": 12.28,
+      "uncertaintyMpc": 0.56,
+      "distanceModulus": 30.446,
+      "modulusUncertainty": 0.1,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1043",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1043",
+      "aliases": [
+        "NGC4438",
+        "NGVSJ12:27:45.65+13:00:31.9"
+      ],
+      "raDegrees": 186.9402024,
+      "decDegrees": 13.0088742,
+      "distanceMpc": 16.76,
+      "uncertaintyMpc": 0.88,
+      "distanceModulus": 31.122,
+      "modulusUncertainty": 0.114,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1049",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1049",
+      "aliases": [
+        "UGC07580",
+        "NGVSJ12:27:54.83+08:05:25.5"
+      ],
+      "raDegrees": 186.978472,
+      "decDegrees": 8.090403,
+      "distanceMpc": 15.01,
+      "uncertaintyMpc": 0.64,
+      "distanceModulus": 30.881,
+      "modulusUncertainty": 0.092,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1052",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1052",
+      "aliases": [
+        "PGC040932",
+        "NGVSJ12:27:55.22+12:22:09.5"
+      ],
+      "raDegrees": 186.9800778,
+      "decDegrees": 12.3692963,
+      "distanceMpc": 15.96,
+      "uncertaintyMpc": 4.99,
+      "distanceModulus": 31.015,
+      "modulusUncertainty": 0.679,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1059",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1059",
+      "aliases": [
+        "PGC040946",
+        "NGVSJ12:28:00.44+11:56:59.6"
+      ],
+      "raDegrees": 187.0018514,
+      "decDegrees": 11.9498934,
+      "distanceMpc": 19.09,
+      "uncertaintyMpc": 1.13,
+      "distanceModulus": 31.404,
+      "modulusUncertainty": 0.128,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1062",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1062",
+      "aliases": [
+        "NGC4442",
+        "NGVSJ12:28:03.88+09:48:13.4"
+      ],
+      "raDegrees": 187.0161468,
+      "decDegrees": 9.8037122,
+      "distanceMpc": 14.63,
+      "uncertaintyMpc": 0.58,
+      "distanceModulus": 30.826,
+      "modulusUncertainty": 0.086,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1069",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1069",
+      "aliases": [
+        "PGC040958",
+        "NGVSJ12:28:06.53+12:53:53.3"
+      ],
+      "raDegrees": 187.027212,
+      "decDegrees": 12.8981447,
+      "distanceMpc": 17.32,
+      "uncertaintyMpc": 0.85,
+      "distanceModulus": 31.192,
+      "modulusUncertainty": 0.106,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-107",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-107",
+      "aliases": [
+        "PGC039071",
+        "NGVSJ12:14:09.75+13:14:00.5"
+      ],
+      "raDegrees": 183.5406147,
+      "decDegrees": 13.2334632,
+      "distanceMpc": 14.78,
+      "uncertaintyMpc": 2.89,
+      "distanceModulus": 30.848,
+      "modulusUncertainty": 0.424,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1073",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1073",
+      "aliases": [
+        "IC0794",
+        "NGVSJ12:28:08.61+12:05:35.8"
+      ],
+      "raDegrees": 187.0358723,
+      "decDegrees": 12.0932857,
+      "distanceMpc": 16.65,
+      "uncertaintyMpc": 0.95,
+      "distanceModulus": 31.106,
+      "modulusUncertainty": 0.124,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1075",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1075",
+      "aliases": [
+        "IC3383",
+        "NGVSJ12:28:12.31+10:17:51.5"
+      ],
+      "raDegrees": 187.0513119,
+      "decDegrees": 10.2976486,
+      "distanceMpc": 14.32,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 30.78,
+      "modulusUncertainty": 0.132,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1076",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1076",
+      "aliases": [
+        "PGC040969",
+        "NGVSJ12:28:12.84+10:31:33.7"
+      ],
+      "raDegrees": 187.0534826,
+      "decDegrees": 10.5260342,
+      "distanceMpc": 18.37,
+      "uncertaintyMpc": 1.45,
+      "distanceModulus": 31.321,
+      "modulusUncertainty": 0.172,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1079",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1079",
+      "aliases": [
+        "PGC040972",
+        "NGVSJ12:28:12.03+10:21:55.0"
+      ],
+      "raDegrees": 187.050112,
+      "decDegrees": 10.3652855,
+      "distanceMpc": 17.43,
+      "uncertaintyMpc": 2.89,
+      "distanceModulus": 31.206,
+      "modulusUncertainty": 0.359,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1087",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1087",
+      "aliases": [
+        "IC3381",
+        "NGVSJ12:28:14.87+11:47:23.6"
+      ],
+      "raDegrees": 187.0619636,
+      "decDegrees": 11.7898823,
+      "distanceMpc": 14.6,
+      "uncertaintyMpc": 0.85,
+      "distanceModulus": 30.822,
+      "modulusUncertainty": 0.127,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1093",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1093",
+      "aliases": [
+        "PGC040995",
+        "NGVSJ12:28:18.74+11:42:00.9"
+      ],
+      "raDegrees": 187.0780927,
+      "decDegrees": 11.7002572,
+      "distanceMpc": 16.74,
+      "uncertaintyMpc": 0.92,
+      "distanceModulus": 31.118,
+      "modulusUncertainty": 0.119,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1100",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1100",
+      "aliases": [
+        "PGC041005",
+        "NGVSJ12:28:23.37+11:34:46.9"
+      ],
+      "raDegrees": 187.0973594,
+      "decDegrees": 11.5796867,
+      "distanceMpc": 19.28,
+      "uncertaintyMpc": 2.16,
+      "distanceModulus": 31.426,
+      "modulusUncertainty": 0.243,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1101",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1101",
+      "aliases": [
+        "PGC041007",
+        "NGVSJ12:28:23.64+13:11:44.7"
+      ],
+      "raDegrees": 187.0985017,
+      "decDegrees": 13.1957565,
+      "distanceMpc": 18.52,
+      "uncertaintyMpc": 1.05,
+      "distanceModulus": 31.338,
+      "modulusUncertainty": 0.123,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1104",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1104",
+      "aliases": [
+        "IC3388",
+        "NGVSJ12:28:28.06+12:49:25.3"
+      ],
+      "raDegrees": 187.1169051,
+      "decDegrees": 12.8236946,
+      "distanceMpc": 16.4,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 31.074,
+      "modulusUncertainty": 0.093,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1110",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1110",
+      "aliases": [
+        "NGC4450",
+        "NGVSJ12:28:29.59+17:05:06.1"
+      ],
+      "raDegrees": 187.1232946,
+      "decDegrees": 17.0850198,
+      "distanceMpc": 17.08,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 31.162,
+      "modulusUncertainty": 0.11,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1115",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1115",
+      "aliases": [
+        "PGC041035",
+        "NGVSJ12:28:32.40+11:44:40.7"
+      ],
+      "raDegrees": 187.1350073,
+      "decDegrees": 11.7446286,
+      "distanceMpc": 14.76,
+      "uncertaintyMpc": 2.02,
+      "distanceModulus": 30.845,
+      "modulusUncertainty": 0.297,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1122",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1122",
+      "aliases": [
+        "IC3393",
+        "NGVSJ12:28:41.71+12:54:57.2"
+      ],
+      "raDegrees": 187.1737961,
+      "decDegrees": 12.9158877,
+      "distanceMpc": 16.31,
+      "uncertaintyMpc": 1.31,
+      "distanceModulus": 31.062,
+      "modulusUncertainty": 0.174,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1123",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1123",
+      "aliases": [
+        "PGC041059",
+        "NGVSJ12:28:42.66+12:32:59.4"
+      ],
+      "raDegrees": 187.1777602,
+      "decDegrees": 12.5498411,
+      "distanceMpc": 18.23,
+      "uncertaintyMpc": 2.27,
+      "distanceModulus": 31.304,
+      "modulusUncertainty": 0.27,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1125",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1125",
+      "aliases": [
+        "NGC4452",
+        "NGVSJ12:28:43.31+11:45:18.1"
+      ],
+      "raDegrees": 187.180447,
+      "decDegrees": 11.7550324,
+      "distanceMpc": 15.77,
+      "uncertaintyMpc": 1.14,
+      "distanceModulus": 30.989,
+      "modulusUncertainty": 0.157,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1129",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1129",
+      "aliases": [
+        "PGC041068",
+        "NGVSJ12:28:44.91+12:48:34.3"
+      ],
+      "raDegrees": 187.1871314,
+      "decDegrees": 12.8095314,
+      "distanceMpc": 15.67,
+      "uncertaintyMpc": 1.67,
+      "distanceModulus": 30.976,
+      "modulusUncertainty": 0.231,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1131",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1131",
+      "aliases": [
+        "PGC041071",
+        "NGVSJ12:28:45.79+12:01:18.6"
+      ],
+      "raDegrees": 187.1907795,
+      "decDegrees": 12.0218433,
+      "distanceMpc": 17.15,
+      "uncertaintyMpc": 2.64,
+      "distanceModulus": 31.171,
+      "modulusUncertainty": 0.334,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1136",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1136",
+      "aliases": [
+        "PGC041077",
+        "NGVSJ12:28:49.11+12:07:54.5"
+      ],
+      "raDegrees": 187.2046093,
+      "decDegrees": 12.1318006,
+      "distanceMpc": 14.68,
+      "uncertaintyMpc": 2.12,
+      "distanceModulus": 30.834,
+      "modulusUncertainty": 0.313,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1146",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1146",
+      "aliases": [
+        "NGC4458",
+        "NGVSJ12:28:57.56+13:14:31.0"
+      ],
+      "raDegrees": 187.2398351,
+      "decDegrees": 13.2419339,
+      "distanceMpc": 16.97,
+      "uncertaintyMpc": 0.67,
+      "distanceModulus": 31.148,
+      "modulusUncertainty": 0.086,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1148",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1148",
+      "aliases": [
+        "PGC041098",
+        "NGVSJ12:28:58.14+12:39:42.2"
+      ],
+      "raDegrees": 187.2422494,
+      "decDegrees": 12.6617298,
+      "distanceMpc": 11.76,
+      "uncertaintyMpc": 0.82,
+      "distanceModulus": 30.352,
+      "modulusUncertainty": 0.151,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1149",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1149",
+      "aliases": [
+        "PGC041097",
+        "NGVSJ12:28:58.84+12:54:28.8"
+      ],
+      "raDegrees": 187.2451828,
+      "decDegrees": 12.9079984,
+      "distanceMpc": 20.64,
+      "uncertaintyMpc": 6.37,
+      "distanceModulus": 31.574,
+      "modulusUncertainty": 0.669,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1153",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1153",
+      "aliases": [
+        "PGC041102",
+        "NGVSJ12:28:59.82+12:38:54.2"
+      ],
+      "raDegrees": 187.2492426,
+      "decDegrees": 12.6483894,
+      "distanceMpc": 17.31,
+      "uncertaintyMpc": 1.64,
+      "distanceModulus": 31.192,
+      "modulusUncertainty": 0.205,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1154",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1154",
+      "aliases": [
+        "NGC4459",
+        "NGVSJ12:29:00.04+13:58:42.5"
+      ],
+      "raDegrees": 187.2501631,
+      "decDegrees": 13.9784745,
+      "distanceMpc": 15.24,
+      "uncertaintyMpc": 0.72,
+      "distanceModulus": 30.915,
+      "modulusUncertainty": 0.102,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1158",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1158",
+      "aliases": [
+        "NGC4461",
+        "NGVSJ12:29:03.01+13:11:01.7"
+      ],
+      "raDegrees": 187.2625503,
+      "decDegrees": 13.183801,
+      "distanceMpc": 17.45,
+      "uncertaintyMpc": 1.1,
+      "distanceModulus": 31.208,
+      "modulusUncertainty": 0.137,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1173",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1173",
+      "aliases": [
+        "PGC041136",
+        "NGVSJ12:29:14.85+12:58:41.7"
+      ],
+      "raDegrees": 187.3118929,
+      "decDegrees": 12.9782469,
+      "distanceMpc": 16.36,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.069,
+      "modulusUncertainty": 0.119,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1177",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1177",
+      "aliases": [
+        "PGC041146",
+        "NGVSJ12:29:19.28+12:22:37.2"
+      ],
+      "raDegrees": 187.3303288,
+      "decDegrees": 12.3770123,
+      "distanceMpc": 13.25,
+      "uncertaintyMpc": 1.55,
+      "distanceModulus": 30.611,
+      "modulusUncertainty": 0.253,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1178",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1178",
+      "aliases": [
+        "NGC4464",
+        "NGVSJ12:29:21.29+08:09:23.8"
+      ],
+      "raDegrees": 187.3387258,
+      "decDegrees": 8.1566225,
+      "distanceMpc": 14.45,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 30.799,
+      "modulusUncertainty": 0.09,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1185",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1185",
+      "aliases": [
+        "PGC041156",
+        "NGVSJ12:29:23.52+12:27:02.9"
+      ],
+      "raDegrees": 187.347985,
+      "decDegrees": 12.4508043,
+      "distanceMpc": 17.23,
+      "uncertaintyMpc": 1.48,
+      "distanceModulus": 31.181,
+      "modulusUncertainty": 0.186,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1190",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1190",
+      "aliases": [
+        "NGC4469",
+        "NGVSJ12:29:28.03+08:44:59.3"
+      ],
+      "raDegrees": 187.3667933,
+      "decDegrees": 8.7498027,
+      "distanceMpc": 16.19,
+      "uncertaintyMpc": 1.01,
+      "distanceModulus": 31.046,
+      "modulusUncertainty": 0.135,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1191",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1191",
+      "aliases": [
+        "PGC041167",
+        "NGVSJ12:29:28.67+12:29:46.3"
+      ],
+      "raDegrees": 187.3694547,
+      "decDegrees": 12.496207,
+      "distanceMpc": 17.44,
+      "uncertaintyMpc": 3.25,
+      "distanceModulus": 31.208,
+      "modulusUncertainty": 0.404,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1192",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1192",
+      "aliases": [
+        "NGC4467",
+        "NGVSJ12:29:30.25+07:59:34.3"
+      ],
+      "raDegrees": 187.3760471,
+      "decDegrees": 7.9928597,
+      "distanceMpc": 15.59,
+      "uncertaintyMpc": 0.83,
+      "distanceModulus": 30.964,
+      "modulusUncertainty": 0.116,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1199",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1199",
+      "aliases": [
+        "PGC041180",
+        "NGVSJ12:29:34.99+08:03:28.8"
+      ],
+      "raDegrees": 187.3958061,
+      "decDegrees": 8.0580083,
+      "distanceMpc": 16.47,
+      "uncertaintyMpc": 0.91,
+      "distanceModulus": 31.084,
+      "modulusUncertainty": 0.12,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1205",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1205",
+      "aliases": [
+        "NGC4470",
+        "NGVSJ12:29:37.82+07:49:24.1"
+      ],
+      "raDegrees": 187.4075732,
+      "decDegrees": 7.8233726,
+      "distanceMpc": 16.54,
+      "uncertaintyMpc": 1.2,
+      "distanceModulus": 31.093,
+      "modulusUncertainty": 0.157,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1212",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1212",
+      "aliases": [
+        "PGC041197",
+        "NGVSJ12:29:39.06+11:38:00.3"
+      ],
+      "raDegrees": 187.4127358,
+      "decDegrees": 11.6334149,
+      "distanceMpc": 19.19,
+      "uncertaintyMpc": 2.45,
+      "distanceModulus": 31.416,
+      "modulusUncertainty": 0.277,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1213",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1213",
+      "aliases": [
+        "PGC041195",
+        "NGVSJ12:29:39.24+12:32:53.7"
+      ],
+      "raDegrees": 187.4135137,
+      "decDegrees": 12.5482441,
+      "distanceMpc": 17.63,
+      "uncertaintyMpc": 0.98,
+      "distanceModulus": 31.231,
+      "modulusUncertainty": 0.12,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1216",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1216",
+      "aliases": [
+        "PGC041203",
+        "NGVSJ12:29:41.28+12:02:45.9"
+      ],
+      "raDegrees": 187.4220147,
+      "decDegrees": 12.0460966,
+      "distanceMpc": 15.29,
+      "uncertaintyMpc": 2.07,
+      "distanceModulus": 30.922,
+      "modulusUncertainty": 0.293,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1219",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1219",
+      "aliases": [
+        "PGC041209",
+        "NGVSJ12:29:44.09+12:48:19.6"
+      ],
+      "raDegrees": 187.4337238,
+      "decDegrees": 12.8054536,
+      "distanceMpc": 13.07,
+      "uncertaintyMpc": 1.09,
+      "distanceModulus": 30.582,
+      "modulusUncertainty": 0.18,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1226",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1226",
+      "aliases": [
+        "NGC4472",
+        "NGVSJ12:29:46.77+08:00:01.8"
+      ],
+      "raDegrees": 187.4448543,
+      "decDegrees": 8.0004899,
+      "distanceMpc": 17.44,
+      "uncertaintyMpc": 0.85,
+      "distanceModulus": 31.208,
+      "modulusUncertainty": 0.105,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1231",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1231",
+      "aliases": [
+        "NGC4473",
+        "NGVSJ12:29:48.87+13:25:46.0"
+      ],
+      "raDegrees": 187.4536246,
+      "decDegrees": 13.4294361,
+      "distanceMpc": 17.01,
+      "uncertaintyMpc": 0.65,
+      "distanceModulus": 31.154,
+      "modulusUncertainty": 0.083,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1239",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1239",
+      "aliases": [
+        "PGC041238",
+        "NGVSJ12:29:53.00+11:57:44.3"
+      ],
+      "raDegrees": 187.4708241,
+      "decDegrees": 11.9622933,
+      "distanceMpc": 16.5,
+      "uncertaintyMpc": 2.76,
+      "distanceModulus": 31.087,
+      "modulusUncertainty": 0.362,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1242",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1242",
+      "aliases": [
+        "NGC4474",
+        "NGVSJ12:29:53.55+14:04:06.9"
+      ],
+      "raDegrees": 187.4731182,
+      "decDegrees": 14.0685841,
+      "distanceMpc": 16.38,
+      "uncertaintyMpc": 0.77,
+      "distanceModulus": 31.072,
+      "modulusUncertainty": 0.101,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1244",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1244",
+      "aliases": [
+        "PGC041245",
+        "NGVSJ12:29:56.34+13:13:12.3"
+      ],
+      "raDegrees": 187.4847568,
+      "decDegrees": 13.2200747,
+      "distanceMpc": 12.02,
+      "uncertaintyMpc": 1.19,
+      "distanceModulus": 30.4,
+      "modulusUncertainty": 0.215,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1250",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1250",
+      "aliases": [
+        "NGC4476",
+        "NGVSJ12:29:59.08+12:20:55.4"
+      ],
+      "raDegrees": 187.4961534,
+      "decDegrees": 12.3487189,
+      "distanceMpc": 17.61,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.229,
+      "modulusUncertainty": 0.074,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1253",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1253",
+      "aliases": [
+        "NGC4477",
+        "NGVSJ12:30:02.20+13:38:11.5"
+      ],
+      "raDegrees": 187.5091719,
+      "decDegrees": 13.6365327,
+      "distanceMpc": 17.4,
+      "uncertaintyMpc": 0.92,
+      "distanceModulus": 31.202,
+      "modulusUncertainty": 0.115,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1259",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1259",
+      "aliases": [
+        "PGC041268",
+        "NGVSJ12:30:06.08+12:22:37.9"
+      ],
+      "raDegrees": 187.5253517,
+      "decDegrees": 12.3772044,
+      "distanceMpc": 12.9,
+      "uncertaintyMpc": 1.56,
+      "distanceModulus": 30.553,
+      "modulusUncertainty": 0.262,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1261",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1261",
+      "aliases": [
+        "NGC4482",
+        "NGVSJ12:30:10.33+10:46:46.2"
+      ],
+      "raDegrees": 187.543047,
+      "decDegrees": 10.7794918,
+      "distanceMpc": 18.27,
+      "uncertaintyMpc": 1.42,
+      "distanceModulus": 31.309,
+      "modulusUncertainty": 0.168,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1264",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1264",
+      "aliases": [
+        "PGC041273",
+        "NGVSJ12:30:10.88+12:11:43.6"
+      ],
+      "raDegrees": 187.5453319,
+      "decDegrees": 12.1954334,
+      "distanceMpc": 17,
+      "uncertaintyMpc": 1.27,
+      "distanceModulus": 31.152,
+      "modulusUncertainty": 0.163,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1279",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1279",
+      "aliases": [
+        "NGC4478",
+        "NGVSJ12:30:17.42+12:19:42.8"
+      ],
+      "raDegrees": 187.5725711,
+      "decDegrees": 12.3285593,
+      "distanceMpc": 17.46,
+      "uncertaintyMpc": 0.96,
+      "distanceModulus": 31.21,
+      "modulusUncertainty": 0.119,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1283",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1283",
+      "aliases": [
+        "NGC4479",
+        "NGVSJ12:30:18.38+13:34:39.5"
+      ],
+      "raDegrees": 187.576582,
+      "decDegrees": 13.5776497,
+      "distanceMpc": 16.8,
+      "uncertaintyMpc": 1.19,
+      "distanceModulus": 31.126,
+      "modulusUncertainty": 0.153,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1289",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1289",
+      "aliases": [
+        "PGC041313",
+        "NGVSJ12:30:24.48+13:19:55.8"
+      ],
+      "raDegrees": 187.6019909,
+      "decDegrees": 13.3321702,
+      "distanceMpc": 14.95,
+      "uncertaintyMpc": 4.4,
+      "distanceModulus": 30.873,
+      "modulusUncertainty": 0.639,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1297",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1297",
+      "aliases": [
+        "NGC4486B",
+        "NGVSJ12:30:31.97+12:29:24.6"
+      ],
+      "raDegrees": 187.6332079,
+      "decDegrees": 12.4901631,
+      "distanceMpc": 17.38,
+      "uncertaintyMpc": 1.59,
+      "distanceModulus": 31.2,
+      "modulusUncertainty": 0.198,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1298",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1298",
+      "aliases": [
+        "PGC041329",
+        "NGVSJ12:30:33.32+12:54:02.3"
+      ],
+      "raDegrees": 187.6388495,
+      "decDegrees": 12.9006515,
+      "distanceMpc": 20.5,
+      "uncertaintyMpc": 1.67,
+      "distanceModulus": 31.559,
+      "modulusUncertainty": 0.176,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1300",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1300",
+      "aliases": [
+        "PGC041331",
+        "NGVSJ12:30:34.65+12:27:29.2"
+      ],
+      "raDegrees": 187.6443597,
+      "decDegrees": 12.458119,
+      "distanceMpc": 15.77,
+      "uncertaintyMpc": 2.88,
+      "distanceModulus": 30.989,
+      "modulusUncertainty": 0.396,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1303",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1303",
+      "aliases": [
+        "NGC4483",
+        "NGVSJ12:30:40.64+09:00:56.4"
+      ],
+      "raDegrees": 187.6693449,
+      "decDegrees": 9.0156724,
+      "distanceMpc": 15.34,
+      "uncertaintyMpc": 0.69,
+      "distanceModulus": 30.929,
+      "modulusUncertainty": 0.097,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1308",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1308",
+      "aliases": [
+        "IC3437",
+        "NGVSJ12:30:45.91+11:20:35.5"
+      ],
+      "raDegrees": 187.6912832,
+      "decDegrees": 11.3431951,
+      "distanceMpc": 16.48,
+      "uncertaintyMpc": 0.65,
+      "distanceModulus": 31.085,
+      "modulusUncertainty": 0.085,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1314",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1314",
+      "aliases": [
+        "PGC041358",
+        "NGVSJ12:30:49.03+13:13:25.8"
+      ],
+      "raDegrees": 187.704301,
+      "decDegrees": 13.2238351,
+      "distanceMpc": 17.16,
+      "uncertaintyMpc": 1.09,
+      "distanceModulus": 31.173,
+      "modulusUncertainty": 0.137,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1316",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1316",
+      "aliases": [
+        "NGC4486",
+        "NGVSJ12:30:49.42+12:23:28.0"
+      ],
+      "raDegrees": 187.7059365,
+      "decDegrees": 12.3911224,
+      "distanceMpc": 16.72,
+      "uncertaintyMpc": 0.67,
+      "distanceModulus": 31.116,
+      "modulusUncertainty": 0.087,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1317",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1317",
+      "aliases": [
+        "PGC041362",
+        "NGVSJ12:30:50.59+12:44:11.7"
+      ],
+      "raDegrees": 187.7107846,
+      "decDegrees": 12.736586,
+      "distanceMpc": 16.97,
+      "uncertaintyMpc": 1.13,
+      "distanceModulus": 31.148,
+      "modulusUncertainty": 0.144,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1318",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1318",
+      "aliases": [
+        "NGC4488",
+        "NGVSJ12:30:51.37+08:21:36.0"
+      ],
+      "raDegrees": 187.714059,
+      "decDegrees": 8.360007,
+      "distanceMpc": 16.06,
+      "uncertaintyMpc": 0.65,
+      "distanceModulus": 31.028,
+      "modulusUncertainty": 0.087,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1321",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1321",
+      "aliases": [
+        "NGC4489",
+        "NGVSJ12:30:52.25+16:45:31.8"
+      ],
+      "raDegrees": 187.7177136,
+      "decDegrees": 16.7588428,
+      "distanceMpc": 14.62,
+      "uncertaintyMpc": 0.68,
+      "distanceModulus": 30.825,
+      "modulusUncertainty": 0.101,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1324",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1324",
+      "aliases": [
+        "PGC041375",
+        "NGVSJ12:30:55.66+13:20:53.8"
+      ],
+      "raDegrees": 187.7319358,
+      "decDegrees": 13.3482714,
+      "distanceMpc": 20.63,
+      "uncertaintyMpc": 3.28,
+      "distanceModulus": 31.573,
+      "modulusUncertainty": 0.345,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1327",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1327",
+      "aliases": [
+        "NGC4486A",
+        "NGVSJ12:30:57.77+12:16:15.5"
+      ],
+      "raDegrees": 187.7407131,
+      "decDegrees": 12.2709806,
+      "distanceMpc": 17.03,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 31.156,
+      "modulusUncertainty": 0.111,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1331",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1331",
+      "aliases": [
+        "PGC041384",
+        "NGVSJ12:30:58.81+11:42:30.8"
+      ],
+      "raDegrees": 187.7450512,
+      "decDegrees": 11.7085529,
+      "distanceMpc": 18.33,
+      "uncertaintyMpc": 2.11,
+      "distanceModulus": 31.316,
+      "modulusUncertainty": 0.25,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1336",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1336",
+      "aliases": [
+        "PGC041398",
+        "NGVSJ12:31:03.98+11:50:10.2"
+      ],
+      "raDegrees": 187.7665675,
+      "decDegrees": 11.836164,
+      "distanceMpc": 22.18,
+      "uncertaintyMpc": 2.76,
+      "distanceModulus": 31.729,
+      "modulusUncertainty": 0.27,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1340",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1340",
+      "aliases": [
+        "PGC041411",
+        "NGVSJ12:31:10.42+13:05:50.5"
+      ],
+      "raDegrees": 187.793407,
+      "decDegrees": 13.0973532,
+      "distanceMpc": 21.74,
+      "uncertaintyMpc": 1.66,
+      "distanceModulus": 31.686,
+      "modulusUncertainty": 0.166,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1341",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1341",
+      "aliases": [
+        "PGC041414",
+        "NGVSJ12:31:11.64+13:06:51.7"
+      ],
+      "raDegrees": 187.7984812,
+      "decDegrees": 13.1143508,
+      "distanceMpc": 15.43,
+      "uncertaintyMpc": 1.78,
+      "distanceModulus": 30.941,
+      "modulusUncertainty": 0.251,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1343",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1343",
+      "aliases": [
+        "PGC041416",
+        "NGVSJ12:31:12.69+13:07:27.4"
+      ],
+      "raDegrees": 187.8028829,
+      "decDegrees": 13.1242729,
+      "distanceMpc": 17.05,
+      "uncertaintyMpc": 1.66,
+      "distanceModulus": 31.158,
+      "modulusUncertainty": 0.212,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1348",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1348",
+      "aliases": [
+        "IC3443",
+        "NGVSJ12:31:15.73+12:19:54.4"
+      ],
+      "raDegrees": 187.8155531,
+      "decDegrees": 12.33177,
+      "distanceMpc": 15.27,
+      "uncertaintyMpc": 0.69,
+      "distanceModulus": 30.919,
+      "modulusUncertainty": 0.098,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1352",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1352",
+      "aliases": [
+        "PGC041433",
+        "NGVSJ12:31:19.57+12:36:41.5"
+      ],
+      "raDegrees": 187.8315239,
+      "decDegrees": 12.6115153,
+      "distanceMpc": 19.72,
+      "uncertaintyMpc": 2.15,
+      "distanceModulus": 31.475,
+      "modulusUncertainty": 0.236,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1353",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1353",
+      "aliases": [
+        "PGC041432",
+        "NGVSJ12:31:19.43+12:44:16.9"
+      ],
+      "raDegrees": 187.8309531,
+      "decDegrees": 12.7380408,
+      "distanceMpc": 20.95,
+      "uncertaintyMpc": 1.01,
+      "distanceModulus": 31.605,
+      "modulusUncertainty": 0.105,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1355",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1355",
+      "aliases": [
+        "IC3442",
+        "NGVSJ12:31:20.20+14:06:54.6"
+      ],
+      "raDegrees": 187.8341502,
+      "decDegrees": 14.1151537,
+      "distanceMpc": 15.91,
+      "uncertaintyMpc": 0.89,
+      "distanceModulus": 31.008,
+      "modulusUncertainty": 0.121,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1366",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1366",
+      "aliases": [
+        "PGC041454",
+        "NGVSJ12:31:31.68+11:36:11.1"
+      ],
+      "raDegrees": 187.8820201,
+      "decDegrees": 11.6030707,
+      "distanceMpc": 19.67,
+      "uncertaintyMpc": 2.24,
+      "distanceModulus": 31.469,
+      "modulusUncertainty": 0.248,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1368",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1368",
+      "aliases": [
+        "NGC4497",
+        "NGVSJ12:31:32.54+11:37:29.1"
+      ],
+      "raDegrees": 187.8855752,
+      "decDegrees": 11.624746,
+      "distanceMpc": 15.46,
+      "uncertaintyMpc": 0.59,
+      "distanceModulus": 30.946,
+      "modulusUncertainty": 0.083,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1369",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1369",
+      "aliases": [
+        "PGC041458",
+        "NGVSJ12:31:33.35+12:03:49.7"
+      ],
+      "raDegrees": 187.8889577,
+      "decDegrees": 12.0638064,
+      "distanceMpc": 17.46,
+      "uncertaintyMpc": 0.67,
+      "distanceModulus": 31.211,
+      "modulusUncertainty": 0.084,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1379",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1379",
+      "aliases": [
+        "NGC4498",
+        "NGVSJ12:31:39.43+16:51:10.5"
+      ],
+      "raDegrees": 187.9142868,
+      "decDegrees": 16.8529154,
+      "distanceMpc": 17.11,
+      "uncertaintyMpc": 2.45,
+      "distanceModulus": 31.166,
+      "modulusUncertainty": 0.311,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1386",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1386",
+      "aliases": [
+        "IC3457",
+        "NGVSJ12:31:51.33+12:39:25.2"
+      ],
+      "raDegrees": 187.9638828,
+      "decDegrees": 12.6569935,
+      "distanceMpc": 15.74,
+      "uncertaintyMpc": 0.82,
+      "distanceModulus": 30.985,
+      "modulusUncertainty": 0.113,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1389",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1389",
+      "aliases": [
+        "PGC041495",
+        "NGVSJ12:31:52.01+12:28:54.5"
+      ],
+      "raDegrees": 187.9667127,
+      "decDegrees": 12.4818113,
+      "distanceMpc": 19.13,
+      "uncertaintyMpc": 0.82,
+      "distanceModulus": 31.408,
+      "modulusUncertainty": 0.093,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1392",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1392",
+      "aliases": [
+        "IC3459",
+        "NGVSJ12:31:55.93+12:10:27.0"
+      ],
+      "raDegrees": 187.9830351,
+      "decDegrees": 12.1741628,
+      "distanceMpc": 14.78,
+      "uncertaintyMpc": 0.93,
+      "distanceModulus": 30.848,
+      "modulusUncertainty": 0.136,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1396",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1396",
+      "aliases": [
+        "PGC041508",
+        "NGVSJ12:31:56.40+11:58:21.7"
+      ],
+      "raDegrees": 187.9849804,
+      "decDegrees": 11.9726948,
+      "distanceMpc": 16.25,
+      "uncertaintyMpc": 1.36,
+      "distanceModulus": 31.054,
+      "modulusUncertainty": 0.181,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1399",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1399",
+      "aliases": [
+        "PGC041516",
+        "NGVSJ12:32:00.75+12:37:13.2"
+      ],
+      "raDegrees": 188.0031452,
+      "decDegrees": 12.620325,
+      "distanceMpc": 16.25,
+      "uncertaintyMpc": 0.72,
+      "distanceModulus": 31.054,
+      "modulusUncertainty": 0.096,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-140",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-140",
+      "aliases": [
+        "IC3065",
+        "NGVSJ12:15:12.56+14:25:58.4"
+      ],
+      "raDegrees": 183.8023507,
+      "decDegrees": 14.4328799,
+      "distanceMpc": 17.28,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.188,
+      "modulusUncertainty": 0.114,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1407",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1407",
+      "aliases": [
+        "IC3461",
+        "NGVSJ12:32:02.74+11:53:24.3"
+      ],
+      "raDegrees": 188.0114114,
+      "decDegrees": 11.8900782,
+      "distanceMpc": 16.51,
+      "uncertaintyMpc": 1.12,
+      "distanceModulus": 31.089,
+      "modulusUncertainty": 0.147,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1411",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1411",
+      "aliases": [
+        "IC3466",
+        "NGVSJ12:32:05.63+11:49:03.6"
+      ],
+      "raDegrees": 188.0234745,
+      "decDegrees": 11.8176581,
+      "distanceMpc": 19.93,
+      "uncertaintyMpc": 1.14,
+      "distanceModulus": 31.497,
+      "modulusUncertainty": 0.124,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1412",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1412",
+      "aliases": [
+        "NGC4503",
+        "NGVSJ12:32:06.23+11:10:35.0"
+      ],
+      "raDegrees": 188.0259744,
+      "decDegrees": 11.1763897,
+      "distanceMpc": 16.63,
+      "uncertaintyMpc": 0.72,
+      "distanceModulus": 31.105,
+      "modulusUncertainty": 0.094,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1414",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1414",
+      "aliases": [
+        "PGC041541",
+        "NGVSJ12:32:09.31+12:50:20.2"
+      ],
+      "raDegrees": 188.0388115,
+      "decDegrees": 12.8389402,
+      "distanceMpc": 20.28,
+      "uncertaintyMpc": 2.38,
+      "distanceModulus": 31.535,
+      "modulusUncertainty": 0.255,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1417",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1417",
+      "aliases": [
+        "PGC041544",
+        "NGVSJ12:32:09.58+15:18:03.3"
+      ],
+      "raDegrees": 188.0399339,
+      "decDegrees": 15.3009169,
+      "distanceMpc": 16.84,
+      "uncertaintyMpc": 1.3,
+      "distanceModulus": 31.132,
+      "modulusUncertainty": 0.168,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1418",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1418",
+      "aliases": [
+        "PGC041545",
+        "NGVSJ12:32:11.36+12:30:24.9"
+      ],
+      "raDegrees": 188.0473303,
+      "decDegrees": 12.5069279,
+      "distanceMpc": 23.26,
+      "uncertaintyMpc": 1.86,
+      "distanceModulus": 31.834,
+      "modulusUncertainty": 0.174,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1419",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1419",
+      "aliases": [
+        "NGC4506",
+        "NGVSJ12:32:10.50+13:25:09.7"
+      ],
+      "raDegrees": 188.0437355,
+      "decDegrees": 13.4193556,
+      "distanceMpc": 17.12,
+      "uncertaintyMpc": 1.33,
+      "distanceModulus": 31.168,
+      "modulusUncertainty": 0.168,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1420",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1420",
+      "aliases": [
+        "IC3465",
+        "NGVSJ12:32:12.24+12:03:41.5"
+      ],
+      "raDegrees": 188.05101,
+      "decDegrees": 12.0615256,
+      "distanceMpc": 17.63,
+      "uncertaintyMpc": 0.84,
+      "distanceModulus": 31.232,
+      "modulusUncertainty": 0.103,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1422",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1422",
+      "aliases": [
+        "IC3468",
+        "NGVSJ12:32:14.22+10:15:05.3"
+      ],
+      "raDegrees": 188.0592337,
+      "decDegrees": 10.2514606,
+      "distanceMpc": 15.72,
+      "uncertaintyMpc": 0.78,
+      "distanceModulus": 30.982,
+      "modulusUncertainty": 0.108,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1426",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1426",
+      "aliases": [
+        "PGC041570",
+        "NGVSJ12:32:23.58+11:53:36.1"
+      ],
+      "raDegrees": 188.0982667,
+      "decDegrees": 11.8933691,
+      "distanceMpc": 14.05,
+      "uncertaintyMpc": 1.27,
+      "distanceModulus": 30.738,
+      "modulusUncertainty": 0.196,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1431",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1431",
+      "aliases": [
+        "IC3470",
+        "NGVSJ12:32:23.38+11:15:46.7"
+      ],
+      "raDegrees": 188.0974316,
+      "decDegrees": 11.26296,
+      "distanceMpc": 15.37,
+      "uncertaintyMpc": 0.95,
+      "distanceModulus": 30.933,
+      "modulusUncertainty": 0.134,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1438",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1438",
+      "aliases": [
+        "PGC041588",
+        "NGVSJ12:32:34.71+12:38:21.1"
+      ],
+      "raDegrees": 188.1446063,
+      "decDegrees": 12.6391986,
+      "distanceMpc": 16.1,
+      "uncertaintyMpc": 2.81,
+      "distanceModulus": 31.035,
+      "modulusUncertainty": 0.378,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1440",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1440",
+      "aliases": [
+        "IC0798",
+        "NGVSJ12:32:33.41+15:24:55.4"
+      ],
+      "raDegrees": 188.1391948,
+      "decDegrees": 15.4153952,
+      "distanceMpc": 15.58,
+      "uncertaintyMpc": 1.14,
+      "distanceModulus": 30.962,
+      "modulusUncertainty": 0.159,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1448",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1448",
+      "aliases": [
+        "IC3475",
+        "NGVSJ12:32:40.80+12:46:15.9"
+      ],
+      "raDegrees": 188.1700092,
+      "decDegrees": 12.7710848,
+      "distanceMpc": 15.1,
+      "uncertaintyMpc": 0.79,
+      "distanceModulus": 30.895,
+      "modulusUncertainty": 0.113,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1449",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1449",
+      "aliases": [
+        "PGC041604",
+        "NGVSJ12:32:39.13+13:19:47.5"
+      ],
+      "raDegrees": 188.1630433,
+      "decDegrees": 13.3298656,
+      "distanceMpc": 17.74,
+      "uncertaintyMpc": 1.9,
+      "distanceModulus": 31.245,
+      "modulusUncertainty": 0.232,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-145",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-145",
+      "aliases": [
+        "NGC4206",
+        "NGVSJ12:15:16.82+13:01:26.4"
+      ],
+      "raDegrees": 183.820077,
+      "decDegrees": 13.0239966,
+      "distanceMpc": 13.53,
+      "uncertaintyMpc": 11.57,
+      "distanceModulus": 30.657,
+      "modulusUncertainty": 1.855,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1463",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1463",
+      "aliases": [
+        "PGC041637",
+        "NGVSJ12:32:54.11+12:48:27.2"
+      ],
+      "raDegrees": 188.2254464,
+      "decDegrees": 12.8075653,
+      "distanceMpc": 16.89,
+      "uncertaintyMpc": 1.43,
+      "distanceModulus": 31.138,
+      "modulusUncertainty": 0.184,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1475",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1475",
+      "aliases": [
+        "NGC4515",
+        "NGVSJ12:33:04.97+16:15:55.9"
+      ],
+      "raDegrees": 188.2707092,
+      "decDegrees": 16.265523,
+      "distanceMpc": 16.59,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 31.1,
+      "modulusUncertainty": 0.114,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1488",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1488",
+      "aliases": [
+        "IC3487",
+        "NGVSJ12:33:13.43+09:23:50.4"
+      ],
+      "raDegrees": 188.3059683,
+      "decDegrees": 9.3973326,
+      "distanceMpc": 17.49,
+      "uncertaintyMpc": 0.88,
+      "distanceModulus": 31.214,
+      "modulusUncertainty": 0.109,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1489",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1489",
+      "aliases": [
+        "IC3490",
+        "NGVSJ12:33:13.91+10:55:42.9"
+      ],
+      "raDegrees": 188.3079662,
+      "decDegrees": 10.928576,
+      "distanceMpc": 16.43,
+      "uncertaintyMpc": 0.84,
+      "distanceModulus": 31.078,
+      "modulusUncertainty": 0.111,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1491",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1491",
+      "aliases": [
+        "IC3486",
+        "NGVSJ12:33:14.01+12:51:28.2"
+      ],
+      "raDegrees": 188.3083811,
+      "decDegrees": 12.857822,
+      "distanceMpc": 15.7,
+      "uncertaintyMpc": 1.01,
+      "distanceModulus": 30.98,
+      "modulusUncertainty": 0.14,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1499",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1499",
+      "aliases": [
+        "IC3492",
+        "NGVSJ12:33:19.79+12:51:12.5"
+      ],
+      "raDegrees": 188.332458,
+      "decDegrees": 12.8534644,
+      "distanceMpc": 15.57,
+      "uncertaintyMpc": 1.4,
+      "distanceModulus": 30.962,
+      "modulusUncertainty": 0.195,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1509",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1509",
+      "aliases": [
+        "PGC041720",
+        "NGVSJ12:33:31.65+09:27:33.2"
+      ],
+      "raDegrees": 188.381857,
+      "decDegrees": 9.4592142,
+      "distanceMpc": 16.89,
+      "uncertaintyMpc": 0.97,
+      "distanceModulus": 31.138,
+      "modulusUncertainty": 0.125,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1512",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1512",
+      "aliases": [
+        "PGC041723",
+        "NGVSJ12:33:34.65+11:15:43.0"
+      ],
+      "raDegrees": 188.3943603,
+      "decDegrees": 11.261948,
+      "distanceMpc": 19.36,
+      "uncertaintyMpc": 1.01,
+      "distanceModulus": 31.434,
+      "modulusUncertainty": 0.113,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1514",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1514",
+      "aliases": [
+        "PGC041726",
+        "NGVSJ12:33:37.70+07:52:15.8"
+      ],
+      "raDegrees": 188.4070872,
+      "decDegrees": 7.8710636,
+      "distanceMpc": 15.9,
+      "uncertaintyMpc": 1,
+      "distanceModulus": 31.007,
+      "modulusUncertainty": 0.137,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1516",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1516",
+      "aliases": [
+        "NGC4522",
+        "NGVSJ12:33:39.71+09:10:30.1"
+      ],
+      "raDegrees": 188.4154727,
+      "decDegrees": 9.1750335,
+      "distanceMpc": 15.41,
+      "uncertaintyMpc": 0.69,
+      "distanceModulus": 30.94,
+      "modulusUncertainty": 0.097,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1522",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1522",
+      "aliases": [
+        "PGC041740",
+        "NGVSJ12:33:47.06+11:46:53.8"
+      ],
+      "raDegrees": 188.4460735,
+      "decDegrees": 11.7816189,
+      "distanceMpc": 14.81,
+      "uncertaintyMpc": 2.73,
+      "distanceModulus": 30.852,
+      "modulusUncertainty": 0.4,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1523",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1523",
+      "aliases": [
+        "PGC041744",
+        "NGVSJ12:33:48.67+12:46:48.1"
+      ],
+      "raDegrees": 188.452803,
+      "decDegrees": 12.7800364,
+      "distanceMpc": 19.84,
+      "uncertaintyMpc": 1.65,
+      "distanceModulus": 31.488,
+      "modulusUncertainty": 0.18,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1528",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1528",
+      "aliases": [
+        "IC3501",
+        "NGVSJ12:33:51.62+13:19:20.9"
+      ],
+      "raDegrees": 188.4650793,
+      "decDegrees": 13.3224639,
+      "distanceMpc": 16.36,
+      "uncertaintyMpc": 1.14,
+      "distanceModulus": 31.069,
+      "modulusUncertainty": 0.151,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1535",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1535",
+      "aliases": [
+        "NGC4526",
+        "NGVSJ12:34:02.98+07:41:57.5"
+      ],
+      "raDegrees": 188.5124331,
+      "decDegrees": 7.69931,
+      "distanceMpc": 18.78,
+      "uncertaintyMpc": 1.08,
+      "distanceModulus": 31.368,
+      "modulusUncertainty": 0.124,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1536",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1536",
+      "aliases": [
+        "PGC041775",
+        "NGVSJ12:34:06.56+11:50:12.1"
+      ],
+      "raDegrees": 188.5273235,
+      "decDegrees": 11.836703,
+      "distanceMpc": 15.83,
+      "uncertaintyMpc": 1.83,
+      "distanceModulus": 30.997,
+      "modulusUncertainty": 0.251,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1537",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1537",
+      "aliases": [
+        "NGC4528",
+        "NGVSJ12:34:06.08+11:19:16.5"
+      ],
+      "raDegrees": 188.525321,
+      "decDegrees": 11.3212533,
+      "distanceMpc": 17.29,
+      "uncertaintyMpc": 1.05,
+      "distanceModulus": 31.188,
+      "modulusUncertainty": 0.131,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1539",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1539",
+      "aliases": [
+        "PGC041782",
+        "NGVSJ12:34:06.74+12:44:29.7"
+      ],
+      "raDegrees": 188.5280977,
+      "decDegrees": 12.7415714,
+      "distanceMpc": 19.8,
+      "uncertaintyMpc": 1.44,
+      "distanceModulus": 31.484,
+      "modulusUncertainty": 0.158,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1545",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1545",
+      "aliases": [
+        "IC3509",
+        "NGVSJ12:34:11.53+12:02:56.3"
+      ],
+      "raDegrees": 188.5480615,
+      "decDegrees": 12.0489659,
+      "distanceMpc": 14.43,
+      "uncertaintyMpc": 0.65,
+      "distanceModulus": 30.797,
+      "modulusUncertainty": 0.098,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1552",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1552",
+      "aliases": [
+        "NGC4531",
+        "NGVSJ12:34:15.88+13:04:31.1"
+      ],
+      "raDegrees": 188.5661639,
+      "decDegrees": 13.0753139,
+      "distanceMpc": 16.96,
+      "uncertaintyMpc": 1.43,
+      "distanceModulus": 31.147,
+      "modulusUncertainty": 0.183,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1561",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1561",
+      "aliases": [
+        "PGC041818",
+        "NGVSJ12:34:25.05+12:54:12.8"
+      ],
+      "raDegrees": 188.6043594,
+      "decDegrees": 12.9035629,
+      "distanceMpc": 16.33,
+      "uncertaintyMpc": 1.04,
+      "distanceModulus": 31.065,
+      "modulusUncertainty": 0.138,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1563",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1563",
+      "aliases": [
+        "PGC041822",
+        "NGVSJ12:34:26.05+11:55:01.4"
+      ],
+      "raDegrees": 188.6085262,
+      "decDegrees": 11.9170464,
+      "distanceMpc": 16.14,
+      "uncertaintyMpc": 0.85,
+      "distanceModulus": 31.039,
+      "modulusUncertainty": 0.114,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-157",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-157",
+      "aliases": [
+        "NGC4212",
+        "NGVSJ12:15:39.34+13:54:05.4"
+      ],
+      "raDegrees": 183.9138976,
+      "decDegrees": 13.9015055,
+      "distanceMpc": 22.15,
+      "uncertaintyMpc": 1.78,
+      "distanceModulus": 31.727,
+      "modulusUncertainty": 0.175,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1588",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1588",
+      "aliases": [
+        "NGC4540",
+        "NGVSJ12:34:50.85+15:33:05.9"
+      ],
+      "raDegrees": 188.7118891,
+      "decDegrees": 15.5516418,
+      "distanceMpc": 17.4,
+      "uncertaintyMpc": 0.62,
+      "distanceModulus": 31.203,
+      "modulusUncertainty": 0.077,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1615",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1615",
+      "aliases": [
+        "NGC4548",
+        "NGVSJ12:35:26.46+14:29:46.9"
+      ],
+      "raDegrees": 188.8602505,
+      "decDegrees": 14.4963502,
+      "distanceMpc": 19.06,
+      "uncertaintyMpc": 1.19,
+      "distanceModulus": 31.401,
+      "modulusUncertainty": 0.136,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1619",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1619",
+      "aliases": [
+        "NGC4550",
+        "NGVSJ12:35:30.58+12:13:14.7"
+      ],
+      "raDegrees": 188.8774282,
+      "decDegrees": 12.220753,
+      "distanceMpc": 14.66,
+      "uncertaintyMpc": 0.67,
+      "distanceModulus": 30.831,
+      "modulusUncertainty": 0.099,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1627",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1627",
+      "aliases": [
+        "PGC041959",
+        "NGVSJ12:35:37.25+12:22:55.4"
+      ],
+      "raDegrees": 188.9052169,
+      "decDegrees": 12.3820489,
+      "distanceMpc": 15.7,
+      "uncertaintyMpc": 0.75,
+      "distanceModulus": 30.979,
+      "modulusUncertainty": 0.104,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1630",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1630",
+      "aliases": [
+        "NGC4551",
+        "NGVSJ12:35:37.95+12:15:50.4"
+      ],
+      "raDegrees": 188.9081312,
+      "decDegrees": 12.2639882,
+      "distanceMpc": 17.07,
+      "uncertaintyMpc": 0.77,
+      "distanceModulus": 31.161,
+      "modulusUncertainty": 0.098,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1632",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1632",
+      "aliases": [
+        "NGC4552",
+        "NGVSJ12:35:39.81+12:33:22.9"
+      ],
+      "raDegrees": 188.9158835,
+      "decDegrees": 12.5563645,
+      "distanceMpc": 16.82,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.129,
+      "modulusUncertainty": 0.116,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1661",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1661",
+      "aliases": [
+        "PGC042046",
+        "NGVSJ12:36:24.78+10:23:04.8"
+      ],
+      "raDegrees": 189.1032517,
+      "decDegrees": 10.3846789,
+      "distanceMpc": 16.33,
+      "uncertaintyMpc": 1.94,
+      "distanceModulus": 31.065,
+      "modulusUncertainty": 0.258,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1664",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1664",
+      "aliases": [
+        "NGC4564",
+        "NGVSJ12:36:26.98+11:26:21.2"
+      ],
+      "raDegrees": 189.1124336,
+      "decDegrees": 11.4392282,
+      "distanceMpc": 16.96,
+      "uncertaintyMpc": 0.88,
+      "distanceModulus": 31.147,
+      "modulusUncertainty": 0.112,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-167",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-167",
+      "aliases": [
+        "NGC4216",
+        "NGVSJ12:15:54.39+13:08:58.0"
+      ],
+      "raDegrees": 183.9766077,
+      "decDegrees": 13.1494566,
+      "distanceMpc": 18.5,
+      "uncertaintyMpc": 2.06,
+      "distanceModulus": 31.336,
+      "modulusUncertainty": 0.242,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1690",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1690",
+      "aliases": [
+        "NGC4569",
+        "NGVSJ12:36:49.86+13:09:46.7"
+      ],
+      "raDegrees": 189.2077334,
+      "decDegrees": 13.1629785,
+      "distanceMpc": 17.47,
+      "uncertaintyMpc": 1.06,
+      "distanceModulus": 31.211,
+      "modulusUncertainty": 0.132,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1692",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1692",
+      "aliases": [
+        "NGC4570",
+        "NGVSJ12:36:53.38+07:14:47.7"
+      ],
+      "raDegrees": 189.2224185,
+      "decDegrees": 7.2465803,
+      "distanceMpc": 17.46,
+      "uncertaintyMpc": 1.05,
+      "distanceModulus": 31.21,
+      "modulusUncertainty": 0.131,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1695",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1695",
+      "aliases": [
+        "IC3586",
+        "NGVSJ12:36:54.86+12:31:12.5"
+      ],
+      "raDegrees": 189.2285916,
+      "decDegrees": 12.5201265,
+      "distanceMpc": 16.52,
+      "uncertaintyMpc": 0.83,
+      "distanceModulus": 31.09,
+      "modulusUncertainty": 0.109,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1696",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1696",
+      "aliases": [
+        "NGC4571",
+        "NGVSJ12:36:56.39+14:13:02.4"
+      ],
+      "raDegrees": 189.2349379,
+      "decDegrees": 14.2173437,
+      "distanceMpc": 19.53,
+      "uncertaintyMpc": 1.52,
+      "distanceModulus": 31.454,
+      "modulusUncertainty": 0.168,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1720",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1720",
+      "aliases": [
+        "NGC4578",
+        "NGVSJ12:37:30.56+09:33:18.4"
+      ],
+      "raDegrees": 189.3773344,
+      "decDegrees": 9.5550995,
+      "distanceMpc": 17.14,
+      "uncertaintyMpc": 0.89,
+      "distanceModulus": 31.17,
+      "modulusUncertainty": 0.113,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1727",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1727",
+      "aliases": [
+        "NGC4579",
+        "NGVSJ12:37:43.53+11:49:05.5"
+      ],
+      "raDegrees": 189.4313892,
+      "decDegrees": 11.8182052,
+      "distanceMpc": 20.56,
+      "uncertaintyMpc": 1.29,
+      "distanceModulus": 31.565,
+      "modulusUncertainty": 0.136,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1730",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1730",
+      "aliases": [
+        "NGC4580",
+        "NGVSJ12:37:48.39+05:22:06.7"
+      ],
+      "raDegrees": 189.4516186,
+      "decDegrees": 5.3685208,
+      "distanceMpc": 17.6,
+      "uncertaintyMpc": 0.91,
+      "distanceModulus": 31.228,
+      "modulusUncertainty": 0.113,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1743",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1743",
+      "aliases": [
+        "IC3602",
+        "NGVSJ12:38:06.79+10:04:56.6"
+      ],
+      "raDegrees": 189.5282773,
+      "decDegrees": 10.0823858,
+      "distanceMpc": 15.97,
+      "uncertaintyMpc": 1.38,
+      "distanceModulus": 31.016,
+      "modulusUncertainty": 0.187,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1779",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1779",
+      "aliases": [
+        "IC3612",
+        "NGVSJ12:39:04.69+14:43:51.9"
+      ],
+      "raDegrees": 189.7695433,
+      "decDegrees": 14.7310745,
+      "distanceMpc": 14.22,
+      "uncertaintyMpc": 1.26,
+      "distanceModulus": 30.765,
+      "modulusUncertainty": 0.192,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1809",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1809",
+      "aliases": [
+        "IC3631",
+        "NGVSJ12:39:48.01+12:58:26.2"
+      ],
+      "raDegrees": 189.9500562,
+      "decDegrees": 12.9739543,
+      "distanceMpc": 15.75,
+      "uncertaintyMpc": 1.38,
+      "distanceModulus": 30.986,
+      "modulusUncertainty": 0.19,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1811",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1811",
+      "aliases": [
+        "NGC4595",
+        "NGVSJ12:39:51.91+15:17:52.0"
+      ],
+      "raDegrees": 189.9663104,
+      "decDegrees": 15.2977805,
+      "distanceMpc": 15.25,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 30.917,
+      "modulusUncertainty": 0.1,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1813",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1813",
+      "aliases": [
+        "NGC4596",
+        "NGVSJ12:39:55.96+10:10:34.1"
+      ],
+      "raDegrees": 189.9831538,
+      "decDegrees": 10.176147,
+      "distanceMpc": 17.11,
+      "uncertaintyMpc": 1,
+      "distanceModulus": 31.166,
+      "modulusUncertainty": 0.127,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1826",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1826",
+      "aliases": [
+        "IC3633",
+        "NGVSJ12:40:11.25+09:53:46.0"
+      ],
+      "raDegrees": 190.0468834,
+      "decDegrees": 9.8961198,
+      "distanceMpc": 15.8,
+      "uncertaintyMpc": 0.8,
+      "distanceModulus": 30.993,
+      "modulusUncertainty": 0.11,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1828",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1828",
+      "aliases": [
+        "IC3635",
+        "NGVSJ12:40:13.39+12:52:29.2"
+      ],
+      "raDegrees": 190.0557887,
+      "decDegrees": 12.8747695,
+      "distanceMpc": 15.59,
+      "uncertaintyMpc": 0.71,
+      "distanceModulus": 30.964,
+      "modulusUncertainty": 0.098,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1833",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1833",
+      "aliases": [
+        "PGC042442",
+        "NGVSJ12:40:19.68+15:56:07.0"
+      ],
+      "raDegrees": 190.0820095,
+      "decDegrees": 15.9352811,
+      "distanceMpc": 16.81,
+      "uncertaintyMpc": 0.64,
+      "distanceModulus": 31.128,
+      "modulusUncertainty": 0.083,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1851",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1851",
+      "aliases": [
+        "PGC042487",
+        "NGVSJ12:40:43.60+10:24:28.1"
+      ],
+      "raDegrees": 190.1816754,
+      "decDegrees": 10.4078114,
+      "distanceMpc": 13.93,
+      "uncertaintyMpc": 1.62,
+      "distanceModulus": 30.72,
+      "modulusUncertainty": 0.252,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-1857",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1857",
+      "aliases": [
+        "IC3647",
+        "NGVSJ12:40:53.12+10:28:32.2"
+      ],
+      "raDegrees": 190.2213279,
+      "decDegrees": 10.4756088,
+      "distanceMpc": 16.48,
+      "uncertaintyMpc": 1.16,
+      "distanceModulus": 31.085,
+      "modulusUncertainty": 0.153,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1859",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1859",
+      "aliases": [
+        "NGC4606",
+        "NGVSJ12:40:57.55+11:54:43.8"
+      ],
+      "raDegrees": 190.2398109,
+      "decDegrees": 11.9121733,
+      "distanceMpc": 15.64,
+      "uncertaintyMpc": 0.88,
+      "distanceModulus": 30.971,
+      "modulusUncertainty": 0.122,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1861",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1861",
+      "aliases": [
+        "IC3652",
+        "NGVSJ12:40:58.56+11:11:04.2"
+      ],
+      "raDegrees": 190.2439935,
+      "decDegrees": 11.1844975,
+      "distanceMpc": 14.77,
+      "uncertaintyMpc": 0.68,
+      "distanceModulus": 30.847,
+      "modulusUncertainty": 0.099,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1869",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1869",
+      "aliases": [
+        "NGC4608",
+        "NGVSJ12:41:13.29+10:09:20.3"
+      ],
+      "raDegrees": 190.3053852,
+      "decDegrees": 10.1556511,
+      "distanceMpc": 17.16,
+      "uncertaintyMpc": 0.89,
+      "distanceModulus": 31.172,
+      "modulusUncertainty": 0.113,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1870",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1870",
+      "aliases": [
+        "PGC042547",
+        "NGVSJ12:41:15.35+11:17:54.5"
+      ],
+      "raDegrees": 190.3139453,
+      "decDegrees": 11.2984787,
+      "distanceMpc": 16.07,
+      "uncertaintyMpc": 0.93,
+      "distanceModulus": 31.029,
+      "modulusUncertainty": 0.126,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1871",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1871",
+      "aliases": [
+        "IC3653",
+        "NGVSJ12:41:15.73+11:23:14.1"
+      ],
+      "raDegrees": 190.3155405,
+      "decDegrees": 11.3872469,
+      "distanceMpc": 13.85,
+      "uncertaintyMpc": 1.43,
+      "distanceModulus": 30.707,
+      "modulusUncertainty": 0.224,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1879",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1879",
+      "aliases": [
+        "PGC042566",
+        "NGVSJ12:41:27.39+11:08:45.0"
+      ],
+      "raDegrees": 190.3641447,
+      "decDegrees": 11.145837,
+      "distanceMpc": 18.34,
+      "uncertaintyMpc": 2.24,
+      "distanceModulus": 31.317,
+      "modulusUncertainty": 0.265,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1883",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1883",
+      "aliases": [
+        "NGC4612",
+        "NGVSJ12:41:32.75+07:18:53.6"
+      ],
+      "raDegrees": 190.3864549,
+      "decDegrees": 7.3148793,
+      "distanceMpc": 17.63,
+      "uncertaintyMpc": 1.22,
+      "distanceModulus": 31.232,
+      "modulusUncertainty": 0.15,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1886",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1886",
+      "aliases": [
+        "PGC042586",
+        "NGVSJ12:41:39.41+12:14:50.9"
+      ],
+      "raDegrees": 190.4142274,
+      "decDegrees": 12.2474618,
+      "distanceMpc": 12.34,
+      "uncertaintyMpc": 0.75,
+      "distanceModulus": 30.457,
+      "modulusUncertainty": 0.132,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1895",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1895",
+      "aliases": [
+        "UGC07854",
+        "NGVSJ12:41:51.97+09:24:10.6"
+      ],
+      "raDegrees": 190.4665489,
+      "decDegrees": 9.4029504,
+      "distanceMpc": 14.21,
+      "uncertaintyMpc": 0.73,
+      "distanceModulus": 30.763,
+      "modulusUncertainty": 0.112,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1903",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1903",
+      "aliases": [
+        "NGC4621",
+        "NGVSJ12:42:02.26+11:38:49.0"
+      ],
+      "raDegrees": 190.5094276,
+      "decDegrees": 11.6469455,
+      "distanceMpc": 15.84,
+      "uncertaintyMpc": 0.65,
+      "distanceModulus": 30.999,
+      "modulusUncertainty": 0.09,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1910",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1910",
+      "aliases": [
+        "IC0809",
+        "NGVSJ12:42:08.67+11:45:15.4"
+      ],
+      "raDegrees": 190.5361351,
+      "decDegrees": 11.7542664,
+      "distanceMpc": 15.18,
+      "uncertaintyMpc": 1,
+      "distanceModulus": 30.907,
+      "modulusUncertainty": 0.143,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1938",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1938",
+      "aliases": [
+        "NGC4638",
+        "NGVSJ12:42:47.43+11:26:33.0"
+      ],
+      "raDegrees": 190.6976235,
+      "decDegrees": 11.4425074,
+      "distanceMpc": 17.17,
+      "uncertaintyMpc": 0.82,
+      "distanceModulus": 31.174,
+      "modulusUncertainty": 0.103,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1943",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1943",
+      "aliases": [
+        "NGC4639",
+        "NGVSJ12:42:52.37+13:15:26.5"
+      ],
+      "raDegrees": 190.7182196,
+      "decDegrees": 13.2573609,
+      "distanceMpc": 20.41,
+      "uncertaintyMpc": 2.06,
+      "distanceModulus": 31.549,
+      "modulusUncertainty": 0.219,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1948",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1948",
+      "aliases": [
+        "PGC042754",
+        "NGVSJ12:42:58.06+10:40:55.1"
+      ],
+      "raDegrees": 190.7418971,
+      "decDegrees": 10.6819602,
+      "distanceMpc": 15.97,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 31.017,
+      "modulusUncertainty": 0.118,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1978",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1978",
+      "aliases": [
+        "NGC4649",
+        "NGVSJ12:43:39.97+11:33:09.7"
+      ],
+      "raDegrees": 190.9165323,
+      "decDegrees": 11.5527,
+      "distanceMpc": 16.1,
+      "uncertaintyMpc": 0.76,
+      "distanceModulus": 31.034,
+      "modulusUncertainty": 0.102,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1987",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1987",
+      "aliases": [
+        "NGC4654",
+        "NGVSJ12:43:56.58+13:07:36.2"
+      ],
+      "raDegrees": 190.9857679,
+      "decDegrees": 13.126709,
+      "distanceMpc": 16.48,
+      "uncertaintyMpc": 1.1,
+      "distanceModulus": 31.084,
+      "modulusUncertainty": 0.145,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-199",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-199",
+      "aliases": [
+        "NGC4224",
+        "NGVSJ12:16:33.79+07:27:43.4"
+      ],
+      "raDegrees": 184.1407813,
+      "decDegrees": 7.4620674,
+      "distanceMpc": 21.97,
+      "uncertaintyMpc": 1.15,
+      "distanceModulus": 31.71,
+      "modulusUncertainty": 0.113,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1993",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1993",
+      "aliases": [
+        "PGC042884",
+        "NGVSJ12:44:12.02+12:56:30.6"
+      ],
+      "raDegrees": 191.0501035,
+      "decDegrees": 12.9418399,
+      "distanceMpc": 16.75,
+      "uncertaintyMpc": 0.86,
+      "distanceModulus": 31.12,
+      "modulusUncertainty": 0.111,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-1999",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-1999",
+      "aliases": [
+        "NGC4659",
+        "NGVSJ12:44:29.40+13:29:54.8"
+      ],
+      "raDegrees": 191.1224887,
+      "decDegrees": 13.4985566,
+      "distanceMpc": 16.65,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 31.107,
+      "modulusUncertainty": 0.113,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-200",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-200",
+      "aliases": [
+        "PGC039331",
+        "NGVSJ12:16:33.71+13:01:53.7"
+      ],
+      "raDegrees": 184.1404477,
+      "decDegrees": 13.031597,
+      "distanceMpc": 15.93,
+      "uncertaintyMpc": 1.35,
+      "distanceModulus": 31.011,
+      "modulusUncertainty": 0.183,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2000",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2000",
+      "aliases": [
+        "NGC4660",
+        "NGVSJ12:44:31.98+11:11:25.8"
+      ],
+      "raDegrees": 191.1332587,
+      "decDegrees": 11.1905008,
+      "distanceMpc": 15.01,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 30.881,
+      "modulusUncertainty": 0.087,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2019",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2019",
+      "aliases": [
+        "IC3735",
+        "NGVSJ12:45:20.42+13:41:33.6"
+      ],
+      "raDegrees": 191.3350829,
+      "decDegrees": 13.692672,
+      "distanceMpc": 16.79,
+      "uncertaintyMpc": 0.84,
+      "distanceModulus": 31.125,
+      "modulusUncertainty": 0.109,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2048",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2048",
+      "aliases": [
+        "IC3773",
+        "NGVSJ12:47:15.30+10:12:13.1"
+      ],
+      "raDegrees": 191.813756,
+      "decDegrees": 10.203629,
+      "distanceMpc": 15.68,
+      "uncertaintyMpc": 0.92,
+      "distanceModulus": 30.977,
+      "modulusUncertainty": 0.127,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2050",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2050",
+      "aliases": [
+        "IC3779",
+        "NGVSJ12:47:20.64+12:09:59.2"
+      ],
+      "raDegrees": 191.8359814,
+      "decDegrees": 12.1664348,
+      "distanceMpc": 15.5,
+      "uncertaintyMpc": 0.61,
+      "distanceModulus": 30.952,
+      "modulusUncertainty": 0.085,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2058",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2058",
+      "aliases": [
+        "NGC4689",
+        "NGVSJ12:47:45.56+13:45:46.1"
+      ],
+      "raDegrees": 191.9398462,
+      "decDegrees": 13.7628078,
+      "distanceMpc": 17.54,
+      "uncertaintyMpc": 1.07,
+      "distanceModulus": 31.22,
+      "modulusUncertainty": 0.132,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2066",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2066",
+      "aliases": [
+        "NGC4694",
+        "NGVSJ12:48:15.12+10:58:59.8"
+      ],
+      "raDegrees": 192.0630072,
+      "decDegrees": 10.9832842,
+      "distanceMpc": 16.92,
+      "uncertaintyMpc": 1.17,
+      "distanceModulus": 31.142,
+      "modulusUncertainty": 0.15,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2087",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2087",
+      "aliases": [
+        "NGC4733",
+        "NGVSJ12:51:06.78+10:54:43.5"
+      ],
+      "raDegrees": 192.7782371,
+      "decDegrees": 10.9120966,
+      "distanceMpc": 17.81,
+      "uncertaintyMpc": 0.86,
+      "distanceModulus": 31.253,
+      "modulusUncertainty": 0.105,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2092",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2092",
+      "aliases": [
+        "NGC4754",
+        "NGVSJ12:52:17.50+11:18:49.9"
+      ],
+      "raDegrees": 193.0729,
+      "decDegrees": 11.3138628,
+      "distanceMpc": 15.81,
+      "uncertaintyMpc": 0.56,
+      "distanceModulus": 30.994,
+      "modulusUncertainty": 0.077,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-2095",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-2095",
+      "aliases": [
+        "NGC4762",
+        "NGVSJ12:52:55.97+11:13:51.5"
+      ],
+      "raDegrees": 193.2332268,
+      "decDegrees": 11.2309755,
+      "distanceMpc": 16.82,
+      "uncertaintyMpc": 0.93,
+      "distanceModulus": 31.129,
+      "modulusUncertainty": 0.119,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-220",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-220",
+      "aliases": [
+        "NGC4233",
+        "NGVSJ12:17:07.68+07:37:27.4"
+      ],
+      "raDegrees": 184.2820056,
+      "decDegrees": 7.6242759,
+      "distanceMpc": 31.49,
+      "uncertaintyMpc": 2.39,
+      "distanceModulus": 32.491,
+      "modulusUncertainty": 0.164,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-222",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-222",
+      "aliases": [
+        "NGC4235",
+        "NGVSJ12:17:09.88+07:11:29.7"
+      ],
+      "raDegrees": 184.2911844,
+      "decDegrees": 7.1915747,
+      "distanceMpc": 27.49,
+      "uncertaintyMpc": 1.84,
+      "distanceModulus": 32.196,
+      "modulusUncertainty": 0.145,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-226",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-226",
+      "aliases": [
+        "NGC4237",
+        "NGVSJ12:17:11.43+15:19:26.5"
+      ],
+      "raDegrees": 184.2976068,
+      "decDegrees": 15.3240384,
+      "distanceMpc": 18.81,
+      "uncertaintyMpc": 1.14,
+      "distanceModulus": 31.372,
+      "modulusUncertainty": 0.131,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-230",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-230",
+      "aliases": [
+        "IC3101",
+        "NGVSJ12:17:19.65+11:56:36.5"
+      ],
+      "raDegrees": 184.3318761,
+      "decDegrees": 11.9434644,
+      "distanceMpc": 19.18,
+      "uncertaintyMpc": 1.51,
+      "distanceModulus": 31.415,
+      "modulusUncertainty": 0.171,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-263",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-263",
+      "aliases": [
+        "PGC039475",
+        "NGVSJ12:17:56.83+11:59:45.7"
+      ],
+      "raDegrees": 184.4868025,
+      "decDegrees": 11.9960324,
+      "distanceMpc": 15.86,
+      "uncertaintyMpc": 2.98,
+      "distanceModulus": 31.001,
+      "modulusUncertainty": 0.408,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-308",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-308",
+      "aliases": [
+        "IC3131",
+        "NGVSJ12:18:50.89+07:51:43.1"
+      ],
+      "raDegrees": 184.712027,
+      "decDegrees": 7.8619797,
+      "distanceMpc": 17.05,
+      "uncertaintyMpc": 1.42,
+      "distanceModulus": 31.158,
+      "modulusUncertainty": 0.181,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-315",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-315",
+      "aliases": [
+        "PGC039606",
+        "NGVSJ12:19:00.55+06:05:40.6"
+      ],
+      "raDegrees": 184.7523115,
+      "decDegrees": 6.0946187,
+      "distanceMpc": 32.41,
+      "uncertaintyMpc": 1.98,
+      "distanceModulus": 32.554,
+      "modulusUncertainty": 0.133,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-32",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-32",
+      "aliases": [
+        "IC0767",
+        "NGVSJ12:11:02.73+12:06:14.4"
+      ],
+      "raDegrees": 182.7613724,
+      "decDegrees": 12.1039918,
+      "distanceMpc": 16.85,
+      "uncertaintyMpc": 0.71,
+      "distanceModulus": 31.133,
+      "modulusUncertainty": 0.091,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-33",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-33",
+      "aliases": [
+        "IC3032",
+        "NGVSJ12:11:07.76+14:16:29.3"
+      ],
+      "raDegrees": 182.7823394,
+      "decDegrees": 14.2748006,
+      "distanceMpc": 14.82,
+      "uncertaintyMpc": 1.11,
+      "distanceModulus": 30.855,
+      "modulusUncertainty": 0.162,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-341",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-341",
+      "aliases": [
+        "NGC4260",
+        "NGVSJ12:19:22.25+06:05:55.2"
+      ],
+      "raDegrees": 184.8427241,
+      "decDegrees": 6.0986724,
+      "distanceMpc": 27.4,
+      "uncertaintyMpc": 1.85,
+      "distanceModulus": 32.188,
+      "modulusUncertainty": 0.146,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-345",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-345",
+      "aliases": [
+        "NGC4261",
+        "NGVSJ12:19:23.22+05:49:29.6"
+      ],
+      "raDegrees": 184.8467458,
+      "decDegrees": 5.8248971,
+      "distanceMpc": 29.59,
+      "uncertaintyMpc": 2.14,
+      "distanceModulus": 32.356,
+      "modulusUncertainty": 0.157,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-355",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-355",
+      "aliases": [
+        "NGC4262",
+        "NGVSJ12:19:30.57+14:52:39.6"
+      ],
+      "raDegrees": 184.8773845,
+      "decDegrees": 14.8776534,
+      "distanceMpc": 14.02,
+      "uncertaintyMpc": 0.63,
+      "distanceModulus": 30.734,
+      "modulusUncertainty": 0.098,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-369",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-369",
+      "aliases": [
+        "NGC4267",
+        "NGVSJ12:19:45.28+12:47:53.7"
+      ],
+      "raDegrees": 184.9386693,
+      "decDegrees": 12.798262,
+      "distanceMpc": 15.94,
+      "uncertaintyMpc": 0.68,
+      "distanceModulus": 31.013,
+      "modulusUncertainty": 0.092,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-397",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-397",
+      "aliases": [
+        "PGC039772",
+        "NGVSJ12:20:12.18+06:37:23.5"
+      ],
+      "raDegrees": 185.0507418,
+      "decDegrees": 6.6231923,
+      "distanceMpc": 28.98,
+      "uncertaintyMpc": 1.43,
+      "distanceModulus": 32.31,
+      "modulusUncertainty": 0.107,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-465",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-465",
+      "aliases": [
+        "NGC4294",
+        "NGVSJ12:21:17.84+11:30:38.4"
+      ],
+      "raDegrees": 185.3243502,
+      "decDegrees": 11.5106643,
+      "distanceMpc": 17.46,
+      "uncertaintyMpc": 1.37,
+      "distanceModulus": 31.21,
+      "modulusUncertainty": 0.171,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-483",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-483",
+      "aliases": [
+        "NGC4298",
+        "NGVSJ12:21:32.77+14:36:22.1"
+      ],
+      "raDegrees": 185.3865368,
+      "decDegrees": 14.6061371,
+      "distanceMpc": 15.23,
+      "uncertaintyMpc": 0.81,
+      "distanceModulus": 30.914,
+      "modulusUncertainty": 0.115,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-49",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-49",
+      "aliases": [
+        "NGC4168",
+        "NGVSJ12:12:17.26+13:12:18.7"
+      ],
+      "raDegrees": 183.0719332,
+      "decDegrees": 13.205196,
+      "distanceMpc": 32.2,
+      "uncertaintyMpc": 1.9,
+      "distanceModulus": 32.539,
+      "modulusUncertainty": 0.128,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-490",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-490",
+      "aliases": [
+        "IC0783",
+        "NGVSJ12:21:38.77+15:44:42.4"
+      ],
+      "raDegrees": 185.4115379,
+      "decDegrees": 15.7451112,
+      "distanceMpc": 16.12,
+      "uncertaintyMpc": 0.95,
+      "distanceModulus": 31.037,
+      "modulusUncertainty": 0.128,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-491",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-491",
+      "aliases": [
+        "NGC4299",
+        "NGVSJ12:21:40.32+11:30:11.4"
+      ],
+      "raDegrees": 185.4180145,
+      "decDegrees": 11.5031588,
+      "distanceMpc": 18.73,
+      "uncertaintyMpc": 2.17,
+      "distanceModulus": 31.362,
+      "modulusUncertainty": 0.251,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-497",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-497",
+      "aliases": [
+        "NGC4302",
+        "NGVSJ12:21:42.40+14:35:41.8"
+      ],
+      "raDegrees": 185.4266475,
+      "decDegrees": 14.59495,
+      "distanceMpc": 15.06,
+      "uncertaintyMpc": 1.28,
+      "distanceModulus": 30.889,
+      "modulusUncertainty": 0.184,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-523",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-523",
+      "aliases": [
+        "NGC4306",
+        "NGVSJ12:22:04.12+12:47:15.0"
+      ],
+      "raDegrees": 185.5171828,
+      "decDegrees": 12.7874979,
+      "distanceMpc": 18.5,
+      "uncertaintyMpc": 0.91,
+      "distanceModulus": 31.336,
+      "modulusUncertainty": 0.107,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-524",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-524",
+      "aliases": [
+        "NGC4307",
+        "NGVSJ12:22:05.66+09:02:37.2"
+      ],
+      "raDegrees": 185.5235656,
+      "decDegrees": 9.0436564,
+      "distanceMpc": 16.15,
+      "uncertaintyMpc": 0.94,
+      "distanceModulus": 31.041,
+      "modulusUncertainty": 0.126,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-538",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-538",
+      "aliases": [
+        "PGC040059",
+        "NGVSJ12:22:14.74+07:10:01.7"
+      ],
+      "raDegrees": 185.5614014,
+      "decDegrees": 7.1671499,
+      "distanceMpc": 24.33,
+      "uncertaintyMpc": 1.59,
+      "distanceModulus": 31.93,
+      "modulusUncertainty": 0.142,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-543",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-543",
+      "aliases": [
+        "UGC07436",
+        "NGVSJ12:22:19.53+14:45:38.8"
+      ],
+      "raDegrees": 185.5813776,
+      "decDegrees": 14.7607696,
+      "distanceMpc": 16.08,
+      "uncertaintyMpc": 1.32,
+      "distanceModulus": 31.032,
+      "modulusUncertainty": 0.178,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-559",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-559",
+      "aliases": [
+        "NGC4312",
+        "NGVSJ12:22:31.34+15:32:16.5"
+      ],
+      "raDegrees": 185.6305649,
+      "decDegrees": 15.537915,
+      "distanceMpc": 16.08,
+      "uncertaintyMpc": 0.97,
+      "distanceModulus": 31.032,
+      "modulusUncertainty": 0.131,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-570",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-570",
+      "aliases": [
+        "NGC4313",
+        "NGVSJ12:22:38.54+11:48:03.2"
+      ],
+      "raDegrees": 185.6606025,
+      "decDegrees": 11.8008999,
+      "distanceMpc": 17.19,
+      "uncertaintyMpc": 1.28,
+      "distanceModulus": 31.176,
+      "modulusUncertainty": 0.162,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-571",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-571",
+      "aliases": [
+        "PGC040115",
+        "NGVSJ12:22:41.10+07:57:01.4"
+      ],
+      "raDegrees": 185.6712666,
+      "decDegrees": 7.9503803,
+      "distanceMpc": 19.89,
+      "uncertaintyMpc": 1.14,
+      "distanceModulus": 31.493,
+      "modulusUncertainty": 0.125,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-575",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-575",
+      "aliases": [
+        "NGC4318",
+        "NGVSJ12:22:43.29+08:11:53.8"
+      ],
+      "raDegrees": 185.6803578,
+      "decDegrees": 8.1982639,
+      "distanceMpc": 19.16,
+      "uncertaintyMpc": 1.15,
+      "distanceModulus": 31.411,
+      "modulusUncertainty": 0.13,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-596",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-596",
+      "aliases": [
+        "NGC4321",
+        "NGVSJ12:22:54.91+15:49:20.2"
+      ],
+      "raDegrees": 185.7287922,
+      "decDegrees": 15.8222817,
+      "distanceMpc": 16.97,
+      "uncertaintyMpc": 0.9,
+      "distanceModulus": 31.148,
+      "modulusUncertainty": 0.115,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-613",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-613",
+      "aliases": [
+        "NGC4324",
+        "NGVSJ12:23:06.17+05:15:01.2"
+      ],
+      "raDegrees": 185.7757201,
+      "decDegrees": 5.2503454,
+      "distanceMpc": 15.56,
+      "uncertaintyMpc": 0.88,
+      "distanceModulus": 30.961,
+      "modulusUncertainty": 0.122,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-648",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-648",
+      "aliases": [
+        "NGC4339",
+        "NGVSJ12:23:34.95+06:04:54.4"
+      ],
+      "raDegrees": 185.8956063,
+      "decDegrees": 6.0817747,
+      "distanceMpc": 22.67,
+      "uncertaintyMpc": 1.04,
+      "distanceModulus": 31.777,
+      "modulusUncertainty": 0.1,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-654",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-654",
+      "aliases": [
+        "NGC4340",
+        "NGVSJ12:23:35.28+16:43:20.4"
+      ],
+      "raDegrees": 185.8970174,
+      "decDegrees": 16.7223449,
+      "distanceMpc": 16.52,
+      "uncertaintyMpc": 0.52,
+      "distanceModulus": 31.09,
+      "modulusUncertainty": 0.068,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-657",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-657",
+      "aliases": [
+        "NGC4342",
+        "NGVSJ12:23:39.00+07:03:14.4"
+      ],
+      "raDegrees": 185.9125041,
+      "decDegrees": 7.0539981,
+      "distanceMpc": 19.92,
+      "uncertaintyMpc": 2,
+      "distanceModulus": 31.497,
+      "modulusUncertainty": 0.218,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-66",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-66",
+      "aliases": [
+        "NGC4178",
+        "NGVSJ12:12:46.57+10:51:59.8"
+      ],
+      "raDegrees": 183.1940241,
+      "decDegrees": 10.8666242,
+      "distanceMpc": 19.1,
+      "uncertaintyMpc": 7.17,
+      "distanceModulus": 31.405,
+      "modulusUncertainty": 0.814,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-685",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-685",
+      "aliases": [
+        "NGC4350",
+        "NGVSJ12:23:57.84+16:41:36.0"
+      ],
+      "raDegrees": 185.9910099,
+      "decDegrees": 16.6933384,
+      "distanceMpc": 15.74,
+      "uncertaintyMpc": 0.63,
+      "distanceModulus": 30.985,
+      "modulusUncertainty": 0.087,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-692",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-692",
+      "aliases": [
+        "NGC4351",
+        "NGVSJ12:24:01.52+12:12:17.2"
+      ],
+      "raDegrees": 186.0063131,
+      "decDegrees": 12.2047665,
+      "distanceMpc": 15.16,
+      "uncertaintyMpc": 1.21,
+      "distanceModulus": 30.904,
+      "modulusUncertainty": 0.173,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-698",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-698",
+      "aliases": [
+        "NGC4352",
+        "NGVSJ12:24:05.03+11:13:05.1"
+      ],
+      "raDegrees": 186.0209443,
+      "decDegrees": 11.2180718,
+      "distanceMpc": 18.1,
+      "uncertaintyMpc": 1.22,
+      "distanceModulus": 31.288,
+      "modulusUncertainty": 0.146,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-731",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-731",
+      "aliases": [
+        "NGC4365",
+        "NGVSJ12:24:28.26+07:19:04.0"
+      ],
+      "raDegrees": 186.11773,
+      "decDegrees": 7.3177697,
+      "distanceMpc": 22.68,
+      "uncertaintyMpc": 1.01,
+      "distanceModulus": 31.778,
+      "modulusUncertainty": 0.097,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-750",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-750",
+      "aliases": [
+        "PGC040428",
+        "NGVSJ12:24:49.57+06:45:34.4"
+      ],
+      "raDegrees": 186.2065252,
+      "decDegrees": 6.7595615,
+      "distanceMpc": 24.54,
+      "uncertaintyMpc": 1.72,
+      "distanceModulus": 31.949,
+      "modulusUncertainty": 0.152,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-759",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-759",
+      "aliases": [
+        "NGC4371",
+        "NGVSJ12:24:55.43+11:42:15.1"
+      ],
+      "raDegrees": 186.2309734,
+      "decDegrees": 11.7041966,
+      "distanceMpc": 16.59,
+      "uncertaintyMpc": 0.97,
+      "distanceModulus": 31.099,
+      "modulusUncertainty": 0.127,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-763",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-763",
+      "aliases": [
+        "NGC4374",
+        "NGVSJ12:25:03.74+12:53:13.1"
+      ],
+      "raDegrees": 186.2656026,
+      "decDegrees": 12.8869755,
+      "distanceMpc": 17.57,
+      "uncertaintyMpc": 0.72,
+      "distanceModulus": 31.224,
+      "modulusUncertainty": 0.089,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-778",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-778",
+      "aliases": [
+        "NGC4377",
+        "NGVSJ12:25:12.34+14:45:43.8"
+      ],
+      "raDegrees": 186.3014104,
+      "decDegrees": 14.7621692,
+      "distanceMpc": 17.7,
+      "uncertaintyMpc": 0.81,
+      "distanceModulus": 31.24,
+      "modulusUncertainty": 0.099,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-784",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-784",
+      "aliases": [
+        "NGC4379",
+        "NGVSJ12:25:14.75+15:36:26.7"
+      ],
+      "raDegrees": 186.3114423,
+      "decDegrees": 15.6074215,
+      "distanceMpc": 16.37,
+      "uncertaintyMpc": 0.68,
+      "distanceModulus": 31.07,
+      "modulusUncertainty": 0.091,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-785",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-785",
+      "aliases": [
+        "NGC4378",
+        "NGVSJ12:25:18.10+04:55:30.5"
+      ],
+      "raDegrees": 186.3254153,
+      "decDegrees": 4.9251457,
+      "distanceMpc": 38.24,
+      "uncertaintyMpc": 17.48,
+      "distanceModulus": 32.912,
+      "modulusUncertainty": 0.992,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-792",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-792",
+      "aliases": [
+        "NGC4380",
+        "NGVSJ12:25:22.17+10:01:00.5"
+      ],
+      "raDegrees": 186.342391,
+      "decDegrees": 10.0167929,
+      "distanceMpc": 16.27,
+      "uncertaintyMpc": 0.86,
+      "distanceModulus": 31.057,
+      "modulusUncertainty": 0.114,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-801",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-801",
+      "aliases": [
+        "NGC4383",
+        "NGVSJ12:25:25.46+16:28:11.8"
+      ],
+      "raDegrees": 186.3560921,
+      "decDegrees": 16.4699454,
+      "distanceMpc": 18.22,
+      "uncertaintyMpc": 1.12,
+      "distanceModulus": 31.303,
+      "modulusUncertainty": 0.133,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-828",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-828",
+      "aliases": [
+        "NGC4387",
+        "NGVSJ12:25:41.68+12:48:37.9"
+      ],
+      "raDegrees": 186.4236734,
+      "decDegrees": 12.8105171,
+      "distanceMpc": 18.88,
+      "uncertaintyMpc": 1.15,
+      "distanceModulus": 31.381,
+      "modulusUncertainty": 0.132,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-836",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-836",
+      "aliases": [
+        "NGC4388",
+        "NGVSJ12:25:46.72+12:39:42.9"
+      ],
+      "raDegrees": 186.4446712,
+      "decDegrees": 12.6619044,
+      "distanceMpc": 17.34,
+      "uncertaintyMpc": 1.13,
+      "distanceModulus": 31.195,
+      "modulusUncertainty": 0.142,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-856",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-856",
+      "aliases": [
+        "IC3328",
+        "NGVSJ12:25:57.92+10:03:13.6"
+      ],
+      "raDegrees": 186.4913357,
+      "decDegrees": 10.0537778,
+      "distanceMpc": 16.03,
+      "uncertaintyMpc": 0.83,
+      "distanceModulus": 31.025,
+      "modulusUncertainty": 0.112,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-865",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-865",
+      "aliases": [
+        "NGC4396",
+        "NGVSJ12:25:59.15+15:40:13.6"
+      ],
+      "raDegrees": 186.4964753,
+      "decDegrees": 15.670456,
+      "distanceMpc": 17.81,
+      "uncertaintyMpc": 2.13,
+      "distanceModulus": 31.253,
+      "modulusUncertainty": 0.26,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-873",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-873",
+      "aliases": [
+        "NGC4402",
+        "NGVSJ12:26:07.14+13:06:43.2"
+      ],
+      "raDegrees": 186.5297661,
+      "decDegrees": 13.1119969,
+      "distanceMpc": 16.35,
+      "uncertaintyMpc": 0.73,
+      "distanceModulus": 31.068,
+      "modulusUncertainty": 0.097,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-874",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-874",
+      "aliases": [
+        "NGC4405",
+        "NGVSJ12:26:07.15+16:10:51.5"
+      ],
+      "raDegrees": 186.5298124,
+      "decDegrees": 16.1809713,
+      "distanceMpc": 17.03,
+      "uncertaintyMpc": 0.87,
+      "distanceModulus": 31.156,
+      "modulusUncertainty": 0.11,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-881",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-881",
+      "aliases": [
+        "NGC4406",
+        "NGVSJ12:26:11.76+12:56:46.5"
+      ],
+      "raDegrees": 186.5489811,
+      "decDegrees": 12.9462404,
+      "distanceMpc": 18.97,
+      "uncertaintyMpc": 1.11,
+      "distanceModulus": 31.39,
+      "modulusUncertainty": 0.127,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-89",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-89",
+      "aliases": [
+        "NGC4189",
+        "NGVSJ12:13:47.24+13:25:29.5"
+      ],
+      "raDegrees": 183.4468247,
+      "decDegrees": 13.4248521,
+      "distanceMpc": 31.26,
+      "uncertaintyMpc": 5.42,
+      "distanceModulus": 32.475,
+      "modulusUncertainty": 0.376,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-896",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-896",
+      "aliases": [
+        "PGC040679",
+        "NGVSJ12:26:22.61+12:47:11.0"
+      ],
+      "raDegrees": 186.5942075,
+      "decDegrees": 12.7863945,
+      "distanceMpc": 16.45,
+      "uncertaintyMpc": 1.09,
+      "distanceModulus": 31.081,
+      "modulusUncertainty": 0.144,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-898",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-898",
+      "aliases": [
+        "PGC040686",
+        "NGVSJ12:26:23.64+13:22:24.7"
+      ],
+      "raDegrees": 186.5984901,
+      "decDegrees": 13.3735172,
+      "distanceMpc": 13.34,
+      "uncertaintyMpc": 2.66,
+      "distanceModulus": 30.625,
+      "modulusUncertainty": 0.432,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-912",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-912",
+      "aliases": [
+        "NGC4413",
+        "NGVSJ12:26:32.25+12:36:38.5"
+      ],
+      "raDegrees": 186.634391,
+      "decDegrees": 12.6107082,
+      "distanceMpc": 16.31,
+      "uncertaintyMpc": 1.05,
+      "distanceModulus": 31.063,
+      "modulusUncertainty": 0.14,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-916",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-916",
+      "aliases": [
+        "PGC040707",
+        "NGVSJ12:26:33.21+12:44:34.7"
+      ],
+      "raDegrees": 186.6383646,
+      "decDegrees": 12.7429799,
+      "distanceMpc": 19.58,
+      "uncertaintyMpc": 1.46,
+      "distanceModulus": 31.459,
+      "modulusUncertainty": 0.162,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-92",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-92",
+      "aliases": [
+        "NGC4192",
+        "NGVSJ12:13:48.29+14:54:01.8"
+      ],
+      "raDegrees": 183.4512262,
+      "decDegrees": 14.900506,
+      "distanceMpc": 16.26,
+      "uncertaintyMpc": 1.52,
+      "distanceModulus": 31.056,
+      "modulusUncertainty": 0.203,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-928",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-928",
+      "aliases": [
+        "PGC040723",
+        "NGVSJ12:26:39.81+12:30:48.8"
+      ],
+      "raDegrees": 186.665893,
+      "decDegrees": 12.513553,
+      "distanceMpc": 21.73,
+      "uncertaintyMpc": 1.89,
+      "distanceModulus": 31.685,
+      "modulusUncertainty": 0.189,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-929",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-929",
+      "aliases": [
+        "NGC4415",
+        "NGVSJ12:26:40.49+08:26:08.5"
+      ],
+      "raDegrees": 186.6686939,
+      "decDegrees": 8.4356972,
+      "distanceMpc": 16.02,
+      "uncertaintyMpc": 0.66,
+      "distanceModulus": 31.024,
+      "modulusUncertainty": 0.09,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-930",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-930",
+      "aliases": [
+        "PGC040725",
+        "NGVSJ12:26:41.15+12:50:43.5"
+      ],
+      "raDegrees": 186.6714522,
+      "decDegrees": 12.845406,
+      "distanceMpc": 17.2,
+      "uncertaintyMpc": 7,
+      "distanceModulus": 31.177,
+      "modulusUncertainty": 0.884,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-938",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-938",
+      "aliases": [
+        "NGC4416",
+        "NGVSJ12:26:46.75+07:55:08.4"
+      ],
+      "raDegrees": 186.694772,
+      "decDegrees": 7.9189879,
+      "distanceMpc": 18.86,
+      "uncertaintyMpc": 1.52,
+      "distanceModulus": 31.377,
+      "modulusUncertainty": 0.175,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-939",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-939",
+      "aliases": [
+        "NGC4411B",
+        "NGVSJ12:26:47.23+08:53:04.5"
+      ],
+      "raDegrees": 186.6968095,
+      "decDegrees": 8.8845903,
+      "distanceMpc": 14.39,
+      "uncertaintyMpc": 0.7,
+      "distanceModulus": 30.79,
+      "modulusUncertainty": 0.105,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-940",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-940",
+      "aliases": [
+        "IC3349",
+        "NGVSJ12:26:47.06+12:27:14.3"
+      ],
+      "raDegrees": 186.6961004,
+      "decDegrees": 12.4539694,
+      "distanceMpc": 16.37,
+      "uncertaintyMpc": 0.83,
+      "distanceModulus": 31.07,
+      "modulusUncertainty": 0.11,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-942",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-942",
+      "aliases": [
+        "PGC040753",
+        "NGVSJ12:26:48.49+12:23:59.6"
+      ],
+      "raDegrees": 186.7020527,
+      "decDegrees": 12.399878,
+      "distanceMpc": 17.01,
+      "uncertaintyMpc": 2.06,
+      "distanceModulus": 31.153,
+      "modulusUncertainty": 0.263,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-944",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-944",
+      "aliases": [
+        "NGC4417",
+        "NGVSJ12:26:50.61+09:35:03.3"
+      ],
+      "raDegrees": 186.7108668,
+      "decDegrees": 9.5842588,
+      "distanceMpc": 16.59,
+      "uncertaintyMpc": 1.3,
+      "distanceModulus": 31.099,
+      "modulusUncertainty": 0.171,
+      "quality": "q1",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-950",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-950",
+      "aliases": [
+        "IC3356",
+        "NGVSJ12:26:50.74+11:33:27.5"
+      ],
+      "raDegrees": 186.7114036,
+      "decDegrees": 11.557647,
+      "distanceMpc": 11.46,
+      "uncertaintyMpc": 2.63,
+      "distanceModulus": 30.297,
+      "modulusUncertainty": 0.498,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-951",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-951",
+      "aliases": [
+        "IC3358",
+        "NGVSJ12:26:54.36+11:39:50.2"
+      ],
+      "raDegrees": 186.726503,
+      "decDegrees": 11.6639359,
+      "distanceMpc": 16.63,
+      "uncertaintyMpc": 1.21,
+      "distanceModulus": 31.105,
+      "modulusUncertainty": 0.158,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-958",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-958",
+      "aliases": [
+        "NGC4419",
+        "NGVSJ12:26:56.43+15:02:50.3"
+      ],
+      "raDegrees": 186.7351069,
+      "decDegrees": 15.0473025,
+      "distanceMpc": 18.2,
+      "uncertaintyMpc": 0.91,
+      "distanceModulus": 31.3,
+      "modulusUncertainty": 0.108,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-962",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-962",
+      "aliases": [
+        "PGC040782",
+        "NGVSJ12:26:59.05+12:30:20.5"
+      ],
+      "raDegrees": 186.746057,
+      "decDegrees": 12.5056882,
+      "distanceMpc": 25.31,
+      "uncertaintyMpc": 2.84,
+      "distanceModulus": 32.017,
+      "modulusUncertainty": 0.243,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-965",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-965",
+      "aliases": [
+        "IC3363",
+        "NGVSJ12:27:03.08+12:33:38.8"
+      ],
+      "raDegrees": 186.7628443,
+      "decDegrees": 12.5607787,
+      "distanceMpc": 18.66,
+      "uncertaintyMpc": 1.99,
+      "distanceModulus": 31.355,
+      "modulusUncertainty": 0.231,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-966",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-966",
+      "aliases": [
+        "NGC4421",
+        "NGVSJ12:27:02.54+15:27:41.3"
+      ],
+      "raDegrees": 186.7605852,
+      "decDegrees": 15.4614659,
+      "distanceMpc": 16.56,
+      "uncertaintyMpc": 0.6,
+      "distanceModulus": 31.095,
+      "modulusUncertainty": 0.079,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-967",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-967",
+      "aliases": [
+        "PGC040787",
+        "NGVSJ12:27:03.81+12:51:59.2"
+      ],
+      "raDegrees": 186.7658563,
+      "decDegrees": 12.8664417,
+      "distanceMpc": 19.71,
+      "uncertaintyMpc": 2.59,
+      "distanceModulus": 31.474,
+      "modulusUncertainty": 0.285,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-968",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-968",
+      "aliases": [
+        "PGC040792",
+        "NGVSJ12:27:06.07+13:19:25.3"
+      ],
+      "raDegrees": 186.7752955,
+      "decDegrees": 13.3236918,
+      "distanceMpc": 17.37,
+      "uncertaintyMpc": 2.75,
+      "distanceModulus": 31.199,
+      "modulusUncertainty": 0.343,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-972",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-972",
+      "aliases": [
+        "PGC040798",
+        "NGVSJ12:27:08.42+13:20:08.7"
+      ],
+      "raDegrees": 186.7850718,
+      "decDegrees": 13.3357445,
+      "distanceMpc": 17.45,
+      "uncertaintyMpc": 1.66,
+      "distanceModulus": 31.209,
+      "modulusUncertainty": 0.207,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-977",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-977",
+      "aliases": [
+        "PGC040806",
+        "NGVSJ12:27:11.24+12:02:17.4"
+      ],
+      "raDegrees": 186.7968529,
+      "decDegrees": 12.0381804,
+      "distanceMpc": 24.16,
+      "uncertaintyMpc": 1.98,
+      "distanceModulus": 31.915,
+      "modulusUncertainty": 0.178,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-978",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-978",
+      "aliases": [
+        "PGC040805",
+        "NGVSJ12:27:11.20+12:06:52.3"
+      ],
+      "raDegrees": 186.7966853,
+      "decDegrees": 12.1145416,
+      "distanceMpc": 17.47,
+      "uncertaintyMpc": 4.95,
+      "distanceModulus": 31.211,
+      "modulusUncertainty": 0.615,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-979",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-979",
+      "aliases": [
+        "NGC4424",
+        "NGVSJ12:27:11.67+09:25:14.8"
+      ],
+      "raDegrees": 186.7986301,
+      "decDegrees": 9.4207733,
+      "distanceMpc": 15.69,
+      "uncertaintyMpc": 1.02,
+      "distanceModulus": 30.978,
+      "modulusUncertainty": 0.141,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-984",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-984",
+      "aliases": [
+        "NGC4425",
+        "NGVSJ12:27:13.34+12:44:05.2"
+      ],
+      "raDegrees": 186.8055801,
+      "decDegrees": 12.7347647,
+      "distanceMpc": 16,
+      "uncertaintyMpc": 0.97,
+      "distanceModulus": 31.021,
+      "modulusUncertainty": 0.131,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-990",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-990",
+      "aliases": [
+        "IC3369",
+        "NGVSJ12:27:16.94+16:01:28.1"
+      ],
+      "raDegrees": 186.8205856,
+      "decDegrees": 16.0244642,
+      "distanceMpc": 16.27,
+      "uncertaintyMpc": 0.82,
+      "distanceModulus": 31.057,
+      "modulusUncertainty": 0.11,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-996",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-996",
+      "aliases": [
+        "PGC040838",
+        "NGVSJ12:27:21.11+13:06:40.3"
+      ],
+      "raDegrees": 186.83795,
+      "decDegrees": 13.1111947,
+      "distanceMpc": 14.75,
+      "uncertaintyMpc": 3.45,
+      "distanceModulus": 30.844,
+      "modulusUncertainty": 0.507,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    },
+    {
+      "id": "ngvs-2024:vcc-997",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-997",
+      "aliases": [
+        "PGC040840",
+        "NGVSJ12:27:22.17+12:04:07.4"
+      ],
+      "raDegrees": 186.8423851,
+      "decDegrees": 12.0687121,
+      "distanceMpc": 20.03,
+      "uncertaintyMpc": 2.78,
+      "distanceModulus": 31.509,
+      "modulusUncertainty": 0.301,
+      "quality": "q2",
+      "notes": []
+    },
+    {
+      "id": "ngvs-2024:vcc-998",
+      "sourceId": "ngvs-2024",
+      "catalogueId": "vcc-998",
+      "aliases": [
+        "PGC040841",
+        "NGVSJ12:27:23.46+12:19:54.1"
+      ],
+      "raDegrees": 186.8477404,
+      "decDegrees": 12.3317052,
+      "distanceMpc": 15.82,
+      "uncertaintyMpc": 1.87,
+      "distanceModulus": 30.996,
+      "modulusUncertainty": 0.257,
+      "quality": "q3",
+      "notes": [
+        "Low-quality SBF estimate; retained but not used for placement."
+      ]
+    }
+  ]
+}

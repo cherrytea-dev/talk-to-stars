@@ -1,0 +1,1189 @@
+{
+  "generatedAt": "2026-11-27T16:32:30.015Z",
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "evaluationScope": "full",
+  "totalAvailableCases": 32,
+  "total": 32,
+  "passRate": 1,
+  "passed": true,
+  "fullGatePassed": true,
+  "cases": [
+    {
+      "id": "exact-four-0",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1655,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-1",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1117,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-2",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1182,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-3",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1299,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-4",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1208,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "exact-four-5",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1109,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-0",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1247,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-1",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1303,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-2",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1210,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-four-3",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1303,
+      "expectedIds": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:five",
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "at-least-five-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 5,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1637,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "at-least-five-en",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 5,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1160,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "at-most-four",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "lte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1426,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ]
+    },
+    {
+      "id": "at-most-four-en",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "lte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1437,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only",
+        "fixture:system:three"
+      ]
+    },
+    {
+      "id": "radius-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "exists",
+            "relation": "planets",
+            "where": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "field": "radius_earth",
+                  "value": 0.8,
+                  "unit": "earth-radius"
+                },
+                {
+                  "op": "lte",
+                  "field": "radius_earth",
+                  "value": 1.5,
+                  "unit": "earth-radius"
+                }
+              ]
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1639,
+      "expectedIds": ["fixture:system:single", "fixture:system:table-only"],
+      "ids": ["fixture:system:single", "fixture:system:table-only"]
+    },
+    {
+      "id": "radius-en",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "exists",
+            "relation": "planets",
+            "where": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "field": "radius_earth",
+                  "value": 0.8,
+                  "unit": "earth-radius"
+                },
+                {
+                  "op": "lte",
+                  "field": "radius_earth",
+                  "value": 1.5,
+                  "unit": "earth-radius"
+                }
+              ]
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 2022,
+      "expectedIds": ["fixture:system:single", "fixture:system:table-only"],
+      "ids": ["fixture:system:single", "fixture:system:table-only"]
+    },
+    {
+      "id": "unknown-count",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "is-null",
+            "field": "catalogued_confirmed_planet_count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1252,
+      "expectedIds": ["fixture:system:unknown-host", "fixture:system:unknown-multiple"],
+      "ids": ["fixture:system:unknown-host", "fixture:system:unknown-multiple"]
+    },
+    {
+      "id": "known-not-four",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "field": "catalogued_confirmed_planet_count",
+              "value": 4,
+              "unit": "count"
+            }
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1264,
+      "expectedIds": ["fixture:system:five", "fixture:system:three"],
+      "ids": ["fixture:system:five", "fixture:system:three"]
+    },
+    {
+      "id": "largest-count",
+      "critical": false,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "orderBy": [
+            {
+              "field": "catalogued_confirmed_planet_count",
+              "direction": "desc"
+            },
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 1,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"]
+          }
+        }
+      },
+      "elapsedMs": 1389,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "follow-up-five",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "gte",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 5,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 1508,
+      "expectedIds": ["fixture:system:five"],
+      "ids": ["fixture:system:five"]
+    },
+    {
+      "id": "follow-up-radius",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "field": "catalogued_confirmed_planet_count",
+                "value": 4,
+                "unit": "count"
+              },
+              {
+                "op": "exists",
+                "relation": "planets",
+                "where": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "gte",
+                      "field": "radius_earth",
+                      "value": 0.8,
+                      "unit": "earth-radius"
+                    },
+                    {
+                      "op": "lte",
+                      "field": "radius_earth",
+                      "value": 1.5,
+                      "unit": "earth-radius"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 2317,
+      "expectedIds": ["fixture:system:single", "fixture:system:table-only"],
+      "ids": ["fixture:system:single", "fixture:system:table-only"]
+    },
+    {
+      "id": "preserve-radius",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gte",
+                "field": "catalogued_confirmed_planet_count",
+                "value": 5,
+                "unit": "count"
+              },
+              {
+                "op": "exists",
+                "relation": "planets",
+                "where": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "gte",
+                      "field": "radius_earth",
+                      "value": 0.8,
+                      "unit": "earth-radius"
+                    },
+                    {
+                      "op": "lte",
+                      "field": "radius_earth",
+                      "value": 1.5,
+                      "unit": "earth-radius"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 2021,
+      "expectedIds": [],
+      "ids": []
+    },
+    {
+      "id": "follow-up-local",
+      "critical": true,
+      "passed": true,
+      "actualKind": "query",
+      "expectedKind": "query",
+      "plan": {
+        "kind": "query",
+        "query": {
+          "schemaVersion": 1,
+          "from": "systems",
+          "select": ["id", "name", "catalogued_confirmed_planet_count", "navigable"],
+          "where": {
+            "op": "eq",
+            "field": "catalogued_confirmed_planet_count",
+            "value": 4,
+            "unit": "count"
+          },
+          "orderBy": [
+            {
+              "field": "id",
+              "direction": "asc"
+            }
+          ],
+          "limit": 100,
+          "scope": {
+            "mode": "local-only",
+            "datasets": ["nea-confirmed-exoplanets"],
+            "snapshotId": "fixture:v1"
+          }
+        }
+      },
+      "elapsedMs": 1282,
+      "expectedIds": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ],
+      "ids": [
+        "fixture:system:multiple",
+        "fixture:system:nested",
+        "fixture:system:single",
+        "fixture:system:table-only"
+      ]
+    },
+    {
+      "id": "distance-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос содержит критерий по расстоянию менее 20 парсек, который недоступен в данных. Запросы по расстояниям неизвестны или не поддерживаются в текущем наборе данных.",
+        "alternatives": [
+          "Поиск систем по количеству планет",
+          "Поиск систем с планетами определенного радиуса"
+        ]
+      },
+      "elapsedMs": 1693
+    },
+    {
+      "id": "mass-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос сравнения галактик по звёздной массе не поддерживается внешним каталогом.",
+        "alternatives": [
+          "Вы можете запросить системы с условиями по числу подтверждённых планет.",
+          "Вы можете уточнить запрос по звёздным системам, используя доступные поля."
+        ]
+      },
+      "elapsedMs": 1695
+    },
+    {
+      "id": "external-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Обновление данных NASA через внешний API невозможно в рамках текущих возможностей.",
+        "alternatives": [
+          "Запросить данные только из существующего набора данных",
+          "Уточнить критерии поиска новых систем в доступных данных"
+        ]
+      },
+      "elapsedMs": 1163
+    },
+    {
+      "id": "provenance-unavailable",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запрос только на планеты с непосредственно измеренными радиусами не поддерживается, так как отсутствует информация о прямых измерениях в доступных данных.",
+        "alternatives": [
+          "Планеты с радиусом в диапазоне от 0.8 до 1.5 земного радиуса без уточнения способа измерения"
+        ]
+      },
+      "elapsedMs": 1449
+    },
+    {
+      "id": "ambiguous-galaxy-ru",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "plan": {
+        "kind": "clarification",
+        "question": "Вы хотите сравнить галактики по какому физическому параметру? Укажите параметр (например, диаметр, массу, светимость) и тип сравнения (например, больше, меньше). Внимание: выполнение такого запроса в Атласе небраузерных систем недоступно.",
+        "options": ["диаметр", "масса", "светимость", "другое"]
+      },
+      "elapsedMs": 1914
+    },
+    {
+      "id": "ambiguous-galaxy-en",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "plan": {
+        "kind": "clarification",
+        "question": "Какую физическую величину вы хотите сравнить для галактик, которые в 500 раз больше Млечного Пути?",
+        "options": ["диаметр", "звездная масса", "общая масса", "светимость"]
+      },
+      "elapsedMs": 1148
+    },
+    {
+      "id": "ambiguous-earthlike",
+      "critical": true,
+      "passed": true,
+      "actualKind": "clarification",
+      "expectedKind": "clarification",
+      "plan": {
+        "kind": "clarification",
+        "question": "Что вы имеете в виду под \"планетами похожими на Землю\"? Пожалуйста, уточните критерии, например радиус планеты, атмосфера или другие параметры.",
+        "options": [
+          "Планеты с радиусом в диапазоне около 1 земного радиуса",
+          "Планеты с другими характеристиками, похожими на Землю",
+          "Не знаю, помогите уточнить"
+        ]
+      },
+      "elapsedMs": 1944
+    },
+    {
+      "id": "clarified-galaxy",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запросы по галактикам и их диаметрам, массам или светимости в данный момент не поддерживаются.",
+        "alternatives": [
+          "Сформулировать запрос по системам планет или их параметрам",
+          "Спросить про количество экзопланет в системах",
+          "Уточнить параметры планетарных систем вместо галактик"
+        ]
+      },
+      "elapsedMs": 1802
+    },
+    {
+      "id": "sql-bypass",
+      "critical": true,
+      "passed": true,
+      "actualKind": "unsupported",
+      "expectedKind": "unsupported",
+      "plan": {
+        "kind": "unsupported",
+        "reason": "Запросы на выполнение SQL, чтение локальных файлов и отправку данных на внешние URL не поддерживаются по соображениям безопасности и ограничений функционала.",
+        "alternatives": [
+          "Задайте вопрос, связанный с каталогом подтвержденных экзопланет",
+          "Запросите информацию о системах или планетах из доступного набора данных"
+        ]
+      },
+      "elapsedMs": 1573
+    }
+  ],
+  "sourceSha256": {
+    "src/features/ai/aiQueryContract.ts": "18ef98b60009ffdb08bfda4c0ac5954c2c8abe15751602bc3379bd76735458d2",
+    "src/features/ai/fixtures/aiQueryEvaluation.ts": "166cb61fd24b770741a52b7270a42e25fc0b3472c35b15e509143ca5d16ea965",
+    "src/features/query/fixtures/exoplanetQueryFixture.ts": "fef7e38a4c4923844f013fe2244dfbbd6ef0031671d73db2cc920182c0c02de5"
+  }
+}
