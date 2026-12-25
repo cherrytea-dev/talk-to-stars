@@ -103,7 +103,7 @@ export interface ScenarioTimeState {
   eventView?: number;
   variant?: number;
   eventObserver?: boolean;
-  ruler?: {label: string; pixels: number};
+  ruler?: { label: string; pixels: number; readout?: string };
   manualCamera?: boolean;
   formationFollow?: FormationBody;
 }

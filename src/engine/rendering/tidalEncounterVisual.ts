@@ -9,7 +9,8 @@ import {
   Vector3,
 } from "three/webgpu";
 import {
-  accretedCount,
+  BRIDGE_START,
+  encounterDistance,
   deepSpread,
   encounterTime,
   encounterShot,
@@ -72,20 +73,18 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   );
   root.add(horizon, outline);
   const locator = glow(1, "#93c3ff");
-  function circle(color: string) {
-    const { line, points } = guide(color);
-    for (let i = 0; i <= 180; i++) {
-      const a = (i * Math.PI) / 90;
-      points.setXYZ(i, cos(a), 0, sin(a));
-    }
-    return line;
-  }
-  const rim = circle("#c8d8ec");
-  const sink = circle("#ff6363");
-  const marker = glow(0.56, "#ff4433");
   const halo = glow(1, "#ff9950");
   const core = glow(1, "#ffcf83", true);
-  const arc = guide("#f5bd7c");
+  // One open reference orbit sampled densely at the turn. Its endpoints
+  // stay outside the widest shot and the same curve survives every zoom.
+  const arc = guide("#f4bd86", 513);
+  arc.line.name = "Stellar reference orbit";
+  const guides = paths.map(({ centre, angle }) =>
+    Array.from({ length: 513 }, (_, i) => {
+      const o = centre(150 * Math.sinh(((i - 256) * 18.5) / 256));
+      return [o.r * cos(o.phi + angle), -o.r * sin(o.phi + angle)];
+    }),
+  );
   const count = runs[0][0].samples.length / 7;
   // Keep the density kernel narrow when the stream is unresolved. Both
   // layers share a single width based on the interpolated half-mass radius.
@@ -98,30 +97,32 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
     const width = uniform(1);
     material.sizeNode = width;
     material.scaleNode = positionView.z.negate().div(7).clamp(0, 1);
-    material.opacityNode = materialOpacity.mul(gaussian(radius2.mul(-74)).mul(0.0032));
+    material.opacityNode = materialOpacity.mul(
+      gaussian(radius2.mul(-155))
+        .mul(0.005)
+        .add(gaussian(radius2.mul(-34)).mul(0.00042)),
+    );
     return { ...layer, width };
   }
   const sheets = [densityField(), densityField()];
-  const stream = cloud(count, 0.086, 1);
+  const stream = sheets[0];
   const spine = new Float32Array(columns * rows * 2);
+  const modelSamples = new Float32Array(count * 7);
+  const distances = new Float32Array(count);
+  const median = (field: RadialField) => field.ordered[Math.floor(field.ordered.length / 2)];
   function deposit(
     layer: ReturnType<typeof densityField>,
     field: RadialField,
     other: RadialField,
     fraction: number,
     scale: number,
+    otherScale: number,
     weight: number,
   ) {
     layer.sprites.visible = weight > 0;
     layer.material.opacity = weight;
     if (weight <= 0) return;
-    const median = lerp(
-      field.ordered[Math.floor(field.ordered.length / 2)],
-      other.ordered[Math.floor(other.ordered.length / 2)],
-      fraction,
-    );
-    layer.width.value = MathUtils.clamp(0.16 + 0.37 * median * scale, 0.22, 1);
-    placeField(field, other, fraction, scale, layer.positions);
+    placeField(field, other, fraction, scale, layer.positions, otherScale);
     for (let i = 0, j = 0; i < field.samples.length; i += 7, j += 3) {
       const power = field.samples[i + 6] > 0 ? 1 : 0;
       layer.colors[j] = power;
@@ -144,7 +145,8 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       const phi = angle + orbit.phi;
       const px = orbit.r * cos(phi),
         pz = -orbit.r * sin(phi);
-      const fade = wide ? 0 : ramp(t, 74, 78);
+      const first = run[1].day * DAY + initialEpoch(variant);
+      const bridge = !wide && t > BRIDGE_START && time < first;
       const tide = wide ? 0.15 * (centre(0).r / orbit.r) ** 3 : ramp(t, 12, 30) * (deep ? 4 : 1.75);
       const split = wide ? 0 : ramp(t, 23, deep ? 30 : 34);
       const shot = encounterShot(t, variant, view);
@@ -163,16 +165,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       outline.scale.setScalar(world.radius * 1.038);
       locator.visible = outline.visible;
       locator.scale.setScalar(Math.max(0.68, world.radius * 7));
-      locator.material.opacity = 0.44;
-      rim.visible = !observer && world.radius < 0.1;
-      rim.scale.setScalar(0.105);
-      rim.material.opacity = 0.65 * (1 - ramp(world.radius, 0.055, 0.1));
-      const removed = accretedCount(time, variant);
-      sink.visible = !observer && removed !== undefined && 5 * scale > 0.125;
-      sink.scale.setScalar(5 * scale);
-      sink.material.opacity = 0.62;
-      marker.visible = !observer && !!removed;
-      marker.material.opacity = removed ? 0.74 + 0.26 * ramp(Math.log1p(removed), 0, 8) : 0;
+      locator.material.opacity = 0.48;
       const target = new Vector3(px * track * scale, 0, pz * track * scale);
       const elevation = view === 1 ? 1.565 : view === 2 ? 0.055 : inner ? 0.25 : 1.22;
       const azimuth = view === 2 ? 1.32 : 1.05;
@@ -197,25 +190,21 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       core.position.copy(halo.position);
       core.scale.setScalar(Math.max(0.245, 3.8 * radius));
       core.material.opacity = (1 - split) * (1 - ramp(radius, 0.01, 0.095));
-      arc.line.visible = !observer && (t < 53 || wide);
-      arc.line.material.opacity = 0.42 * (1 - track) * (wide ? 1 : 1 - ramp(t, 33, 53));
+      arc.line.visible = !observer;
+      arc.line.material.opacity = 0.38 * (1 - 0.65 * track);
+      arc.line.scale.setScalar(scale);
       if (arc.line.visible) {
-        for (let i = 0; i < 181; i++) {
-          const f = (i - 90) / 90;
-          const o = centre(f ** 3 * Math.max(30000, time * 1.65));
-          arc.points.setXYZ(
-            i,
-            o.r * cos(o.phi + angle) * scale,
-            0,
-            -o.r * sin(o.phi + angle) * scale,
-          );
-        }
+        const path = guides[variant];
+        for (let i = 0; i < path.length; i++) arc.points.setXYZ(i, path[i][0], 0, path[i][1]);
         arc.points.needsUpdate = true;
       }
 
-      stream.sprites.visible = split > 0 && fade < 1;
-      stream.material.opacity = 0;
-      if (stream.sprites.visible) {
+      let gasRadius = orbit.r;
+      for (const layer of sheets) {
+        layer.sprites.visible = false;
+        layer.material.opacity = 0;
+      }
+      if (split > 0 && time < first) {
         const stretch = ramp(t, 25, 42);
         for (let i = 0; i < tracks.length; i++) {
           const offset = (i % columns) / 64 - 1;
@@ -243,29 +232,60 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
             lerp(spine[m + 1], spine[m + 3], a),
             b,
           );
-          stream.positions[j] = (x + dz * thickness * sin(phi)) * scale;
-          stream.positions[j + 1] = dy * thickness * scale;
-          stream.positions[j + 2] = (z + dz * thickness * cos(phi)) * scale;
-          stream.colors[j] = 1;
-          stream.colors[j + 1] = 0.85;
-          stream.colors[j + 2] = 0.67;
+          const rx = x + dz * thickness * sin(phi),
+            ry = dy * thickness,
+            rz = z + dz * thickness * cos(phi);
+          if (bridge) {
+            // Convert the live model to the archive's axes, in gravitational radii.
+            modelSamples[i] = rx;
+            modelSamples[i + 1] = -rz;
+            modelSamples[i + 2] = ry;
+            modelSamples[i + 6] = 1;
+          } else {
+            distances[j / 3] = Math.sqrt(rx * rx + ry * ry + rz * rz);
+            stream.positions[j] = rx * scale;
+            stream.positions[j + 1] = ry * scale;
+            stream.positions[j + 2] = rz * scale;
+            stream.colors[j] = 1;
+            stream.colors[j + 1] = 0.85;
+            stream.colors[j + 2] = 0.67;
+          }
         }
-        stream.material.opacity =
-          (0.004 + 0.009 * stretch + 0.035 * ramp(t, 50, 70)) * split * (1 - fade);
-        stream.update();
+        if (!bridge) {
+          gasRadius = distances.sort()[count / 2];
+          stream.sprites.visible = true;
+          stream.material.opacity = split;
+          stream.update();
+        }
       }
-      const next = run.findIndex((frame) => frame.day >= day);
-      const hi = next < 0 ? run.length - 1 : Math.max(2, next);
-      const [a, b] = [hi - 1, hi].map((index) => fields[deep ? 1 : 0][index]);
-      const fraction = MathUtils.clamp(
-        (day - run[hi - 1].day) / (run[hi].day - run[hi - 1].day),
-        0,
-        1,
+      if (!wide && t > BRIDGE_START) {
+        // Bring the first measured distribution into the current orbit's
+        // radial scale. Both angular fields then occupy identical mass shells.
+        const snapshots = fields[variant];
+        const next = run.findIndex((frame) => frame.day >= day);
+        const hi = next < 0 ? run.length - 1 : Math.max(2, next);
+        const a = bridge
+          ? radialField({ day, origin: [0, 0, 0], samples: modelSamples })
+          : snapshots[hi - 1];
+        const b = bridge ? snapshots[1] : snapshots[hi];
+        const fraction = bridge
+          ? ramp(time, encounterTime(BRIDGE_START), first)
+          : MathUtils.clamp((day - run[hi - 1].day) / (run[hi].day - run[hi - 1].day), 0, 1);
+        const expansion = bridge ? orbit.r / centre(first).r : 1;
+        const blend = ramp(fraction, 0, 1);
+        gasRadius = lerp(median(a), median(b) * expansion, fraction);
+        deposit(sheets[0], a, b, fraction, scale, scale * expansion, 1 - blend);
+        deposit(sheets[1], b, a, 1 - fraction, scale * expansion, scale, blend);
+      }
+      const kernel = lerp(
+        0.24,
+        MathUtils.clamp(0.17 + 0.22 * gasRadius * scale, 0.22, 0.94),
+        ramp(t, 43, 76),
       );
-      const blend = ramp(fraction, 0, 1);
-      deposit(sheets[0], a, b, fraction, scale, fade * (1 - blend));
-      deposit(sheets[1], b, a, 1 - fraction, scale, fade * blend);
-      return { eye, target, ruler: inner || track > 0 ? undefined : shot.ruler };
+      for (const layer of sheets) layer.width.value = kernel;
+      const gas = split >= 0.5;
+      const readout = encounterDistance(gas ? gasRadius : orbit.r, gas);
+      return { eye, target, ruler: inner || track > 0 ? undefined : { ...shot.ruler, readout } };
     },
   };
 }

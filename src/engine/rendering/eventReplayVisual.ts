@@ -65,7 +65,7 @@ type Shot = {
   eye: Vector3;
   target?: Vector3;
   view?: number;
-  ruler?: { label: string; worldLength: number };
+  ruler?: { label: string; worldLength: number; readout?: string };
 };
 export type Animation = {
   frame: (seconds: number, view: number, fit: number, variant: number, observer: boolean) => Shot;
@@ -133,9 +133,9 @@ function effects(resources: Resources) {
     root.add(star);
     return star;
   }
-  function guide(color: string) {
+  function guide(color: string, count = 181) {
     const geometry = new BufferGeometry();
-    const points = new Float32BufferAttribute(new Float32Array(181 * 3), 3);
+    const points = new Float32BufferAttribute(new Float32Array(count * 3), 3);
     geometry.setAttribute("position", points);
     const line = new Line(
       geometry,
@@ -523,7 +523,7 @@ export function createEventReplayVisual(id: EventReplayId, resources: Resources)
       if (distance <= 0) return;
       const pixels =
         (height * camera.projectionMatrix.elements[5] * shot.ruler.worldLength) / (2 * distance);
-      return { label: shot.ruler.label, pixels };
+      return { label: shot.ruler.label, pixels, readout: shot.ruler.readout };
     },
     frame(seconds: number, view: number, fit: number, variant = 0, observer = false) {
       if (
