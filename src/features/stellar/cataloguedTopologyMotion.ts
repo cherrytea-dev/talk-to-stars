@@ -47,7 +47,7 @@ export function evaluateCataloguedTopologyOffsets(
   return offsets;
 }
 
-function evaluateOrbitOffset(
+export function evaluateOrbitOffset(
   orbit: SystemOrbitRelation,
   timeMs: number,
   initialMeanAnomalyOverride?: number,

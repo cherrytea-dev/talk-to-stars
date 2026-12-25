@@ -2,6 +2,8 @@ import { authorMode } from "../../app/authorMode";
 import { Vector3 } from "three/webgpu";
 
 import { MEOWSA_STAR_ID, MEOWSA_SYSTEM_ID } from "../fictional/meowsaSystem";
+import type { SystemOrbitRelation, SystemTopologyValue } from "../celestial/celestialSystemTopology";
+import { evaluateOrbitOffset } from "./cataloguedTopologyMotion";
 import { AU_DISPLAY_UNITS } from "../solar/solarUnits";
 import {
   AU_MIC_STAR_ID,
@@ -18,12 +20,10 @@ import {
   KEPLER_16_A_ID,
   KEPLER_16_B_STAR_ID,
   KEPLER_16_SYSTEM_ID,
+  KNOWN_STELLAR_SYSTEMS_BY_ID,
   PROXIMA_CENTAURI_ID,
   TRAPPIST_STAR_ID,
 } from "./stellarSystemCatalog";
-
-const J2000_UNIX_MS = Date.UTC(2000, 0, 1, 12);
-const DAY_MS = 86_400_000;
 
 export interface StellarSystemComponentMotion {
   id: string;
@@ -166,69 +166,52 @@ export const STELLAR_SYSTEM_MOTION_MODELS_BY_ID = new Map(
   STELLAR_SYSTEM_MOTION_MODELS.map((model) => [model.systemId, model]),
 );
 
+export function componentOrbit(
+  model: StellarSystemMotionModel,
+  component: StellarSystemComponentMotion,
+  centreId: string,
+  id = `${component.id}-around-${centreId}`,
+): SystemOrbitRelation {
+  const modelled = (value: number): SystemTopologyValue<number> => ({ value, basis: "modelled" });
+  const orbitalPeriodDays = component.orbitalPeriodDays ?? model.binaryPeriodDays;
+  return {
+    id,
+    orbiterId: component.id,
+    centreId,
+    binding: "bound",
+    basis: "real",
+    geometry:
+      orbitalPeriodDays === undefined
+        ? { kind: "unknown" }
+        : {
+            kind: "keplerian",
+            semimajorAxisAu: modelled(component.barycentricSemimajorAxisAu),
+            orbitalPeriodDays: modelled(orbitalPeriodDays),
+            eccentricity: modelled(component.orbitEccentricity ?? model.binaryEccentricity ?? 0),
+            inclinationDegrees: modelled(component.orbitInclinationDegrees ?? 0),
+            longitudeAscendingNodeDegrees: modelled(component.orbitLongitudeDegrees ?? 0),
+            // Opposite barycentric ellipses share an anomaly. A half-period time
+            // shift would break the centre of mass for eccentric binaries.
+            argumentPeriapsisDegrees: modelled(
+              ((component.orbitArgumentDegrees ?? 0) +
+                (component.phaseOffsetRadians * 180) / Math.PI) %
+                360,
+            ),
+            meanAnomalyAtEpochDegrees: modelled(
+              ((component.meanAnomalyAtEpochRadians ?? 0) * 180) / Math.PI,
+            ),
+          },
+    sourceId: KNOWN_STELLAR_SYSTEMS_BY_ID.get(model.systemId)?.sourceUrl,
+  };
+}
+
 export function getStellarComponentOffset(
   model: StellarSystemMotionModel,
   component: StellarSystemComponentMotion,
   timeMs: number,
   output = new Vector3(),
 ) {
-  const orbitalPeriodDays = component.orbitalPeriodDays ?? model.binaryPeriodDays;
-  if (!orbitalPeriodDays || component.barycentricSemimajorAxisAu === 0) {
-    return output.set(0, 0, 0);
-  }
-  const offset = getEllipticalOffset(
-    component.barycentricSemimajorAxisAu,
-    component.orbitEccentricity ?? model.binaryEccentricity ?? 0,
-    orbitalPeriodDays,
-    component.meanAnomalyAtEpochRadians ?? 0,
-    timeMs,
-    output,
-  );
-  if (
-    component.meanAnomalyAtEpochRadians === undefined &&
-    component.phaseOffsetRadians === Math.PI
-  ) {
-    offset.multiplyScalar(-1);
-  }
-  return applyStellarComponentOrbitOrientation(component, offset);
-}
-
-export function applyStellarComponentOrbitOrientation(
-  component: StellarSystemComponentMotion,
-  output: Vector3,
-) {
-  const radians = Math.PI / 180;
-  output.applyAxisAngle(new Vector3(0, 1, 0), (component.orbitArgumentDegrees ?? 0) * radians);
-  output.applyAxisAngle(new Vector3(1, 0, 0), (component.orbitInclinationDegrees ?? 0) * radians);
-  output.applyAxisAngle(new Vector3(0, 1, 0), (component.orbitLongitudeDegrees ?? 0) * radians);
-  return output;
-}
-
-function getEllipticalOffset(
-  semimajorAxisAu: number,
-  eccentricity: number,
-  orbitalPeriodDays: number,
-  phaseRadians: number,
-  timeMs: number,
-  output: Vector3,
-) {
-  const elapsedDays = (timeMs - J2000_UNIX_MS) / DAY_MS;
-  const meanAnomaly = phaseRadians + (elapsedDays / orbitalPeriodDays) * Math.PI * 2;
-  const eccentricAnomaly = solveEccentricAnomaly(meanAnomaly, eccentricity);
-  const axis = semimajorAxisAu * AU_DISPLAY_UNITS;
-  return output.set(
-    axis * (Math.cos(eccentricAnomaly) - eccentricity),
-    0,
-    axis * Math.sqrt(1 - eccentricity * eccentricity) * Math.sin(eccentricAnomaly),
-  );
-}
-
-function solveEccentricAnomaly(meanAnomaly: number, eccentricity: number) {
-  let eccentricAnomaly = meanAnomaly;
-  for (let iteration = 0; iteration < 7; iteration += 1) {
-    eccentricAnomaly -=
-      (eccentricAnomaly - eccentricity * Math.sin(eccentricAnomaly) - meanAnomaly) /
-      (1 - eccentricity * Math.cos(eccentricAnomaly));
-  }
-  return eccentricAnomaly;
+  const orbit = componentOrbit(model, component, model.systemId);
+  const { xAu, yAu, zAu } = evaluateOrbitOffset(orbit, timeMs);
+  return output.set(xAu, yAu, zAu).multiplyScalar(AU_DISPLAY_UNITS);
 }
