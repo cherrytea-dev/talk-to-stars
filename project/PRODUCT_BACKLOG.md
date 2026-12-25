@@ -362,7 +362,7 @@ Provide a safe subset of SQL/ADQL, a schema browser, a virtualized table, exampl
 
 **Status:** Open · **Priority:** P1
 
-Expand evaluation of multi-step dialogues and clarifications to a separate held-out set. Score result correctness and response language separately. Verify provider errors, dialogue budgets and query reproduction with a pinned snapshot. Complete the provider abstraction and verifiable camera actions from the allowlist. Add capabilities through the existing validator and ResultSet. [Current chat capabilities](../ai/AI_QUERY_CHAT.md) ·
+Expand evaluation of multi-step dialogues and clarifications to a separate held-out set. Score result correctness and response language separately. Verify provider errors, dialogue budgets and query reproduction with a pinned snapshot. Complete the provider abstraction and verifiable camera actions from the allowlist. Add capabilities through the existing validator and ResultSet. [Current chat capabilities](../ai/AI_QUERY_CHAT.md)
 
 ### `ALPHA-001` — Public-alpha hardening
 
@@ -377,6 +377,14 @@ A new visitor can complete a flight, find an object and inspect its source witho
 **Status:** Open · **Priority:** P1 · **Type:** Epic
 
 Test the [contributor guide](../CONTRIBUTING.md) and [architecture map](./ARCHITECTURE.md) with two independent contributions: a scientific object and a translation of a user workflow. Simplify repeated steps and verify the improvements with the next contributor.
+
+### `OSS-002` — Show the atlas in motion in the README
+
+**Status:** Open · **Priority:** P2
+
+Capture three short, seamless loops from the running atlas. Lead with a continuous flight from Earth beyond the Solar System. Show gravitational lensing during a black-hole flyby and the flash and expansion of the Crab Nebula in two further clips. Add one still showing AI chat, the results table and the selected object together.
+
+Aim for 6–10 seconds per loop. Compare animated WebP and GIF on the same footage for gradient quality, file size and playback in the GitHub README. Keep the scene faithful to the application, omit promotional overlays and give each example useful alt text. Check that the README stays readable with images disabled and loads comfortably on mobile.
 
 ## Research with no selected solution
 
