@@ -451,8 +451,14 @@ export function placeField(
 
 export function distanceMeter(radius: number) {
   const ratio = radius / RT;
-  if (ratio > 10) return;
-  return { label: ratio.toFixed(2) + " × tidal radius", fraction: ratio / 10, marker: 0.1 };
+  // The deep pass starts just outside ten tidal radii.
+  const extent = 11;
+  if (ratio > extent) return;
+  return {
+    label: ratio.toFixed(2) + " × tidal radius",
+    fraction: ratio / extent,
+    marker: 1 / extent,
+  };
 }
 
 // Two fields can agree in radius but have
