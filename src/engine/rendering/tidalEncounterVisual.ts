@@ -10,6 +10,7 @@ import {
 } from "three/webgpu";
 import {
   BRIDGE_START,
+  alignStream,
   encounterDistance,
   deepSpread,
   encounterTime,
@@ -276,6 +277,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
         gasRadius = lerp(median(a), median(b) * expansion, fraction);
         deposit(sheets[0], a, b, fraction, scale, scale * expansion, 1 - blend);
         deposit(sheets[1], b, a, 1 - fraction, scale * expansion, scale, blend);
+        if (bridge) alignStream(a, sheets[0].positions, b, sheets[1].positions, fraction);
       }
       const kernel = lerp(
         0.24,
