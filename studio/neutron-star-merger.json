@@ -1,0 +1,31 @@
+{
+  "scene": "gw170817",
+  "credit": "GW170817    /    SIMULATION",
+  "shots": [
+    {
+      "duration": 6,
+      "eventTime": [0, 6],
+      "caption": "Two neutron stars\nspiral closer.",
+      "view": "Above orbit",
+      "offset": 0.04
+    },
+    {
+      "duration": 4,
+      "eventTime": [6, 10],
+      "caption": "With each orbit,\nthey speed up.",
+      "offset": 0.04
+    },
+    {
+      "duration": 5,
+      "eventTime": [10, 15],
+      "caption": "They collide and fling\nmatter into space.",
+      "offset": 0.06
+    },
+    {
+      "duration": 7,
+      "eventTime": [15, 22],
+      "caption": "Over days, the glow\nfades and turns red.",
+      "offset": 0.06
+    }
+  ]
+}

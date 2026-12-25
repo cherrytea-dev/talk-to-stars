@@ -1,0 +1,54 @@
+{
+  "scene": "at2019qiz",
+  "credit": "AT2019qiz    /    SIMULATION",
+  "shots": [
+    {
+      "offset": 0.09,
+      "duration": 3,
+      "eventTime": [7.7, 10.2],
+      "caption": "Can a black hole\ntear a star apart?",
+      "from": { "eye": [-1.4, 6.9, 3.8], "target": [0, 0, 0.9], "fov": 64, "roll": 33 },
+      "to": { "eye": [-1.1, 6.4, 4.2], "target": [0, 0, 0.9], "fov": 61, "roll": 22 }
+    },
+    {
+      "offset": 0.02,
+      "duration": 5,
+      "eventTime": [0, 4.3],
+      "caption": "A star strays too close\nto a black hole.",
+      "from": { "eye": [-2.4, 4, 8], "target": [-2.1, 0, 0.8], "fov": 60, "roll": -72 },
+      "to": { "eye": [-1.6, 4.6, 7], "target": [-1.3, 0, 1.5], "fov": 61, "roll": -55 }
+    },
+    {
+      "offset": 0.04,
+      "duration": 5,
+      "eventTime": [4.3, 7],
+      "caption": "Gravity pulls harder\non the near side.",
+      "from": { "eye": [-1, 6.3, 4.8], "target": [-1.3, 0, 1.5], "fov": 56, "roll": -39 },
+      "to": { "eye": [-0.8, 6.2, 4.8], "target": [-0.3, 0, 1.1], "fov": 57, "roll": -28 }
+    },
+    {
+      "offset": 0.08,
+      "duration": 5,
+      "eventTime": [7, 10.9],
+      "caption": "The star stretches\nuntil it breaks apart.",
+      "from": { "eye": [2, 5.4, 6.5], "target": [0, 0, 0.9], "fov": 62, "roll": -36 },
+      "to": { "eye": [1, 5.3, 6.3], "target": [0, 0, 0.6], "fov": 61, "roll": -25 }
+    },
+    {
+      "offset": 0.075,
+      "duration": 5,
+      "eventTime": [10.9, 15.2],
+      "caption": "Some gas escapes.\nSome falls back.",
+      "from": { "eye": [0, 8, 2], "target": [0, 0, 0], "fov": 64, "roll": -12 },
+      "to": { "eye": [-2, 8, 3], "target": [0, 0, 0], "fov": 67, "roll": 2 }
+    },
+    {
+      "offset": 0.04,
+      "duration": 7,
+      "eventTime": [15.2, 23],
+      "caption": "Returning gas heats up\nand lights up a disc.",
+      "from": { "eye": [-1, 3.3, 8], "target": [0, 0, 0], "fov": 65, "roll": -8 },
+      "to": { "eye": [0, 1, 6], "target": [0, 0, 0], "fov": 51, "roll": 0 }
+    }
+  ]
+}

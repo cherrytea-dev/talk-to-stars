@@ -12,6 +12,8 @@
     "atlas:integrate": "node scripts/atlas.mjs integrate",
     "atlas:release": "node scripts/atlas.mjs release",
     "atlas:deploy": "node scripts/atlas.mjs deploy",
+    "studio:preview": "node scripts/studio.mjs preview",
+    "studio:render": "node scripts/studio.mjs render",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "build:ai-function": "vite build --config tools/function.vite.config.ts --ssr tools/aiChat.ts --outDir functions/ai-chat/dist",

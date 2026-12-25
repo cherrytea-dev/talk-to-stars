@@ -1,0 +1,28 @@
+{
+  "scene": "v838-mon",
+  "credit": "V838 MON    /    SIMULATION",
+  "shots": [
+    {
+      "duration": 4,
+      "eventTime": [0, 4],
+      "caption": "One flash.\nA growing ring of light.",
+      "view": "Earth view"
+    },
+    {
+      "duration": 6,
+      "eventTime": [4, 10],
+      "caption": "The dust in this model\nstays still.",
+      "view": "Earth view"
+    },
+    {
+      "duration": 7,
+      "eventTime": [10, 17],
+      "caption": "Light takes longer\nto travel some paths."
+    },
+    {
+      "duration": 6,
+      "eventTime": [17, 23],
+      "caption": "We see the same flash\narrive again and again."
+    }
+  ]
+}
