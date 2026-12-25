@@ -2,37 +2,37 @@
 
 > An interactive 3D atlas of the cosmos. Ask “Show me the stars in Orion,” select a star and fly to it.
 
-Start with the [contributor guide](./CONTRIBUTING.md) and [architecture map(./project/ARCHITECTURE.md) to make a change. The project's original code is available under [MIT](./LICENSE). Images, catalogues and third-party code retain [their source terms(./project/THIRD_PARTY.md). See the [publication review](./reports/open-source-readiness-2026-11-30.md) for the status of the public repository.
+Start with the [contributor guide](./CONTRIBUTING.md) and [architecture map](./project/ARCHITECTURE.md) to make a change. The project's original code is available under [MIT](./LICENSE). Images, catalogues and third-party code retain [their source terms](./project/THIRD_PARTY.md). See the [publication review](./reports/open-source-readiness-2026-11-30.md) for the status of the public repository.
 
-[Project status(./project/PROJECT_STATUS.md) describes what works today, the [implementation plan(./project/IMPLEMENTATION_PLAN.md) sets the milestone sequence, and the [product backlog(./project/PRODUCT_BACKLOG.md) tracks outstanding work and research. The [transition contract(./project/ATLAS_TRANSITION_ARCHITECTURE.md) defines the overlap between levels L0–L11. The [satellite display policy(./project/SATELLITE_DISPLAY_POLICY.md) defines how the atlas selects the appearance of natural satellites.
+[Project status](./project/PROJECT_STATUS.md) describes what works today, the [implementation plan](./project/IMPLEMENTATION_PLAN.md) sets the milestone sequence, and the [product backlog](./project/PRODUCT_BACKLOG.md) tracks outstanding work and research. The [transition contract](./project/ATLAS_TRANSITION_ARCHITECTURE.md) defines the overlap between levels L0–L11. The [satellite display policy](./project/SATELLITE_DISPLAY_POLICY.md) defines how the atlas selects the appearance of natural satellites.
 
-Solar Navigator includes six comets with bounded JPL Horizons trajectories and an illustrative dust model. In-scene replays show comet flybys and the 1994 Shoemaker–Levy 9 impacts on Jupiter, using the shared Time controls. [Sources, assumptions and coverage(./project/COMET_VISUAL_STUDY.md)
+Solar Navigator includes six comets with bounded JPL Horizons trajectories and an illustrative dust model. In-scene replays show comet flybys and the 1994 Shoemaker–Levy 9 impacts on Jupiter, using the shared Time controls. [Sources, assumptions and coverage](./project/COMET_VISUAL_STUDY.md)
 
-The [multiple-star import guide(./project/MULTIPLE_STAR_IMPORT_PIPELINE.md) describes the catalogue, how imported components match existing objects, and how to reproduce the import.
+The [multiple-star import guide](./project/MULTIPLE_STAR_IMPORT_PIPELINE.md) describes the catalogue, how imported components match existing objects, and how to reproduce the import.
 
-Navigator includes 20 nearby brown dwarfs and 10 white dwarfs from the Kirkpatrick 2024 pilot, including the unresolved Luhman 16 pair and the cold brown dwarf WISE 0855. [Sources, limitations and import instructions(./project/NEARBY_DWARF_CATALOG.md)
+Navigator includes 20 nearby brown dwarfs and 10 white dwarfs from the Kirkpatrick 2024 pilot, including the unresolved Luhman 16 pair and the cold brown dwarf WISE 0855. [Sources, limitations and import instructions](./project/NEARBY_DWARF_CATALOG.md)
 
 Brown dwarfs have banded atmospheres with scarlet streaks. Their glow fades with temperature, and adjusted exposure makes cold objects visible without thermal emission. The clouds are an artistic model. Compare four alternatives and adjust the palette in [Visual Lab](http://127.0.0.1:4173/lab/visuals?group=brown-dwarfs&forceWebgl=1). Both atlas size modes use the approved palette.
 
-The [query and AI plan(./ai/QUERY_AI_PLAN.md) traces development from representative questions through a minimal query engine, table and scene results, and the AI pilot to additional sources and a SQL/ADQL interface.
+The [query and AI plan](./ai/QUERY_AI_PLAN.md) traces development from representative questions through a minimal query engine, table and scene results, and the AI pilot to additional sources and a SQL/ADQL interface.
 
-The [scientific query contract(./project/QUERY_DATA_CONTRACT.md) defines system counts and explains how to reproduce the audit of the current data snapshots.
+The [scientific query contract](./project/QUERY_DATA_CONTRACT.md) defines system counts and explains how to reproduce the audit of the current data snapshots.
 
-**Navigator → Queries** runs local queries by planet count (including the eight planets in the Solar System) and radius range. Select a result in the table, fly to it or reproduce the query from a link. [Supported AST, Worker, data preparation and limitations(./project/QUERY_ENGINE.md)
+**Navigator → Queries** runs local queries by planet count (including the eight planets in the Solar System) and radius range. Select a result in the table, fly to it or reproduce the query from a link. [Supported AST, Worker, data preparation and limitations](./project/QUERY_ENGINE.md)
 
-**Talk to Stars**, the chat panel beside Navigator, uses the server-side OpenAI Responses API to turn a question into a validated QuerySpec. The existing Worker computes the result. The answer has an expandable execution trace, and the conversation persists while switching panels. The pilot passed 32/32 regression cases and a live Chromium flow. Without a server key, chat displays “Not configured” and local Queries remain available. [Service account and local setup(./ai/AI_QUERY_CHAT.md) · [Live evaluation](./reports/ai-query-live-2026-11-27.md)
+**Talk to Stars**, the chat panel beside Navigator, uses the server-side OpenAI Responses API to turn a question into a validated QuerySpec. The existing Worker computes the result. The answer has an expandable execution trace, and the conversation persists while switching panels. The pilot passed 32/32 regression cases and a live Chromium flow. Without a server key, chat displays “Not configured” and local Queries remain available. [Service account and local setup](./ai/AI_QUERY_CHAT.md) · [Live evaluation](./reports/ai-query-live-2026-11-27.md)
 
-AI chat can find the multiple systems with the highest catalogue component count, including every tie. The count includes ordinary stars, white and brown dwarfs, neutron stars and black holes. Type-specific counts, filters and Fly are available. Incomplete classifications retain their unknown status. [Counting contract(./project/MULTIPLE_SYSTEM_QUERY_CONTRACT.md)
+AI chat can find the multiple systems with the highest catalogue component count, including every tie. The count includes ordinary stars, white and brown dwarfs, neutron stars and black holes. Type-specific counts, filters and Fly are available. Incomplete classifications retain their unknown status. [Counting contract](./project/MULTIPLE_SYSTEM_QUERY_CONTRACT.md)
 
-AI chat can also find the bright stars that trace the figures of 88 constellations. Try the original Russian example “Покажи звёзды созвездия Ориона” (“Show me the stars in Orion”). Navigator accepts Russian, English/Latin, German, French, Spanish, Czech and Ukrainian names. Highlight constellation orients the sky as seen from Earth. Fly takes you to an individual star. The figures contain 691 distinct stars. [Coverage and limitations(./project/CONSTELLATION_QUERY_CONTRACT.md)
+AI chat can also find the bright stars that trace the figures of 88 constellations. Try the original Russian example “Покажи звёзды созвездия Ориона” (“Show me the stars in Orion”). Navigator accepts Russian, English/Latin, German, French, Spanish, Czech and Ukrainian names. Highlight constellation orients the sky as seen from Earth. Fly takes you to an individual star. The figures contain 691 distinct stars. [Coverage and limitations](./project/CONSTELLATION_QUERY_CONTRACT.md)
 
-Pulsar queries support scientific spin period, frequency and distance, follow-up questions, and Fly. The local ATNF catalogue contains 4,503 records. The query compiler applies an explicit classification policy to the broad pulsar population. [Pulsar measurement contract(./project/PULSAR_QUERY_CONTRACT.md) · [102/102 development evaluation](./reports/ai-pulsar-objects-live-2026-11-27.md)
+Pulsar queries support scientific spin period, frequency and distance, follow-up questions, and Fly. The local ATNF catalogue contains 4,503 records. The query compiler applies an explicit classification policy to the broad pulsar population. [Pulsar measurement contract](./project/PULSAR_QUERY_CONTRACT.md) · [102/102 development evaluation](./reports/ai-pulsar-objects-live-2026-11-27.md)
 
 ## Current status
 
-The core selection contains **16 black holes**: Sgr A*, five Galactic binaries, five Local Group objects, M87*, M81* and the central objects of Centaurus A, NGC 4945 and NGC 4258. Search, navigate within the host galaxy, fly to the target or reopen it from a link. Object cards explain the measurements, adopted distances and modelled appearance. [Catalogue and limitations(./project/BLACK_HOLE_CATALOG.md)
+The core selection contains **16 black holes**: Sgr A*, five Galactic binaries, five Local Group objects, M87*, M81* and the central objects of Centaurus A, NGC 4945 and NGC 4258. Search, navigate within the host galaxy, fly to the target or reopen it from a link. Object cards explain the measurements, adopted distances and modelled appearance. [Catalogue and limitations](./project/BLACK_HOLE_CATALOG.md)
 
-Find **Crab Nebula / M1** in Navigator → L4 Galaxy → Nebulae & supernova remnants. Fly to it, orbit it and share the view. From Earth the atlas shows the Hubble image. Other viewpoints reveal gas from the published SITELLE kinematic reconstruction. Replay uses the shared Time panel and scenario runtime. Reversing a nonlinear collapse makes the gas expand to its exact 2016 configuration without passing through an artificial sphere. Shape, density and emission evolve. The early stages are an extrapolation. [Sources, assumptions and reproducible import(./project/CRAB_NEBULA.md)
+Find **Crab Nebula / M1** in Navigator → L4 Galaxy → Nebulae & supernova remnants. Fly to it, orbit it and share the view. From Earth the atlas shows the Hubble image. Other viewpoints reveal gas from the published SITELLE kinematic reconstruction. Replay uses the shared Time panel and scenario runtime. Reversing a nonlinear collapse makes the gas expand to its exact 2016 configuration without passing through an artificial sphere. Shape, density and emission evolve. The early stages are an extrapolation. [Sources, assumptions and reproducible import](./project/CRAB_NEBULA.md)
 
 The current release is **0.37.0**. **Navigator → Playable** includes four [interactive astronomy events](./project/SCENARIO_REPLAY.md#local-event-demonstrations). Compare two stellar encounters with a black hole, rotate a light echo, follow a neutron star merger and see the 2024 eclipse from space and the ground. Use Time to revisit a phase and Camera to change the view. **Recent discoveries** offers seven interactive 3D events and seven announcements, including the PDS 70 dust disk, Gaia binaries and two gravitational lens studies. Scrub the timeline, change viewpoints and compare the apparent and physical motion of knots in the M87 jet. Four events link directly to catalogue targets. Each event identifies the source and explains its modelling assumptions.
 
@@ -46,9 +46,9 @@ Earlier capabilities remain available. The live-tested OpenAI chat sends structu
 
 For observed black-hole pairs, fly to either component of NGC 7727 or to the observed C1/C2 radio cores of 0402+379, which retain their candidate status. The shared topology preserves the observed projection without inventing an orbit. The object-query pack contains 32 objects, including the Gaia BH27 preprint solution. It excludes 23 new Gaia DR4 candidates. [Black-hole pairs](./project/BLACK_HOLE_PAIRS.md)
 
-The Sgr A* catalogue covers 40 Gillessen 2017 objects, with 39 supported orbits and an inspection-only record for S111. It retains four preferred GRAVITY 2022 solutions, alternative solutions, uncertainties and source-specific calibrations. [Catalogue and import(./project/GALACTIC_CENTRE_CATALOG.md)
+The Sgr A* catalogue covers 40 Gillessen 2017 objects, with 39 supported orbits and an inspection-only record for S111. It retains four preferred GRAVITY 2022 solutions, alternative solutions, uncertainties and source-specific calibrations. [Catalogue and import](./project/GALACTIC_CENTRE_CATALOG.md)
 
-The [status report](./project/PROJECT_STATUS.md) maintains the concise project snapshot, limitations and release history. The next planned milestone is `0.38.0`, covering the L10 cosmological survey and evolving web. After L11 the shared typed query pipeline continues towards SQL/ADQL and AI. [Scope and acceptance criteria(./project/IMPLEMENTATION_PLAN.md)
+The [status report](./project/PROJECT_STATUS.md) maintains the concise project snapshot, limitations and release history. The next planned milestone is `0.38.0`, covering the L10 cosmological survey and evolving web. After L11 the shared typed query pipeline continues towards SQL/ADQL and AI. [Scope and acceptance criteria](./project/IMPLEMENTATION_PLAN.md)
 
 ### Run locally
 
@@ -161,7 +161,7 @@ Explain display choices such as stellar sizes, on-screen brightness and exoplane
 
 ## Spatial model
 
-The [object taxonomy(./project/ATLAS_OBJECT_TAXONOMY.md) distinguishes physical type, system membership and viewing scale. It covers objects, systems, structures and context layers, including catalogues planned for future work.
+The [object taxonomy](./project/ATLAS_OBJECT_TAXONOMY.md) distinguishes physical type, system membership and viewing scale. It covers objects, systems, structures and context layers, including catalogues planned for future work.
 
 The atlas spans several scientifically and technically distinct spatial regimes with continuous visual transitions:
 
@@ -173,7 +173,7 @@ The atlas spans several scientifically and technically distinct spatial regimes 
 
 At great distances the viewer sees the past light cone. Light from different distances left at different times. Where reliable depth is unavailable, the interface must preserve that uncertainty.
 
-The [atlas level contract(./project/ATLAS_LEVEL_CONTRACT.md) defines each level from L0 body vicinity to the L11 observer-centred past light cone. L8 covers the inferred Laniakea supercluster basin, L9 the nearby low-redshift cosmic web, L10 the evolving cosmological survey light cone, and L11 the CMB and model-derived observable horizon. Each level enters the main Navigator once its host pilot can be verified.
+The [atlas level contract](./project/ATLAS_LEVEL_CONTRACT.md) defines each level from L0 body vicinity to the L11 observer-centred past light cone. L8 covers the inferred Laniakea supercluster basin, L9 the nearby low-redshift cosmic web, L10 the evolving cosmological survey light cone, and L11 the CMB and model-derived observable horizon. Each level enters the main Navigator once its host pilot can be verified.
 
 ## Implementation approach
 
