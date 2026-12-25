@@ -1,3 +1,4 @@
+import { loadEventFiles } from "../engine/rendering/eventReplayVisual";
 import { plotTransit } from "./transit";
 import { prepareAtlasScene } from "./atlasScenes";
 import { findEventReplay } from "../features/replay/eventReplay";
@@ -87,7 +88,9 @@ export async function prepare(movie: unknown, width: number, fps: number, clean:
     load,
   };
   const local = findEventReplay(film.event.id);
-  const actor = local && createEventReplayVisual(local.id, resources);
+  const actor =
+    local &&
+    createEventReplayVisual(local.id, { ...resources, files: await loadEventFiles(local.id) });
   if (actor) scene.add(actor.root);
   const atlas = actor
     ? undefined
@@ -114,7 +117,7 @@ export async function prepare(movie: unknown, width: number, fps: number, clean:
     camera.fov = frame.pose?.fov ?? 65;
     camera.setViewOffset(width, height, 0, -height * frame.offset, width, height);
     const fit = eventCameraFit(camera);
-    const shot = actor?.frame(ms / 1000, frame.view, fit, frame.alternate);
+    const shot = actor?.frame(ms / 1000, frame.view, fit, Number(frame.alternate));
     if (frame.pose) {
       camera.position.fromArray(frame.pose.eye);
       camera.lookAt(...frame.pose.target);

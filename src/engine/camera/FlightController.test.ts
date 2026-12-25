@@ -445,6 +445,19 @@ describe("FlightController target tracking", () => {
     controller.dispose();
   });
 
+  it.each([2,4e13])("skips an active flight from %s to the same orbit",distance=>{
+    const camera=new PerspectiveCamera();
+    const controller=new FlightController(camera,createCanvas());
+    camera.position.set(distance,0,0);
+    controller.flyTo(new Vector3(),1,"orbit");
+    controller.update(.01);
+    expect(controller.mode).toBe("fly-to");
+    controller.finishFlyTo();
+    expect(controller.mode).toBe("orbit");
+    expect(camera.position.length()).toBeCloseTo(1);
+    controller.dispose();
+  });
+
   it("keeps automatic travel on wall-clock time when rendering stalls", () => {
     const camera = new PerspectiveCamera();
     const canvas = new EventTarget() as unknown as HTMLCanvasElement;

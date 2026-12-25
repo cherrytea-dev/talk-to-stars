@@ -51,7 +51,7 @@ type Shot = {
   epochs?: [string, string];
   travel?: "log" | "linear" | "spline";
   view?: string;
-  alternate?: boolean;
+  alternate?: boolean | number;
   from?: Pose;
   to?: Pose;
   caption?: string;
@@ -213,7 +213,8 @@ export function compileMovie(input: unknown, fps: number) {
       );
     check(
       shot.alternate === undefined ||
-        (typeof shot.alternate === "boolean" && (!shot.alternate || local?.comparison)),
+        (typeof shot.alternate === "boolean" && (!shot.alternate || local?.comparison)) ||
+        (typeof shot.alternate === "number" && !!local?.comparison?.options[shot.alternate]),
       error + " comparison",
     );
     check(

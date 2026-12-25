@@ -420,6 +420,10 @@ export class FlightController {
     this.canvas.removeEventListener("contextmenu", this.preventContextMenu);
   }
 
+  finishFlyTo() {
+    if (this.flyAnimation) this.updateFlyAnimation(this.flyAnimation.duration);
+  }
+
   private updateFlyAnimation(deltaSeconds: number) {
     const animation = this.flyAnimation;
 

@@ -33,17 +33,20 @@ describe("local Atlas events", () => {
       simulationTime: new Date(event.milestones[2].timeMs).toISOString(),
       eventView: 2,
       eventPose: [1, 2, 3, 0, 0, 0, 1, 1, 0, 0],
-      alternate: event.comparison ? true : undefined,
+      variant: event.comparison ? 1 : undefined,
     };
     const url = new URL(createFlightUrl(snapshot, "https://example.test/lab/solar"));
     expect(readFlightSnapshot(url.search)).toMatchObject({ ...snapshot, timePaused: true });
     expect(timeline.milestones.every((m) => m.description && m.sourceUrl === event.sourceUrl)).toBe(
       true,
     );
-    if (event.comparison)
-      expect(event.comparison.milestones.map((m) => m.timeMs)).toEqual(
-        event.milestones.map((m) => m.timeMs),
-      );
+    for (const [variant, option] of (event.comparison?.options ?? []).entries()) {
+      url.searchParams.set("alternate", String(variant));
+      expect(readFlightSnapshot(url.search)?.variant ?? 0).toBe(variant);
+      expect(option.milestones.map((m) => m.timeMs)).toEqual(event.milestones.map((m) => m.timeMs));
+    }
+    url.searchParams.set("alternate", "3");
+    expect(readFlightSnapshot(url.search)?.variant).toBeUndefined();
   });
   it("never restores view or comparison flags on ordinary targets", () => {
     const snapshot = readFlightSnapshot(
@@ -51,7 +54,7 @@ describe("local Atlas events", () => {
     );
     expect(snapshot?.scenarioId).toBeUndefined();
     expect(snapshot?.eventView).toBeUndefined();
-    expect(snapshot?.alternate).toBeUndefined();
+    expect(snapshot?.variant).toBeUndefined();
   });
   it("enforces equal light arrival time on the echo paraboloid", () => {
     for (const r of [0, 0.5, 2, 4]) {

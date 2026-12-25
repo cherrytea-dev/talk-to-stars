@@ -1,6 +1,6 @@
 # Atlas Studio
 
-Atlas Studio exports silent, vertical MP4s using the [local event catalogue](../src/features/replay/eventReplay.ts) and [dated Atlas scenes](../src/studio/atlasScenes.ts). The tool runs from a checkout. It adds no route or controls to the public app. Supported local events include AT2019qiz, GW170817, V838 Mon and the 2024 eclipse. Dated shots use the Crab reconstruction, Galactic Centre system or STORM 58. Studio does not export arbitrary Atlas navigation or spacecraft missions.
+Atlas Studio exports silent, vertical MP4s using the [local event catalogue](../src/features/replay/eventReplay.ts) and [dated Atlas scenes](../src/studio/atlasScenes.ts). The tool runs from a checkout. It adds no route or controls to the public app. Supported local events include Death of a star (`tidal-encounter`), AT2019qiz, GW170817, V838 Mon and the 2024 eclipse. Dated shots use the Crab reconstruction, Galactic Centre system or STORM 58. Studio does not export arbitrary Atlas navigation or spacecraft missions.
 
 ## Render a film
 
@@ -29,7 +29,7 @@ Copy [Death of a Star](../studio/death-of-a-star.json) for camera moves or [Ligh
 
 - Set `scene` to the stable event ID. The optional `credit` is a short line above the captions.
 - Each entry in `shots` contributes `duration` seconds of screen time. Choose durations that cover whole frames at both rates. The pair `eventTime` gives the first and last presentation seconds within the replay. Use equal values to freeze the event or descending values to rewind. A single-frame shot uses the first time.
-- Use the exact catalogue `view` name or omit it for the tour. Set `alternate` to true only for events with a comparison.
+- Use the exact catalogue `view` name or omit it for the tour. Set `alternate` to true only for events with a comparison. The numeric option index is also accepted. For `tidal-encounter` use 0 for disruption, 1 for the deep pass and 2 for the wide flyby. The existing `death-of-a-star` movie file still targets `at2019qiz`.
 - A fixed `from` pose overrides the preset camera. Add `to` for a smooth move. The `eye` and `target` triples use local scene coordinates. The vertical `fov` and optional `roll` are degrees. Use preset cameras for views whose geometry depends on the observer, such as the local eclipse sky.
 - Positive `offset` moves the subject down by a fraction of frame height. Keep its absolute value at or below 0.5. Use short `caption` lines separated by `\n`.
 

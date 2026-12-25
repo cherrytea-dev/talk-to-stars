@@ -5,7 +5,7 @@ import {
 } from "../../features/stellar/exomoonCatalog";
 import { findEventReplay, type EventReplayId } from "../../features/replay/eventReplay";
 import { createStellarSpriteTexture } from "./stellarSpriteTexture";
-import { applyEventCamera, createEventReplayVisual, eventCameraFit } from "./eventReplayVisual";
+import { applyEventCamera, createEventReplayVisual, loadEventFiles, eventCameraFit } from "./eventReplayVisual";
 import type { AtlasMercuryImpactScene } from "./atlasMercuryImpactScene";
 import {
   FORMATION_APPROACH_MS, FORMATION_END_MS, formationFilmProgress, formationVenusSpin, type FormationBody,
@@ -845,7 +845,16 @@ type ScenarioReplayRuntime = ScenarioPlayback &
     formationLoad?: AbortController;
     formationFollow?: FormationBody;
     eventView?: number;
-    alternate?: boolean;
+    variant?: number;
+    arrival?: {
+      load: AbortController;
+      files?: ArrayBuffer[];
+      travelling: boolean;
+      pose?: number[];
+      selectedId: string;
+      host: AtlasHostChain;
+      level: FlightLabState["atlasLevel"];
+    };
     returnClock?: { timeMs: number; paused: boolean; rate: number };
     returnView?: {
       position: [number, number, number];
@@ -1592,7 +1601,7 @@ export class FlightLab {
       quaternion: [quaternion.x, quaternion.y, quaternion.z, quaternion.w],
       speed: this.controller.speed,
       ...event?.returnView,
-      selectedId: this.selectedId,
+      selectedId: event?.arrival?.selectedId ?? this.selectedId,
       fieldOfView: this.fieldOfView,
       scaleMode: this.scaleMode,
       simulationTime: new Date(
@@ -1602,11 +1611,11 @@ export class FlightLab {
       timeRate: this.timeRate,
       scenarioId: this.scenarioReplay?.kind === "crab" ? CRAB_NEBULA.id : event?.id,
       eventView: event?.eventView,
-      alternate: event?.alternate,
+      variant: event?.variant,
       eventPose: event && !event.cameraAssistEnabled ? [
         ...this.camera.position.toArray(), ...quaternion.toArray(), ...this.eventFocus.toArray(),
       ] : undefined,
-      hostChain: { ...this.hostChain },
+      hostChain: { ...(event?.arrival?.host ?? this.hostChain) },
       observableUniverse: {
         revealProgress: this.observableUniverseReveal,
         radialMode: this.observableUniverseRadialMode,
@@ -1661,7 +1670,7 @@ export class FlightLab {
       replay.endTimeMs,
     );
     this.timePaused = true;
-    if (this.controller.mode === "fly-to") this.controller.enterFlightMode();
+    if (this.controller.mode === "fly-to" && !replay.arrival) this.controller.enterFlightMode();
     const orbiting = this.controller.mode === "orbit";
     if (replay.kind === "event") {
       this.updateEventFrame();
@@ -1761,7 +1770,7 @@ export class FlightLab {
     }
     const target = this.getTargetPosition(id);
     if (!target) return;
-    if (this.eventActor) this.cancelScenarioReplay();
+    if (this.scenarioReplay?.kind === "event") this.cancelScenarioReplay();
     const previousSelectedId = this.selectedId;
     if (before && id !== previousSelectedId) {
       this.navigationHistory.record({ before, action: { targetId: id } });
@@ -2927,10 +2936,10 @@ export class FlightLab {
     );
   }
 
-  setEventComparison(alternate: boolean) {
+  setEventComparison(variant: number) {
     const replay = this.scenarioReplay;
-    if (replay?.kind !== "event" || !findEventReplay(replay.id)?.comparison) return;
-    replay.alternate = alternate;
+    if (replay?.kind !== "event" || !findEventReplay(replay.id)?.comparison?.options[variant]) return;
+    replay.variant = variant;
     this.updateEventFrame();
     this.emitState();
   }
@@ -2953,7 +2962,7 @@ export class FlightLab {
     if (!replay.cameraAssistEnabled && !replay.eventView)
       replay.eventView = this.eventActor.currentView() ?? 0;
     const fit = eventCameraFit(this.camera);
-    const shot = this.eventActor.frame(this.simulationTimeMs / 1000, replay.eventView ?? 0, fit, replay.alternate);
+    const shot = this.eventActor.frame(this.simulationTimeMs / 1000, replay.eventView ?? 0, fit, replay.variant);
     if (replay.cameraAssistEnabled) {
       applyEventCamera(this.camera, shot, fit, this.eventFocus);
       this.controller.enterOrbitMode(this.eventFocus);
@@ -2961,7 +2970,12 @@ export class FlightLab {
     this.eventActor.updateLens(this.camera);
   }
 
-  replaySelectedScenario(eventId?: EventReplayId) {
+  skipReplayFlight() {
+    if (this.scenarioReplay?.arrival && this.controller.mode === "fly-to")
+      this.controller.finishFlyTo();
+  }
+
+  replaySelectedScenario(eventId?: EventReplayId, saved?: FlightSnapshot) {
     if (eventId && this.smallBodyEncounter) this.exitSmallBodyEncounter();
     this.leaveL11BonusForNavigation();
     const definition = getAtlasReplayDefinition(
@@ -2970,6 +2984,8 @@ export class FlightLab {
     );
     if (!definition) return;
 
+    const setting = findEventReplay(eventId)?.setting;
+    if (setting && !this.getTargetPosition(setting.anchor)) return;
     const historical = definition.kind === "crab" || definition.kind === "formation" || definition.kind === "event";
     const returnClock = historical
       ? this.scenarioReplay?.returnClock ?? {
@@ -2987,10 +3003,18 @@ export class FlightLab {
       : undefined;
 
     this.cancelScenarioReplay();
+    const arrival: ScenarioReplayRuntime["arrival"] = setting ? {
+      load: new AbortController(), selectedId: this.selectedId, host: { ...this.hostChain },
+      level: this.atlasLevel, pose: saved?.eventPose, travelling: !saved,
+    } : undefined;
     if (definition.kind !== "mission" && definition.kind !== "event")
       this.startFlyToSelected();
     this.controller.enterFlightMode();
     this.orbitTargetId = this.pendingOrbitId = this.followTargetId = null;
+    if (setting && !saved) {
+      this.selectObject(setting.anchor, false);
+      this.startFlyToSelected();
+    }
     this.simulationTimeMs = definition.startTimeMs;
     if (this.solarRuntimeDormant && (definition.kind === "comet" || definition.kind === "impact"))
       this.physicalPositions = this.calculatePhysicalPositions();
@@ -2999,6 +3023,7 @@ export class FlightLab {
     const replay: ScenarioReplayRuntime = {
       ...createScenarioPlayback(),
       ...definition,
+      arrival,
       cameraAssistEnabled: true,
       cameraAssistEventId: null,
       cameraAssistInteractionRevision: this.controller.getUserInteractionRevision(),
@@ -3010,19 +3035,15 @@ export class FlightLab {
     this.scenarioReplay = replay;
 
     if (replay.kind === "event") {
-      this.eventActor = createEventReplayVisual(replay.id, {
-        halo: this.getSharedStellarHaloTexture(),
-        core: this.getSharedStellarMarkerTexture(),
-        sky: this.skySphere.material instanceof MeshBasicMaterial && this.skySphere.material.map
-          ? this.skySphere.material.map : this.getSharedStellarMarkerTexture(),
-        load: (url) => this.loadSolarTexture(url),
-      });
-      this.scene.add(this.eventActor.root);
-      this.controller.setSpeed(1);
-      this.camera.near = .005;
-      this.camera.far = 500;
-      this.camera.updateProjectionMatrix();
-      this.setEventView(0);
+      if (setting && arrival) {
+        void loadEventFiles(replay.id, arrival.load.signal).then(files => {
+          arrival.files = files;
+        }).catch(error => {
+          if (this.scenarioReplay !== replay || this.disposed) return;
+          console.warn("Could not load event data.", error);
+          this.exitReplay();
+        });
+      } else this.enterEventScene(replay);
     } else if (replay.kind === "formation") {
       this.refreshScientificPositions();
       const venus = SOLAR_OBJECTS_BY_ID.get("venus")!;
@@ -3113,6 +3134,55 @@ export class FlightLab {
     this.emitState();
   }
 
+  private prepareEventArrival(replay: ScenarioReplayRuntime) {
+    const arrival = replay.arrival;
+    if (!arrival) return true;
+    if (arrival.travelling) {
+      if (this.controller.mode === "fly-to") return true;
+      if (this.controller.mode !== "orbit") {
+        this.exitReplay();
+        return false;
+      }
+      arrival.travelling = false;
+    }
+    if (!arrival.files) return true;
+    try {
+      this.enterEventScene(replay);
+      return true;
+    } catch (error) {
+      console.warn("Invalid event data.", error);
+      this.exitReplay();
+      return false;
+    }
+  }
+
+  private enterEventScene(replay: ScenarioReplayRuntime) {
+    if (replay.kind !== "event") return;
+    this.orbitTargetId = this.pendingOrbitId = null;
+    this.eventActor = createEventReplayVisual(replay.id, {
+      files: replay.arrival?.files,
+      halo: this.getSharedStellarHaloTexture(),
+      core: this.getSharedStellarMarkerTexture(),
+      sky: this.skySphere.material instanceof MeshBasicMaterial && this.skySphere.material.map
+        ? this.skySphere.material.map : this.getSharedStellarMarkerTexture(),
+      load: (url) => this.loadSolarTexture(url),
+    });
+    this.scene.add(this.eventActor.root);
+    this.controller.setSpeed(1);
+    this.camera.near = .005;
+    this.camera.far = 500;
+    this.camera.updateProjectionMatrix();
+    this.setEventView(replay.eventView ?? 0);
+    const pose = replay.arrival?.pose;
+    if (pose) {
+      replay.cameraAssistEnabled = false;
+      this.camera.position.fromArray(pose);
+      this.eventFocus.fromArray(pose, 7);
+      this.controller.enterOrbitMode(this.eventFocus);
+      this.camera.quaternion.fromArray(pose, 3).normalize();
+    }
+  }
+
   setSpeed(speed: number) {
     this.controller.setSpeed(speed);
     this.emitState();
@@ -3183,6 +3253,13 @@ export class FlightLab {
     if (!replay) return;
     this.scenarioReplay = null;
     replay.formationLoad?.abort();
+    if (replay.arrival) {
+      replay.arrival.load.abort();
+      this.selectedId = replay.arrival.selectedId;
+      this.hostChain = replay.arrival.host;
+      this.atlasLevel = replay.arrival.level;
+      restoreView = true;
+    }
     if (this.eventActor) {
       this.eventActor.dispose();
       this.eventActor = undefined;
@@ -3413,6 +3490,7 @@ export class FlightLab {
   dispose() {
     if (this.disposed) return;
 
+    this.scenarioReplay?.arrival?.load.abort();
     this.eventActor?.dispose();
     this.formationActor?.dispose();
     this.scenarioReplay?.formationLoad?.abort();
@@ -3536,6 +3614,7 @@ export class FlightLab {
     }
     if (this.scenarioReplay) {
       const replay = this.scenarioReplay;
+      if (replay.arrival && !this.eventActor && !this.prepareEventArrival(replay)) return;
       const assetReady = replay.kind === "event" ? Boolean(this.eventActor?.ready()) : replay.kind === "formation"
         ? Boolean(isLocalSolarLevel(this.atlasLevel) && this.localStellarSystemId === "sun" && this.formationActor && (
             this.formationActor.ready || this.simulationTimeMs >= FORMATION_APPROACH_MS
@@ -3549,7 +3628,7 @@ export class FlightLab {
         this.controller.mode !== "fly-to" && assetReady,
         MISSION_REPLAY_CAMERA_SETTLE_SECONDS,
       );
-      if (replay.phase === "playing" && this.controller.mode !== "fly-to" &&
+      if (replay.phase === "playing" && (!replay.arrival || assetReady) && this.controller.mode !== "fly-to" &&
         (replay.kind !== "formation" || assetReady)) {
         const step = stepScenarioPlayback(replay, {
           actorId: replay.id,
@@ -3936,11 +4015,11 @@ export class FlightLab {
     );
     const event = findEventReplay(snapshot.scenarioId);
     if (event) {
-      this.replaySelectedScenario(event.id);
+      this.replaySelectedScenario(event.id, snapshot);
       if (snapshot.eventView) this.setEventView(snapshot.eventView);
-      if (snapshot.alternate) this.setEventComparison(true);
+      if (snapshot.variant) this.setEventComparison(snapshot.variant);
       this.seekReplay(Date.parse(snapshot.simulationTime ?? "") || 0);
-      if (snapshot.eventPose && this.scenarioReplay) {
+      if (snapshot.eventPose && this.scenarioReplay && !event.setting) {
         this.scenarioReplay.cameraAssistEnabled = false;
         this.camera.position.fromArray(snapshot.eventPose);
         this.eventFocus.fromArray(snapshot.eventPose, 7);
@@ -4439,7 +4518,7 @@ export class FlightLab {
             endTime: new Date(this.scenarioReplay.endTimeMs).toISOString(),
             formationFollow: this.scenarioReplay.formationFollow,
             eventView: this.scenarioReplay.eventView,
-            alternate: this.scenarioReplay.alternate,
+            variant: this.scenarioReplay.variant,
             manualCamera: this.scenarioReplay.kind === "event" && !this.scenarioReplay.cameraAssistEnabled,
           }
         : null,

@@ -29,7 +29,7 @@ import {
   positionViewDirection,
 } from "three/tsl";
 import { NEUTRON_STAR_SURFACE_TINT } from "../../features/neutron-stars/neutronStarSurface";
-import type { EventReplayId } from "../../features/replay/eventReplay";
+import { findEventReplay, type EventReplayId } from "../../features/replay/eventReplay";
 import { SOLAR_VISUALS } from "../../features/solar/solarVisualCatalog";
 import { createGalaxyParticleLayer } from "./galaxyParticleLayer";
 import { createFlashTexture } from "./crabNebulaVisual";
@@ -39,13 +39,31 @@ import { createStellarFlameCorona } from "./stellarLabCorona";
 import { tintedPhotosphereStudy } from "./stellarSurfaceStudy";
 import { eclipseFrame, echoDelay, inspiralFrame } from "../../features/replay/eventGeometry";
 
+import { tidalEncounter } from "./tidalEncounterVisual";
+
+export function loadEventFiles(id: EventReplayId, signal?: AbortSignal) {
+  return Promise.all(
+    (findEventReplay(id)?.setting?.files ?? []).map(async (url) => {
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error("Missing replay data " + url);
+      return response.arrayBuffer();
+    }),
+  );
+}
+
 const { smoothstep: ease, lerp } = MathUtils;
 const { sin, cos, exp, PI } = Math;
 const tau = 2 * PI;
-type Resources = { halo: Texture; core: Texture; sky: Texture; load: (url: string) => Texture };
+type Resources = {
+  files?: ArrayBuffer[];
+  halo: Texture;
+  core: Texture;
+  sky: Texture;
+  load: (url: string) => Texture;
+};
 type Shot = { eye: Vector3; target?: Vector3; view?: number };
-type Animation = {
-  frame: (seconds: number, view: number, fit: number, alternate: boolean) => Shot;
+export type Animation = {
+  frame: (seconds: number, view: number, fit: number, variant: number) => Shot;
   lens?: ReturnType<typeof createBlackHoleVisual>;
   ready?: () => boolean;
 };
@@ -140,7 +158,7 @@ function effects(resources: Resources) {
   }
   return { root, rand, cloud, glow, star, guide, resources, flash, seconds, field };
 }
-type Effects = ReturnType<typeof effects>;
+export type Effects = ReturnType<typeof effects>;
 
 function disruption({ root, star, cloud, rand, glow, resources }: Effects): Animation {
   const lens = createBlackHoleVisual(resources.sky, {
@@ -459,6 +477,7 @@ function eclipse({ root, star, glow, resources, cloud, rand, field, guide }: Eff
 }
 
 const builders: Record<EventReplayId, (e: Effects) => Animation> = {
+  "tidal-encounter": tidalEncounter,
   at2019qiz: disruption,
   "v838-mon": echo,
   gw170817: merger,
@@ -486,23 +505,23 @@ export function createEventReplayVisual(id: EventReplayId, resources: Resources)
   const e = effects(resources),
     actor = builders[id](e);
   let previous:
-    { seconds: number; view: number; fit: number; alternate: boolean; shot: Shot } | undefined;
+    { seconds: number; view: number; fit: number; variant: number; shot: Shot } | undefined;
   return {
     root: e.root,
     ready: () => actor.ready?.() ?? true,
     currentView: () => previous?.shot.view,
-    frame(seconds: number, view: number, fit: number, alternate = false) {
+    frame(seconds: number, view: number, fit: number, variant = 0) {
       if (
         previous &&
         seconds === previous.seconds &&
         view === previous.view &&
         fit === previous.fit &&
-        alternate === previous.alternate
+        variant === previous.variant
       )
         return previous.shot;
       e.seconds.value = seconds;
-      const shot = actor.frame(seconds, view, fit, alternate);
-      previous = { seconds, view, fit, alternate, shot };
+      const shot = actor.frame(seconds, view, fit, variant);
+      previous = { seconds, view, fit, variant, shot };
       return shot;
     },
     lens: actor.lens,
