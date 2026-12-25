@@ -1,4 +1,5 @@
 import {
+  CubeTexture,
   MathUtils,
   Matrix3,
   Matrix4,
@@ -15,6 +16,7 @@ import {
   atan,
   Break,
   context,
+  cubeTexture,
   Discard,
   exp,
   float,
@@ -88,7 +90,10 @@ export function createSchwarzschildLens(
   const projection = uniform(new Matrix4());
   const patchExtent = uniform(world?.extentRs ?? 1);
   const inverseOrientation = world?.orientation.clone().invert() ?? new Quaternion();
-  const backdrop = world && !optics.diskNormal ? viewportTexture() : null;
+  // A fixed environment captured at the lens can cover every exit direction.
+  // A screen capture alone has a hard rectangular boundary against a bright volume.
+  const environment = sky instanceof CubeTexture && world ? sky : undefined;
+  const backdrop = world && !optics.diskNormal && !environment ? viewportTexture() : null;
   const inverseSky = uniform(
     new Matrix3().setFromMatrix4(
       // Inverse rotation into the exact same Gaia sky frame as Visual Lab.
@@ -155,6 +160,17 @@ export function createSchwarzschildLens(
         },
       },
     );
+    if (environment && world) {
+      const axes = uniform(
+        new Matrix3().setFromMatrix4(new Matrix4().makeRotationFromQuaternion(world.orientation)),
+      );
+      const light = cubeTexture(environment, axes.mul(exitDirection)).level(float(0)).rgb;
+      const edge = float(1).sub(smoothstep(0.74, 1, length(screen)));
+      const result = vec3(1)
+        .sub(exp(emitted.mul(optics.exposure).negate()))
+        .add(light.mul(optics.background).mul(transmission).mul(escaped));
+      return vec4(result, edge.mul(resolvedOpacity).mul(optics.transparentBoundary ? escaped : 1));
+    }
     const skyDirection = normalize(inverseSky.mul(exitDirection));
     const skyUv = vec2(
       atan(skyDirection.z, skyDirection.x.negate())

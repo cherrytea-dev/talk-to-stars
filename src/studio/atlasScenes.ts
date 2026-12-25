@@ -5,6 +5,10 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  CubeCamera,
+  CubeRenderTarget,
+  HalfFloatType,
+  type WebGPURenderer,
   Group,
   Line,
   LineBasicMaterial,
@@ -20,6 +24,7 @@ import {
   SpriteMaterial,
   Texture,
   TextureLoader,
+  Vector2,
   Vector3,
 } from "three/webgpu";
 import { createCrabNebulaVisual } from "../engine/rendering/crabNebulaVisual";
@@ -28,7 +33,7 @@ import {
   CRAB_NEBULA,
   getCrabExpansionCentre,
 } from "../features/cosmos/crabNebula";
-import { getCrabEvolutionFrame } from "../features/cosmos/crabNebulaEvolution";
+import { CRAB_END_MS, getCrabEvolutionFrame } from "../features/cosmos/crabNebulaEvolution";
 import { getGalacticCentrePosition } from "../features/cosmos/galacticReference";
 import { createLensedNeutronStarVisual } from "../engine/rendering/neutronStarVisual";
 import {
@@ -84,15 +89,20 @@ function lightPoint(map: Texture, color: Color, opacity: number) {
   return sprite;
 }
 
-async function crab(scene: Scene, camera: PerspectiveCamera, maps: Maps): Promise<Draw> {
+async function crab(
+  scene: Scene,
+  camera: PerspectiveCamera,
+  maps: Maps,
+  renderer: WebGPURenderer,
+  sky: Mesh,
+): Promise<Draw> {
   const gas = createCrabNebulaVisual({ offline: true });
   await gas.ready;
   if (gas.root.userData.loadState !== "ready") throw new Error("Missing Crab data");
   const field = CRAB_FIELD_PARSECS * PARSEC_DISPLAY_UNITS;
   const star = getNeutronStarRecord("J0534+2200")!;
   const radius = NEUTRON_STAR_MODEL.representativeRadiusKm / DISPLAY_UNIT_KM;
-  const pulsar = createLensedNeutronStarVisual(radius, star, maps.sky);
-  pulsar.setOpacity(1);
+
   // Origin at the pulsar, never at the centre of expansion.
   const centre = icrsDistanceToDisplayPosition(
     CRAB_NEBULA.raDegrees,
@@ -109,8 +119,26 @@ async function crab(scene: Scene, camera: PerspectiveCamera, maps: Maps): Promis
     .applyQuaternion(q)
     .add(centre);
   const marker = lightPoint(maps.halo, new Color("#b4deff"), 0.85);
-  scene.add(gas.root, pulsar.photosphere, marker);
+  // All pulsar shots share the same gas epoch. Capture only the physical
+  // surroundings, before adding the star, beams or marker to the scene.
   camera.far = field * 8;
+  sky.scale.setScalar(camera.far * 0.8);
+  scene.add(gas.root);
+  gas.update(referenceHeight * 1000, -1, CRAB_END_MS, referenceHeight);
+  const background = new CubeRenderTarget(1024, { type: HalfFloatType });
+  const probe = new CubeCamera(field * 1e-7, camera.far, background);
+  // Three sizes attenuated points against the canvas height, even when
+  // rendering into a cube face. Match the two for a consistent solid angle.
+  const canvas = renderer.getSize(new Vector2());
+  try {
+    renderer.setSize(background.width, background.height, false);
+    probe.update(renderer, scene);
+  } finally {
+    renderer.setSize(canvas.x, canvas.y, false);
+  }
+  const pulsar = createLensedNeutronStarVisual(radius, star, background.texture);
+  pulsar.setOpacity(1);
+  scene.add(pulsar.photosphere, marker);
   return (ms, view, seconds) => {
     const close = view === 1;
     if (close) camera.position.multiplyScalar(radius).applyQuaternion(q);
@@ -162,13 +190,6 @@ function galacticCentre(scene: Scene, camera: PerspectiveCamera, maps: Maps): Dr
     const geo = new BufferGeometry();
     const path = new BufferAttribute(new Float32Array(3 * 60), 3);
     const colors = new BufferAttribute(new Float32Array(3 * 60), 3);
-    for (let i = 0; i < 60; i++)
-      colors.setXYZ(
-        i,
-        tint.r * (1 - i / 59) ** 2,
-        tint.g * (1 - i / 59) ** 2,
-        tint.b * (1 - i / 59) ** 2,
-      );
     geo.setAttribute("position", path);
     geo.setAttribute("color", colors);
     const trail = new Line(
@@ -182,7 +203,7 @@ function galacticCentre(scene: Scene, camera: PerspectiveCamera, maps: Maps): Dr
     );
     trail.frustumCulled = false;
     scene.add(point, trail);
-    return { id: star.id, point, exposure, path, trail };
+    return { id: star.id, point, exposure, path, trail, colors, tint };
   });
   camera.far = 500000;
   return (ms) => {
@@ -190,10 +211,12 @@ function galacticCentre(scene: Scene, camera: PerspectiveCamera, maps: Maps): Dr
     camera.near = Math.min(0.01, d / 5000);
     camera.updateProjectionMatrix();
     const lod = getBlackHoleLod(d, rs, camera.fov, referenceHeight);
-    const fade = MathUtils.smoothstep(d, 300, 2000);
-    const past = Array.from({ length: fade > 0 ? 60 : 1 }, (_, i) => offsets(ms - i * day * 20));
+    const wide = MathUtils.smoothstep(d, 300, 2000);
+    const past = Array.from({ length: 60 }, (_, i) => offsets(ms - (i / 59) ** 1.5 * day * 1180));
     const forward = camera.getWorldDirection(new Vector3());
-    for (const { id, point, exposure, path, trail } of stars) {
+    const delta = new Vector3();
+    const lensRadius = BLACK_HOLE_LENS_EXTENT_RS * rs;
+    for (const { id, point, exposure, path, trail, colors, tint } of stars) {
       const offset = past[0].get(id)!;
       point.position.set(offset.xAu, offset.yAu, offset.zAu);
       const depth = forward.dot(point.position.clone().sub(camera.position));
@@ -201,25 +224,33 @@ function galacticCentre(scene: Scene, camera: PerspectiveCamera, maps: Maps): Dr
       point.scale.setScalar(
         Math.max(0, depth) *
           Math.tan((camera.fov * Math.PI) / 360) *
-          (0.026 - 0.016 * fade) *
+          (0.026 - 0.012 * wide) *
           exposure,
       );
-      trail.visible = fade > 0;
-      if (trail.visible) {
-        trail.material.opacity = 0.82 * fade * exposure;
-        past.forEach((frame, i) => {
-          const p = frame.get(id)!;
-          path.setXYZ(i, p.xAu, p.yAu, p.zAu);
-        });
-        path.needsUpdate = true;
-      }
+      trail.material.opacity = 0.94 * exposure;
+      past.forEach((frame, i) => {
+        const p = frame.get(id)!;
+        path.setXYZ(i, p.xAu, p.yAu, p.zAu);
+        // Guides are unlensed. Feather only the part where the image of
+        // the star departs from its geometric position inside the lens.
+        delta.set(p.xAu, p.yAu, p.zAu).sub(camera.position);
+        const z = delta.dot(forward);
+        const impact = z > 0 ? (delta.addScaledVector(forward, -z).length() * d) / z : Infinity;
+        const alpha =
+          (1 - i / 59) ** 2 * MathUtils.smoothstep(impact, lensRadius * 0.75, lensRadius);
+        colors.setXYZ(i, tint.r * alpha, tint.g * alpha, tint.b * alpha);
+      });
+      path.needsUpdate = colors.needsUpdate = true;
     }
     hole.mesh.visible = lod.resolvedOpacity > 0;
     hole.setOpacity(lod.resolvedOpacity);
     if (hole.mesh.visible) {
-      // The movie changes from orbital years to disc minutes near this epoch.
+      // Compress orbital years into disc minutes to avoid temporal aliasing.
       hole.setReplayFlow(
-        (ms - Date.UTC(2021, 0, 1)) / 1000 / SGR_A_BLACK_HOLE_MODEL.gravitationalTimeSeconds,
+        (ms - Date.UTC(2009, 0, 1)) /
+          1000 /
+          30000 /
+          SGR_A_BLACK_HOLE_MODEL.gravitationalTimeSeconds,
         1,
       );
       hole.update(camera, 0, 0, camera.position);
@@ -267,6 +298,8 @@ export async function prepareAtlasScene(
   camera: PerspectiveCamera,
   maps: Maps,
   loader: TextureLoader,
+  renderer: WebGPURenderer,
+  ready: Promise<void>,
 ): Promise<Draw> {
   const sky = new Mesh(
     new SphereGeometry(1, 96, 64),
@@ -284,7 +317,8 @@ export async function prepareAtlasScene(
   let update: Draw;
   switch (id) {
     case CRAB_NEBULA.id:
-      update = await crab(scene, camera, maps);
+      await ready;
+      update = await crab(scene, camera, maps, renderer, sky);
       break;
     case "sagittarius-a-star":
       update = galacticCentre(scene, camera, maps);

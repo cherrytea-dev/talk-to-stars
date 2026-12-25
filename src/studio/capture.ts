@@ -91,7 +91,7 @@ export async function prepare(movie: unknown, width: number, fps: number, clean:
   if (actor) scene.add(actor.root);
   const atlas = actor
     ? undefined
-    : await prepareAtlasScene(film.event.id, scene, camera, resources, loader);
+    : await prepareAtlasScene(film.event.id, scene, camera, resources, loader, renderer, ready);
 
   await ready;
   if (actor && !actor.ready()) throw new Error("Incomplete event assets");
