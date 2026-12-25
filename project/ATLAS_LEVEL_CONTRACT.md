@@ -2,7 +2,7 @@
 
 > **Purpose:** this is the authoritative reference for Atlas level semantics. It defines what each level represents, its active host frame, the data it admits and the conclusions a viewer can draw from the image.
 >
-> [ATLAS_TRANSITION_ARCHITECTURE.md](./ATLAS_TRANSITION_ARCHITECTURE.md) specifies how adjacent levels blend. [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) sets the implementation sequence. [PRODUCT_BACKLOG.md](./PRODUCT_BACKLOG.md) tracks outstanding work.
+> [ATLAS_TRANSITION_ARCHITECTURE.md](./ATLAS_TRANSITION_ARCHITECTURE.md) specifies how adjacent levels blend. [PRODUCT_BACKLOG.md](./PRODUCT_BACKLOG.md) tracks outstanding work.
 >
 > [ATLAS_OBJECT_TAXONOMY.md](./ATLAS_OBJECT_TAXONOMY.md) defines object and structure classifications. Physical type and system membership are independent of the viewing level.
 
@@ -120,7 +120,7 @@ Scale can vary by orders of magnitude within a level. The Atlas level remains th
 - **Semantic boundary with L9:** the 2MRS density boundary provides orientation only within the shared transition zone and fades completely at full L10. The statistical field continues across the overlap. Evolution with lookback time contributes to the image, so the radial axis no longer represents primarily present-day spatial depth.
 - **Supported data:** DESI/SDSS catalogued LRG, ELG, QSO and Lyα tracers, aggregate density/redshift tiles, published void/filament products and random catalogues to show the selection function.
 - **Visual contract:** the shared gold palette preserves scale continuity from L8 to L10. Brightness and opacity distinguish the observed boundary, hybrid model and catalogued survey. Display edges do not establish physical filaments. The redshift scale and lookback shells represent different epochs.
-- **Morphology gate:** the full-volume model must show recognizable connectivity from voids to walls, filaments and nodes both in overview and during flight inside the volume. A Voronoi-kinematic prototype is acceptable as a labelled Visual Lab study. Atlas requires a simulation-derived volume or multiscale density/Hessian classification.
+- **Morphology gate:** the full-volume model must show recognizable connectivity from voids to walls, filaments and nodes both in overview and during flight inside the volume. A Voronoi-kinematic prototype is acceptable as a labelled experiment. Atlas requires a simulation-derived volume or multiscale density/Hessian classification.
 - **Interpretation limits:** redshift shells correspond to different epochs. An uncovered survey region provides no evidence of a cosmic void. Model-derived comoving distances are indirect.
 
 ### L11 · Observable universe / past light cone
@@ -165,7 +165,7 @@ A level becomes available to users when all of the following hold:
 6. Spatial/radial tiles work and the runtime budget has been measured.
 7. Focused tests cover the transition, hysteresis, provenance and the absence of invented depth.
 
-Before meeting these criteria a level can appear in documentation, experimental types or Visual Lab. The main atlas does not expose an empty tab for it.
+Before meeting these criteria a level can appear in documentation or experimental types. The main atlas does not expose an empty tab for it.
 
 ## Implementation order
 

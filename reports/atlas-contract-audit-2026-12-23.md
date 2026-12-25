@@ -50,15 +50,15 @@ The [satellite policy](../project/SATELLITE_DISPLAY_POLICY.md) defines classific
 
 Apply the parent-based policy to satellite records from both catalogues. Explicitly decide whether conditional transit radii meet the policy's reliability criterion. Preserve candidate status regardless of display class. The [Object comparison](../src/labs/diameterComparison.ts) already chooses the Moon for these candidates, but infers satellite status independently from the orbit centre.
 
-### 5. Visual Lab maintains its own major moon list and surface lookup
+### 5. The comparison view uses a separate major moon list and surface lookup
 
-The [Lab list](../src/labs/visualLabCatalog.ts#L250) contains 14 of the 31 policy-defined major moons. The [test](../src/labs/visualLabCatalog.test.ts#L83) locks in 14. Missing examples include Mimas, Tethys, Dione and Miranda. Derive the list from the classification or label an intentionally limited sample explicitly.
+The comparison list contains 14 of the 31 policy-defined major moons. The test locks in 14. Missing examples include Mimas, Tethys, Dione and Miranda. Derive the list from the classification or label an intentionally limited sample explicitly.
 
-The [Lab renderer](../src/engine/rendering/VisualLab.ts#L807) looks up canonical profiles alone. For 13 of those 14 moons Atlas also has a Visual-only illustrative map available through [its separate lookup](../src/engine/rendering/FlightLab.ts#L4871). The [Data panel](../src/labs/FlightLabPage.tsx#L661) likewise misses the specific illustrative asset for 467 Solar moons. Use the same selected asset and evidence in the default preview and attribution. Preserve explicit Lab overrides and the [Scientific mode exclusions](../VISUAL_CONTRACT.md).
+The comparison renderer looks up canonical profiles alone. For 13 of those 14 moons Atlas also has a Visual-only illustrative map available through [its separate lookup](../src/engine/rendering/FlightLab.ts#L4871). The [Data panel](../src/labs/FlightLabPage.tsx#L661) likewise misses the specific illustrative asset for 467 Solar moons. Use the same selected asset and evidence in the default preview and attribution. Preserve explicit comparison overrides and the [Scientific mode exclusions](../VISUAL_CONTRACT.md).
 
 ### 6. The STORM 58 transition exposes a conflict between contracts
 
-The [level contract](../project/ATLAS_LEVEL_CONTRACT.md#L52) allows a planetary root to go directly from L1 to L3. The [transition architecture](../project/ATLAS_TRANSITION_ARCHITECTURE.md#L39) requires adjacent levels. At a screen fraction of 0.15, [the shared transition](../src/features/atlas/atlasLevels.ts#L376) for `storm-58` from `planetary` blends L1 and L3 equally. The [level test](../src/features/atlas/atlasLevels.test.ts#L30) accepts the direct path.
+The [level contract](../project/ATLAS_LEVEL_CONTRACT.md#l1--planetary-system) allows a planetary root to go directly from L1 to L3. The [transition architecture](../project/ATLAS_TRANSITION_ARCHITECTURE.md#shared-boundary-state) requires adjacent levels. At a screen fraction of 0.15, [the shared transition](../src/features/atlas/atlasLevels.ts#L376) for `storm-58` from `planetary` blends L1 and L3 equally. The [level test](../src/features/atlas/atlasLevels.test.ts#L30) accepts the direct path.
 
 Resolve what adjacency means when no stellar frame exists. A possible rule is adjacency along the available physical host chain. Document the decision centrally and test entry and exit, including a conventional stellar parent as a control. No artificial parent is needed.
 

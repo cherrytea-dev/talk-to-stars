@@ -2,7 +2,7 @@
 
 > **Purpose:** this contract defines coverage and transitions between adjacent Atlas levels.
 >
-> It applies to the implemented L0–L7 levels and to the addition of L8–L11. It specifies the transition shape, separates visual blending from semantic level changes, and defines minimum checks. [ATLAS_LEVEL_CONTRACT.md](./ATLAS_LEVEL_CONTRACT.md) defines the scientific content of each level, [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) gives the implementation sequence and [PRODUCT_BACKLOG.md](./PRODUCT_BACKLOG.md) tracks outstanding work.
+> It applies to levels L0–L11. It specifies the transition shape, separates visual blending from semantic level changes, and defines minimum checks. [ATLAS_LEVEL_CONTRACT.md](./ATLAS_LEVEL_CONTRACT.md) defines the scientific content of each level. [PRODUCT_BACKLOG.md](./PRODUCT_BACKLOG.md) tracks outstanding work.
 
 ## Principle
 
@@ -186,7 +186,7 @@ For each new `LN↔LN+1` boundary:
 6. Determine which data to preload in the overlap and when to release them. Loading must remain independent of visual progress.
 7. Connect to the shared `from/to/progress` telemetry. An extra field such as `l7Blend` would duplicate the shared state.
 8. Integrate with Navigator, breadcrumbs, the host chain in the URL and restoration on the return zoom.
-9. Update `IMPLEMENTATION_PLAN.md`, `PRODUCT_BACKLOG.md` and actual coverage in `PROJECT_STATUS.md`.
+9. Update `PRODUCT_BACKLOG.md` and actual coverage in `PROJECT_STATUS.md`.
 
 ## Required tests for a new boundary
 

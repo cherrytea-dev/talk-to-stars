@@ -11,5 +11,5 @@
 - SHA-256: `0bde0bbdab3aeb1375ed50d3be522612c6da130b03a7ad491554d6f793039fbb`
 
 The image is presented as an artistic scientific reconstruction, not as a
-photograph or direct full-galaxy observation. In Visual Lab it is mapped to a
+photograph or direct full-galaxy observation. For comparison it is mapped to a
 flat plane and rescaled to the common comparison diameter.

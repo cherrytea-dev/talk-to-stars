@@ -9,7 +9,7 @@ The existing registry, compiler, validator, Worker, result card and Fly pipeline
 - `pulsars` always enforces the versioned broad-pulsar population in the compiler, idempotently and independently of a model-supplied filter.
 - `atnf` preserves all 4,503 source records, including magnetars, XINS, uncertain classes and 74 records without spatial navigation.
 
-Broad classification yields 4,462 records. Period/frequency values use source P0/F0 and derived 1/P; adopted distance and method remain visible. The pack is 5,012,657 bytes, within the existing 5 MiB fetch budget. Citations are shared in the pack and expanded only for returned rows. Source identity is separate from existing navigation identity, preserving planet-host crosswalks. No surface, beam, radius or animation policy is modified. Detailed source/classification/measurement limits: [PULSAR_QUERY_CONTRACT.md(../project/PULSAR_QUERY_CONTRACT.md).
+Broad classification yields 4,462 records. Period/frequency values use source P0/F0 and derived 1/P; adopted distance and method remain visible. The pack is 5,012,657 bytes, within the existing 5 MiB fetch budget. Citations are shared in the pack and expanded only for returned rows. Source identity is separate from existing navigation identity, preserving planet-host crosswalks. No surface, beam, radius or animation policy is modified. Detailed source/classification/measurement limits: [PULSAR_QUERY_CONTRACT.md](../project/PULSAR_QUERY_CONTRACT.md).
 
 ## Findings during implementation
 

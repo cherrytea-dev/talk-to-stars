@@ -3,9 +3,9 @@
 ## Purpose and placement
 
 - Keep `README.md`, `CONTRIBUTING.md` and `AGENTS.md` at the repository root as entry points and contributor/agent instructions. The existing root `VISUAL_CONTRACT.md` remains authoritative; its path is also specified in repository guardrails.
-- Put project architecture, operations, plans, implementation contracts, catalogue imports, source provenance and display models in `project/`.
+- Put project architecture, operations, the backlog, implementation contracts, catalogue imports, source provenance and display models in `project/`.
 - Put internal astronomy research and source-backed object knowledge in `knowledge/`. Sources and limits are essential. These files are not runtime catalogue records, published content or chat context unless a separate integration is explicitly designed and implemented.
-- Put AI chat architecture, setup, capability/evaluation documentation, plans and scientific question cases in `ai/`. The executable registry and engine govern capabilities.
+- Put AI chat architecture, setup, capability/evaluation documentation and scientific question cases in `ai/`. The executable registry and engine govern capabilities.
 - Keep historical investigations, evaluations and their measurements in `reports/`. Identify their date and preserve their historical context rather than silently updating past results.
 - Keep asset-specific attribution, licenses and provenance with the assets where applicable. Retain all required notices and preserve public asset URLs.
 
@@ -22,3 +22,7 @@ Keep AI documentation separate from astronomy content. A skill or document never
 Update relative links and any affected code, scripts, generated reports and public URLs when moving a document. Preserve existing source quotations, multilingual examples and historical measurements. Update section indexes when adding material. Use English for repository documentation and the language conventions in [AGENTS.md](../AGENTS.md).
 
 Publishing knowledge cards or supplying them to AI requires a separate integration design covering source selection, attribution, freshness, and the relationship between narrative and catalogue query results.
+
+## Current information and historical records
+
+Keep the root README short and runnable. Use [project status](./PROJECT_STATUS.md) for current behaviour and limitations, the [backlog](./PRODUCT_BACKLOG.md) for open outcomes and [release history](../reports/release-history.md) for completed versions. Priorities can change without scheduling a release. Keep technical acceptance criteria with their domain contract. Link to evidence from the section index and preserve original measurements when summarising earlier work.

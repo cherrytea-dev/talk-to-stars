@@ -1,6 +1,6 @@
 # Multiple-star import audit
 
-The [machine-readable report](./multiple-star-import-audit.json) records the pinned source revisions and all reasons for exclusion. The [import guide(../project/MULTIPLE_STAR_IMPORT_PIPELINE.md) describes the admission rules and reproduction command.
+The [machine-readable report](./multiple-star-import-audit.json) records the pinned source revisions and all reasons for exclusion. The [import guide](../project/MULTIPLE_STAR_IMPORT_PIPELINE.md) describes the admission rules and reproduction command.
 
 | Result                                                    | Count |
 | --------------------------------------------------------- | ----: |

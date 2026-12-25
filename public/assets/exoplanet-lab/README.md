@@ -12,10 +12,9 @@ The author explicitly permits modification and redistribution and identifies the
 pack as made without generative AI. These are third-party artistic maps, not
 observations or reconstructions of the named exoplanets.
 
-Atlas Visual mode and Visual Lab's **Exoplanet skins** group share these approved
+Atlas Visual mode uses these approved
 artistic maps. Atlas always converts the loaded image to luminance at runtime and
-multiplies it by the planet's catalogue display colour. Lab can also show original
-artwork. Scientific uses the plain colour fallback. The dedicated fictional
+multiplies it by the planet's catalogue display colour. Scientific uses the plain colour fallback. The dedicated fictional
 Kotika surface and all approved Solar System and stellar surfaces are unchanged.
 The stable `sbs-lab-*` IDs remain registered in `EXOPLANET_SURFACE_ASSETS` and the
 canonical asset manifest; `EXOPLANET_LAB_ASSETS` is its compatibility alias.

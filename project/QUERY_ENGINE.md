@@ -1,6 +1,6 @@
 # Local query engine and results table
 
-This is the minimum executable implementation of stages B/C in [the query plan](../ai/QUERY_AI_PLAN.md). [The scientific data contract](./QUERY_DATA_CONTRACT.md) defines the quantities. The local query interface also serves as the integration point for AI. The SQL parser, external federation and independently named scene layers remain separate tasks.
+The browser executes validated queries against versioned local catalogues. [The scientific data contract](./QUERY_DATA_CONTRACT.md) defines the quantities. The local query interface also serves as the integration point for AI. The SQL parser, external federation and independently named scene layers remain separate tasks.
 
 ## Using the query interface
 

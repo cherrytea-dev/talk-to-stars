@@ -1,6 +1,6 @@
 # Local publication review, 2026-11-30
 
-The maintainer selected MIT for original code and a new root commit for the public repository. Export the approved tree from a verified local commit. Historical commits, branches, tags and author metadata stay in the private repository. Preserve attribution and copyright notices in the exported files. The [material review(../project/THIRD_PARTY.md) records the source-specific findings and the L11 retention exception. Google Cloud is the selected infrastructure provider. Public candidate verification and deployment are later steps.
+The maintainer selected MIT for original code and a new root commit for the public repository. Export the approved tree from a verified local commit. Historical commits, branches, tags and author metadata stay in the private repository. Preserve attribution and copyright notices in the exported files. The [material review](../project/THIRD_PARTY.md) records the source-specific findings and the L11 retention exception. Google Cloud is the selected infrastructure provider. Public candidate verification and deployment are later steps.
 
 ## Fresh-copy check
 

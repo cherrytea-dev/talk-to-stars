@@ -187,6 +187,9 @@ test("release excludes WIP, requires all ready work at cut and tags only the che
   integrate("fix");
   cli(root, "release", "prepare", head(root));
   ready("later");
+  mkdirSync(join(review, "reports"));
+  write(review, "reports/release-history.md", "Release 0.1.1");
+  git(review, "add", "--", "reports/release-history.md");
   write(review, "README.md", "0.1.1");
   write(review, "project/PROJECT_STATUS.md", "0.1.1");
   git(
@@ -198,6 +201,7 @@ test("release excludes WIP, requires all ready work at cut and tags only the che
     "--",
     "README.md",
     "project/PROJECT_STATUS.md",
+    "reports/release-history.md",
     "package.json",
   );
   const sha = head(review);

@@ -8,4 +8,4 @@ Candidate: `6cc25504bd7c674d2e5e5eab1530bed974f529ed`. Release checks used an is
 - Isolated full ESLint passed. TypeScript and production build passed. Existing large-chunk and mixed static/dynamic-import warnings remain.
 - Additional broad release-browser checks were not run after the failed unit gate. The candidate remains untagged under the repository release policy.
 
-The feature uses the existing catalogue facade, CelestialSystemTopology, specialized black-hole renderer, proximity loader and URL restoration. Scientific source limits and extension rules are documented in [BLACK_HOLE_PAIRS.md(../project/BLACK_HOLE_PAIRS.md). Physical-system membership queries remain outside enabled AI/query capabilities.
+The feature uses the existing catalogue facade, CelestialSystemTopology, specialized black-hole renderer, proximity loader and URL restoration. Scientific source limits and extension rules are documented in [BLACK_HOLE_PAIRS.md](../project/BLACK_HOLE_PAIRS.md). Physical-system membership queries remain outside enabled AI/query capabilities.
