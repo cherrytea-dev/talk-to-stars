@@ -25,6 +25,7 @@ export interface FlightSnapshot {
   scenarioId?: "crab-nebula" | EventReplayId;
   eventView?: number;
   variant?: number;
+  eventObserver?: boolean;
   /** A manually orbited event uses a local pose distinct from the return position. */
   eventPose?: number[];
   hostChain?: AtlasHostChain;
@@ -128,6 +129,7 @@ export function readFlightSnapshot(search = window.location.search): FlightSnaps
         Number.isFinite(Number(params.get("crabYear"))))
         ? "crab-nebula"
         : event?.id,
+    eventObserver: event?.setting?.legend && params.get("observer") === "1" ? true : undefined,
     variant: event?.comparison?.options[Number(params.get("alternate"))] ? Number(params.get("alternate")) || undefined : undefined,
     eventPose: event ? (parseTuple(params.get("eventPose"), 10) ?? undefined) : undefined,
     eventView: event && Number.isInteger(view) && event.views[view] ? view : undefined,
@@ -187,6 +189,7 @@ export function createFlightUrl(snapshot: FlightSnapshot, baseUrl = window.locat
   url.searchParams.delete("crabYear");
   setOptional(url.searchParams, "scenario", snapshot.scenarioId);
   setOptional(url.searchParams, "eventView", snapshot.eventView?.toString());
+  setOptional(url.searchParams, "observer", snapshot.eventObserver ? "1" : undefined);
   setOptional(url.searchParams, "alternate", snapshot.variant ? String(snapshot.variant) : undefined);
   setOptional(
     url.searchParams,

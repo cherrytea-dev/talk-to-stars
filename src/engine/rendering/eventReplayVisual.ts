@@ -63,7 +63,7 @@ type Resources = {
 };
 type Shot = { eye: Vector3; target?: Vector3; view?: number };
 export type Animation = {
-  frame: (seconds: number, view: number, fit: number, variant: number) => Shot;
+  frame: (seconds: number, view: number, fit: number, variant: number, observer: boolean) => Shot;
   lens?: ReturnType<typeof createBlackHoleVisual>;
   ready?: () => boolean;
 };
@@ -505,23 +505,25 @@ export function createEventReplayVisual(id: EventReplayId, resources: Resources)
   const e = effects(resources),
     actor = builders[id](e);
   let previous:
-    { seconds: number; view: number; fit: number; variant: number; shot: Shot } | undefined;
+    | { seconds: number; view: number; fit: number; variant: number; observer: boolean; shot: Shot }
+    | undefined;
   return {
     root: e.root,
     ready: () => actor.ready?.() ?? true,
     currentView: () => previous?.shot.view,
-    frame(seconds: number, view: number, fit: number, variant = 0) {
+    frame(seconds: number, view: number, fit: number, variant = 0, observer = false) {
       if (
         previous &&
         seconds === previous.seconds &&
         view === previous.view &&
         fit === previous.fit &&
-        variant === previous.variant
+        variant === previous.variant &&
+        observer === previous.observer
       )
         return previous.shot;
       e.seconds.value = seconds;
-      const shot = actor.frame(seconds, view, fit, variant);
-      previous = { seconds, view, fit, variant, shot };
+      const shot = actor.frame(seconds, view, fit, variant, observer);
+      previous = { seconds, view, fit, variant, observer, shot };
       return shot;
     },
     lens: actor.lens,

@@ -33,6 +33,7 @@ describe("local Atlas events", () => {
       simulationTime: new Date(event.milestones[2].timeMs).toISOString(),
       eventView: 2,
       eventPose: [1, 2, 3, 0, 0, 0, 1, 1, 0, 0],
+      eventObserver: event.setting?.legend ? true : undefined,
       variant: event.comparison ? 1 : undefined,
     };
     const url = new URL(createFlightUrl(snapshot, "https://example.test/lab/solar"));
@@ -50,9 +51,10 @@ describe("local Atlas events", () => {
   });
   it("never restores view or comparison flags on ordinary targets", () => {
     const snapshot = readFlightSnapshot(
-      "?p=1,2,3&q=0,0,0,1&s=1&scenario=sun&alternate=1&eventView=2",
+      "?p=1,2,3&q=0,0,0,1&s=1&scenario=sun&alternate=1&eventView=2&observer=1",
     );
     expect(snapshot?.scenarioId).toBeUndefined();
+    expect(snapshot?.eventObserver).toBeUndefined();
     expect(snapshot?.eventView).toBeUndefined();
     expect(snapshot?.variant).toBeUndefined();
   });

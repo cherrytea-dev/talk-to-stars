@@ -1,14 +1,18 @@
+import accretion from "./tidalAccretion.json";
+
 // Display seconds -> seconds relative to the model periapsis. Interpolate in
 // asinh(time) so that hours near the turn get as much attention as later months.
 const DAY = 86400;
 const keys = [
   [0, -7 * 3600],
   [12, -1800],
-  [22, -300],
+  [23, -120],
   [30, 0],
-  [39, 900],
+  [37, 120],
+  [42, 900],
   [50, 3 * 3600],
   [60, DAY],
+  [68, 10 * DAY],
   [74, 26 * DAY],
   [78, 30 * DAY],
   [86, 60 * DAY],
@@ -48,6 +52,38 @@ export function encounterLabel(seconds: number, variant: number) {
   return clock + " · " + source;
 }
 
+// Only the sink total is known. Particle indices do not persist across dumps.
+export function accretedCount(time: number, variant: number) {
+  const run = accretion[variant];
+  if (!run || time > 30 * DAY + 1) return undefined;
+  let left = 0,
+    right = run.changes.length;
+  while (left < right) {
+    const i = (left + right) >> 1;
+    if (run.changes[i][0] <= time) left = i + 1;
+    else right = i;
+  }
+  return left ? run.changes[left - 1][1] : 0;
+}
+
+export function encounterKey(seconds: number, variant: number, observer: boolean) {
+  if (variant === 2) return [];
+  const count = accretedCount(encounterTime(seconds), variant);
+  const sink =
+    count === undefined
+      ? []
+      : [{ color: "#ff7878", label: count.toLocaleString("en-US") + " / 4.19M inside 5 Rg" }];
+  if (seconds >= 78)
+    return [
+      { color: "#ffae64", label: "Cooler gas" },
+      { color: "#a1c9ff", label: "Hotter gas" },
+      ...sink,
+    ];
+  return observer || seconds < 23
+    ? sink
+    : [{ color: "#ffad4d", label: "Bound" }, { color: "#52dcff", label: "Escaping" }, ...sink];
+}
+
 export type EncounterFrame = { day: number; origin: number[]; samples: Float32Array };
 export function readEncounter(buffer: ArrayBuffer): EncounterFrame[] {
   const data = new DataView(buffer);
@@ -84,15 +120,24 @@ export function readEncounter(buffer: ArrayBuffer): EncounterFrame[] {
 const RG_SECONDS = 4.92553565;
 const RT = 47.13;
 export const STAR_RADIUS = RT / 100;
-export function orbitTrack(beta: number, offset = 0) {
+const shallowSpread = 0.5 * ((2 * Math.PI * RG_SECONDS) / (26 * DAY)) ** (2 / 3);
+export function orbitTrack(beta: number, offset = 0, spread = shallowSpread, across = 0) {
   const turning = RT / beta;
   // Initial angular momentum of a Newtonian parabolic pass.
   const peri = (turning * (1 + Math.sqrt(1 - 8 / turning))) / 2;
-  const r0 = peri + offset * STAR_RADIUS;
-  // Normalize the impulse so that the most bound material returns in
-  // roughly 26 days in the shallow model (Price et al., section 3).
-  const energy = 1 + offset * 0.5 * ((2 * Math.PI * RG_SECONDS) / (26 * DAY)) ** (2 / 3);
-  const l2 = r0 * r0 * ((energy * energy) / (1 - 2 / r0) - 1);
+  const energy = 1 + offset * spread;
+  // Small variations across the stellar cross-section change the deflection
+  // angle. Solve for the outer turning point in the effective potential.
+  const l2 =
+    2 *
+    turning *
+    (1 + ((offset + across * Math.sqrt(Math.max(0, beta - 1))) * STAR_RADIUS) / RT) ** 2;
+  let r0 = peri;
+  for (let i = 0; i < 6; i++) {
+    const potential = (1 - 2 / r0) * (1 + l2 / (r0 * r0));
+    const slope = (2 / (r0 * r0)) * (1 - l2 / r0 + (3 * l2) / (r0 * r0));
+    r0 -= (potential - energy * energy) / slope;
+  }
   const acceleration = (r: number) => (-1 + (l2 / r) * (1 - 3 / r)) / (r * r);
   let r = r0,
     v = 0,
@@ -100,7 +145,7 @@ export function orbitTrack(beta: number, offset = 0) {
     time = 0;
   const samples = [0, r, 0];
   while (time <= (offset === 0 ? 366 : 31) * DAY) {
-    const step = 0.012 * r ** 1.5;
+    const step = 0.006 * r ** 1.5;
     v += (acceleration(r) * step) / 2;
     const middle = r + (v * step) / 2;
     phi += (Math.sqrt(l2) * step) / (middle * middle);
@@ -126,4 +171,33 @@ export function orbitTrack(beta: number, offset = 0) {
       phi: Math.sign(seconds) * (samples[a + 2] * (1 - f) + samples[b + 2] * f),
     };
   };
+}
+
+// Fit the high-energy flank to the first post-encounter dump. A percentile
+// avoids letting a few shocked ejecta set the energy of the whole stream.
+// The mirrored bound side is a model assumption, independent of sink counts.
+export function deepSpread(initial: EncounterFrame, month: EncounterFrame) {
+  const ranks: number[] = [],
+    radii: number[] = [];
+  for (let i = 0; i < initial.samples.length; i += 7) {
+    ranks.push(initial.samples[i + 2] / STAR_RADIUS);
+    const s = month.samples;
+    if (s[i + 6] > 0) radii.push(Math.hypot(s[i], s[i + 1], s[i + 2]));
+  }
+  const upper = (a: number[]) => a.sort((x, y) => x - y)[Math.floor(0.99 * a.length)];
+  const offset = upper(ranks),
+    radius = upper(radii);
+  const elapsed = month.day * DAY - accretion[1].periSeconds;
+  let low = 0,
+    high = 0.001;
+  for (let i = 0; i < 16; i++) {
+    const mid = (low + high) / 2;
+    if (orbitTrack(5, offset, mid)(elapsed).r < radius) low = mid;
+    else high = mid;
+  }
+  return (low + high) / 2;
+}
+
+export function initialEpoch(variant: number) {
+  return -(accretion[variant]?.periSeconds ?? 7 * 3600);
 }

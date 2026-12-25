@@ -1708,6 +1708,8 @@ export function FlightLabPage() {
   );
   const comparison = activeEvent?.comparison;
   const variant = labState.replayScenario?.variant ?? 0;
+  const observer = labState.replayScenario?.eventObserver ?? false;
+  const eventLegend = activeEvent?.setting?.legend?.(replayTimeMs / 1000, variant, observer);
   const milestones = comparison?.options[variant]?.milestones ?? replayTimeline?.milestones;
   const cue = activeEvent && milestones?.filter(({timeMs}) => timeMs <= replayTimeMs).at(-1);
   const replayMilestone = milestones?.find(
@@ -3231,13 +3233,29 @@ export function FlightLabPage() {
                 </div>
               )}
               {comparison && (
-                <label className="camera-replay-follow replay-comparison">
-                  {comparison.label}
-                  <select value={variant}
-                    onChange={event => labRef.current?.setEventComparison(Number(event.target.value))}>
-                    {comparison.options.map(({label},index)=><option key={label} value={index}>{label}</option>)}
-                  </select>
-                </label>
+                <div className="replay-comparison">
+                  <label className="camera-replay-follow">
+                    {comparison.label}
+                    <select value={variant}
+                      onChange={event => labRef.current?.setEventComparison(Number(event.target.value))}>
+                      {comparison.options.map(({label},index)=><option key={label} value={index}>{label}</option>)}
+                    </select>
+                  </label>
+                  {eventLegend && (
+                    <label className="camera-replay-follow">
+                      <input type="checkbox" checked={observer}
+                        onChange={event => labRef.current?.setEventObserver(event.target.checked)} />
+                      Lensing
+                    </label>
+                  )}
+                </div>
+              )}
+              {!isTravelling && eventLegend && eventLegend.length > 0 && (
+                <div className="replay-legend">
+                  {eventLegend.map(({color, label}) => (
+                    <span key={color}><i style={{ backgroundColor: color }} />{label}</span>
+                  ))}
+                </div>
               )}
               {replayTimeline && milestones && (
                 <ReplayTimeline

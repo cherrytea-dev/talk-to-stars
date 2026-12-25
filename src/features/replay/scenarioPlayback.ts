@@ -102,6 +102,7 @@ export interface ScenarioTimeState {
   endTime: string;
   eventView?: number;
   variant?: number;
+  eventObserver?: boolean;
   manualCamera?: boolean;
   formationFollow?: FormationBody;
 }

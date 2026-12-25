@@ -1,7 +1,17 @@
 import { dot, exp as gaussian, materialOpacity, positionView, uv } from "three/tsl";
-import { MathUtils, Quaternion, Vector3 } from "three/webgpu";
 import {
+  MathUtils,
+  Mesh,
+  MeshBasicMaterial,
+  Quaternion,
+  SphereGeometry,
+  Vector3,
+} from "three/webgpu";
+import {
+  accretedCount,
+  deepSpread,
   encounterTime,
+  initialEpoch,
   orbitTrack,
   readEncounter,
   STAR_RADIUS,
@@ -16,21 +26,26 @@ const { sin, cos, log, exp } = Math;
 const DAY = 86400;
 const mixDistance = (a: number, b: number, f: number) => exp(lerp(log(a), log(b), f));
 
-// Orient the orbit from the published initial stellar centre. The wide control
-// uses the same periapsis direction as the shallow pass.
-function trajectory(beta: number, initial: EncounterFrame) {
+// Interpolate orbits across both energy and transverse angular momentum.
+// Each seed stays on the same trajectory when scrubbing in either direction.
+const columns = 129,
+  rows = 5;
+function trajectory(beta: number, run: EncounterFrame[]) {
   const centre = orbitTrack(beta);
-  const [x, y] = initial.origin;
-  const angle = Math.atan2(y, x) - orbitTrack(Math.max(1, beta))(-7 * 3600).phi;
-  const tracks =
-    beta < 1 ? [] : Array.from({ length: 129 }, (_, i) => orbitTrack(beta, i / 64 - 1));
+  const [x, y] = run[0].origin;
+  const angle =
+    Math.atan2(y, x) - orbitTrack(Math.max(1, beta))(initialEpoch(beta === 5 ? 1 : 0)).phi;
+  const spread = beta === 5 ? deepSpread(run[0], run[1]) : undefined;
+  const tracks = Array.from({ length: beta < 1 ? 0 : columns * (beta === 5 ? rows : 1) }, (_, i) =>
+    orbitTrack(beta, (i % columns) / 64 - 1, spread, (Math.floor(i / columns) - 2) * 0.25),
+  );
   return { centre, angle, tracks };
 }
 
 export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Effects): Animation {
   const runs = resources.files?.map(readEncounter);
   if (!runs || runs.length !== 2) throw new Error("Missing Price et al. snapshots");
-  const paths = [trajectory(1, runs[0][0]), trajectory(5, runs[1][0]), trajectory(0.4, runs[0][0])];
+  const paths = [trajectory(1, runs[0]), trajectory(5, runs[1]), trajectory(0.4, runs[0])];
   const world = {
     radius: 1,
     orientation: new Quaternion(),
@@ -41,6 +56,21 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   root.add(lens.mesh);
   lens.setOpacity(1);
   const sun = star("#ffcc8a");
+  sun.name = "Encounter star";
+  const horizon = new Mesh(new SphereGeometry(1, 64, 32), new MeshBasicMaterial({ color: 0 }));
+  root.add(horizon);
+  function circle(color: string) {
+    const { line, points } = guide(color);
+    for (let i = 0; i <= 180; i++) {
+      const a = (i * Math.PI) / 90;
+      points.setXYZ(i, cos(a), 0, sin(a));
+    }
+    return line;
+  }
+  const rim = circle("#c8d8ec");
+  const sink = circle("#ff6363");
+  const marker = glow(0.22, "#ff4a32");
+  const arrows = ["#ffad4d", "#52dcff"].map(guide);
   const halo = glow(1, "#ff9950");
   const core = glow(1, "#ff813b", true);
   const arc = guide("#f5bd7c");
@@ -62,8 +92,8 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
     return layer;
   }
   const sheets = [densityField(), densityField()];
-  const stream = cloud(count, 0.105, 1);
-  const spine = new Float32Array(129 * 2);
+  const stream = cloud(count, 0.086, 1);
+  const spine = new Float32Array(columns * rows * 2);
   // Cross-fade neighbouring fields, never morph unrelated particles. Limit
   // advection to a fraction of the local crossing time near the centre.
   function deposit(
@@ -100,69 +130,52 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
 
   return {
     lens,
-    frame(t, view, _fit, variant) {
+    frame(t, view, _fit, variant, observer) {
       const wide = variant === 2,
         deep = variant === 1;
       const run = runs[deep ? 1 : 0];
       const { centre, angle, tracks } = paths[variant];
       const time = encounterTime(t);
-      const day = time / DAY;
+      const day = (time - initialEpoch(variant)) / DAY;
       const orbit = centre(time);
       const phi = angle + orbit.phi;
       const px = orbit.r * cos(phi),
         pz = -orbit.r * sin(phi);
       const fade = wide ? 0 : ramp(t, 74, 78);
       const tide = wide ? 0.15 * (centre(0).r / orbit.r) ** 3 : ramp(t, 12, 30) * (deep ? 4 : 1.75);
-      const split = wide ? 0 : ramp(t, deep ? 26 : 29, deep ? 31 : 36);
-
-      // One uniform change of units per shot keeps the full orbit and the
-      // sub-AU close-up inside the same local camera's depth range.
-      const overview = orbit.r * (wide ? 1.42 : deep ? 2.45 : 1.67);
-      const lateRange = mixDistance(19000, 140000, ramp(t, 78, 120)) * (deep ? 1.45 : 1);
+      const split = wide ? 0 : ramp(t, 23, deep ? 30 : 34);
+      // Lock the orbital frame throughout the pass, including the scale
+      // between -120 and +120 s. The two close-ups are explicitly selected.
+      const fixed = centre(120).r;
+      const excess = Math.max(0, orbit.r - fixed);
+      const overview =
+        (fixed + excess * ramp(excess, 0, fixed * 0.65)) *
+        (2.18 + (wide ? 0 : 0.65 * ramp(t, 43, 72)));
+      const lateRange = mixDistance(32000, 220000, ramp(t, 78, 120)) * (deep ? 1.12 : 1);
       const wideShot = mixDistance(overview, lateRange, fade);
-      const close = wide
-        ? 3.5
-        : deep
-          ? mixDistance(3.2, overview, ramp(t, 21, 28))
-          : 3.2 + 2 * ramp(t, 20, 30) + 0.0015 * Math.max(0, time);
-      const follow =
-        view === 3
-          ? 1
-          : view === 0
-            ? 1 - ramp(t, 2, 12) + ramp(t, 16, 24) * (1 - ramp(t, deep ? 26 : 56, deep ? 32 : 71))
-            : 0;
-      const track = follow * (wide ? 1 : 1 - ramp(t, 56, 71));
-      const tourInner = view === 0 ? ramp(t, 94, 105) * (1 - ramp(t, 108, 120)) : 0;
-      const inner = wide ? 0 : view === 4 ? 1 : tourInner;
-      const range = mixDistance(mixDistance(wideShot, close, track), 36, inner);
+      const track = view === 3 ? (wide ? 1 : 1 - ramp(t, 40, 65)) : 0;
+      const inner = view === 4 && !wide;
+      const range = inner ? 36 : mixDistance(wideShot, 3.5 + 5 * tide, track);
       const scale = 7 / range;
       world.radius = 2 * scale;
       lens.mesh.scale.setScalar(world.extentRs * world.radius);
-      lens.mesh.visible = world.radius > 0.0001;
-      lens.setReplayFlow(t * 17, wide ? 0 : ramp(t, 74, 91) * 1.1);
-      const centreWeight = wide ? 0.45 : lerp(0.42, 0, ramp(t, 63, 88));
-      // During logarithmic zoom, constrain the offset in screen space as
-      // well as in world space so the shrinking star cannot leave the frame.
-      const focus =
-        (1 - inner) *
-        (track > 0
-          ? Math.max(lerp(centreWeight, 1, track), 1 - (0.36 * range) / orbit.r)
-          : centreWeight);
-      const target = new Vector3(px * focus * scale, 0, pz * focus * scale);
-      const elevation =
-        view === 1
-          ? 1.565
-          : view === 2
-            ? 0.055
-            : view === 4
-              ? 0.25
-              : 0.35 + 0.84 * ramp(t, 30, 58) - 0.8 * ramp(t, 79, 111);
-      const azimuth =
-        view === 0
-          ? lerp(-0.45 + 0.014 * t, angle - 2 * Math.PI, ramp(t, 10, 24) * (1 - ramp(t, 35, 60)))
-          : view === 2
-            ? 1.32
-            : 0.12;
+      lens.mesh.visible = (observer || (inner && t >= 78)) && world.radius > 0.0001;
+      lens.setSettings({ lensing: observer });
+      lens.setReplayFlow(t * 17, wide ? 0 : ramp(t, 78, 91) * 1.1);
+      horizon.visible = !lens.mesh.visible;
+      horizon.scale.setScalar(world.radius);
+      rim.visible = !observer;
+      rim.scale.setScalar(Math.max(0.047, world.radius * 1.005));
+      rim.material.opacity = 0.58;
+      const removed = accretedCount(time, variant);
+      sink.visible = !observer && removed !== undefined && 5 * scale > 0.055;
+      sink.scale.setScalar(5 * scale);
+      sink.material.opacity = 0.42;
+      marker.visible = !observer && !!removed;
+      marker.material.opacity = removed ? 0.32 + 0.48 * ramp(Math.log1p(removed), 0, 8) : 0;
+      const target = new Vector3(px * track * scale, 0, pz * track * scale);
+      const elevation = view === 1 ? 1.565 : view === 2 ? 0.055 : inner ? 0.25 : 1.22;
+      const azimuth = view === 2 ? 1.32 : 1.05;
       const eye = new Vector3(
         sin(azimuth) * cos(elevation),
         sin(elevation),
@@ -184,8 +197,8 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       core.position.copy(halo.position);
       core.scale.setScalar(Math.max(0.115, 3.8 * radius));
       core.material.opacity = (1 - split) * (1 - ramp(radius, 0.01, 0.095));
-      arc.line.visible = t < 53 || wide;
-      arc.line.material.opacity = 0.23 * (1 - track) * (wide ? 1 : 1 - ramp(t, 33, 53));
+      arc.line.visible = !observer && (t < 53 || wide);
+      arc.line.material.opacity = 0.42 * (1 - track) * (wide ? 1 : 1 - ramp(t, 33, 53));
       if (arc.line.visible) {
         for (let i = 0; i < 181; i++) {
           const f = (i - 90) / 90;
@@ -202,11 +215,15 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
 
       stream.sprites.visible = split > 0 && fade < 1;
       stream.material.opacity = 0;
+      for (const { line } of arrows) line.visible = false;
       if (stream.sprites.visible) {
+        const stretch = ramp(t, 25, 42);
         for (let i = 0; i < tracks.length; i++) {
-          const offset = i / 64 - 1;
+          const offset = (i % columns) / 64 - 1;
           const o = tracks[i](time);
-          const radial = o.r + offset * STAR_RADIUS * tide * (1 - ramp(t, 30, 42));
+          // Taper the illustrative stretch before it can cross the numerical sink.
+          const extension = Math.min(o.r - 5, STAR_RADIUS * tide * (1 - stretch));
+          const radial = o.r + offset * extension;
           spine[2 * i] = radial * cos(o.phi + angle);
           spine[2 * i + 1] = -radial * sin(o.phi + angle);
         }
@@ -214,22 +231,56 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
         const thickness = (1 + 0.3 * log(1 + Math.abs(time) / 1000)) / Math.sqrt(length);
         for (let i = 0, j = 0; i < seeds.length; i += 7, j += 3) {
           const f = MathUtils.clamp((seeds[i + 2] / STAR_RADIUS + 1) * 64, 0, 127.999);
-          const k = Math.floor(f) * 2;
-          const a = f % 1;
           const dy = seeds[i],
             dz = seeds[i + 1];
-          stream.positions[j] =
-            (lerp(spine[k], spine[k + 2], a) + dz * thickness * sin(phi)) * scale;
+          const g = deep ? MathUtils.clamp(2 + ((2 * dz) / STAR_RADIUS) * stretch, 0, 3.999) : 0;
+          const k = 2 * (Math.floor(f) + columns * Math.floor(g));
+          const m = deep ? k + 2 * columns : k;
+          const a = f % 1,
+            b = g % 1;
+          const x = lerp(lerp(spine[k], spine[k + 2], a), lerp(spine[m], spine[m + 2], a), b);
+          const z = lerp(
+            lerp(spine[k + 1], spine[k + 3], a),
+            lerp(spine[m + 1], spine[m + 3], a),
+            b,
+          );
+          stream.positions[j] = (x + dz * thickness * sin(phi)) * scale;
           stream.positions[j + 1] = dy * thickness * scale;
-          stream.positions[j + 2] =
-            (lerp(spine[k + 1], spine[k + 3], a) + dz * thickness * cos(phi)) * scale;
-          const energy = f / 128;
-          stream.colors[j] = 1;
-          stream.colors[j + 1] = 0.66 - 0.43 * energy;
-          stream.colors[j + 2] = 0.34 - 0.28 * energy;
+          stream.positions[j + 2] = (z + dz * thickness * cos(phi)) * scale;
+          const escape = ramp(f, 62, 66);
+          stream.colors[j] = observer ? 1 : 1 - 0.97 * escape;
+          stream.colors[j + 1] = observer ? 0.66 - (0.43 * f) / 128 : 0.31 + 0.35 * escape;
+          stream.colors[j + 2] = observer ? 0.34 - (0.28 * f) / 128 : 0.035 + 1.25 * escape;
         }
-        stream.material.opacity = (0.015 + 0.11 * ramp(t, 36, 64)) * split * (1 - fade);
+        stream.material.opacity =
+          (0.008 + 0.022 * stretch + 0.11 * ramp(t, 50, 70)) * split * (1 - fade);
         stream.update();
+
+        // Short velocity arrows follow two representative parcels. Do not
+        // draw a line connecting the hole to material that has flown past.
+        for (const [index, { line, points }] of arrows.entries()) {
+          const sample = tracks[(deep ? 2 * columns : 0) + (index ? 116 : 1)];
+          const end = sample(time);
+          const opacity = ramp(t, 38, 51) * (1 - fade);
+          line.visible = !observer && opacity > 0 && end.phi < 2 * Math.PI;
+          if (!line.visible) continue;
+          line.material.opacity = 0.94 * opacity;
+          const start = sample(time - Math.max(1, time * 0.004));
+          const x = end.r * cos(end.phi + angle) * scale,
+            z = -end.r * sin(end.phi + angle) * scale;
+          const dx = x - start.r * cos(start.phi + angle) * scale;
+          const dz = z + start.r * sin(start.phi + angle) * scale;
+          const size = 0.155 / Math.max(0.0000001, Math.hypot(dx, dz));
+          const ux = dx * size,
+            uz = dz * size;
+          points.setXYZ(0, x - ux, 0, z - uz);
+          points.setXYZ(1, x + ux, 0, z + uz);
+          points.setXYZ(2, x + 0.22 * ux - 0.45 * uz, 0, z + 0.22 * uz + 0.45 * ux);
+          points.setXYZ(3, x + ux, 0, z + uz);
+          points.setXYZ(4, x + 0.22 * ux + 0.45 * uz, 0, z + 0.22 * uz - 0.45 * ux);
+          line.geometry.setDrawRange(0, 5);
+          points.needsUpdate = true;
+        }
       }
       const next = run.findIndex((frame) => frame.day >= day);
       const hi = next < 0 ? run.length - 1 : Math.max(2, next);

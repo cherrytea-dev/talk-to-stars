@@ -1,6 +1,6 @@
 import type { ReplayMilestone } from "./replayDirector";
 
-import { encounterLabel } from "./tidalEncounter";
+import { encounterLabel, encounterKey } from "./tidalEncounter";
 
 type Cue = [seconds: number, label: string, description: string, marker: ReplayMilestone["marker"]];
 
@@ -25,6 +25,7 @@ function event<Id extends string>(
     anchor: string;
     arrival: string;
     files: string[];
+    legend?: typeof encounterKey;
     clock: (seconds: number, variant: number) => string;
   },
 ) {
@@ -77,13 +78,34 @@ const encounterCues = (deep: boolean): Cue[] => [
       : "The star loses cohesion as it swings past the hole.",
     "crossing",
   ],
-  [50, "Debris", "Small energy differences stretch the gas into a long stream.", "separation"],
+  [
+    42,
+    "Outbound",
+    "Both sides fly out. The near side has lost enough energy to return.",
+    "separation",
+  ],
+  [
+    50,
+    "Stretching",
+    deep
+      ? "A few particles have crossed the red boundary. Most gas is still moving out."
+      : "Different orbital speeds stretch the debris faster than it can regroup.",
+    "separation",
+  ],
+  [
+    68,
+    "Turnaround",
+    deep
+      ? "The most tightly bound tip is heading back. Faster gas keeps moving out."
+      : "The bound tip slows first. Even bound gas travels out before turning back.",
+    "orbit",
+  ],
   [
     74,
     "Return",
     deep
-      ? "Debris can shock and launch a fast outflow."
-      : "The most bound gas begins to return in the simulation.",
+      ? "Returning gas can collide with outgoing debris. Colours now shift to heat."
+      : "The bound tip swings around the hole. Colours now shift to heat.",
     "orbit",
   ],
   [78, "Day 30", "Particle snapshots begin here. Colour traces internal energy.", "reference"],
@@ -95,7 +117,12 @@ const encounterCues = (deep: boolean): Cue[] => [
       : "Returning gas meets the outgoing flow and heats up.",
     "expansion",
   ],
-  [105, "Inner flow", "An illustrative close-up shows gas falling towards the horizon.", "orbit"],
+  [
+    105,
+    "Inner flow",
+    "Choose Inner flow to inspect the centre. Disc emission is illustrative.",
+    "orbit",
+  ],
   [
     120,
     "One year",
@@ -114,7 +141,7 @@ export const EVENT_REPLAYS = [
     "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
     "Price et al. 2024 · Simulation data",
     "https://zenodo.org/records/11438154",
-    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early orbit and wide flyby are approximations. From day 30 the two disruptions blend sampled gas distributions from relativistic simulations. Colours, apparent widths and inner emission are illustrative.",
+    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. Early orbits and debris colours are model estimates. Red counts gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 30 the two disruptions blend sampled gas distributions from relativistic simulations. Colours, apparent widths and inner emission are illustrative.",
     ["Tour", "Orbital plane from above", "Edge on", "Follow the star", "Inner flow"],
     encounterCues(false),
     {
@@ -129,7 +156,9 @@ export const EVENT_REPLAYS = [
             [0, "Approach", "The same star enters on a wider orbit.", "start"],
             [12, "Weak tides", "Self-gravity holds the star together.", "flyby"],
             [30, "Pericentre", "The star passes outside the tidal radius.", "crossing"],
+            [42, "Outbound", "The star stays together as it leaves.", "separation"],
             [50, "Receding", "The intact star moves away from the hole.", "separation"],
+            [68, "No return", "There is no bound debris to turn back.", "orbit"],
             [74, "Escape", "The star slows down as it climbs away.", "orbit"],
             [78, "Day 30", "There is no disrupted stream in this comparison.", "reference"],
             [94, "Outbound", "The star continues along a parabolic orbit.", "expansion"],
@@ -144,6 +173,7 @@ export const EVENT_REPLAYS = [
       arrival: "NGC 4945 · illustrative setting",
       files: ["/assets/tidal/beta1.bin", "/assets/tidal/beta5.bin"],
       clock: encounterLabel,
+      legend: encounterKey,
     },
   ),
   event(

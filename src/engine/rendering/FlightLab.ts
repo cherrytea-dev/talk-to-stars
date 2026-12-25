@@ -848,6 +848,7 @@ type ScenarioReplayRuntime = ScenarioPlayback &
     formationFollow?: FormationBody;
     eventView?: number;
     variant?: number;
+    eventObserver?: boolean;
     arrival?: {
       load: AbortController;
       files?: ArrayBuffer[];
@@ -1614,6 +1615,7 @@ export class FlightLab {
       scenarioId: this.scenarioReplay?.kind === "crab" ? CRAB_NEBULA.id : event?.id,
       eventView: event?.eventView,
       variant: event?.variant,
+      eventObserver: event?.eventObserver,
       eventPose: event && !event.cameraAssistEnabled ? [
         ...this.camera.position.toArray(), ...quaternion.toArray(), ...this.eventFocus.toArray(),
       ] : undefined,
@@ -2938,6 +2940,14 @@ export class FlightLab {
     );
   }
 
+  setEventObserver(enabled: boolean) {
+    const replay = this.scenarioReplay;
+    if (replay?.kind !== "event" || !findEventReplay(replay.id)?.setting?.legend) return;
+    replay.eventObserver = enabled;
+    this.updateEventFrame();
+    this.emitState();
+  }
+
   setEventComparison(variant: number) {
     const replay = this.scenarioReplay;
     if (replay?.kind !== "event" || !findEventReplay(replay.id)?.comparison?.options[variant]) return;
@@ -2964,7 +2974,7 @@ export class FlightLab {
     if (!replay.cameraAssistEnabled && !replay.eventView)
       replay.eventView = this.eventActor.currentView() ?? 0;
     const fit = eventCameraFit(this.camera);
-    const shot = this.eventActor.frame(this.simulationTimeMs / 1000, replay.eventView ?? 0, fit, replay.variant);
+    const shot = this.eventActor.frame(this.simulationTimeMs / 1000, replay.eventView ?? 0, fit, replay.variant, replay.eventObserver);
     if (replay.cameraAssistEnabled) {
       applyEventCamera(this.camera, shot, fit, this.eventFocus);
       this.controller.enterOrbitMode(this.eventFocus);
@@ -4019,6 +4029,7 @@ export class FlightLab {
     if (event) {
       this.replaySelectedScenario(event.id, snapshot);
       if (snapshot.eventView) this.setEventView(snapshot.eventView);
+      if (snapshot.eventObserver) this.setEventObserver(true);
       if (snapshot.variant) this.setEventComparison(snapshot.variant);
       this.seekReplay(Date.parse(snapshot.simulationTime ?? "") || 0);
       if (snapshot.eventPose && this.scenarioReplay && !event.setting) {
@@ -4521,6 +4532,7 @@ export class FlightLab {
             formationFollow: this.scenarioReplay.formationFollow,
             eventView: this.scenarioReplay.eventView,
             variant: this.scenarioReplay.variant,
+            eventObserver: this.scenarioReplay.eventObserver,
             manualCamera: this.scenarioReplay.kind === "event" && !this.scenarioReplay.cameraAssistEnabled,
           }
         : null,
