@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { checkMaster, outputs, publish } from "./production.mjs";
+import { checkMain, outputs, publish } from "./production.mjs";
 
 const sha = "a".repeat(40);
 
@@ -30,7 +30,7 @@ function fixture(t, expectedSha = sha) {
   let site = null;
   let staged;
   const api = {
-    checkMaster: async (ref) => assert.equal(ref, expectedSha),
+    checkMain: async (ref) => assert.equal(ref, expectedSha),
     readSite: async () => site,
     describe: (name) => ({ state: "ACTIVE", labels: { atlas_digest: deployed.get(name) } }),
     writeSite: (metadata) => {
@@ -82,7 +82,7 @@ function fixture(t, expectedSha = sha) {
   return { api, put, calls, build: () => outputs(root), site: () => site };
 }
 
-test("first master release deploys functions before Hosting, then compares each built payload independently", async (t) => {
+test("first main release deploys functions before Hosting, then compares each built payload independently", async (t) => {
   const { api, put, calls, build, site } = fixture(t);
   const release = async (expected) => {
     calls.length = 0;
@@ -90,7 +90,7 @@ test("first master release deploys functions before Hosting, then compares each 
     assert.deepEqual(calls, expected);
   };
   await release(["ai-chat", "gaia-source", "hosting"]);
-  assert.deepEqual(site(), { version: "0.37.0", sha, channel: "master", digest: build().hosting });
+  assert.deepEqual(site(), { version: "0.37.0", sha, channel: "main", digest: build().hosting });
   put("project/status.md");
   await release([]);
   put("functions/ai-chat/dist/aiChat.js", "changed shared logic");
@@ -114,7 +114,7 @@ test("a dropped GitHub socket after AI retries only the branch read before Gaia"
   const waits = [];
   let reads = 0;
   async function request(url, options) {
-    assert.ok(url.endsWith("/git/ref/heads/master"));
+    assert.ok(url.endsWith("/git/ref/heads/main"));
     assert.equal(options.headers.connection, "close");
     assert.equal(options.redirect, "error");
     if (++reads === 3) {
@@ -123,14 +123,14 @@ test("a dropped GitHub socket after AI retries only the branch read before Gaia"
     }
     return Response.json({ object: { sha } });
   }
-  api.checkMaster = (ref) => checkMaster(ref, request, (ms) => waits.push(ms));
+  api.checkMain = (ref) => checkMain(ref, request, (ms) => waits.push(ms));
   await publish(build(), sha, api);
   assert.deepEqual(waits, [1000]);
   assert.equal(reads, 5);
   assert.deepEqual(calls, ["ai-chat", "gaia-source", "hosting"]);
 });
 
-test("master checks stop on an unverified or changed ref even after a socket failure", async () => {
+test("main checks stop on an unverified or changed ref even after a socket failure", async () => {
   for (const [result, message] of [
     [() => Response.json({ object: { sha: "b".repeat(40) } }), /superseded/],
     [() => Response.json({}), /Invalid GitHub/],
@@ -139,7 +139,7 @@ test("master checks stop on an unverified or changed ref even after a socket fai
     let reads = 0;
     const request = () => (++reads === 1 ? socketFailure() : result());
     await assert.rejects(
-      checkMaster(sha, request, () => {}),
+      checkMain(sha, request, () => {}),
       message,
     );
     assert.equal(reads, 2);
@@ -149,7 +149,7 @@ test("master checks stop on an unverified or changed ref even after a socket fai
 test("persistent GitHub socket failures block publication after three reads", async (t) => {
   const { api, build, calls } = fixture(t);
   const waits = [];
-  api.checkMaster = (ref) => checkMaster(ref, socketFailure, (ms) => waits.push(ms));
+  api.checkMain = (ref) => checkMain(ref, socketFailure, (ms) => waits.push(ms));
   await assert.rejects(publish(build(), sha, api), /3 attempts: UND_ERR_SOCKET/);
   assert.deepEqual(waits, [1000, 2000]);
   assert.deepEqual(calls, []);
@@ -187,7 +187,7 @@ test("superseded runs, unreadable state and wrong Firebase targets fail closed",
   );
   assert.deepEqual(calls, []);
   let checks = 0;
-  api.checkMaster = () => {
+  api.checkMain = () => {
     if (++checks === 3) throw new Error("superseded");
   };
   await assert.rejects(publish(build(), sha, api), /superseded/);

@@ -6,9 +6,9 @@ import { join } from "node:path";
 import test from "node:test";
 import { canSkip } from "./production-plan.mjs";
 
-const push = { ref: "refs/heads/master", before: "a".repeat(64), after: "b".repeat(64) };
+const push = { ref: "refs/heads/main", before: "a".repeat(64), after: "b".repeat(64) };
 const previous = {
-  head_branch: "master",
+  head_branch: "main",
   head_sha: push.before,
   event: "push",
   status: "completed",
@@ -16,7 +16,7 @@ const previous = {
 };
 const docs = () => ["project/README.md", "scripts/atlas.mjs", ".agents/skills/atlas-work/SKILL.md"];
 
-test("only known local paths following a successful previous master push can skip", async () => {
+test("only known local paths following a successful previous main push can skip", async () => {
   assert.equal(await canSkip(push, docs, () => previous), true);
   for (const result of [
     undefined,
@@ -25,6 +25,7 @@ test("only known local paths following a successful previous master push can ski
     { ...previous, status: "in_progress" },
     { ...previous, head_sha: push.after },
     { ...previous, head_branch: "staging" },
+    { ...previous, head_branch: "master" },
     { ...previous, event: "pull_request" },
   ]) {
     assert.equal(await canSkip(push, docs, () => result), false);
@@ -38,6 +39,7 @@ test("only known local paths following a successful previous master push can ski
 
 test("unknown ranges, runtime, public docs and CI inputs always get full verification", async () => {
   for (const event of [
+    { ref: "refs/heads/master" },
     { forced: true },
     { created: true },
     { before: "0".repeat(64) },
@@ -77,7 +79,7 @@ function scratch(t) {
 test("the planner checks the whole push and catches moves out of production paths", async (t) => {
   const cwd = scratch(t);
   const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-  git("init", "-q", "-b", "master");
+  git("init", "-q", "-b", "main");
   git("config", "user.name", "Test");
   git("config", "user.email", "test@example.org");
   writeFileSync(join(cwd, "index.html"), "site");

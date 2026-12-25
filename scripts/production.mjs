@@ -112,9 +112,9 @@ const transientReads = new Set([
   "EAI_AGAIN",
 ]);
 
-export async function checkMaster(sha, request = fetch, wait = sleep) {
+export async function checkMain(sha, request = fetch, wait = sleep) {
   const url =
-    "https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + "/git/ref/heads/master";
+    "https://api.github.com/repos/" + process.env.GITHUB_REPOSITORY + "/git/ref/heads/main";
   for (let attempt = 1; ; attempt++) {
     try {
       // Synchronous cloud deployments can leave a pooled GitHub socket idle for minutes.
@@ -123,21 +123,21 @@ export async function checkMaster(sha, request = fetch, wait = sleep) {
         redirect: "error",
         signal: AbortSignal.timeout(15000),
       });
-      requireState(response.ok, "Cannot verify GitHub master: HTTP " + response.status);
+      requireState(response.ok, "Cannot verify GitHub main: HTTP " + response.status);
       const tip = (await response.json()).object?.sha;
-      requireState(isCommitId(tip), "Invalid GitHub master response");
-      requireState(tip === sha, "Run superseded: GitHub master changed");
+      requireState(isCommitId(tip), "Invalid GitHub main response");
+      requireState(tip === sha, "Run superseded: GitHub main changed");
       return;
     } catch (error) {
       const code = error.cause?.code ?? error.code;
       if (error.name !== "TimeoutError" && !transientReads.has(code)) throw error;
       const reason = error.name === "TimeoutError" ? error.name : code;
       if (attempt === 3) {
-        throw new Error("Cannot verify GitHub master after 3 attempts: " + reason, {
+        throw new Error("Cannot verify GitHub main after 3 attempts: " + reason, {
           cause: error,
         });
       }
-      console.warn("Retrying GitHub master check after " + reason);
+      console.warn("Retrying GitHub main check after " + reason);
       await wait(attempt * 1000);
     }
   }
@@ -181,7 +181,7 @@ function report(line) {
 const cloud = {
   describe,
   readSite,
-  checkMaster,
+  checkMain,
   checkRoutes,
   retry,
   report,
@@ -202,7 +202,7 @@ const cloud = {
 
 export async function publish(build, sha, api) {
   requireState(isCommitId(sha), "Invalid release commit");
-  await api.checkMaster(sha);
+  await api.checkMain(sha);
   const previous = await api.readSite();
   const status = build.functions.map(({ name }) => {
     const current = api.describe(name);
@@ -214,7 +214,7 @@ export async function publish(build, sha, api) {
       api.report(fn.name + " unchanged");
       continue;
     }
-    await api.checkMaster(sha);
+    await api.checkMain(sha);
     api.run("gcloud", [
       "functions",
       "deploy",
@@ -244,8 +244,8 @@ export async function publish(build, sha, api) {
   }
   let site = previous;
   if (previous?.digest !== build.hosting || previous?.version !== build.version) {
-    await api.checkMaster(sha);
-    site = { version: build.version, sha, digest: build.hosting, channel: "master" };
+    await api.checkMain(sha);
+    site = { version: build.version, sha, digest: build.hosting, channel: "main" };
     api.writeSite(site);
     api.run("firebase", ["deploy", "--only", "hosting", "--project", project, "--non-interactive"]);
     api.report("Hosting deployed at " + sha);
@@ -259,9 +259,9 @@ async function main() {
   requireState(
     GITHUB_ACTIONS === "true" &&
       GITHUB_EVENT_NAME === "push" &&
-      GITHUB_REF === "refs/heads/master" &&
+      GITHUB_REF === "refs/heads/main" &&
       GH_TOKEN,
-    "Requires a push to master in GitHub Actions",
+    "Requires a push to main in GitHub Actions",
   );
   const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   requireState(GITHUB_SHA === head, "Unexpected checkout");
