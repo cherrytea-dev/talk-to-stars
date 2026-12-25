@@ -8,6 +8,10 @@ test("navigates mass-unknown radio cores and restores the observed NGC 7727 pair
   test.setTimeout(180_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error" && message.text().includes("THREE.LineLoop"))
+      errors.push(message.text());
+  });
   await page.goto("/lab/solar");
   await expect(page.getByTestId("lab-status")).toContainText("READY", { timeout: 60_000 });
   const search = page.getByRole("searchbox", { name: "Search objects" });

@@ -174,9 +174,7 @@ test("drills into the SMC as a resolved Cepheid L4 host", async ({ page }) => {
   await expect(card).toContainText("47.9–83.5 kpc");
   await expect(card).toContainText("Derived W(V,Ks) standard-candle distance");
   await expect(card).toContainText("8,316 derived KDE samples");
-  const panelMenu = page.getByTestId("panel-menu");
-  if ((await panelMenu.getAttribute("aria-expanded")) !== "true") await panelMenu.click();
-  await page.getByTestId("toggle-panel-technical").click();
+  await openTechnicalPanel(page);
   await expect
     .poll(async () => Number((await page.getByTestId("catalog-record-count").innerText()).trim()))
     .toBeGreaterThanOrEqual(4_158);
@@ -282,7 +280,10 @@ test("shows one title and accessible controls in each open Atlas panel", async (
         ? panel.getByRole("button", { name: title, exact: true, pressed: true })
         : panel.getByRole("heading", { name: title, level: 2, exact: true });
     await expect(visibleTitle).toBeInViewport({ ratio: 1 });
-    await expect(panel.getByText(control, { exact: true }).first()).toBeInViewport({ ratio: 1 });
+    const role = { Navigator: "tab", View: "radio", Camera: "button", Time: "button" } as const;
+    await expect(panel.getByRole(role[title], { name: control, exact: true })).toBeInViewport({
+      ratio: 1,
+    });
     expect(await panel.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
       true,
     );

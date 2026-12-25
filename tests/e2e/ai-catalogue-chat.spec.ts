@@ -81,7 +81,7 @@ test("AI chat boundary uses the real worker for results and keeps the last table
   const answer = conversation.locator(".ai-query-content").last();
   await expect(answer).toContainText("нашёл 82 системы");
   await expect(answer).toContainText("список может быть неполным");
-  await expect(answer).not.toContainText(/Снимок|162|2026|неизвестным условием/);
+  await expect(answer).not.toContainText(/Снимок|164|2026|неизвестным условием/);
   await expect(page.locator('[data-testid="query-result-count"]:visible').last()).not.toContainText(
     "unknown criteria",
   );
@@ -90,7 +90,7 @@ test("AI chat boundary uses the real worker for results and keeps the last table
   await expect(firstTrace.getByText("NASA data retrieved", { exact: true })).not.toBeVisible();
   await firstTrace.locator("summary").first().click();
   await expect(firstTrace.getByText("NASA data retrieved", { exact: true })).toBeVisible();
-  await expect(firstTrace).toContainText("162 records lacked the data");
+  await expect(firstTrace).toContainText("164 records lacked the data");
   await expect(firstTrace).toContainText("confirmed planet count = 4");
   await firstTrace.locator("summary").first().click();
   await page

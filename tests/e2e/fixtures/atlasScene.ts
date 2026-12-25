@@ -13,6 +13,7 @@ interface AtlasScene {
   drawCalls(): number;
   telemetry(): { catalogRecords: number; aggregateLayers: number; modelSamples: number } | null;
   hasResidentSource(id: string): boolean;
+  illustratedPlanets(): { id: string; asset: string }[];
   constellation(): { id: string | null; labels: number; segments: number };
 }
 
@@ -71,6 +72,9 @@ export async function inspectAtlasScene(page: Page) {
                 return null;
               },
               hasResidentSource: (id) => this.residentGaiaRecords.some(row => row[0] === id),
+              illustratedPlanets: () => Array.from(this.exoplanetRuntimes.values())
+                .filter(p => p.illustrativeSurface && p.mesh.material.map === p.illustrativeSurface)
+                .map(p => ({ id: p.definition.id, asset: p.appearanceChoice.assetId })),
               constellation: () => {
                 const highlight = this.constellationHighlight;
                 return {

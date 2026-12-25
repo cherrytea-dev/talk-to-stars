@@ -4,8 +4,8 @@ import {
   Color,
   DynamicDrawUsage,
   Group,
+  Line,
   LineDashedMaterial,
-  LineLoop,
   Mesh,
   Points,
   Quaternion,
@@ -66,7 +66,7 @@ export class MercuryImpactEvolutionScene {
   private readonly sphere = new SphereGeometry(1, 96, 64);
   private readonly circle = new BufferGeometry().setFromPoints(
     Array.from({ length: 129 }, (_, i) => {
-      const theta = (i / 128) * Math.PI * 2;
+      const theta = ((i % 128) / 128) * Math.PI * 2;
       return new Vector3(Math.cos(theta), Math.sin(theta), 0);
     }),
   );
@@ -127,7 +127,7 @@ export class MercuryImpactEvolutionScene {
       );
       const planet = new Mesh(this.sphere, createImpactEvolutionMaterial(texture, i === 0, false, deep));
       density.userData.impactRemnant = planet.userData.impactRemnant = i;
-      const guide = new LineLoop(
+      const guide = new Line(
         this.circle,
         new LineDashedMaterial({
           color: i === 0 ? 0xf0cd91 : 0x9bd5ed,

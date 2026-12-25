@@ -18,7 +18,7 @@ for (const [body, launchFrom] of [
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => {
       if (
-        /THREE\.AttributeNode.*(particle|debris|escaping|surfaceState|surfaceVelocity|surfaceMotion|crustSkin)|Shader Error|Shader compilation failed/i.test(
+        /THREE\.LineLoop|THREE\.AttributeNode.*(particle|debris|escaping|surfaceState|surfaceVelocity|surfaceMotion|crustSkin)|Shader Error|Shader compilation failed/i.test(
           message.text(),
         )
       ) {

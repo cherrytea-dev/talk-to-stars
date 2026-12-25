@@ -50,6 +50,8 @@ test("flies from the 3C 273 galaxy reconstruction to its resolved disk in Atlas"
   await expect.poll(state, { timeout: 35_000 }).toMatchObject({ frame: "3c-273", level: "galactic", optical: false, disk: true, mode: "flight" });
   await page.screenshot({ path: testInfo.outputPath("disk.png") });
   await page.getByRole("button", { name: "View host galaxy" }).click();
-  await expect.poll(state, { timeout: 35_000 }).toMatchObject({ host: true, optical: true, disk: false, mode: "flight" });
+  await expect.poll(state, { timeout: 35_000 }).toMatchObject({
+    frame: "3c-273", level: "galactic", host: true, optical: true, disk: false, mode: "orbit",
+  });
   expect(errors).toEqual([]);
 });

@@ -1,12 +1,19 @@
 import { expect, test, type Locator } from "@playwright/test";
 import { PerspectiveCamera, Vector3 } from "three/webgpu";
+import { getReplayProgress } from "../../src/features/replay/replayTimelineLayout";
 
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 0.75 });
 
 async function seekCrabTimeline(timeline: Locator, iso: string) {
-  const start = Date.parse("1054-07-04T00:00:00Z");
-  const end = Date.parse("2016-11-26T00:00:00Z");
-  const fraction = (Date.parse(iso) - start) / (end - start);
+  // Crab includes both endpoints among the displayed milestones.
+  const anchors = await timeline.evaluate((slider) =>
+    Array.from(slider.closest(".replay-timeline")!.querySelectorAll("time"), (time) =>
+      Date.parse(time.dateTime),
+    ),
+  );
+  expect(anchors[0]).toBe(Date.parse("1054-07-04T00:00:00Z"));
+  expect(anchors.at(-1)).toBe(Date.parse("2016-11-26T00:00:00Z"));
+  const fraction = getReplayProgress(Date.parse(iso), anchors);
   await timeline.evaluate((element, position) => {
     const input = element as HTMLInputElement;
     const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
@@ -199,16 +206,15 @@ test("finds, approaches and orbits the Crab with disclosed depth in both modes",
   await expect(page.getByTestId("lab-status")).toContainText("READY", { timeout: 60_000 });
   await page.getByRole("tab", { name: "L4 Galaxy", exact: true }).click();
   await page.getByRole("searchbox", { name: "Search objects" }).fill("Крабовидная");
-  await page.getByTestId("target-crab-nebula").click();
+  const image = page.waitForResponse(
+    (response) => response.url().endsWith("/crab-hubble.jpg") && response.ok(),
+  );
+  await page.getByRole("button", { name: "Fly to Crab Nebula", exact: true }).click();
   const card = page.getByRole("article", { name: "Crab Nebula information", exact: true });
   await expect(card).toContainText("supernova remnant");
   await expect(card).toContainText("1054");
   await expect(card).toContainText("not measured tomography");
   await expect(card).toContainText("Allison Loll/Jeff Hester");
-  const image = page.waitForResponse(
-    (response) => response.url().endsWith("/crab-hubble.jpg") && response.ok(),
-  );
-  await page.getByTestId("fly-to-target").click();
   await image;
   await expect(page.getByTestId("flight-mode")).toContainText("ORBITING CRAB NEBULA", {
     timeout: 60_000,
