@@ -3724,6 +3724,20 @@ button:disabled {
   top: calc((100% - var(--replay-inset)) / 2);
 }
 
+/* The compact grid already reserves a separate row for the time panel. */
+.flight-lab--compact:has(.replay-caption) .canvas-host {
+  height: auto;
+}
+
+.flight-lab--compact:has(.replay-caption) .crosshair {
+  top: 50%;
+}
+
+/* The model already marks the origin. Keep the centre reticle unobtrusive. */
+.flight-lab:has(.replay-comparison input) .crosshair {
+  opacity: 0.18;
+}
+
 .replay-comparison,
 .replay-legend {
   grid-column: 1 / -1;

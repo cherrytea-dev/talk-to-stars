@@ -1,5 +1,6 @@
 import { dot, exp as gaussian, materialOpacity, positionView, uv } from "three/tsl";
 import {
+  BackSide,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
@@ -58,7 +59,13 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   const sun = star("#ffcc8a");
   sun.name = "Encounter star";
   const horizon = new Mesh(new SphereGeometry(1, 64, 32), new MeshBasicMaterial({ color: 0 }));
-  root.add(horizon);
+  // A back-facing shell outlines the full silhouette from any viewing angle.
+  const outline = new Mesh(
+    new SphereGeometry(1, 64, 32),
+    new MeshBasicMaterial({ color: "#7e92ab", side: BackSide }),
+  );
+  root.add(horizon, outline);
+  const locator = glow(1, "#93c3ff");
   function circle(color: string) {
     const { line, points } = guide(color);
     for (let i = 0; i <= 180; i++) {
@@ -69,10 +76,10 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   }
   const rim = circle("#c8d8ec");
   const sink = circle("#ff6363");
-  const marker = glow(0.22, "#ff4a32");
+  const marker = glow(0.56, "#ff4433");
   const arrows = ["#ffad4d", "#52dcff"].map(guide);
   const halo = glow(1, "#ff9950");
-  const core = glow(1, "#ff813b", true);
+  const core = glow(1, "#ffcf83", true);
   const arc = guide("#f5bd7c");
   const count = runs[0][0].samples.length / 7;
   // A soft density kernel with a narrow core preserves the stream. Cap its
@@ -148,10 +155,11 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       // between -120 and +120 s. The two close-ups are explicitly selected.
       const fixed = centre(120).r;
       const excess = Math.max(0, orbit.r - fixed);
-      const overview =
-        (fixed + excess * ramp(excess, 0, fixed * 0.65)) *
-        (2.18 + (wide ? 0 : 0.65 * ramp(t, 43, 72)));
-      const lateRange = mixDistance(32000, 220000, ramp(t, 78, 120)) * (deep ? 1.12 : 1);
+      // Pull back ahead of the expanding gas and then let it move outward
+      // in the frame. Exact radius tracking makes the stream look stationary.
+      const pullback = wide ? 0 : ramp(t, 39, 52) * (1 - ramp(t, 52, 71));
+      const overview = (fixed + excess * ramp(excess, 0, fixed * 0.65)) * (2.18 + 0.86 * pullback);
+      const lateRange = mixDistance(26500, 208000, ramp(t, 78, 120)) * (deep ? 1.12 : 1);
       const wideShot = mixDistance(overview, lateRange, fade);
       const track = view === 3 ? (wide ? 1 : 1 - ramp(t, 40, 65)) : 0;
       const inner = view === 4 && !wide;
@@ -164,15 +172,20 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       lens.setReplayFlow(t * 17, wide ? 0 : ramp(t, 78, 91) * 1.1);
       horizon.visible = !lens.mesh.visible;
       horizon.scale.setScalar(world.radius);
-      rim.visible = !observer;
-      rim.scale.setScalar(Math.max(0.047, world.radius * 1.005));
-      rim.material.opacity = 0.58;
+      outline.visible = !observer && horizon.visible;
+      outline.scale.setScalar(world.radius * 1.038);
+      locator.visible = outline.visible;
+      locator.scale.setScalar(Math.max(0.68, world.radius * 7));
+      locator.material.opacity = 0.44;
+      rim.visible = !observer && world.radius < 0.1;
+      rim.scale.setScalar(0.105);
+      rim.material.opacity = 0.65 * (1 - ramp(world.radius, 0.055, 0.1));
       const removed = accretedCount(time, variant);
-      sink.visible = !observer && removed !== undefined && 5 * scale > 0.055;
+      sink.visible = !observer && removed !== undefined && 5 * scale > 0.125;
       sink.scale.setScalar(5 * scale);
-      sink.material.opacity = 0.42;
+      sink.material.opacity = 0.62;
       marker.visible = !observer && !!removed;
-      marker.material.opacity = removed ? 0.32 + 0.48 * ramp(Math.log1p(removed), 0, 8) : 0;
+      marker.material.opacity = removed ? 0.74 + 0.26 * ramp(Math.log1p(removed), 0, 8) : 0;
       const target = new Vector3(px * track * scale, 0, pz * track * scale);
       const elevation = view === 1 ? 1.565 : view === 2 ? 0.055 : inner ? 0.25 : 1.22;
       const azimuth = view === 2 ? 1.32 : 1.05;
@@ -192,10 +205,10 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       const width = (radius / Math.sqrt(length)) * (1 - split);
       sun.scale.set(radius * length * (1 - split), width, width);
       halo.position.copy(sun.position);
-      halo.scale.setScalar(Math.max(0.43, 10 * radius));
+      halo.scale.setScalar(Math.max(0.73, 10 * radius));
       halo.material.opacity = (0.32 + 0.54 * (1 - ramp(radius, 0.05, 0.32))) * (1 - split);
       core.position.copy(halo.position);
-      core.scale.setScalar(Math.max(0.115, 3.8 * radius));
+      core.scale.setScalar(Math.max(0.245, 3.8 * radius));
       core.material.opacity = (1 - split) * (1 - ramp(radius, 0.01, 0.095));
       arc.line.visible = !observer && (t < 53 || wide);
       arc.line.material.opacity = 0.42 * (1 - track) * (wide ? 1 : 1 - ramp(t, 33, 53));
@@ -270,7 +283,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
             z = -end.r * sin(end.phi + angle) * scale;
           const dx = x - start.r * cos(start.phi + angle) * scale;
           const dz = z + start.r * sin(start.phi + angle) * scale;
-          const size = 0.155 / Math.max(0.0000001, Math.hypot(dx, dz));
+          const size = (0.18 + 0.12 * ramp(t, 48, 62)) / Math.max(0.0000001, Math.hypot(dx, dz));
           const ux = dx * size,
             uz = dz * size;
           points.setXYZ(0, x - ux, 0, z - uz);
