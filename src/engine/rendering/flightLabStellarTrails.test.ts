@@ -154,6 +154,22 @@ function trailHead(runtime: OrbitRuntime) {
     .add(mesh.position);
 }
 
+function expectOnGuide(runtime: OrbitRuntime, local: Vector3) {
+  const path = runtime.trail!.path;
+  const offset = local.clone().sub(runtime.orbit.position).divideScalar(runtime.orbit.scale.x);
+  const distance = Math.min(
+    ...path
+      .slice(1)
+      .map((end, i) =>
+        new Line3(path[i], end)
+          .closestPointToPoint(offset, true, new Vector3())
+          .distanceTo(offset),
+      ),
+  );
+  // A sampled guide approximates the ellipse with straight chords.
+  expect(distance).toBeLessThan(Math.max(...path.map((p) => p.length())) * 0.0001);
+}
+
 describe("stellar motion trails", () => {
   it("uses admitted S-star sky-frame paths and attaches each head in both display modes", () => {
     const { lab, system, sync } = createGalacticCentreLab();
@@ -264,22 +280,82 @@ describe("stellar motion trails", () => {
           const star = lab.stellarRuntimes.get(runtime.orbit.userData.objectId)!;
           const local = star.position.clone().sub(lab.originOffset);
           expect(trailHead(runtime).distanceTo(local)).toBeLessThan(0.002);
-          const path = runtime.trail!.path;
-          const offset = local
-            .clone()
-            .sub(runtime.orbit.position)
-            .divideScalar(runtime.orbit.scale.x);
-          const distance = Math.min(
-            ...path
-              .slice(1)
-              .map((end, i) =>
-                new Line3(path[i], end)
-                  .closestPointToPoint(offset, true, new Vector3())
-                  .distanceTo(offset),
-              ),
-          );
-          // A 256-segment guide approximates the ellipse with straight chords.
-          expect(distance).toBeLessThan(Math.max(...path.map((p) => p.length())) * 0.0001);
+          expectOnGuide(runtime, local);
+        }
+      }
+    }
+  });
+
+  it("reuses existing component guides when loading any curated system from the planet catalogue", () => {
+    const lab = createLab();
+    for (const { id } of KNOWN_STELLAR_SYSTEMS) {
+      for (const star of getCurrentSystemStars(id)) lab.addStellarObject(star);
+    }
+    lab.createKnownStellarSystems();
+    for (const { id } of KNOWN_STELLAR_SYSTEMS) {
+      const system = materializeCataloguedExoplanetSystem(id);
+      if (!system) continue;
+      const before = lab.stellarOrbitRuntimes.filter((guide) => guide.systemId === id);
+      const label = lab.stellarSystemLabels.get(id);
+      expect(lab.addCataloguedStellarSystem(system, false)).toBe(true);
+      const after = lab.stellarOrbitRuntimes.filter((guide) => guide.systemId === id);
+      expect(after).toHaveLength(before.length);
+      expect(lab.stellarSystemLabels.get(id)).toBe(label);
+    }
+  });
+
+  it("keeps the inner binary, Proxima and its planets aligned after catalogue loading", () => {
+    const lab = createLab();
+    const id = "alpha-centauri";
+    const system = materializeCataloguedExoplanetSystem(id)!;
+    lab.localStellarSystemId = id;
+    lab.simulationTimeMs = Date.parse("2026-12-01T12:48:44.144Z");
+    lab.orbitsVisible = true;
+    for (const star of getCurrentSystemStars(id)) lab.addStellarObject(star);
+    lab.createKnownStellarSystems();
+    const update = Object.getPrototypeOf(lab).updateKnownStellarSystems.bind(lab);
+    const anchor = system.anchorPosition;
+    lab.originOffset.copy(
+      icrsDistanceToDisplayPosition(anchor.raDegrees, anchor.decDegrees, anchor.distanceParsecs),
+    );
+    update();
+    const original = system.stars.map(({ id }) => lab.stellarRuntimes.get(id)!.position.clone());
+    expect(lab.addCataloguedStellarSystem(system, false)).toBe(true);
+    const guides = lab.stellarOrbitRuntimes.filter((guide) => guide.systemId === id);
+    expect(guides.map(({ orbit }) => orbit.userData.objectId).sort()).toEqual(
+      system.stars.map(({ id }) => id).sort(),
+    );
+    expect(lab.stellarOrbitTrailsRoot.children).toHaveLength(3);
+    update();
+    system.stars.forEach(({ id }, index) => {
+      expect(lab.stellarRuntimes.get(id)!.position.distanceTo(original[index])).toBeLessThan(1e-6);
+    });
+    for (const mode of ["overview", "true"]) {
+      lab.scaleMode = mode;
+      for (const year of [2026, 2046]) {
+        lab.simulationTimeMs = Date.UTC(year, 11, 1);
+        update();
+        lab.updateStellarOrbitTrails(0.2);
+        for (const guide of guides) {
+          expect(guide.orbit.visible).toBe(true);
+          const star = lab.stellarRuntimes.get(guide.orbit.userData.objectId)!;
+          const local = star.position.clone().sub(lab.originOffset);
+          expect(trailHead(guide).distanceTo(local)).toBeLessThan(0.2);
+          expectOnGuide(guide, local);
+        }
+        const positions = lab.cataloguedNodePositions.get(id)!;
+        const centre = positions.get(system.topology.rootNodeId)!;
+        const proxima = positions.get("gaia-proxima-centauri")!;
+        expect(proxima.distanceTo(centre) / AU_DISPLAY_UNITS).toBeGreaterThan(12_500);
+        const a = lab.stellarRuntimes.get("alpha-centauri-a")!.position.clone().sub(centre);
+        const b = lab.stellarRuntimes.get("alpha-centauri-b")!.position.clone().sub(centre);
+        expect(a.distanceTo(b) / AU_DISPLAY_UNITS).toBeLessThan(36);
+        expect(a.multiplyScalar(1.1055).addScaledVector(b, 0.9373).length()).toBeLessThan(1e-6);
+        expect(system.planets).toHaveLength(2);
+        for (const planet of system.planets) {
+          const radius = positions.get(planet.id)!.distanceTo(proxima) / AU_DISPLAY_UNITS;
+          expect(radius).toBeGreaterThan(0);
+          expect(radius).toBeLessThan(mode === "true" ? 0.1 : 4_000);
         }
       }
     }

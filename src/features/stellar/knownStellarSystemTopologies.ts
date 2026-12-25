@@ -33,8 +33,8 @@ import {
 import { EPSILON_INDI_BA_ID, EPSILON_INDI_BB_ID } from "./stellarCatalog";
 import { EXOPLANET_MULTIPLE_TOPOLOGIES_BY_HOST_ID } from "./exoplanetMultipleTopologyCatalog";
 import {
+  componentOrbit,
   STELLAR_SYSTEM_MOTION_MODELS_BY_ID,
-  type StellarSystemComponentMotion,
   type StellarSystemMotionModel,
 } from "./stellarSystemMotionCatalog";
 
@@ -312,40 +312,6 @@ function singleStarPilotTopology(
     completeness: "partial",
     nodes: [starNode(starId, system.name), ...planets.map(planetNode)],
     orbits: planets.map((planet) => planetOrbit(planet, starId)),
-  };
-}
-
-function componentOrbit(
-  model: StellarSystemMotionModel,
-  component: StellarSystemComponentMotion,
-  centreId: string,
-  id = `${component.id}-around-${centreId}`,
-): SystemOrbitRelation {
-  const modelled = (value: number): SystemTopologyValue<number> => ({ value, basis: "modelled" });
-  const orbitalPeriodDays = component.orbitalPeriodDays ?? model.binaryPeriodDays;
-  return {
-    id,
-    orbiterId: component.id,
-    centreId,
-    binding: "bound",
-    basis: "real",
-    geometry:
-      orbitalPeriodDays === undefined
-        ? { kind: "unknown" }
-        : {
-            kind: "keplerian",
-            semimajorAxisAu: modelled(component.barycentricSemimajorAxisAu),
-            orbitalPeriodDays: modelled(orbitalPeriodDays),
-            eccentricity: modelled(component.orbitEccentricity ?? model.binaryEccentricity ?? 0),
-            inclinationDegrees: modelled(component.orbitInclinationDegrees ?? 0),
-            longitudeAscendingNodeDegrees: modelled(component.orbitLongitudeDegrees ?? 0),
-            argumentPeriapsisDegrees: modelled(component.orbitArgumentDegrees ?? 0),
-            meanAnomalyAtEpochDegrees: modelled(
-              ((component.meanAnomalyAtEpochRadians ?? component.phaseOffsetRadians) * 180) /
-                Math.PI,
-            ),
-          },
-    sourceId: KNOWN_STELLAR_SYSTEMS_BY_ID.get(model.systemId)?.sourceUrl,
   };
 }
 

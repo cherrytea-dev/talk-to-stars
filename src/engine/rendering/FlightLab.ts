@@ -516,11 +516,8 @@ import {
   type KnownStellarSystem,
 } from "../../features/stellar/stellarSystemCatalog";
 import {
-  applyStellarComponentOrbitOrientation,
-  getStellarComponentOffset,
-} from "../../features/stellar/stellarSystemMotionCatalog";
-import {
   evaluateCataloguedTopologyOffsets,
+  evaluateOrbitOffset,
   orientCataloguedOrbitPoint,
 } from "../../features/stellar/cataloguedTopologyMotion";
 import {
@@ -542,6 +539,7 @@ import {
   getCurrentStellarSystemForObject as getSystemForObject,
   getCurrentSystemAnchorObjectId,
   getCurrentSystemComponentModels,
+  getCurrentComponentOrbit,
   getCurrentSystemLightVisibility as getStellarSystemLightVisibility,
   getCurrentSystemMotionModel,
   getCurrentSystemPlanets,
@@ -1878,7 +1876,7 @@ export class FlightLab {
       if (source) this.addStellarObject(source, false);
     }
 
-    if (stars.length > 1) {
+    if (stars.length > 1 && !this.stellarSystemLabels.has(descriptor.id)) {
       const label = this.createLabel(descriptor.name);
       label.visible = false;
       this.stellarSystemLabels.set(descriptor.id, label);
@@ -1893,6 +1891,13 @@ export class FlightLab {
       this.stellarSystemLights.set(star.id, light);
       this.worldRoot.add(light);
     }
+    // Loading a planet catalogue can extend an already rendered stellar topology.
+    // Reuse its guides and trails, including those of referenced child systems.
+    const existingGuides = new Set(
+      this.stellarOrbitRuntimes
+        .filter((runtime) => runtime.systemId === descriptor.id)
+        .map((runtime) => runtime.orbit.userData.objectId),
+    );
     for (const orbitRelation of topology.orbits) {
       const node = topology.nodes.find(({ id }) => id === orbitRelation.orbiterId);
       if (
@@ -1905,6 +1910,9 @@ export class FlightLab {
         continue;
       }
       const componentId = node.kind === "body" ? node.objectId : undefined;
+      const targetId =
+        node.kind === "barycentre" ? stellarTopologyTargetId(descriptor.id, node.id) : componentId;
+      if (existingGuides.has(targetId)) continue;
       const componentStar = componentId
         ? this.stellarRuntimes.get(componentId)?.definition
         : undefined;
@@ -1936,12 +1944,7 @@ export class FlightLab {
             ),
           )
         : this.createCataloguedOrbitLine(orbitRelation, orbitColor);
-      orbit.userData.objectId =
-        node.kind === "barycentre"
-          ? stellarTopologyTargetId(descriptor.id, node.id)
-          : node.kind === "body"
-            ? node.objectId
-            : undefined;
+      orbit.userData.objectId = targetId;
       this.stellarComponentOrbitsRoot.add(orbit);
       this.registerStellarOrbit({
         systemId: descriptor.id,
@@ -5491,7 +5494,6 @@ export class FlightLab {
 
   private createKnownStellarSystems() {
     for (const system of KNOWN_STELLAR_SYSTEMS) {
-      const motionModel = getCurrentSystemMotionModel(system.id);
       const components = getCurrentSystemComponentModels(system.id);
       const stars = getCurrentSystemStars(system.id);
       const topology = this.getTopologyDrivenKnownSystem(system.id);
@@ -5548,51 +5550,12 @@ export class FlightLab {
       for (const component of components) {
         const runtime = this.stellarRuntimes.get(component.id);
         if (!runtime) continue;
-        if (component.barycentricSemimajorAxisAu > 0) {
-          const semimajor = component.barycentricSemimajorAxisAu * AU_DISPLAY_UNITS;
-          const eccentricity = component.orbitEccentricity ?? motionModel?.binaryEccentricity ?? 0;
-          const semiminor = semimajor * Math.sqrt(1 - eccentricity ** 2);
-          const focusOffset = semimajor * eccentricity;
-          const direction = component.phaseOffsetRadians === Math.PI ? -1 : 1;
-          const orbitPositions: number[] = [];
-          const segments = 192;
-          for (let index = 0; index < segments; index += 1) {
-            const from = (index / segments) * Math.PI * 2;
-            const to = ((index + 1) / segments) * Math.PI * 2;
-            const fromPosition = applyStellarComponentOrbitOrientation(
-              component,
-              new Vector3(
-                direction * (Math.cos(from) * semimajor - focusOffset),
-                0,
-                direction * Math.sin(from) * semiminor,
-              ),
-            );
-            const toPosition = applyStellarComponentOrbitOrientation(
-              component,
-              new Vector3(
-                direction * (Math.cos(to) * semimajor - focusOffset),
-                0,
-                direction * Math.sin(to) * semiminor,
-              ),
-            );
-            orbitPositions.push(...fromPosition.toArray(), ...toPosition.toArray());
-          }
-          const geometry = new BufferGeometry();
-          geometry.setAttribute("position", new Float32BufferAttribute(orbitPositions, 3));
-          const orbit = new LineSegments(
-            geometry,
-            applyLocalObjectPrecision(
-              new LineBasicNodeMaterial({
-                color: getStellarColor(runtime.definition),
-                transparent: true,
-                opacity: 0.58,
-              }),
-            ),
-          );
-          orbit.userData.objectId = component.id;
-          this.stellarComponentOrbitsRoot.add(orbit);
-          this.registerStellarOrbit({ systemId: system.id, orbit });
-        }
+        const relation = getCurrentComponentOrbit(component.id);
+        if (relation?.geometry.kind !== "keplerian") continue;
+        const orbit = this.createCataloguedOrbitLine(relation, getStellarColor(runtime.definition));
+        orbit.userData.objectId = component.id;
+        this.stellarComponentOrbitsRoot.add(orbit);
+        this.registerStellarOrbit({ systemId: system.id, orbitId: relation.id, orbit });
       }
     }
     for (const definition of getAllCurrentExoplanets()) this.createExoplanetRuntime(definition);
@@ -8633,15 +8596,27 @@ export class FlightLab {
         }
         continue;
       }
-      const motionModel = getCurrentSystemMotionModel(system.id);
-      if (!motionModel) continue;
+      if (!getCurrentSystemMotionModel(system.id)) continue;
+      const materialized = this.cataloguedStellarSystems.get(system.id);
       for (const component of getCurrentSystemComponentModels(system.id)) {
         const runtime = this.stellarRuntimes.get(component.id);
         if (!runtime) continue;
-        runtime.position
-          .copy(barycentre)
-          .add(getStellarComponentOffset(motionModel, component, this.simulationTimeMs));
+        // The enriched graph positions its direct bodies below. Referenced
+        // children still resolve their own orbits in the shared root frame.
+        if (
+          materialized?.topology.nodes.some(
+            (node) => node.kind === "body" && node.objectId === component.id,
+          )
+        ) continue;
+        const relation = getCurrentComponentOrbit(component.id);
+        if (!relation) {
+          runtime.position.copy(barycentre);
+          continue;
+        }
+        const { xAu, yAu, zAu } = evaluateOrbitOffset(relation, this.simulationTimeMs);
+        runtime.position.set(xAu, yAu, zAu).multiplyScalar(AU_DISPLAY_UNITS).add(barycentre);
       }
+      if (materialized) continue;
       if (this.scaleMode === "overview") {
         const topology = CURRENT_CELESTIAL_TOPOLOGY_REGISTRY.systemsById.get(system.id);
         if (topology) {

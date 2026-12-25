@@ -13,7 +13,11 @@ import {
 import { STELLAR_OBJECTS_BY_ID, type StellarObject } from "../stellar/stellarCatalog";
 import { getBodyObjectIdsByKind } from "./celestialTopologySelectors";
 import { CURRENT_CELESTIAL_TOPOLOGY_REGISTRY } from "./currentCelestialTopologyRegistry";
-import { getTopologyNode, resolveSpatialAnchorAddress } from "./celestialTopologyRegistry";
+import {
+  getImmediateOrbit,
+  getTopologyNode,
+  resolveSpatialAnchorAddress,
+} from "./celestialTopologyRegistry";
 
 export function getCurrentStellarSystemForObject(id: string): KnownStellarSystem | undefined {
   const direct = KNOWN_STELLAR_SYSTEMS_BY_ID.get(id);
@@ -97,6 +101,13 @@ export function getCurrentSystemComponentModels(
     const model = modelsById.get(star.id);
     return model ? [model] : [];
   });
+}
+
+/** Look up the component in its owning topology, including referenced binaries. */
+export function getCurrentComponentOrbit(objectId: string) {
+  const registry = CURRENT_CELESTIAL_TOPOLOGY_REGISTRY;
+  const address = registry.addressesByObjectId.get(objectId);
+  return address && getImmediateOrbit(registry, address);
 }
 
 export function getCurrentSystemMotionModel(systemId: string) {
