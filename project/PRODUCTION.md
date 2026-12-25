@@ -53,6 +53,12 @@ The first run publishes each component missing a digest. Later runs skip byte-id
 
 In `pnpm atlas:summary`, `+N` counts non-merge commits on the integration branch that are absent from the local tracking ref `origin/master`. The command does not fetch. A zero count is hidden and `+?` means the comparison is unavailable. Release tags and the live Hosting marker do not affect this count.
 
+## Release baseline after the clean snapshot
+
+Until the first reachable SemVer tag, [version policy](../scripts/version-policy.mjs) reads the version from the first-parent root's package file and counts non-merge commits after that snapshot. Use a full checkout. A shallow checkout with no reachable tag cannot establish the baseline. A reachable release tag takes precedence. The first 1.0.0 candidate requires explicit approval and both flags in `pnpm atlas:release prepare FULL_SHA --stable --allow-major`. Routine pre-1.0 fixes and features still select patch and minor increments.
+
+The [hosting baseline](../scripts/hosting-baseline.json) binds the exact pre-migration master marker to the [audited clean snapshot](../reports/stability-audit-2026-12-25.md). Only a live match of the full published SHA, digest and snapshot version can use this mapping. The snapshot must be an ancestor of the integration tip. The summary compares website inputs from that snapshot. An offline or unknown marker stays unverified. Retire this one-time binding once a new Hosting build from the current history is live.
+
 ## Recovery
 
 - Each GitHub branch check uses a fresh connection. A transient network failure allows two more reads after one and two seconds. A changed SHA, invalid response or HTTP error stops the run immediately. A branch check never retries a deployment.
