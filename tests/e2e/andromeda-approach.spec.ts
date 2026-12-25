@@ -44,8 +44,23 @@ for (const backend of ["webgl", "webgpu"] as const) {
     test.setTimeout(150_000);
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    // A clean checkout omits the optional full Gaia pack. Only accept that
+    // specific 404 when the real bundled manifest loads successfully.
+    const optionalPack = "/catalog/gaia-dr3-pack/manifest.json";
+    let missingPack = false;
+    let bundledLoaded = false;
+    page.on("response", (response) => {
+      const path = new URL(response.url()).pathname;
+      if (path === optionalPack && response.status() === 404) missingPack = true;
+      if (path === "/catalog/gaia-dr3/manifest.json" && response.ok()) bundledLoaded = true;
+    });
     page.on("console", (message) => {
-      if (message.type() === "error") errors.push(message.text());
+      if (message.type() !== "error") return;
+      if (message.location().url.endsWith(optionalPack) && message.text().includes("404")) {
+        missingPack = true;
+        return;
+      }
+      errors.push(message.text());
     });
     // Other local tasks may edit watched modules during this camera audit.
     // Keep Vite HMR messages from reloading a partially completed approach.
@@ -235,6 +250,7 @@ for (const backend of ["webgl", "webgpu"] as const) {
         )
         .not.toEqual(["galactic", galaxyId]);
     }
+    if (missingPack) expect(bundledLoaded).toBe(true);
     expect(errors).toEqual([]);
   });
 }

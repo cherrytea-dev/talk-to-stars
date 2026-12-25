@@ -110,6 +110,9 @@ authorTest("plays S-star orbits from the Sagittarius A* row and pauses them with
     name: "Play S-star orbits at 1 year/s",
   });
   await play.press("Enter");
+  await expect(page.getByRole("region", { name: "Simulation time", exact: true })).toBeVisible({
+    timeout: 15_000,
+  });
   await expect(page.getByTestId("time-rate")).toHaveValue("365");
   const pause = page.getByTestId("toggle-time");
   await expect(pause).toContainText("Pause");

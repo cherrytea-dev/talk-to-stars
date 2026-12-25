@@ -149,7 +149,7 @@ test("opens Sagittarius, selects a figure star and flies to the Galactic Centre"
   await search.fill("Sagittarius");
   const figure = page.getByTestId("target-constellation-sgr");
   await expect(figure).toBeVisible();
-  await figure.getByRole("button", { name: /^View details for / }).click();
+  await figure.getByRole("button", { name: "Fly to Sagittarius", exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => window.atlasScene.constellation().id))
     .toBe("constellation-sgr");

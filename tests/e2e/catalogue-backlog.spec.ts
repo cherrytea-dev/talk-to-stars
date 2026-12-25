@@ -75,8 +75,7 @@ test("keeps the canonical Uranus surface on the visible mesh across display mode
     ["Scientific", "true"],
   ]) {
     await page.getByRole("radio", { name: label, exact: true }).click();
-    await page.getByTestId("fly-to-target").click();
-    await expect(page.getByTestId("flight-mode")).toContainText("ORBITING", { timeout: 35_000 });
+    await expect(page.getByTestId("flight-mode")).toContainText("ORBITING URANUS", { timeout: 35_000 });
     await expect
       .poll(() => page.evaluate(() => Reflect.get(window, "uranusMaterial")))
       .toEqual({

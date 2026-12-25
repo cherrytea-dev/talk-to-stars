@@ -10,7 +10,7 @@ The table shows scientific system rows from the selected cohort. Selecting a nam
 
 New searches include the Solar System. Exactly eight planets gives **2 systems** (Solar System and KOI-351). At least five gives **45 systems**. A saved NASA-only search offers **Search all local systems** to switch explicitly to the combined catalogue.
 
-For the first query with a value of 4, the pinned dataset yields **82 matches**. Another 162 groups have unknown exact counts and cannot satisfy this numeric condition. The limitations card gives the cohort, date, deferred rows and missing measurement qualifiers. These counts apply to catalogued planets in scope, with no inference about undiscovered planets elsewhere.
+For the first query with a value of 4, the pinned dataset yields **82 matches**. Another 164 groups have unknown exact counts and cannot satisfy this numeric condition. The limitations card gives the cohort, date, deferred rows and missing measurement qualifiers. These counts apply to catalogued planets in scope, with no inference about undiscovered planets elsewhere.
 
 Results are paginated. The total is computed before applying the limit, and later pages retain the same scientific scope. The previous successful table stays visible during loading, cancellation or errors. **Run query** applies edits to the controls. The table shows the criteria of the query that actually produced it.
 

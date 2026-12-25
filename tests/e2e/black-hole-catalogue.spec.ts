@@ -58,11 +58,10 @@ test("flies to a nested Andromeda black hole and restores its host and scientifi
   await page.getByRole("searchbox", { name: "Search objects" }).fill("M31*");
   const result = page.locator(".navigator-search-result").filter({ hasText: "M31*" });
   await expect(result).toContainText("Andromeda Galaxy › Black holes");
-  await result.click();
+  await result.getByRole("button", { name: "Fly to M31*", exact: true }).click();
   const card = page.getByRole("article", { name: "M31* information", exact: true });
   await expect(card).toContainText("100 million Suns");
   await expect(card).toContainText("depth is unresolved");
-  await page.getByTestId("fly-to-target").click();
   await expect(page.getByTestId("flight-mode")).toContainText("ORBITING M31*", {
     timeout: 45_000,
   });

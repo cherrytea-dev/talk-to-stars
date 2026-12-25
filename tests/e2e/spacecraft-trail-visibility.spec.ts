@@ -51,8 +51,7 @@ test("renders spacecraft tails without GPU errors during a Voyager flight", asyn
   await page.goto("/lab/solar");
   await expect(page.getByTestId("lab-status")).toContainText("READY", { timeout: 30_000 });
   await page.getByRole("searchbox", { name: "Search objects" }).fill("Voyager 1");
-  await page.getByTestId("target-voyager-1").click();
-  await page.getByTestId("fly-to-target").click();
+  await page.getByRole("button", { name: "Fly to Voyager 1", exact: true }).click();
   await expect(page.getByTestId("flight-mode")).toContainText("ORBITING VOYAGER 1", {
     timeout: 15_000,
   });
