@@ -328,3 +328,59 @@ export function placeField(
     out[3 * i + 2] = -samples[k + 1] * factor;
   }
 }
+
+// During the handoff the two estimates may agree in radius but have
+// slightly different deflection angles. Register the dense stream in
+// equal-mass shells, leaving diffuse ejecta and measured endpoints alone.
+export function alignStream(
+  a: RadialField,
+  left: Float32Array,
+  b: RadialField,
+  right: Float32Array,
+  fraction: number,
+) {
+  if (fraction <= 0 || fraction >= 1) return;
+  const bins = Math.min(48, a.indices.length, b.indices.length);
+  if (!bins) return;
+  function directions(field: RadialField, xyz: Float32Array) {
+    const sums = new Float64Array(2 * bins);
+    for (let i = 0; i < field.indices.length; i++) {
+      const k = 3 * field.indices[i],
+        x = xyz[k],
+        z = xyz[k + 2];
+      const bin = 2 * Math.floor((i * bins) / field.indices.length);
+      const r = Math.sqrt(x * x + z * z + xyz[k + 1] ** 2);
+      if (r === 0) continue;
+      sums[bin] += x / r;
+      sums[bin + 1] += z / r;
+    }
+    return sums;
+  }
+  const u = directions(a, left),
+    v = directions(b, right);
+  const shifts = Float64Array.from({ length: bins }, (_, i) => {
+    const j = i * 2;
+    const dot = u[j] * v[j] + u[j + 1] * v[j + 1];
+    const cross = u[j] * v[j + 1] - u[j + 1] * v[j];
+    const coherence = (dot * bins * bins) / (a.indices.length * b.indices.length);
+    const weight = Math.max(0, Math.min(1, (coherence - 0.6) / 0.3));
+    return weight * Math.atan2(cross, dot);
+  });
+  function rotate(field: RadialField, xyz: Float32Array, weight: number) {
+    for (let i = 0; i < field.indices.length; i++) {
+      const q = Math.max(0, ((i + 0.5) * bins) / field.indices.length - 0.5),
+        lo = Math.floor(q);
+      const angle =
+        weight * (shifts[lo] + (q - lo) * (shifts[Math.min(lo + 1, bins - 1)] - shifts[lo]));
+      const k = 3 * field.indices[i],
+        x = xyz[k],
+        z = xyz[k + 2];
+      const c = Math.cos(angle),
+        s = Math.sin(angle);
+      xyz[k] = x * c - z * s;
+      xyz[k + 2] = x * s + z * c;
+    }
+  }
+  rotate(a, left, fraction);
+  rotate(b, right, fraction - 1);
+}

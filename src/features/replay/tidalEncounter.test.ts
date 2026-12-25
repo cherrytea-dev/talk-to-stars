@@ -4,6 +4,7 @@ import { BLACK_HOLES_BY_ID } from "../cosmos/blackHoleCatalog";
 import { findEventReplay } from "./eventReplay";
 import {
   accretedCount,
+  alignStream,
   deepSpread,
   encounterKey,
   encounterShot,
@@ -91,6 +92,23 @@ describe("Tidal encounters", () => {
       placeField(b, a, 1 - f, 0.5, out, 1);
       expect(out[0]).toBeCloseTo(8 + 2 * f);
     }
+  });
+  it("registers coherent directions without changing radii or measured endpoints", () => {
+    const field = radialField({
+      day: 0,
+      origin: [0, 0, 0],
+      samples: Float32Array.of(5, 0, 0, 0, 0, 0, 1),
+    });
+    const a = Float32Array.of(5, 0, 0),
+      b = Float32Array.of(Math.cos(0.2) * 5, 0, Math.sin(0.2) * 5);
+    const source = b.slice();
+    alignStream(field, a, field, b, 1);
+    expect(b).toEqual(source);
+    alignStream(field, a, field, b, 0.5);
+    expect(Math.hypot(...a)).toBeCloseTo(5, 5);
+    expect(Math.hypot(...b)).toBeCloseTo(5, 5);
+    expect(a[2]).toBeCloseTo(b[2], 5);
+    expect(Math.atan2(a[2], a[0])).toBeCloseTo(0.1, 5);
   });
   it("turns the bound flank around earlier in the deep run", () => {
     const frames = readEncounter(
