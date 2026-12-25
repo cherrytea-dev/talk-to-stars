@@ -70,6 +70,30 @@ describe("Atlas event actors", () => {
       actor.dispose();
     }
   });
+  it("holds the orbital frame and switches lensing without changing the clock", () => {
+    const actor = createActor("tidal-encounter");
+    try {
+      const eye = actor.frame(0, 0, 1).eye;
+      for (const variant of [0, 1, 2]) {
+        actor.frame(23, 0, 1, variant);
+        const scale = actor.lens!.mesh.scale.clone();
+        for (const t of [23, 27, 30, 34, 37, 48, 70, 78, 105, 120]) {
+          const shot = actor.frame(t, 0, 1, variant);
+          expect(shot.eye).toEqual(eye);
+          expect(shot.target?.length()).toBe(0);
+          if (t <= 37) expect(actor.lens!.mesh.scale.x).toBeCloseTo(scale.x, 9);
+        }
+        actor.frame(30, 0, 1, variant);
+        expect(actor.lens!.mesh.visible).toBe(false);
+        actor.frame(30, 0, 1, variant, true);
+        expect(actor.lens!.mesh.visible).toBe(true);
+        actor.frame(30, 0, 1, variant, false);
+        expect(actor.lens!.mesh.visible).toBe(false);
+      }
+    } finally {
+      actor.dispose();
+    }
+  });
   it("keeps all three physical encounter views finite through the transition to snapshots", () => {
     const actor = createActor("tidal-encounter");
     try {
@@ -81,11 +105,7 @@ describe("Atlas event actors", () => {
             actor.root.children.every((node) => node.position.toArray().every(Number.isFinite)),
           ).toBe(true);
           if (t === 94)
-            expect(
-              actor.root.children.some(
-                (node) => node instanceof Mesh && node !== actor.lens?.mesh && node.visible,
-              ),
-            ).toBe(variant === 2);
+            expect(actor.root.getObjectByName("Encounter star")?.visible).toBe(variant === 2);
         }
       }
     } finally {

@@ -3724,8 +3724,27 @@ button:disabled {
   top: calc((100% - var(--replay-inset)) / 2);
 }
 
-.replay-comparison {
+.replay-comparison,
+.replay-legend {
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.replay-legend {
+  font-size: 11px;
+  color: #d7e5ef;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-legend i {
+  display: inline-block;
+  margin-right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
 }
 
 .replay-caption {
