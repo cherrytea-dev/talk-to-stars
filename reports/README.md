@@ -4,6 +4,7 @@ Read the [release history](./release-history.md) for changes by version. For cur
 
 ## Stability and architecture
 
+- [Recovery, mobile performance and full E2E run, 25 December 2026](./stability-checks-2026-12-25.md). Includes failed scenarios and checks on the updated integration branch.
 - [Stability audit, 25 December 2026](./stability-audit-2026-12-25.md). Follow-up commits `5866b30` and `7375294` addressed release tracking and confirmed planet counts in the integration branch. The report preserves the original observations.
 - [Atlas contract reuse](./atlas-contract-audit-2026-12-23.md) · [Topology migration](./system-topology-migration.md) · [Knowledge cards and the Object panel](./knowledge-object-panel-audit-2026-12-01.md)
 - [Mobile performance](./atlas-mobile-performance-2026-12-22.md) · [Performance baseline](./atlas-performance-baseline-2026-12-01.md)
