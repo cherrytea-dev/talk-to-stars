@@ -101,7 +101,7 @@ try {
     const credits = [
       source,
       note,
-      "Sky fallback: ESA/Gaia/DPAC, acknowledgement A. Moitinho. Resized and lensed.",
+      "Sky and lens background: ESA/Gaia/DPAC, acknowledgement A. Moitinho. Resized and lensed.",
       "https://www.esa.int/ESA_Multimedia/Images/2020/12/The_colour_of_the_sky_from_Gaia_s_Early_Data_Release_32",
       "CC BY-SA 3.0 IGO https://creativecommons.org/licenses/by-sa/3.0/igo/",
     ].join("\n");

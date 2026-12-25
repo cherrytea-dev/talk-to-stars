@@ -62,7 +62,7 @@ export function getCrabNebulaOrientation() {
 }
 
 /** Loaded on approach, one observed plate plus a disclosed image-derived medium. */
-export function createCrabNebulaVisual() {
+export function createCrabNebulaVisual(options: { offline?: boolean } = {}) {
   const root = new Group();
   root.quaternion.copy(getCrabNebulaOrientation());
   root.visible = false;
@@ -91,7 +91,7 @@ export function createCrabNebulaVisual() {
   plate.renderOrder = 2;
   root.add(plate);
   let imageTexture: Texture | undefined;
-  void Promise.all([
+  const ready = Promise.all([
     new TextureLoader().loadAsync(CRAB_NEBULA.imageUrl).then((texture) => {
       imageTexture = texture;
       if (disposed) texture.dispose();
@@ -139,12 +139,13 @@ export function createCrabNebulaVisual() {
       optical.root.scale.setScalar(Math.max(0.00001, transform.scale));
       optical.root.position.fromArray(transform.offset);
       optical.root.visible = transform.scale > 0;
-      optical.update(lod.volumeOpacity, lod.filamentOpacity, evolutionTime);
+      optical.update(lod.volumeOpacity, lod.filamentOpacity, evolutionTime, options.offline);
     }
   }
 
   return {
     root,
+    ready,
     update,
     dispose() {
       disposed = true;
@@ -279,7 +280,7 @@ function createOpticalMedium(image: ImageData, gas: ReturnType<typeof decodeCrab
   let mediumWallTime = -Infinity;
   return {
     root,
-    update(volumeOpacity: number, filamentOpacity: number, timeMs?: number) {
+    update(volumeOpacity: number, filamentOpacity: number, timeMs?: number, offline = false) {
       const frame = getCrabEvolutionFrame(timeMs ?? CRAB_END_MS);
       const evolving = timeMs !== undefined && frame.progress < 1;
       if (lastTime !== timeMs) {
@@ -296,8 +297,12 @@ function createOpticalMedium(image: ImageData, gas: ReturnType<typeof decodeCrab
       (dynamicVolume.userData.setOpacity as (n: number) => void)(
         volumeOpacity * (1 - referenceBlend) * frame.gasOpacity,
       );
-      // At most 10 optical-field rebuilds per second of playback; paused frames do no work.
-      if (evolving && frame.timeMs !== mediumTime && performance.now() - mediumWallTime >= 100) {
+      // Interactive playback limits rebuilds to 10 Hz. Offline seeks must never reuse another epoch.
+      if (
+        evolving &&
+        frame.timeMs !== mediumTime &&
+        (offline || performance.now() - mediumWallTime >= 100)
+      ) {
         medium.update(moving, model.colors, frame);
         dynamicEmission.needsUpdate = true;
         mediumTime = frame.timeMs;

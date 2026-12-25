@@ -1,6 +1,6 @@
 # Atlas Studio
 
-Atlas Studio exports silent, vertical MP4s from the [local event catalogue](../src/features/replay/eventReplay.ts). The tool runs from a checkout. It adds no route or controls to the public app. It currently supports AT2019qiz, GW170817, V838 Mon and the 2024 eclipse. Flights through Atlas space, spacecraft, the Crab reconstruction and planet studies have different coordinate and time bases and are outside this exporter.
+Atlas Studio exports silent, vertical MP4s using the [local event catalogue](../src/features/replay/eventReplay.ts) and [dated Atlas scenes](../src/studio/atlasScenes.ts). The tool runs from a checkout. It adds no route or controls to the public app. Supported local events include AT2019qiz, GW170817, V838 Mon and the 2024 eclipse. Dated shots use the Crab reconstruction, Galactic Centre system or STORM 58. Studio does not export arbitrary Atlas navigation or spacecraft missions.
 
 ## Render a film
 
@@ -11,6 +11,9 @@ pnpm studio:preview death-of-a-star --stills 0,90,480,899
 pnpm studio:preview death-of-a-star
 pnpm studio:render death-of-a-star
 pnpm studio:render death-of-a-star --clean
+pnpm studio:render crab-flight --fps 30
+pnpm studio:render invisible-centre --fps 30
+pnpm studio:render first-exomoons --fps 30
 ```
 
 By default, the [runner](../scripts/studio.mjs) writes to `studio-output/<slug>/`. Pass `--out DIR` to choose another parent folder. Preview uses 540 × 960 at 30 fps. Render uses 1080 × 1920 at 60 fps. Use `--width 2160` for 2160 × 3840 on capable hardware. Width must be a multiple of 18 from 180 through 2160. Use `--fps` for integer rates from 1 through 120.
@@ -30,8 +33,18 @@ Copy [Death of a Star](../studio/death-of-a-star.json) for camera moves or [Ligh
 - A fixed `from` pose overrides the preset camera. Add `to` for a smooth move. The `eye` and `target` triples use local scene coordinates. The vertical `fov` and optional `roll` are degrees. Use preset cameras for views whose geometry depends on the observer, such as the local eclipse sky.
 - Positive `offset` moves the subject down by a fraction of frame height. Keep its absolute value at or below 0.5. Use short `caption` lines separated by `\n`.
 
+## Film a dated Atlas scene
+
+Use `epochs` with two UTC timestamps in ISO format ending in `Z` in place of `eventTime`. Include a `from` pose in every dated shot. The shot duration sets the compression of astronomical time. The camera eases in and out by default. Choose `travel: "linear"` for a constant rate or `travel: "log"` to interpolate the logarithm of the distance to the target. Times, camera units and scientific limits are specific to the source.
+
+- [Crab flight](../studio/crab-flight.json) uses the [Crab model](./CRAB_NEBULA.md) from 1054 through the SITELLE reference epoch. Gas poses are in field widths relative to the expansion centre, along the registered image axes. Offline export recomputes the optical medium for every distinct evolving epoch. The shared interactive replay retains its fixed observer and refresh limit. After the fly-through, the edit cuts across the gap in scale to the separately positioned ATNF J0534+2200 at the reference epoch. Pulsar poses use the same axes and represent distances in model neutron-star radii from the pulsar. The illustrative beam phase follows film seconds. The explosion, gas depth, apparent colours and beam orientation are model assumptions.
+- [Invisible centre](../studio/invisible-centre.json) uses AU relative to Sagittarius A* in Atlas world axes. The [orbital catalogue](./GALACTIC_CENTRE_CATALOG.md) supplies 39 admitted stellar trajectories. Unresolved points use the shared stellar colours and compressed exposure. Each fading trail samples up to 1,180 days of past motion. The camera closes in and the edit slows to minutes of model time. Camera motion and gravitational lensing move the background stars across the shot. The disc is illustrative. The orbit providers do not put stars next to the horizon.
+- [First exomoons?](../studio/first-exomoons.json) uses STORM 58 radii relative to its planetary host. The three objects remain candidates. Use `transit` with a satellite ID for an individual model light curve. The [calculation](../src/studio/transit.ts) uses projected disc overlap for a distant observer along +X, with an opaque satellite, uniform host and illustrative orbit. The cinematic camera is much closer. There is no measured photometry in the graph. Use `--clean` to omit both captions and curves.
+
+The offline scene uses a fixed 1920-pixel reference height for visibility transitions across output sizes. A soft light-scatter pass affects only the exported image. Retain the source notes beside each MP4.
+
 ## Frame contract
 
-[Studio](../src/studio/capture.ts) samples existing [event actors](../src/engine/rendering/eventReplayVisual.ts) offline. There is no interactive launch, secondary animation loop or new saved-link format. The [edit list](../src/studio/timeline.ts) maps an integer frame to a seek on the [shared replay lifecycle](./SCENARIO_REPLAY.md). It waits for textures, uses the shared camera fit, lens and scene passes, and captures lossless PNGs at fixed resolution. The browser exits after the job. The runner compares the first frame byte for byte before and after a seek to the end. GPU drivers, Chromium builds and installed fonts can affect pixels across machines.
+[Studio](../src/studio/capture.ts) samples existing [event actors](../src/engine/rendering/eventReplayVisual.ts) and Atlas models offline. There is no interactive launch, secondary animation loop or new saved-link format. The [edit list](../src/studio/timeline.ts) maps an integer frame to a seek on the [shared replay lifecycle](./SCENARIO_REPLAY.md). It waits for textures, uses the shared camera fit, lens and scene passes, and captures lossless PNGs at fixed resolution. The browser exits after the job. The runner compares the first frame byte for byte before and after a seek to the end. GPU drivers, Chromium builds and installed fonts can affect pixels across machines.
 
-Run `pnpm test src/studio/timeline.test.ts src/engine/rendering/eventReplayVisual.test.ts` for edit boundaries, camera framing, replay coverage and backward seeks. Inspect the shot changes at delivery aspect ratio before encoding.
+Run `pnpm test src/studio src/engine/rendering/eventReplayVisual.test.ts` for edit boundaries, camera framing, replay coverage and backward seeks. Inspect the shot changes at delivery aspect ratio before encoding.
