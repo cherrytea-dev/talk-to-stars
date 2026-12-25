@@ -1709,7 +1709,10 @@ export function FlightLabPage() {
   const comparison = activeEvent?.comparison;
   const variant = labState.replayScenario?.variant ?? 0;
   const observer = labState.replayScenario?.eventObserver ?? false;
-  const eventLegend = activeEvent?.setting?.legend?.(replayTimeMs / 1000, variant, observer);
+  const eventLegend = activeEvent?.setting?.legend?.(replayTimeMs / 1000, variant);
+  const eventScales = activeEvent?.setting?.scales;
+  const eventRuler = labState.replayScenario?.ruler;
+  const lockedScale = eventScales?.find(({view}) => view === labState.replayScenario?.eventView);
   const milestones = comparison?.options[variant]?.milestones ?? replayTimeline?.milestones;
   const cue = activeEvent && milestones?.filter(({timeMs}) => timeMs <= replayTimeMs).at(-1);
   const replayMilestone = milestones?.find(
@@ -1725,7 +1728,14 @@ export function FlightLabPage() {
         className="canvas-host"
         data-testid="flight-canvas"
         aria-label="Talk to Stars interactive 3D atlas"
-      />
+      >
+        {eventRuler && !isTravelling && (
+          <div className="replay-ruler" style={{width: eventRuler.pixels}}
+            title="Distance at the focal plane in astronomical units">
+            {eventRuler.label}
+          </div>
+        )}
+      </div>
       <div className="space-vignette" aria-hidden="true" />
       {labState.selectionCursorVisible && (
         <div className="crosshair" aria-hidden="true">
@@ -3250,9 +3260,21 @@ export function FlightLabPage() {
                   )}
                 </div>
               )}
-              {!isTravelling && eventLegend && eventLegend.length > 0 && (
+              {!isTravelling && (eventScales || !!eventLegend?.length) && (
                 <div className="replay-legend">
-                  {eventLegend.map(({color, label}) => (
+                  {eventScales && (
+                    <label className="camera-replay-follow">
+                      Scale
+                      <select value={lockedScale?.view ?? 0}
+                        onChange={event => labRef.current?.setEventView(Number(event.target.value))}>
+                        <option value={0}>Auto cuts</option>
+                        {eventScales.map(({view, label}) => (
+                          <option key={view} value={view}>Fixed · {label}</option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  {eventLegend?.map(({color, label}) => (
                     <span key={color}><i style={{ backgroundColor: color }} />{label}</span>
                   ))}
                 </div>

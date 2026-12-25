@@ -66,22 +66,46 @@ export function accretedCount(time: number, variant: number) {
   return left ? run.changes[left - 1][1] : 0;
 }
 
-export function encounterKey(seconds: number, variant: number, observer: boolean) {
-  if (variant === 2) return [];
+export function encounterKey(seconds: number, variant: number) {
   const count = accretedCount(encounterTime(seconds), variant);
-  const sink =
-    count === undefined
-      ? []
-      : [{ color: "#ff7878", label: count.toLocaleString("en-US") + " / 4.19M inside 5 Rg" }];
-  if (seconds >= 78)
-    return [
-      { color: "#ffae64", label: "Cooler gas" },
-      { color: "#a1c9ff", label: "Hotter gas" },
-      ...sink,
-    ];
-  return observer || seconds < 23
-    ? sink
-    : [{ color: "#ffad4d", label: "Bound" }, { color: "#52dcff", label: "Escaping" }, ...sink];
+  return count === undefined
+    ? []
+    : [{ color: "#ff7878", label: count.toLocaleString("en-US") + " / 4.19M inside 5 Rg" }];
+}
+
+// Each overview shot uses one physical scale. Its ruler measures a distance
+// in the focal plane, in AU for the model mass of one million Suns.
+const RG_PER_AU = 149597870.7 / 1476.625;
+const shots = [
+  { range: 38, au: 0.1 },
+  { range: 185, au: 0.5 },
+  { range: 980, au: 2 },
+  { range: 5400, au: 10 },
+  { range: 36000, au: 100 },
+  { range: 260000, au: 500 },
+];
+export const fixedEncounterViews = shots.map(({ au }, index) => ({
+  view: 5 + index,
+  label: au + " AU",
+}));
+export function encounterShot(t: number, variant: number, view: number) {
+  const close = variant === 1 && t >= 20 && t < 39;
+  const index =
+    view >= 5
+      ? view - 5
+      : close
+        ? 0
+        : variant !== 2 && t >= 12 && t < 45
+          ? 1
+          : t < 54
+            ? 2
+            : t < 64
+              ? 3
+              : t < 78
+                ? 4
+                : 5;
+  const { range, au } = shots[index];
+  return { range, ruler: { label: au + " AU", worldLength: (7 * au * RG_PER_AU) / range } };
 }
 
 export type EncounterFrame = { day: number; origin: number[]; samples: Float32Array };
@@ -200,4 +224,50 @@ export function deepSpread(initial: EncounterFrame, month: EncounterFrame) {
 
 export function initialEpoch(variant: number) {
   return -(accretion[variant]?.periSeconds ?? 7 * 3600);
+}
+
+// Snapshots are independent samplings. Match their radial mass distributions,
+// without pairing individual parcels or propagating velocities for months.
+export function radialField(frame: EncounterFrame) {
+  const s = frame.samples;
+  const radii = new Float64Array(s.length / 7);
+  const indices: number[] = [];
+  for (let i = 0; i < radii.length; i++) {
+    const k = 7 * i;
+    if (s[k + 6] === 0) continue;
+    radii[i] = Math.hypot(s[k], s[k + 1], s[k + 2]);
+    indices.push(i);
+  }
+  indices.sort((a, b) => radii[a] - radii[b]);
+  const ordered = Float64Array.from(indices, (i) => radii[i]);
+  return { samples: s, indices, ordered };
+}
+export type RadialField = ReturnType<typeof radialField>;
+
+// Transport each shell into the common intermediate radial profile.
+// Both angular fields use the same profile at a given time. Cross-fade
+// their directions as densities instead of inventing particle identities.
+export function placeField(
+  field: RadialField,
+  other: RadialField,
+  fraction: number,
+  scale: number,
+  out: Float32Array,
+) {
+  const { samples, indices, ordered } = field;
+  const ratio = (other.ordered.length - 1) / Math.max(1, ordered.length - 1);
+  for (let rank = 0; rank < indices.length; rank++) {
+    const i = indices[rank],
+      k = i * 7;
+    const q = Math.min(other.ordered.length - 1, rank * ratio),
+      lo = Math.floor(q);
+    const target =
+      other.ordered[lo] +
+      (q - lo) * (other.ordered[Math.min(lo + 1, other.ordered.length - 1)] - other.ordered[lo]);
+    const d = ordered[rank];
+    const factor = d > 0 ? scale * (1 + fraction * (target / d - 1)) : 0;
+    out[3 * i] = samples[k] * factor;
+    out[3 * i + 1] = samples[k + 2] * factor;
+    out[3 * i + 2] = -samples[k + 1] * factor;
+  }
 }

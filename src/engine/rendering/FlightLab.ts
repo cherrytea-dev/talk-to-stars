@@ -4533,6 +4533,9 @@ export class FlightLab {
             eventView: this.scenarioReplay.eventView,
             variant: this.scenarioReplay.variant,
             eventObserver: this.scenarioReplay.eventObserver,
+            ruler: this.scenarioReplay.cameraAssistEnabled
+              ? this.eventActor?.ruler(this.camera, this.container.clientHeight)
+              : undefined,
             manualCamera: this.scenarioReplay.kind === "event" && !this.scenarioReplay.cameraAssistEnabled,
           }
         : null,

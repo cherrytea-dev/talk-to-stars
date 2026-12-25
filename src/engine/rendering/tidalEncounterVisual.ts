@@ -1,4 +1,4 @@
-import { dot, exp as gaussian, materialOpacity, positionView, uv } from "three/tsl";
+import { dot, exp as gaussian, float, materialOpacity, positionView, uv } from "three/tsl";
 import {
   BackSide,
   MathUtils,
@@ -12,6 +12,10 @@ import {
   accretedCount,
   deepSpread,
   encounterTime,
+  encounterShot,
+  placeField,
+  radialField,
+  type RadialField,
   initialEpoch,
   orbitTrack,
   readEncounter,
@@ -46,6 +50,7 @@ function trajectory(beta: number, run: EncounterFrame[]) {
 export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Effects): Animation {
   const runs = resources.files?.map(readEncounter);
   if (!runs || runs.length !== 2) throw new Error("Missing Price et al. snapshots");
+  const fields = runs.map((run) => run.map(radialField));
   const paths = [trajectory(1, runs[0]), trajectory(5, runs[1]), trajectory(0.4, runs[0])];
   const world = {
     radius: 1,
@@ -77,60 +82,43 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   const rim = circle("#c8d8ec");
   const sink = circle("#ff6363");
   const marker = glow(0.56, "#ff4433");
-  const arrows = ["#ffad4d", "#52dcff"].map(guide);
   const halo = glow(1, "#ff9950");
   const core = glow(1, "#ffcf83", true);
   const arc = guide("#f5bd7c");
   const count = runs[0][0].samples.length / 7;
-  // A soft density kernel with a narrow core preserves the stream. Cap its
-  // angular extent at the focal plane so foreground parcels cannot cover it.
+  // Use one smooth kernel with the same width and colour for every
+  // equal-mass sample. Individual particles should not read as bright stars.
   function densityField() {
-    const layer = cloud(count, 1.05, 1);
+    const layer = cloud(count, 1, 1);
     const material = layer.material;
     const delta = uv().sub(0.5);
     const radius2 = dot(delta, delta);
     material.map = null;
+    material.sizeNode = float(1);
     material.scaleNode = positionView.z.negate().div(7).clamp(0, 1);
-    material.opacityNode = materialOpacity.mul(
-      gaussian(radius2.mul(-34))
-        .mul(0.014)
-        .add(gaussian(radius2.mul(-880)).mul(0.44)),
-    );
+    material.opacityNode = materialOpacity.mul(gaussian(radius2.mul(-54)).mul(0.009));
     return layer;
   }
   const sheets = [densityField(), densityField()];
   const stream = cloud(count, 0.086, 1);
   const spine = new Float32Array(columns * rows * 2);
-  // Cross-fade neighbouring fields, never morph unrelated particles. Limit
-  // advection to a fraction of the local crossing time near the centre.
   function deposit(
     layer: typeof stream,
-    frame: EncounterFrame,
-    day: number,
+    field: RadialField,
+    other: RadialField,
+    fraction: number,
     scale: number,
     weight: number,
   ) {
     layer.sprites.visible = weight > 0;
     layer.material.opacity = weight;
     if (weight <= 0) return;
-    const s = frame.samples;
-    const dt = ((day - frame.day) * DAY) / 4.92553565;
-    for (let i = 0, j = 0; i < s.length; i += 7, j += 3) {
-      const x = s[i],
-        y = s[i + 1],
-        z = s[i + 2];
-      const u = s[i + 6];
-      const v2 = s[i + 3] ** 2 + s[i + 4] ** 2 + s[i + 5] ** 2;
-      const r2 = x * x + y * y + z * z;
-      const step = dt / Math.sqrt(1 + (dt * dt * v2) / (0.0625 * r2 + 1));
-      layer.positions[j] = (x + step * s[i + 3]) * scale;
-      layer.positions[j + 1] = (z + step * s[i + 5]) * scale;
-      layer.positions[j + 2] = -(y + step * s[i + 4]) * scale;
-      const heat = ramp(u, 0.32, 0.82);
-      const power = u > 0 ? 0.048 + 0.42 * heat * heat : 0;
-      layer.colors[j] = power * (1 - 0.68 * heat);
-      layer.colors[j + 1] = power * (0.23 + 0.43 * heat);
-      layer.colors[j + 2] = power * (0.065 + heat * heat * 1.45);
+    placeField(field, other, fraction, scale, layer.positions);
+    for (let i = 0, j = 0; i < field.samples.length; i += 7, j += 3) {
+      const power = field.samples[i + 6] > 0 ? 1 : 0;
+      layer.colors[j] = power;
+      layer.colors[j + 1] = power * 0.85;
+      layer.colors[j + 2] = power * 0.67;
     }
     layer.update();
   }
@@ -151,19 +139,10 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       const fade = wide ? 0 : ramp(t, 74, 78);
       const tide = wide ? 0.15 * (centre(0).r / orbit.r) ** 3 : ramp(t, 12, 30) * (deep ? 4 : 1.75);
       const split = wide ? 0 : ramp(t, 23, deep ? 30 : 34);
-      // Lock the orbital frame throughout the pass, including the scale
-      // between -120 and +120 s. The two close-ups are explicitly selected.
-      const fixed = centre(120).r;
-      const excess = Math.max(0, orbit.r - fixed);
-      // Pull back ahead of the expanding gas and then let it move outward
-      // in the frame. Exact radius tracking makes the stream look stationary.
-      const pullback = wide ? 0 : ramp(t, 39, 52) * (1 - ramp(t, 52, 71));
-      const overview = (fixed + excess * ramp(excess, 0, fixed * 0.65)) * (2.18 + 0.86 * pullback);
-      const lateRange = mixDistance(26500, 208000, ramp(t, 78, 120)) * (deep ? 1.12 : 1);
-      const wideShot = mixDistance(overview, lateRange, fade);
+      const shot = encounterShot(t, variant, view);
       const track = view === 3 ? (wide ? 1 : 1 - ramp(t, 40, 65)) : 0;
       const inner = view === 4 && !wide;
-      const range = inner ? 36 : mixDistance(wideShot, 3.5 + 5 * tide, track);
+      const range = inner ? 36 : mixDistance(shot.range, 3.5 + 5 * tide, track);
       const scale = 7 / range;
       world.radius = 2 * scale;
       lens.mesh.scale.setScalar(world.extentRs * world.radius);
@@ -228,7 +207,6 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
 
       stream.sprites.visible = split > 0 && fade < 1;
       stream.material.opacity = 0;
-      for (const { line } of arrows) line.visible = false;
       if (stream.sprites.visible) {
         const stretch = ramp(t, 25, 42);
         for (let i = 0; i < tracks.length; i++) {
@@ -260,49 +238,26 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
           stream.positions[j] = (x + dz * thickness * sin(phi)) * scale;
           stream.positions[j + 1] = dy * thickness * scale;
           stream.positions[j + 2] = (z + dz * thickness * cos(phi)) * scale;
-          const escape = ramp(f, 62, 66);
-          stream.colors[j] = observer ? 1 : 1 - 0.97 * escape;
-          stream.colors[j + 1] = observer ? 0.66 - (0.43 * f) / 128 : 0.31 + 0.35 * escape;
-          stream.colors[j + 2] = observer ? 0.34 - (0.28 * f) / 128 : 0.035 + 1.25 * escape;
+          stream.colors[j] = 1;
+          stream.colors[j + 1] = 0.85;
+          stream.colors[j + 2] = 0.67;
         }
         stream.material.opacity =
           (0.008 + 0.022 * stretch + 0.11 * ramp(t, 50, 70)) * split * (1 - fade);
         stream.update();
-
-        // Short velocity arrows follow two representative parcels. Do not
-        // draw a line connecting the hole to material that has flown past.
-        for (const [index, { line, points }] of arrows.entries()) {
-          const sample = tracks[(deep ? 2 * columns : 0) + (index ? 116 : 1)];
-          const end = sample(time);
-          const opacity = ramp(t, 38, 51) * (1 - fade);
-          line.visible = !observer && opacity > 0 && end.phi < 2 * Math.PI;
-          if (!line.visible) continue;
-          line.material.opacity = 0.94 * opacity;
-          const start = sample(time - Math.max(1, time * 0.004));
-          const x = end.r * cos(end.phi + angle) * scale,
-            z = -end.r * sin(end.phi + angle) * scale;
-          const dx = x - start.r * cos(start.phi + angle) * scale;
-          const dz = z + start.r * sin(start.phi + angle) * scale;
-          const size = (0.18 + 0.12 * ramp(t, 48, 62)) / Math.max(0.0000001, Math.hypot(dx, dz));
-          const ux = dx * size,
-            uz = dz * size;
-          points.setXYZ(0, x - ux, 0, z - uz);
-          points.setXYZ(1, x + ux, 0, z + uz);
-          points.setXYZ(2, x + 0.22 * ux - 0.45 * uz, 0, z + 0.22 * uz + 0.45 * ux);
-          points.setXYZ(3, x + ux, 0, z + uz);
-          points.setXYZ(4, x + 0.22 * ux + 0.45 * uz, 0, z + 0.22 * uz - 0.45 * ux);
-          line.geometry.setDrawRange(0, 5);
-          points.needsUpdate = true;
-        }
       }
       const next = run.findIndex((frame) => frame.day >= day);
       const hi = next < 0 ? run.length - 1 : Math.max(2, next);
-      const a = run[hi - 1],
-        b = run[hi];
-      const blend = ramp(day, a.day, b.day);
-      deposit(sheets[0], a, day, scale, fade * (1 - blend));
-      deposit(sheets[1], b, day, scale, fade * blend);
-      return { eye, target };
+      const [a, b] = [hi - 1, hi].map((index) => fields[deep ? 1 : 0][index]);
+      const fraction = MathUtils.clamp(
+        (day - run[hi - 1].day) / (run[hi].day - run[hi - 1].day),
+        0,
+        1,
+      );
+      const blend = ramp(fraction, 0, 1);
+      deposit(sheets[0], a, b, fraction, scale, fade * (1 - blend));
+      deposit(sheets[1], b, a, 1 - fraction, scale, fade * blend);
+      return { eye, target, ruler: inner || track > 0 ? undefined : shot.ruler };
     },
   };
 }

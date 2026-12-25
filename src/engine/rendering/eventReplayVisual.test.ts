@@ -94,6 +94,31 @@ describe("Atlas event actors", () => {
       actor.dispose();
     }
   });
+  it("keeps a selected physical ruler fixed across the full replay and between snapshots", () => {
+    const actor = createActor("tidal-encounter");
+    try {
+      const camera = new PerspectiveCamera(65, 1.5);
+      const fit = eventCameraFit(camera);
+      for (const { view, label } of findEventReplay("tidal-encounter")!.setting!.scales!) {
+        const shot = actor.frame(0, view, fit, 1);
+        applyEventCamera(camera, shot, fit, new Vector3());
+        const width = actor.ruler(camera, 720)!;
+        expect(width.label).toBe(label);
+        expect(width.pixels).toBeGreaterThan(50);
+        const scale = actor.lens!.mesh.scale.x;
+        for (const t of [30, 60, 78, 90, 120, 0]) {
+          actor.frame(t, view, fit, 1);
+          expect(actor.lens!.mesh.scale.x).toBeCloseTo(scale, 10);
+          expect(actor.ruler(camera, 720)).toEqual(width);
+        }
+      }
+      for (const t of [78, 84, 94, 105, 120]) {
+        expect(actor.frame(t, 0, fit, 1).ruler?.label).toBe("500 AU");
+      }
+    } finally {
+      actor.dispose();
+    }
+  });
   it("keeps all three physical encounter views finite through the transition to snapshots", () => {
     const actor = createActor("tidal-encounter");
     try {
