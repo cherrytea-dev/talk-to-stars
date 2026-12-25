@@ -59,6 +59,7 @@ import {
 import type { CataloguedStellarStructure } from "../features/stellar/cataloguedStellarSystemTypes";
 import {
   buildNavigatorTree,
+  enrichedKnownSystemPlanets,
   normalizeNavigatorSearch,
   countNavigatorObjects,
   flattenNavigatorTree,
@@ -189,6 +190,8 @@ import {
   type GaiaDr4Evidence,
 } from "../features/stellar/gaiaDr4Catalog";
 import { NeutronStarCard } from "../features/neutron-stars/NeutronStarCard";
+import { confirmedPlanetCount, planetCountLabel } from "../features/query/systemPlanetCounts";
+import { NASA_EXOPLANET_ARCHIVE_SOURCE_URL } from "../features/stellar/exoplanetPilotCatalog";
 import { PARSEC_LIGHT_YEARS } from "../features/stellar/coordinates";
 import { ObservableUniverseControls } from "../features/cosmology/ObservableUniverseControls";
 import {
@@ -2809,7 +2812,10 @@ export function FlightLabPage() {
                     visual={labState.scaleMode === "overview"}
                   />
                 ) : selectedStellarSystem ? (
-                  <StellarSystemCard system={selectedStellarSystem} />
+                  <StellarSystemCard
+                    system={selectedStellarSystem}
+                    materialized={selectedCataloguedSystem}
+                  />
                 ) : selectedStar ? (
                   <StellarObjectCard object={selectedStar} />
                 ) : selectedObject ? (
@@ -3941,10 +3947,19 @@ function exoplanetBasisDisclosure(object: ExtrasolarBody) {
   return "Catalogue geometry is retained; the rendered orbital plane and instantaneous phase are disclosed reconstructions.";
 }
 
-function StellarSystemCard({ system }: { system: KnownStellarSystem | CataloguedStellarSystem }) {
+function StellarSystemCard({
+  system,
+  materialized,
+}: {
+  system: KnownStellarSystem | CataloguedStellarSystem;
+  materialized?: MaterializedCataloguedStellarSystem;
+}) {
   const stars = getCurrentSystemStars(system.id);
-  const planets = getCurrentSystemPlanets(system.id);
   const catalogued = "cataloguedStarCount" in system;
+  const confirmed = system.fictional ? undefined : confirmedPlanetCount(system.id);
+  const modelled = catalogued
+    ? system.cataloguedPlanetCount
+    : enrichedKnownSystemPlanets(system.id, materialized).length;
   const motionModel = getCurrentSystemMotionModel(system.id);
   const wideComponents = getCurrentSystemComponentModels(system.id).filter(
     (component) => component.orbitalPeriodDays,
@@ -3965,10 +3980,18 @@ function StellarSystemCard({ system }: { system: KnownStellarSystem | Catalogued
               : stars.map((star) => star.name).join(" + ")}
           </dd>
         </div>
-        <div>
-          <dt>{system.fictional ? "Fictional planets" : "Confirmed planets"}</dt>
-          <dd>{catalogued ? system.cataloguedPlanetCount : planets.length}</dd>
-        </div>
+        {confirmed !== undefined && (
+          <div>
+            <dt>Confirmed planets</dt>
+            <dd>{confirmed ?? "Unknown"}</dd>
+          </div>
+        )}
+        {(modelled !== confirmed || system.fictional) && (
+          <div>
+            <dt>{system.fictional ? "Fictional planets" : "Planets in model"}</dt>
+            <dd>{modelled}</dd>
+          </div>
+        )}
         {motionModel?.binaryPeriodDays ? (
           <div>
             <dt>Binary period</dt>
@@ -3992,6 +4015,15 @@ function StellarSystemCard({ system }: { system: KnownStellarSystem | Catalogued
           </div>
         ))}
       </dl>
+      {confirmed !== undefined && (
+        <p className="object-fact">
+          Planet counts use the pinned{" "}
+          <a href={NASA_EXOPLANET_ARCHIVE_SOURCE_URL} target="_blank" rel="noreferrer">
+            NASA Exoplanet Archive
+          </a>{" "}
+          catalogue.{confirmed === null ? " System membership is unresolved." : ""}
+        </p>
+      )}
       <p className="object-fact">
         {system.fictional ? (
           "Deliberately invented family system in Andromeda · not scientific data."
@@ -5435,12 +5467,17 @@ function getNavigatorEntityMeta(entity: NavigatorEntity, showKind = true) {
         return `${entity.cataloguedStarCount} reported stars · structure only`;
       if ("targetKind" in entity && entity.targetKind === "stellar-subsystem")
         return `${entity.cataloguedStarCount} stellar components · barycentre`;
-      return `${entity.cataloguedStarCount} ${entity.cataloguedStarCount === 1 ? "star" : "stars"} · ${entity.cataloguedPlanetCount} confirmed ${entity.cataloguedPlanetCount === 1 ? "planet" : "planets"}`;
     }
-    const planetKind = entity.fictional ? "fictional" : "confirmed";
-    const stars = getCurrentSystemStars(entity.id);
-    const planets = getCurrentSystemPlanets(entity.id);
-    return `${stars.length} ${stars.length === 1 ? "star" : "stars"} · ${planets.length} ${planetKind} ${planets.length === 1 ? "planet" : "planets"}`;
+    const stars = "cataloguedStarCount" in entity
+      ? entity.cataloguedStarCount
+      : getCurrentSystemStars(entity.id).length;
+    const label = `${stars} ${stars === 1 ? "star" : "stars"}`;
+    if (entity.fictional) {
+      const count = getCurrentSystemPlanets(entity.id).length;
+      return `${label} · ${count} fictional ${count === 1 ? "planet" : "planets"}`;
+    }
+    const planets = planetCountLabel(entity.id);
+    return planets ? `${label} · ${planets}` : label;
   }
   if ("landmarkType" in entity) {
     return `${(getGalacticLandmarkDistanceLightYears(entity) / 1_000).toFixed(1)} kly · ${entity.landmarkType.replace("-", " ")}`;

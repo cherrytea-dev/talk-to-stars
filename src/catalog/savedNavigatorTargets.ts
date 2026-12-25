@@ -1,3 +1,4 @@
+import { savedPlanetMeta } from "../features/query/systemPlanetCounts";
 import type { CatalogScope } from "./navigatorTree";
 
 export const SAVED_NAVIGATOR_TARGETS_STORAGE_KEY = "space-travel:navigator-saved-targets:v1";
@@ -50,7 +51,10 @@ export function decodeSavedNavigatorTargets(value: string | null): SavedNavigato
     const parsed = JSON.parse(value) as unknown;
     if (!Array.isArray(parsed)) return [];
 
-    const targets = parsed.filter(isSavedNavigatorTarget);
+    const targets = parsed.filter(isSavedNavigatorTarget).map((target) => ({
+      ...target,
+      meta: savedPlanetMeta(target.id, target.meta),
+    }));
     return [...new Map(targets.map((target) => [target.id, target])).values()].sort(
       (left, right) => right.savedAt - left.savedAt,
     );

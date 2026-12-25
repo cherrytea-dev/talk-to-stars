@@ -256,7 +256,7 @@ function buildConstellationTree(): readonly NavigatorNode[] {
   ];
 }
 
-function enrichedKnownSystemPlanets(
+export function enrichedKnownSystemPlanets(
   systemId: string,
   materialized?: MaterializedCataloguedStellarSystem,
 ) {

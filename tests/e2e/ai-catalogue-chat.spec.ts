@@ -55,9 +55,9 @@ test("AI chat boundary uses the real worker for results and keeps the last table
   });
   await page.goto("/lab/solar?forceWebgl=1");
   await expect(page.getByTestId("lab-status")).toContainText("READY", { timeout: 30_000 });
-  const tabs = page.getByRole("tablist", { name: "Navigator view", exact: true }).getByRole("tab");
-  await expect(tabs).toHaveCount(3);
-  await page.getByRole("tab", { name: "Queries", exact: true }).click();
+  const tabs = page.getByRole("tablist", { name: "Navigator view", exact: true });
+  await expect(tabs.getByRole("tab", { name: "Explore", exact: true })).toBeVisible();
+  await tabs.getByRole("tab", { name: "Queries", exact: true }).click();
   await expect(page.getByRole("tablist", { name: "Query input" })).toHaveCount(0);
   await page.getByRole("button", { name: "Run query", exact: true }).click();
   await expect(page.locator('[data-testid="query-result-count"]:visible').last()).toContainText(
