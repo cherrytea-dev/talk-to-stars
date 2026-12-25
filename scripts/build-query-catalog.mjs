@@ -23,7 +23,7 @@ const server = await createServer({
   logLevel: "silent",
   server: { middlewareMode: true, hmr: false, watch: null },
 });
-let packs;
+let packs, counts;
 try {
   const hosts = await server.ssrLoadModule("/src/features/stellar/exoplanetHostCatalog.ts");
   const { auditExoplanetQueryData } = await server.ssrLoadModule(
@@ -60,6 +60,9 @@ try {
   );
   const solar = createSolarQueryData(SOLAR_OBJECTS, "pending");
   solar.source.revision = `sha256:${createHash("sha256").update(JSON.stringify(solar)).digest("hex")}`;
+  counts = Object.fromEntries(
+    data.systems.map((row) => [row.id, row.catalogued_confirmed_planet_count]),
+  );
   packs = [
     ["exoplanets-v1.json", data],
     ["planetary-systems-v1.json", withSolarQueryData(data, solar)],
@@ -70,6 +73,15 @@ try {
   }
 } finally {
   await server.close();
+}
+// Keep the UI independent of the worker and the full planet pack at startup.
+const countFile = new URL("../src/features/query/confirmedPlanetCounts.json", import.meta.url);
+const countContent = JSON.stringify(counts) + "\n";
+if (process.argv.includes("--check")) {
+  if ((await readFile(countFile, "utf8")) !== countContent)
+    throw new Error("Planet counts are stale. Run scripts/build-query-catalog.mjs.");
+} else {
+  await writeFile(countFile, countContent);
 }
 for (const [file, data] of packs) {
   const output = new URL(`../public/catalog/query/${file}`, import.meta.url);

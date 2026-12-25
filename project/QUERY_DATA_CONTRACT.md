@@ -42,6 +42,8 @@ The executable contract in [scientificQueryContract.ts](../src/features/query/sc
 
 For auditability, the data also expose IDs, source row indices, host bindings, membership basis, listed count and navigation capability. These fields provide lineage and diagnostics. `listedPlanetCount` includes the known rows of an unresolved system even when its exact count remains null.
 
+[The catalogue builder](../scripts/build-query-catalog.mjs) projects each NASA system ID and its nullable confirmed count into [the compact UI index](../src/features/query/confirmedPlanetCounts.json). Run `node scripts/build-query-catalog.mjs --check` to check both packs and the projection. Navigator, Saved and Object use the same count, including for a curated system that initially loads only some planets. A missing row conveys no catalogue coverage. An unresolved row has an unknown count. Model membership is displayed separately and can change as more bodies load.
+
 ### Scientific and display values
 
 A planet's radius comes directly from its NASA source row. Admission policy can substitute Jupiter's radius for display, but that fallback never enters query data. As the registry grows, derived or illustrative orbital parameters and Gaia display defaults will require the same distinction.
