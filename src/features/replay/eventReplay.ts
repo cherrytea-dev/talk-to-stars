@@ -1,5 +1,7 @@
 import type { ReplayMilestone } from "./replayDirector";
 
+import { encounterLabel } from "./tidalEncounter";
+
 type Cue = [seconds: number, label: string, description: string, marker: ReplayMilestone["marker"]];
 
 function event<Id extends string>(
@@ -12,7 +14,19 @@ function event<Id extends string>(
   note: string,
   views: string[],
   cues: Cue[],
-  comparison?: { label: string; primary: string; alternate: string; cues: Cue[] },
+  comparison?: {
+    label: string;
+    primary: string;
+    alternate: string;
+    cues: Cue[];
+    extra?: { label: string; cues: Cue[] }[];
+  },
+  setting?: {
+    anchor: string;
+    arrival: string;
+    files: string[];
+    clock: (seconds: number, variant: number) => string;
+  },
 ) {
   const markers = (steps: Cue[]): ReplayMilestone[] =>
     steps.map(([seconds, label, description, marker], index) => ({
@@ -34,14 +48,104 @@ function event<Id extends string>(
     source,
     sourceUrl,
     note,
-    comparison: comparison && { ...comparison, milestones: markers(comparison.cues) },
+    setting,
+    comparison: comparison && {
+      label: comparison.label,
+      options: [
+        { label: comparison.primary, milestones },
+        { label: comparison.alternate, milestones: markers(comparison.cues) },
+        ...(comparison.extra ?? []).map((option) => ({
+          label: option.label,
+          milestones: markers(option.cues),
+        })),
+      ],
+    },
     endTimeMs: milestones[milestones.length - 1].timeMs,
   };
 }
 
 // Presentation seconds, like the formation replay. The phases deliberately span
 // very different physical timescales. None of these IDs is a catalogue body.
+const encounterCues = (deep: boolean): Cue[] => [
+  [0, "Approach", "A solar-mass star falls towards a million-solar-mass black hole.", "start"],
+  [12, "Tides", "The near side accelerates faster than the far side.", "flyby"],
+  [
+    30,
+    "Pericentre",
+    deep
+      ? "A deep pass bends the stream sharply around the hole."
+      : "The star loses cohesion as it swings past the hole.",
+    "crossing",
+  ],
+  [50, "Debris", "Small energy differences stretch the gas into a long stream.", "separation"],
+  [
+    74,
+    "Return",
+    deep
+      ? "Debris can shock and launch a fast outflow."
+      : "The most bound gas begins to return in the simulation.",
+    "orbit",
+  ],
+  [78, "Day 30", "Particle snapshots begin here. Colour traces internal energy.", "reference"],
+  [
+    94,
+    "Outflow",
+    deep
+      ? "A hot envelope surrounds the centre."
+      : "Returning gas meets the outgoing flow and heats up.",
+    "expansion",
+  ],
+  [105, "Inner flow", "An illustrative close-up shows gas falling towards the horizon.", "orbit"],
+  [
+    120,
+    "One year",
+    deep
+      ? "An extended envelope still surrounds the accreting gas."
+      : "In this run only about 1% of the star has been accreted.",
+    "reference",
+  ],
+];
+
 export const EVENT_REPLAYS = [
+  event(
+    "tidal-encounter",
+    "Death of a star",
+    "NGC 4945 · Tidal encounter model",
+    "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
+    "Price et al. 2024 · Simulation data",
+    "https://zenodo.org/records/11438154",
+    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early orbit and wide flyby are approximations. From day 30 the two disruptions blend sampled gas distributions from relativistic simulations. Colours, apparent widths and inner emission are illustrative.",
+    ["Tour", "Orbital plane from above", "Edge on", "Follow the star", "Inner flow"],
+    encounterCues(false),
+    {
+      label: "Encounter",
+      primary: "Disruption · β = 1",
+      alternate: "Deep pass · β = 5",
+      cues: encounterCues(true),
+      extra: [
+        {
+          label: "Wide flyby · β = 0.4",
+          cues: [
+            [0, "Approach", "The same star enters on a wider orbit.", "start"],
+            [12, "Weak tides", "Self-gravity holds the star together.", "flyby"],
+            [30, "Pericentre", "The star passes outside the tidal radius.", "crossing"],
+            [50, "Receding", "The intact star moves away from the hole.", "separation"],
+            [74, "Escape", "The star slows down as it climbs away.", "orbit"],
+            [78, "Day 30", "There is no disrupted stream in this comparison.", "reference"],
+            [94, "Outbound", "The star continues along a parabolic orbit.", "expansion"],
+            [105, "No new disc", "The intact star leaves no debris behind.", "orbit"],
+            [120, "One year", "The star survives. This flyby is an orbital model.", "reference"],
+          ],
+        },
+      ],
+    },
+    {
+      anchor: "ngc-4945-black-hole",
+      arrival: "NGC 4945 · illustrative setting",
+      files: ["/assets/tidal/beta1.bin", "/assets/tidal/beta5.bin"],
+      clock: encounterLabel,
+    },
+  ),
   event(
     "at2019qiz",
     "Tidal disruption",

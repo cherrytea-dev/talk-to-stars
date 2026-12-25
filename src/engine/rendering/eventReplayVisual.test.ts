@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { Mesh, PerspectiveCamera, Sprite, Texture, Vector3 } from "three/webgpu";
-import { EVENT_REPLAYS } from "../../features/replay/eventReplay";
+import { EVENT_REPLAYS, findEventReplay } from "../../features/replay/eventReplay";
 import { applyEventCamera, createEventReplayVisual, eventCameraFit } from "./eventReplayVisual";
 
 vi.mock("./crabNebulaVisual", () => ({ createFlashTexture: () => new Texture() }));
@@ -9,6 +10,9 @@ function createActor(id: Parameters<typeof createEventReplayVisual>[0]) {
   const texture = new Texture();
   texture.image = { width: 64, height: 64 };
   return createEventReplayVisual(id, {
+    files: findEventReplay(id)?.setting?.files.map(
+      (url) => Uint8Array.from(readFileSync("public" + url)).buffer,
+    ),
     core: texture,
     halo: texture,
     sky: texture,
@@ -35,7 +39,7 @@ describe("Atlas event actors", () => {
       }
       const before = capture();
       for (let i = 0; i < event.views.length; i++) {
-        const shot = actor.frame(event.endTimeMs / 1000, i, 1, Boolean(event.comparison));
+        const shot = actor.frame(event.endTimeMs / 1000, i, 1, Number(!!event.comparison));
         expect(shot.eye.length()).toBeGreaterThan(0);
       }
       expect(capture()).toEqual(before);
@@ -60,6 +64,28 @@ describe("Atlas event actors", () => {
           camera.updateMatrixWorld();
           const centre = focus.clone().project(camera);
           expect(Math.hypot(centre.x, centre.y)).toBeLessThan(1e-10);
+        }
+      }
+    } finally {
+      actor.dispose();
+    }
+  });
+  it("keeps all three physical encounter views finite through the transition to snapshots", () => {
+    const actor = createActor("tidal-encounter");
+    try {
+      for (const variant of [0, 1, 2]) {
+        for (const t of [0, 15, 30, 44, 74, 76, 78, 94, 120, 31]) {
+          const shot = actor.frame(t, 0, 1, variant);
+          expect(shot.eye.distanceTo(shot.target!)).toBeCloseTo(7);
+          expect(
+            actor.root.children.every((node) => node.position.toArray().every(Number.isFinite)),
+          ).toBe(true);
+          if (t === 94)
+            expect(
+              actor.root.children.some(
+                (node) => node instanceof Mesh && node !== actor.lens?.mesh && node.visible,
+              ),
+            ).toBe(variant === 2);
         }
       }
     } finally {

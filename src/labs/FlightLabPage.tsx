@@ -1707,8 +1707,8 @@ export function FlightLabPage() {
     [replayId, replayStartMs, replayEndMs],
   );
   const comparison = activeEvent?.comparison;
-  const milestones = labState.replayScenario?.alternate && comparison
-    ? comparison.milestones : replayTimeline?.milestones;
+  const variant = labState.replayScenario?.variant ?? 0;
+  const milestones = comparison?.options[variant]?.milestones ?? replayTimeline?.milestones;
   const cue = activeEvent && milestones?.filter(({timeMs}) => timeMs <= replayTimeMs).at(-1);
   const replayMilestone = milestones?.find(
     (milestone) => Math.abs(milestone.timeMs - replayTimeMs) < 1,
@@ -2863,6 +2863,9 @@ export function FlightLabPage() {
                   <ClusterScaleStructureCard structure={selectedClusterStructure} />
                 ) : selectedLandmark ? (
                   <>
+                    {EVENT_REPLAYS.filter(event => event.setting?.anchor === selectedLandmark.id).map(event =>
+                      <button key={event.id} type="button" className="primary-button" onClick={()=>void replayScenario(event.id)}>▶ {event.title} · Model</button>
+                    )}
                     <GalacticLandmarkCard object={selectedLandmark} />
                   </>
                 ) : selectedGalaxy ? (
@@ -3223,16 +3226,16 @@ export function FlightLabPage() {
               </div>
               {activeEvent && cue && (
                 <div className="replay-caption">
-                  <strong>{cue.label}</strong> {cue.description}
+                  {activeEvent.setting && <div><strong>{isTravelling ? activeEvent.setting.arrival : activeEvent.setting.clock(replayTimeMs/1000,variant)}</strong></div>}
+                  {isTravelling && activeEvent.setting ? <button type="button" onClick={()=>labRef.current?.skipReplayFlight()}>Skip flight</button> : <><strong>{cue.label}</strong> {cue.description}</>}
                 </div>
               )}
               {comparison && (
                 <label className="camera-replay-follow replay-comparison">
                   {comparison.label}
-                  <select value={labState.replayScenario?.alternate ? "1" : "0"}
-                    onChange={event => labRef.current?.setEventComparison(event.target.value === "1")}>
-                    <option value="0">{comparison.primary}</option>
-                    <option value="1">{comparison.alternate}</option>
+                  <select value={variant}
+                    onChange={event => labRef.current?.setEventComparison(Number(event.target.value))}>
+                    {comparison.options.map(({label},index)=><option key={label} value={index}>{label}</option>)}
                   </select>
                 </label>
               )}
