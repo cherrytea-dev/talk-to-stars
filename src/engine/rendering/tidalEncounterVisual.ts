@@ -1,3 +1,4 @@
+import { dot, exp as gaussian, materialOpacity, positionView, uv } from "three/tsl";
 import { MathUtils, Quaternion, Vector3 } from "three/webgpu";
 import {
   encounterTime,
@@ -44,7 +45,23 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   const core = glow(1, "#ff813b", true);
   const arc = guide("#f5bd7c");
   const count = runs[0][0].samples.length / 7;
-  const sheets = [cloud(count, 0.29, 1), cloud(count, 0.29, 1)];
+  // A soft density kernel with a narrow core preserves the stream. Cap its
+  // angular extent at the focal plane so foreground parcels cannot cover it.
+  function densityField() {
+    const layer = cloud(count, 1.05, 1);
+    const material = layer.material;
+    const delta = uv().sub(0.5);
+    const radius2 = dot(delta, delta);
+    material.map = null;
+    material.scaleNode = positionView.z.negate().div(7).clamp(0, 1);
+    material.opacityNode = materialOpacity.mul(
+      gaussian(radius2.mul(-34))
+        .mul(0.014)
+        .add(gaussian(radius2.mul(-880)).mul(0.44)),
+    );
+    return layer;
+  }
+  const sheets = [densityField(), densityField()];
   const stream = cloud(count, 0.105, 1);
   const spine = new Float32Array(129 * 2);
   // Cross-fade neighbouring fields, never morph unrelated particles. Limit
@@ -73,10 +90,10 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       layer.positions[j + 1] = (z + step * s[i + 5]) * scale;
       layer.positions[j + 2] = -(y + step * s[i + 4]) * scale;
       const heat = ramp(u, 0.32, 0.82);
-      const power = u > 0 ? 0.022 + 0.83 * heat * heat : 0;
-      layer.colors[j] = power * (1 - 0.38 * heat);
-      layer.colors[j + 1] = power * (0.23 + 0.55 * heat);
-      layer.colors[j + 2] = power * (0.065 + heat * heat * 1.1);
+      const power = u > 0 ? 0.048 + 0.42 * heat * heat : 0;
+      layer.colors[j] = power * (1 - 0.68 * heat);
+      layer.colors[j + 1] = power * (0.23 + 0.43 * heat);
+      layer.colors[j + 2] = power * (0.065 + heat * heat * 1.45);
     }
     layer.update();
   }
@@ -163,7 +180,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
       sun.scale.set(radius * length * (1 - split), width, width);
       halo.position.copy(sun.position);
       halo.scale.setScalar(Math.max(0.43, 10 * radius));
-      halo.material.opacity = 0.86 * (1 - split);
+      halo.material.opacity = (0.32 + 0.54 * (1 - ramp(radius, 0.05, 0.32))) * (1 - split);
       core.position.copy(halo.position);
       core.scale.setScalar(Math.max(0.115, 3.8 * radius));
       core.material.opacity = (1 - split) * (1 - ramp(radius, 0.01, 0.095));
