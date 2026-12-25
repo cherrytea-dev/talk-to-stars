@@ -29,13 +29,13 @@
 
 - Git is the task record. Run `node scripts/atlas.mjs work status` before writing. Read only the relevant project skill below if automatic discovery is unavailable.
 - Use [$atlas-work](.agents/skills/atlas-work/SKILL.md) for each independent change. Threads may switch tasks or resume them. Split concurrent parts across separate worktrees. Hold one writer lease per checkout. Read-only work needs no lease.
-- Reserve the primary checkout on `codex/m3-solar-time` for integration and preview on 4173. Historical `main` is inactive. Leave legacy branches, detached checkouts and other writers' changes intact. Never reset, stash, clean, force or recycle another writer's work.
+- Reserve the primary checkout on `main` for integration and preview on 4173. Leave legacy branches, detached checkouts and other writers' changes intact. Never reset, stash, clean, force or recycle another writer's work.
 - Run local workflow commands as standalone `node scripts/atlas.mjs …` or `pnpm atlas:…` invocations from the intended checkout root. Use the command's working directory and literal arguments, including full SHAs. Avoid shell substitutions and wrappers so Codex can match the project rules. Always require a fresh user approval for each push or deployment, even with `--authorized`.
 - Use local dependencies per checkout with pnpm's shared store and frozen lockfile. Never share dependency directories. Keep dependency directories, local build outputs and secrets out of Git.
 - Unless asked to leave work uncommitted, verify and commit completed changes locally with explicit filenames and a concise Conventional Commit message. Only a clean, tested SHA may move from `wip/*` to `ready/*`. Never develop on ready branches.
 - Use [$atlas-integrate](.agents/skills/atlas-integrate/SKILL.md) to integrate completed work by default. Any thread may do this. Serialize reviews, preserve history and check the combined result before updating preview. Leave blocked work ready and identify the blocker. Keep unrelated tasks moving.
 - Use [$atlas-release](.agents/skills/atlas-release/SKILL.md) at a release boundary. Reserve SemVer tags for releases. Adding a remote, pushing, publishing or deploying each requires explicit user authorization. Never publish a development build.
-- A push to `origin/master` triggers [production CI/CD](./project/PRODUCTION.md). Before pushing, run `pnpm check:push` on the exact candidate (ESLint and the local Git and preview supervisor tests). Reuse equivalent passing checks on the same SHA. Obtain one fresh approval covering the exact SHA, destination and automatic deployment of changed components. Verify the run and its live checks before reporting publication.
+- A push to `origin/main` triggers [production CI/CD](./project/PRODUCTION.md). Before pushing, run `pnpm check:push` on the exact candidate (ESLint and the local Git and preview supervisor tests). Reuse equivalent passing checks on the same SHA. Obtain one fresh approval covering the exact SHA, destination and automatic deployment of changed components. Verify the run and its live checks before reporting publication.
 
 ## Completion summary
 

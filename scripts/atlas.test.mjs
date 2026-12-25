@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-const base = "codex/m3-solar-time";
+const base = "main";
 function fixture(t, format = "sha1") {
   const sandbox = realpathSync(mkdtempSync(join(tmpdir(), "atlas-test-")));
   t.after(() => rmSync(sandbox, { recursive: true, force: true }));
@@ -309,7 +309,7 @@ test("review cleanup can park ignored data without blocking the next task", (t) 
 function summaryFixture(t, format) {
   const repo = fixture(t, format);
   const { root, sandbox, env, cli, head, write, git } = repo;
-  git(root, "update-ref", "refs/remotes/origin/master", head(root));
+  git(root, "update-ref", "refs/remotes/origin/main", head(root));
   write(
     sandbox,
     "site.mjs",
@@ -325,7 +325,7 @@ function summaryFixture(t, format) {
 
 test("summary uses the integration tip from any checkout and counts only verified pending tasks", (t) => {
   const { root, head, git, summary, ready, start, integrate, write } = summaryFixture(t);
-  const synced = "📦 Local Master v0.1.0 · Prod v0.1.0 · No deploy needed";
+  const synced = "📦 Local Main v0.1.0 · Prod v0.1.0 · No deploy needed";
   assert.equal(summary(), "ℹ️ Worktrees 1 · WIP 0 · For Merge 0\n" + synced);
   const wip = start("pending");
   write(wip, "package.json", '{"version":"9.9.9"}');
@@ -336,7 +336,7 @@ test("summary uses the integration tip from any checkout and counts only verifie
   assert.equal(existsSync(task), false);
   assert.equal(
     summary(wip),
-    "ℹ️ Worktrees 2 · WIP 1 · For Merge 0\n📦 Local Master v0.1.0 +1 · Prod v0.1.0 · No deploy needed",
+    "ℹ️ Worktrees 2 · WIP 1 · For Merge 0\n📦 Local Main v0.1.0 +1 · Prod v0.1.0 · No deploy needed",
   );
   const other = ready("invalid");
   git(other, "commit", "--allow-empty", "-m", "fix: not verified");
@@ -362,17 +362,18 @@ test("summary compares net site inputs and ignores development-only changes", (t
   write(root, "package.json", '{"version":"0.2.0"}');
   git(root, "commit", "--only", "-m", "chore(release): v0.2.0", "--", "package.json");
   git(root, "tag", "v0.2.0");
-  assert.match(summary(), /Local Master v0.2.0 \+4 · Prod v0.1.0 · Deploy needed ❗$/);
-  git(root, "update-ref", "refs/remotes/origin/master", head(root));
-  assert.match(summary(), /Local Master v0.2.0 · Prod v0.1.0 · Deploy needed ❗$/);
+  assert.match(summary(), /Local Main v0.2.0 \+4 · Prod v0.1.0 · Deploy needed ❗$/);
+  git(root, "update-ref", "refs/remotes/origin/main", head(root));
+  assert.match(summary(), /Local Main v0.2.0 · Prod v0.1.0 · Deploy needed ❗$/);
   env.TEST_SITE = JSON.stringify({ version: "0.2.0", sha: head(root) });
-  assert.match(summary(), /Local Master v0.2.0 · Prod v0.2.0 · No deploy needed$/);
+  assert.match(summary(), /Local Main v0.2.0 · Prod v0.2.0 · No deploy needed$/);
 });
 
-test("summary reports an unknown push count without origin/master even with a tag", (t) => {
+test("summary reports an unknown push count without origin/main even with a tag", (t) => {
   const { root, git, summary } = summaryFixture(t);
-  git(root, "update-ref", "-d", "refs/remotes/origin/master");
-  assert.match(summary(), /Local Master v0.1.0 \+\? · Prod v0.1.0 · No deploy needed$/);
+  git(root, "update-ref", "refs/remotes/origin/master", git(root, "rev-parse", "HEAD"));
+  git(root, "update-ref", "-d", "refs/remotes/origin/main");
+  assert.match(summary(), /Local Main v0.1.0 \+\? · Prod v0.1.0 · No deploy needed$/);
 });
 
 test("summary never assumes a local release was deployed", (t) => {
@@ -386,17 +387,17 @@ test("summary never assumes a local release was deployed", (t) => {
     env.TEST_SITE = payload;
     assert.equal(
       summary(),
-      "ℹ️ Worktrees 1 · WIP 0 · For Merge 0\n📦 Local Master v0.1.0 · Prod ? · Unverified",
+      "ℹ️ Worktrees 1 · WIP 0 · For Merge 0\n📦 Local Main v0.1.0 · Prod ? · Unverified",
     );
   }
 });
 
-test("summary verifies a master deployment by committed version and ancestry without a release tag", (t) => {
+test("summary verifies a main deployment by committed version and ancestry without a release tag", (t) => {
   const { root, git, head, write, summary, env } = summaryFixture(t);
   write(root, "index.html", "new app");
   git(root, "add", "--", "index.html");
   git(root, "commit", "-m", "fix: app");
-  const marker = { channel: "master", version: "0.1.0", sha: head(root), digest: "e".repeat(48) };
+  const marker = { channel: "main", version: "0.1.0", sha: head(root), digest: "e".repeat(48) };
   env.TEST_SITE = JSON.stringify(marker);
   assert.match(summary(), /Prod v0\.1\.0 · No deploy needed$/);
   env.TEST_SITE = JSON.stringify({ ...marker, version: "0.1.1" });
@@ -405,7 +406,7 @@ test("summary verifies a master deployment by committed version and ancestry wit
   assert.match(summary(), /Prod \? · Unverified$/);
 });
 
-test("summary verifies full SHA-256 identities and rejects abbreviated master commits", (t) => {
+test("summary verifies full SHA-256 identities and rejects abbreviated legacy master commits", (t) => {
   const { root, head, env, summary } = summaryFixture(t, "sha256");
   const marker = { channel: "master", version: "0.1.0", sha: head(root), digest: "e".repeat(48) };
   assert.equal(marker.sha.length, 64);

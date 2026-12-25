@@ -3,8 +3,7 @@ import { existsSync, lstatSync, readFileSync, unlinkSync, writeFileSync } from "
 import { join } from "node:path";
 import { isCommitId, parseVersion } from "./version-policy.mjs";
 
-// Keep the established preview branch. Historical "main" is an old baseline.
-const integration = "codex/m3-solar-time";
+const integration = "main";
 const owner = process.env.CODEX_THREAD_ID || process.env.ATLAS_WRITER;
 const [command, action, ...args] = process.argv.slice(2);
 const run = (cwd, bin, ...argv) =>
@@ -420,7 +419,8 @@ async function production(tip) {
       }
     }
     if (git(primary, "rev-parse", "--verify", sha + "^{commit}") !== sha) return;
-    if (channel === "master") {
+    // A branch rename alone does not republish the v1.0.0 Hosting marker.
+    if (channel === "main" || channel === "master") {
       // A checked CI build need not coincide with a local release tag.
       if (typeof digest !== "string" || !/^[a-f0-9]{48}$/.test(digest)) return;
       if (JSON.parse(git(primary, "show", sha + ":package.json")).version !== version) return;
@@ -479,9 +479,9 @@ function hostingChanged(from, to) {
 }
 
 function unpushedSuffix(tip) {
-  // Use Git's last known origin/master without fetching or changing refs at handoff.
+  // Use Git's last known origin/main without fetching or changing refs at handoff.
   try {
-    const range = "refs/remotes/origin/master.." + tip;
+    const range = "refs/remotes/origin/main.." + tip;
     const count = git(primary, "rev-list", "--count", "--no-merges", range);
     return count === "0" ? "" : " +" + count;
   } catch {
@@ -512,7 +512,7 @@ async function summary() {
   console.log(
     `ℹ️ Worktrees ${trees().length} · WIP ${wip} · For Merge ${queued}${queued ? " ❗" : ""}`,
   );
-  console.log(`📦 Local Master v${local}${unpushedSuffix(tip)} · Prod ${site}`);
+  console.log(`📦 Local Main v${local}${unpushedSuffix(tip)} · Prod ${site}`);
 }
 
 function deploy() {

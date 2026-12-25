@@ -44,7 +44,7 @@ Make Navigator find the Crab Nebula by its long catalogue name, **Messier 1**. T
 
 1. Create a topic branch in your fork. Follow the [architecture map](./project/ARCHITECTURE.md) to find the shared code and tests.
 2. Keep the diff focused. Run the relevant test and `git diff --check`. Documentation changes need a link or formatting check and `git diff --check`.
-3. Open a pull request against the `master` branch of `cherrytea-dev/talk-to-stars`. Explain what a visitor can do or understand now, how to reproduce it and which checks you ran. Link the issue or backlog ID if available.
+3. Open a pull request against the `main` branch of `cherrytea-dev/talk-to-stars`. Explain what a visitor can do or understand now, how to reproduce it and which checks you ran. Link the issue or backlog ID if available.
 4. For shared behaviour, explain any effect on saved links, existing objects and datasets. Reviewers should be able to reproduce the change from the normal entry point.
 
 Use your preferred editor and Git workflow. Maintainers handle integration, versioning and deployment. The local automation in [AGENTS.md](./AGENTS.md) describes the maintainer environment.

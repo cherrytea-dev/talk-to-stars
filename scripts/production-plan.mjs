@@ -43,7 +43,7 @@ async function previousRun(before) {
   );
   url.search = new URLSearchParams({
     event: "push",
-    branch: "master",
+    branch: "main",
     head_sha: before,
     per_page: "5",
   });
@@ -63,7 +63,7 @@ export async function canSkip(event, diff = changedFiles, lookup = previousRun) 
     event.created ||
     event.forced ||
     event.deleted ||
-    event.ref !== "refs/heads/master" ||
+    event.ref !== "refs/heads/main" ||
     !isCommitId(before) ||
     !isCommitId(after) ||
     /^0+$/.test(before) ||
@@ -77,7 +77,7 @@ export async function canSkip(event, diff = changedFiles, lookup = previousRun) 
     return (
       run?.head_sha === before &&
       run.event === "push" &&
-      run.head_branch === "master" &&
+      run.head_branch === "main" &&
       run.status === "completed" &&
       run.conclusion === "success"
     );
