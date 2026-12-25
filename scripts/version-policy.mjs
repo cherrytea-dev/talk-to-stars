@@ -81,22 +81,14 @@ function readRepositoryState() {
   parseVersion(currentVersion);
 
   const latestTag = latestReleaseTag();
-  if (!latestTag) {
-    return {
-      packagePath,
-      packageJson,
-      currentVersion,
-      latestTag: null,
-      commitsSinceRelease: 0,
-      releaseWorthyCommits: 0,
-      bump: null,
-      recommendedVersion: currentVersion,
-      categories: { breaking: 0, feature: 0, patch: 0 },
-    };
-  }
-
-  const baseVersion = latestTag.slice(1);
-  const rawLog = runGit(["log", "--format=%B%x00", `${latestTag}..HEAD`]);
+  // The clean snapshot carries the existing package version until the first reachable tag.
+  if (!latestTag && runGit(["rev-parse", "--is-shallow-repository"]) === "true")
+    throw new Error("Cannot establish a release baseline from shallow history without a tag.");
+  const baseline = latestTag ?? runGit(["rev-list", "--max-parents=0", "--first-parent", "HEAD"]);
+  const baseVersion = latestTag
+    ? latestTag.slice(1)
+    : JSON.parse(runGit(["show", baseline + ":package.json"])).version;
+  const rawLog = runGit(["log", "--no-merges", "--format=%B%x00", `${baseline}..HEAD`]);
   const messages = rawLog
     ? rawLog
         .split("\0")
@@ -116,6 +108,7 @@ function readRepositoryState() {
     packageJson,
     currentVersion,
     latestTag,
+    baseline,
     commitsSinceRelease: messages.length,
     releaseWorthyCommits: categories.filter((category) => category !== "none").length,
     bump,
@@ -132,6 +125,7 @@ function printSummary(state, asJson) {
   const summary = {
     currentVersion: state.currentVersion,
     latestTag: state.latestTag,
+    baseline: state.baseline,
     commitsSinceRelease: state.commitsSinceRelease,
     releaseWorthyCommits: state.releaseWorthyCommits,
     categories: state.categories,
@@ -145,7 +139,7 @@ function printSummary(state, asJson) {
     return;
   }
 
-  const tagLabel = state.latestTag ?? "none";
+  const tagLabel = state.latestTag ?? "none (snapshot " + state.baseline.slice(0, 12) + ")";
   process.stdout.write(
     [
       `Current package version: ${state.currentVersion}`,
@@ -160,6 +154,12 @@ function printSummary(state, asJson) {
 function main() {
   const args = new Set(process.argv.slice(2));
   const state = readRepositoryState();
+  if (args.has("--stable")) {
+    if (parseVersion(state.currentVersion).major !== 0)
+      throw new Error("--stable is only for the first 1.0.0 release.");
+    state.bump = "major";
+    state.recommendedVersion = "1.0.0";
+  }
 
   if (args.has("--apply")) {
     if (state.bump === "major" && !args.has("--allow-major")) {

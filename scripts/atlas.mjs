@@ -371,34 +371,33 @@ function pendingTasks(tip) {
 }
 function release() {
   if (action === "finish") return finish(args[0], true);
-  check(action === "prepare", "atlas:release prepare SHA [--allow-major] | finish SHA");
+  check(action === "prepare", "atlas:release prepare SHA [--stable] [--allow-major] | finish SHA");
   check(here === primary, "Prepare release from the primary checkout");
   const start = base();
   check(args[0] === start, "Review the full integration SHA first");
   const pending = pendingTasks(start);
   check(!pending.length, "Unintegrated ready branches: " + pending.join(", "));
   clean(primary);
-  const policy = JSON.parse(run(primary, process.execPath, "scripts/version-policy.mjs", "--json"));
+  const flags = args.slice(1);
+  check(
+    flags.every((f) => f === "--stable" || f === "--allow-major"),
+    "Unknown release option",
+  );
+  const policy = JSON.parse(
+    run(primary, process.execPath, "scripts/version-policy.mjs", "--json", ...flags),
+  );
   check(policy.updateRequired, "No version bump pending");
   const version = policy.recommendedVersion;
   parseVersion(version);
   const major = policy.recommendedBump === "major" || version === "1.0.0";
-  check(!major || args[1] === "--allow-major", "Major release requires explicit approval");
+  check(!major || flags.includes("--allow-major"), "Major release requires explicit approval");
   openReview("release/" + version, start, start);
-  console.log(
-    run(
-      review,
-      process.execPath,
-      "scripts/version-policy.mjs",
-      "--apply",
-      ...(major ? ["--allow-major"] : []),
-    ),
-  );
+  console.log(run(review, process.execPath, "scripts/version-policy.mjs", "--apply", ...flags));
 }
 const productionFile = "atlas-version.json";
 
 // Firebase Hosting serves the SPA for missing files. Require a real release identity.
-async function production() {
+async function production(tip) {
   try {
     const response = await fetch("https://stars.cherrytea.dev/" + productionFile, {
       signal: AbortSignal.timeout(2500),
@@ -406,9 +405,20 @@ async function production() {
       cache: "no-store",
     });
     if (!response.ok) return;
-    const { version, sha, channel, digest } = await response.json();
+    const { version, sha: published, channel, digest } = await response.json();
+    let sha = published;
     if (typeof version !== "string" || !isCommitId(sha)) return;
     parseVersion(version);
+    // Only the audited pre-migration site maps to the clean snapshot.
+    // Read the binding from the committed integration tip, never the working tree.
+    const path = "scripts/hosting-baseline.json";
+    if (channel === "master" && git(primary, "ls-tree", "--name-only", tip, "--", path)) {
+      const binding = JSON.parse(git(primary, "show", tip + ":" + path));
+      if (published === binding.published) {
+        if (digest !== binding.digest || !isCommitId(binding.snapshot)) return;
+        sha = binding.snapshot;
+      }
+    }
     if (git(primary, "rev-parse", "--verify", sha + "^{commit}") !== sha) return;
     if (channel === "master") {
       // A checked CI build need not coincide with a local release tag.
@@ -419,7 +429,7 @@ async function production() {
     ) {
       return;
     }
-    git(primary, "merge-base", "--is-ancestor", sha, "refs/heads/" + integration);
+    git(primary, "merge-base", "--is-ancestor", sha, tip);
     return { version, sha };
   } catch {
     // Offline, missing metadata or a tag this clone cannot verify.
@@ -480,8 +490,8 @@ function unpushedSuffix(tip) {
 }
 
 async function summary() {
-  const prod = await production();
   const tip = git(primary, "rev-parse", "--verify", "refs/heads/" + integration);
+  const prod = await production(tip);
   const local = JSON.parse(git(primary, "show", tip + ":package.json")).version;
   let wip = refs("wip/").length;
   let queued = 0;

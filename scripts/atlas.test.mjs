@@ -410,3 +410,79 @@ test("summary verifies full SHA-256 identities and rejects abbreviated master co
   env.TEST_SITE = JSON.stringify({ ...marker, sha: marker.sha.slice(0, 40) });
   assert.match(summary(), /Unverified$/);
 });
+
+test("untagged snapshot counts fixes and features until the first release", (t) => {
+  const { root, git, head, env } = fixture(t, "sha256");
+  const policy = () =>
+    JSON.parse(
+      execFileSync(process.execPath, ["scripts/version-policy.mjs", "--json"], {
+        cwd: root,
+        env,
+        encoding: "utf8",
+      }),
+    );
+  git(root, "tag", "-d", "v0.1.0");
+  const snapshot = head(root);
+  git(root, "commit", "--allow-empty", "-m", "docs: help");
+  assert.equal(policy().updateRequired, false);
+  git(root, "commit", "--allow-empty", "-m", "fix: correct counts");
+  assert.equal(policy().recommendedVersion, "0.1.1");
+  git(root, "commit", "--allow-empty", "-m", "feat: display new objects");
+  const state = policy();
+  assert.equal(state.latestTag, null);
+  assert.equal(state.baseline, snapshot);
+  assert.equal(state.commitsSinceRelease, 3);
+  assert.equal(state.releaseWorthyCommits, 2);
+  assert.equal(state.recommendedVersion, "0.2.0");
+  git(root, "tag", "v0.2.0");
+  git(root, "commit", "--allow-empty", "-m", "fix: after release");
+  assert.equal(policy().recommendedVersion, "0.2.1");
+});
+
+test("first stable candidate requires a distinct request and major approval", (t) => {
+  const { root, review, cli, head, git } = fixture(t);
+  git(root, "tag", "-d", "v0.1.0");
+  git(root, "commit", "--allow-empty", "-m", "fix: app");
+  assert.throws(() => cli(root, "release", "prepare", head(root), "--stable"), /explicit approval/);
+  assert.equal(existsSync(review), false);
+  cli(root, "release", "prepare", head(root), "--stable", "--allow-major");
+  assert.equal(JSON.parse(readFileSync(join(review, "package.json"), "utf8")).version, "1.0.0");
+  assert.equal(JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version, "0.1.0");
+  assert.equal(git(root, "tag", "--list"), "");
+});
+
+test("only the exact live pre-migration marker can use the committed snapshot", (t) => {
+  const { root, git, write, summary, env, head } = summaryFixture(t, "sha256");
+  const marker = {
+    channel: "master",
+    sha: "f".repeat(64),
+    version: "0.1.0",
+    digest: "e".repeat(48),
+  };
+  const file = "scripts/hosting-baseline.json";
+  write(
+    root,
+    file,
+    JSON.stringify({ snapshot: head(root), published: marker.sha, digest: marker.digest }),
+  );
+  env.TEST_SITE = JSON.stringify(marker);
+  assert.match(summary(), /Unverified$/);
+  git(root, "add", "--", file);
+  git(root, "commit", "-m", "chore: bind audited site");
+  assert.match(summary(), /Prod v0\.1\.0 · No deploy needed$/);
+  write(root, "index.html", "new app");
+  git(root, "add", "--", "index.html");
+  git(root, "commit", "-m", "fix: app");
+  assert.match(summary(), /Prod v0\.1\.0 · Deploy needed ❗$/);
+  for (const change of [
+    { sha: "e".repeat(64) },
+    { digest: "a".repeat(48) },
+    { version: "0.1.1" },
+    { channel: "other" },
+  ]) {
+    env.TEST_SITE = JSON.stringify({ ...marker, ...change });
+    assert.match(summary(), /Unverified$/);
+  }
+  delete env.TEST_SITE;
+  assert.match(summary(), /Unverified$/);
+});
