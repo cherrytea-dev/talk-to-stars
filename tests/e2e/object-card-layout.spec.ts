@@ -48,12 +48,15 @@ test("keeps the WDS system distance together and its card actions reachable", as
   const title = panel.getByRole("heading", { name: "WDS 11596-7813", exact: true });
   await expect(title).toBeVisible({ timeout: 30_000 });
   await expect(panel).toContainText("8 catalogued components");
+  // This WDS record has no confirmed-count coverage. Only model membership is known.
+  await expect(panel.locator("dt").filter({ hasText: "Confirmed planets" })).toHaveCount(0);
   await expect(
-    panel.locator("dt").filter({ hasText: "Confirmed planets" }).locator("+ dd"),
+    panel.locator("dt").filter({ hasText: "Planets in model" }).locator("+ dd"),
   ).toHaveText("0");
   const distance = panel.locator(".object-panel-heading output");
   await expect(distance).toHaveText("0.46 ly");
   await expectSingleLineInside(distance, panel);
+  await panel.getByRole("button", { name: "Copy object link for WDS 11596-7813" }).click({ trial: true });
   await panel.getByRole("button", { name: "Save WDS 11596-7813 to Saved", exact: true }).click();
   await panel.getByRole("button", { name: "Close Object panel" }).click();
   await expect(panel).toBeHidden();

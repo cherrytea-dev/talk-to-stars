@@ -98,6 +98,12 @@
 .catalogue-query td {
   overflow-wrap: anywhere;
 }
+.catalogue-query td:last-child button {
+  display: block;
+  min-width: 32px;
+  padding-inline: 5px;
+  margin: 3px auto;
+}
 .catalogue-query th {
   position: sticky;
   top: 0;

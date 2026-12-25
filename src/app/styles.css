@@ -1482,6 +1482,15 @@ input:focus-visible {
   outline-offset: -1px;
 }
 
+/* Match skipped rows to their controls so revealing a deep selection stays put
+   as content-visibility lays out the rows above it. */
+.flight-lab:not(.flight-lab--compact) .navigator-tree-row--group {
+  contain-intrinsic-block-size: auto 21px;
+}
+.flight-lab:not(.flight-lab--compact) .navigator-tree-row--object {
+  contain-intrinsic-block-size: auto 25px;
+}
+
 .navigator-tree-row--group {
   min-height: 27px;
   color: #8ea7b8;
@@ -2640,8 +2649,27 @@ button:disabled {
   font-size: 9px;
 }
 
-.touch-selection-name {
+.scene-target-name,
+.object-back {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
   font-size: 13px;
+}
+.scene-target-name:hover,
+.object-back:hover {
+  color: var(--cyan);
+}
+.object-back {
+  background: transparent;
+  color: #bed0dd;
+  border: none;
+  padding: 0 8px;
+  min-height: 36px;
+  margin: -8px 0 6px -8px;
 }
 
 .help-panel a {
@@ -2809,6 +2837,25 @@ button:disabled {
 }
 .flight-lab--compact .top-bar h1 {
   grid-area: brand;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.flight-lab--compact .top-bar-home {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.flight-lab--compact .atlas-version {
+  flex-shrink: 0;
+}
+@media (max-width: 360px) {
+  .flight-lab--compact .top-bar h1 {
+    flex-wrap: wrap;
+  }
+  .flight-lab--compact .atlas-version {
+    padding-block: 0;
+  }
 }
 .flight-lab--compact .top-bar .top-bar-atlas-level {
   grid-area: level;
@@ -3015,9 +3062,13 @@ button:disabled {
   width: 25px;
   height: 34px;
 }
-.flight-lab--compact :is(.navigator-row-actions button, .navigator-bookmark-button) {
+.flight-lab--compact :is(.navigator-row-actions button, .navigator-bookmark-button, .navigator-inspect-button) {
   width: 32px;
   height: 34px;
+}
+.flight-lab--compact .navigator-inspect-button svg {
+  width: 16px;
+  height: 16px;
 }
 .flight-lab--compact .panel-menu-list strong,
 .flight-lab--compact .help-panel :is(dt, dd, p, summary) {
@@ -3079,7 +3130,7 @@ button:disabled {
   position: absolute;
   top: max(8px, env(safe-area-inset-top));
   left: max(8px, env(safe-area-inset-left));
-  max-width: calc(100% - 130px);
+  max-width: calc(100% - 180px);
 }
 
 /* Isolated development scene for tuning canonical celestial visuals. */

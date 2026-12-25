@@ -36,6 +36,7 @@ export interface FlightLabState {
   origin: [number, number, number];
   selectedId: string;
   selectedDistance: number;
+  selectedInFrame: boolean;
   atlasLevel: AtlasLevel;
   hostChain: AtlasHostChain;
   atlasTransitionFrom: AtlasLevel | null;

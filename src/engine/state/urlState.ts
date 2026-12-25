@@ -34,6 +34,8 @@ export interface FlightSnapshot {
   materializedDr4SourceId?: string;
   /** Catalogue inspection does not move the camera or change its physical host. */
   catalogueInspectionId?: string;
+  /** Explicit Object link. Ordinary camera links leave panel visibility to the viewer. */
+  showObjectDetails?: boolean;
   /** Selected materialized catalogue, independently of the camera's current host. */
   cataloguedSystemId?: string;
   materializedStarData?: [number, number, number, number, number, number, number];
@@ -114,6 +116,7 @@ export function readFlightSnapshot(search = window.location.search): FlightSnaps
     materializedSourceId,
     ...(materializedDr4SourceId ? { materializedDr4SourceId } : {}),
     catalogueInspectionId: params.get("catalogue") || undefined,
+    showObjectDetails: params.get("details") === "1" || undefined,
     cataloguedSystemId: params.get("catalogSystem") || undefined,
     materializedStarData:
       (parseTuple(params.get(STAR_DATA_KEY), 7) as FlightSnapshot["materializedStarData"]) ??
@@ -174,6 +177,7 @@ export function createFlightUrl(snapshot: FlightSnapshot, baseUrl = window.locat
     snapshot.materializedSourceId ? snapshot.materializedDr4SourceId : undefined,
   );
   setOptional(url.searchParams, "catalogue", snapshot.catalogueInspectionId);
+  setOptional(url.searchParams, "details", snapshot.showObjectDetails ? "1" : undefined);
   setOptional(url.searchParams, "catalogSystem", snapshot.cataloguedSystemId);
   if (snapshot.materializedSourceId && snapshot.materializedStarData) {
     url.searchParams.set(STAR_DATA_KEY, serializeTuple(snapshot.materializedStarData));

@@ -725,7 +725,7 @@ interface FlightLabOptions {
   initialCataloguedSystems?: readonly MaterializedCataloguedStellarSystem[];
   onStateChange?: (state: FlightLabState) => void;
   onHoverChange?: (hovered: HoveredObject | null) => void;
-  onTouchPick?: (id: string | null) => void;
+  onSceneTarget?: (id: string | null) => void;
   onStellarObjectPromoted?: (object: StellarObject) => void;
   onCataloguedSystemMaterialized?: (system: MaterializedCataloguedStellarSystem) => void;
 }
@@ -3518,6 +3518,7 @@ export class FlightLab {
       const id = this.pendingOrbitId;
       this.orbitTargetId = id;
       this.pendingOrbitId = null;
+      this.options.onSceneTarget?.(id);
       const target = this.getTargetPosition(id);
       if (target) this.controller.updateOrbitTarget(this.absoluteToLocal(target.toArray()));
       this.controller.setSpeed(suggestedSpeedForDistance(this.getTargetArrivalDistance(id)));
@@ -3529,6 +3530,7 @@ export class FlightLab {
       this.controller.enterOrbitMode(this.absoluteToLocal(target.toArray()));
       this.orbitTargetId = this.smallBodyEncounter.object.id;
       this.smallBodyEncounter.pendingOrbit = false;
+      this.options.onSceneTarget?.(this.orbitTargetId);
       this.emitState();
     }
     if (this.scenarioReplay) {
@@ -3988,7 +3990,7 @@ export class FlightLab {
       this.exitSmallBodyEncounter({ preserveCamera: true, fieldOfView: this.fieldOfView });
     }
     if (id) this.selectObject(id, !touch, true);
-    this.options.onTouchPick?.(touch && id ? this.selectedId : null);
+    this.options.onSceneTarget?.(id ? this.selectedId : null);
   }
 
   private startCanvasHold(clientX: number, clientY: number) {
@@ -4302,9 +4304,16 @@ export class FlightLab {
     const galaxyDetailStats = this.galaxyDetailCache.stats;
     const selected = this.getTargetPosition(this.selectedId);
     const absolutePosition = this.getAbsoluteCameraPosition();
-    const selectedDistance = selected
-      ? cameraRelativePosition(selected, this.originOffset, this.camera.position).length()
-      : 0;
+    const relative = selected &&
+      cameraRelativePosition(selected, this.originOffset, this.camera.position);
+    const selectedDistance = relative?.length() ?? 0;
+    // The selection survives free flight. Test its direction independently of cursor visibility.
+    const view = relative?.applyQuaternion(this.camera.quaternion.clone().invert());
+    const halfHeight = view ? -view.z * Math.tan((this.camera.fov * Math.PI) / 360) : 0;
+    const selectedInFrame =
+      !!view && halfHeight > 0 &&
+      Math.abs(view.x) <= halfHeight * this.camera.aspect &&
+      Math.abs(view.y) <= halfHeight;
     const activeAtlasTransition = this.getActiveAtlasTransition("camera");
     const observableUniverseLoadState = this.observableUniverseLayer.getLoadState();
     const observableUniverseTelemetry = getObservableUniverseFlightTelemetry(
@@ -4358,6 +4367,7 @@ export class FlightLab {
       origin: [this.originOffset.x, this.originOffset.y, this.originOffset.z],
       selectedId: this.selectedId,
       selectedDistance,
+      selectedInFrame,
       atlasLevel: this.atlasLevel,
       hostChain: { ...this.hostChain },
       atlasBlend: this.solarStellarTransition.toWeight,
