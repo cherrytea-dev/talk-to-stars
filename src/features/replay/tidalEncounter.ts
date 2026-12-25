@@ -16,10 +16,13 @@ const keys = [
   [68, 10 * DAY],
   [74, 26 * DAY],
   [78, 30 * DAY],
+  [81, 32 * DAY],
   [86, 60 * DAY],
   [94, 90 * DAY],
   [108, 180 * DAY],
+  [114, 257 * DAY],
   [120, 365 * DAY],
+  [136, 365 * DAY],
 ];
 // Shape-preserving Hermite interpolation in transformed coordinates.
 // Shared slopes avoid a sudden change in speed at a clock or camera key.
@@ -56,6 +59,60 @@ export const encounterTime = curve(
 export const BRIDGE_START = 68;
 export const BRIDGE_END = 78;
 
+// Only the wall-clock pace differs. Seeks and comparison switches retain the
+// same physical epoch. The wide pass takes hours to turn instead of minutes.
+const pace = [
+  [
+    [0, 3.5],
+    [12, 3],
+    [24, 5],
+    [37, 5],
+    [44, 2.8],
+    [60, 3.8],
+    [68, 2.5],
+    [78, 2.3],
+    [94, 4],
+    [114, 3.5],
+    [120, 3],
+    [136, 4],
+  ],
+  [
+    [0, 3.5],
+    [15, 3],
+    [22, 2.1],
+    [30, 2.4],
+    [40, 2.1],
+    [52, 4],
+    [60, 3.5],
+    [68, 2],
+    [78, 2.2],
+    [94, 3.6],
+    [114, 3],
+    [120, 2.6],
+    [136, 3.5],
+  ],
+  [
+    [0, 2.6],
+    [7, 2],
+    [12, 3.5],
+    [18, 12],
+    [25, 30],
+    [36, 30],
+    [42, 4],
+    [46, 2],
+    [52, 2.5],
+    [60, 8],
+    [74, 14],
+    [120, 12],
+    [128, 5],
+    [136, 7],
+  ],
+].map((points) => curve(points, Math.log, Math.exp));
+
+export function encounterPace(seconds: number, variant: number) {
+  return pace[variant](seconds);
+}
+
 export function encounterLabel(seconds: number, variant: number) {
   const t = encounterTime(seconds);
   const a = Math.abs(t);
@@ -76,7 +133,7 @@ export function encounterLabel(seconds: number, variant: number) {
         : seconds < BRIDGE_END
           ? "Model → SPH"
           : "Price et al. · SPH";
-  return clock + " · " + source;
+  return clock + " · " + source + (seconds >= 120 ? " · Frozen" : "");
 }
 
 // Only the sink total is known. Particle indices do not persist across dumps.
@@ -118,29 +175,54 @@ export const fixedEncounterViews = shots.map(({ au }, index) => ({
 }));
 // Camera distance in gravitational radii. The central turn and the
 // handoff each have a fixed frame. Never resize from the current gas bounds.
-const overview = [115, 21, 290].map((turn, index) => {
-  const approach = [210, 175, 340][index];
+const overview = [115, 21, 670].map((turn, index) => {
+  const deep = index === 1;
+  const pass =
+    index === 2
+      ? [
+          [0, turn],
+          [51, turn],
+          [55, 1210],
+          [60, 2560],
+          [66, 8080],
+          [70, 14500],
+          [74, 20900],
+          [81, 20900],
+          [86, 33000],
+          [94, 42100],
+          [108, 65900],
+          [113, 81100],
+          [120, 97500],
+        ]
+      : [
+          [0, 925],
+          [7, 425],
+          [12, deep ? 175 : 210],
+          [18, deep ? 66 : 135],
+          [23, turn],
+          [37, turn],
+          [40, deep ? 61 : 134],
+          [42, deep ? 115 : 151],
+          [45, deep ? 240 : 221],
+          [50, 695],
+          [55, 1490],
+          [60, 3360],
+          [66, 11300],
+          [68, 15800],
+          [70, 21300],
+          [72, 26600],
+          [74, 28900],
+          [81, 28900],
+          [86, 44400],
+          [94, deep ? 60600 : 59100],
+          [100, deep ? 76700 : 73400],
+          [108, deep ? 110000 : 100000],
+          [114, deep ? 147000 : 132000],
+          [120, deep ? 212000 : 186000],
+        ];
+  // Pull back from the frozen year-end field to one common comparison frame.
   return curve(
-    [
-      [0, 925],
-      [7, 425],
-      [12, approach],
-      [18, [135, 66, 300][index]],
-      [23, turn],
-      [37, turn],
-      [40, [134, 61, 300][index]],
-      [45, [210, 235, 345][index]],
-      [52, 835],
-      [60, 3470],
-      [66, 10800],
-      [70, 19400],
-      [74, 27200],
-      [81, 27200],
-      [89, 49200],
-      [100, 82200],
-      [110, 127000],
-      [120, 211000],
-    ],
+    [...pass, [121, pass[pass.length - 1][1]], [135, 470000], [136, 470000]],
     Math.log,
     Math.exp,
   );
@@ -300,36 +382,80 @@ export function radialField(frame: EncounterFrame) {
 }
 export type RadialField = ReturnType<typeof radialField>;
 
-// Transport each shell into the common intermediate radial profile.
-// Both angular fields use the same profile at a given time. Cross-fade
-// their directions as densities instead of inventing particle identities.
+function quantile(values: Float64Array, fraction: number) {
+  const index = fraction * (values.length - 1);
+  const lo = Math.floor(index);
+  return values[lo] + (index - lo) * (values[Math.min(lo + 1, values.length - 1)] - values[lo]);
+}
+
+// Derivatives in gravitational radii/day at a fixed enclosed mass fraction.
+// Use the harmonic mean of agreeing slopes and stop at local extrema.
+export function snapshotFields(run: EncounterFrame[]) {
+  const fields = run.map(radialField);
+  return fields.map((field, i) => {
+    const { ordered } = field;
+    const slopes = new Float64Array(ordered.length);
+    // Dump zero is the centred stellar seed, outside the radial series.
+    if (i > 0) {
+      for (let j = 0; j < ordered.length; j++) {
+        const q = j / (ordered.length - 1);
+        const slope = (k: number) =>
+          (quantile(fields[k].ordered, q) - ordered[j]) / (run[k].day - run[i].day);
+        const a = slope(i === 1 ? i + 1 : i - 1);
+        const b = slope(i === fields.length - 1 ? i - 1 : i + 1);
+        slopes[j] = a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+      }
+    }
+    return { ...field, slopes };
+  });
+}
+
+type Profile = RadialField & { slopes?: Float64Array };
+
+// Transport both layers to a shared radius without pairing gas particles.
+// A signed interval lets either endpoint be the source of the angular field.
 export function placeField(
-  field: RadialField,
-  other: RadialField,
+  field: Profile,
+  other: Profile,
   fraction: number,
   scale: number,
   out: Float32Array,
   otherScale = scale,
+  interval = 0,
 ) {
   const { samples, indices, ordered } = field;
-  const ratio = (other.ordered.length - 1) / Math.max(1, ordered.length - 1);
+  const cubic = interval && field.slopes && other.slopes;
+  const f = fraction;
+  const blend = cubic ? f * f * (3 - 2 * f) : f;
+  let enclosed = 0;
+  let median = 0;
   for (let rank = 0; rank < indices.length; rank++) {
     const i = indices[rank],
       k = i * 7;
-    const q = Math.min(other.ordered.length - 1, rank * ratio),
-      lo = Math.floor(q);
-    const target =
-      other.ordered[lo] +
-      (q - lo) * (other.ordered[Math.min(lo + 1, other.ordered.length - 1)] - other.ordered[lo]);
+    const q = rank / Math.max(1, ordered.length - 1);
     const d = ordered[rank];
-    const factor = d > 0 ? scale * (1 - fraction) + (otherScale * fraction * target) / d : 0;
+    const target = quantile(other.ordered, q);
+    const correction = cubic
+      ? interval * f * (1 - f) * ((1 - f) * field.slopes![rank] - f * quantile(cubic, q))
+      : 0;
+    const radius = (d * (1 - blend) + correction) * scale + target * blend * otherScale;
+    const factor = d > 0 ? radius / d : 0;
     out[3 * i] = samples[k] * factor;
     out[3 * i + 1] = samples[k + 2] * factor;
     out[3 * i + 2] = -samples[k + 1] * factor;
+    if (radius <= 100 * RG_PER_AU * scale) enclosed++;
+    if (rank === Math.floor(indices.length / 2)) median = radius / scale;
   }
+  return { median, enclosed: enclosed / indices.length };
 }
 
-// During the handoff the two estimates may agree in radius but have
+export function distanceMeter(radius: number) {
+  const ratio = radius / RT;
+  if (ratio > 10) return;
+  return { label: ratio.toFixed(2) + " × tidal radius", fraction: ratio / 10, marker: 0.1 };
+}
+
+// Two fields can agree in radius but have
 // slightly different deflection angles. Register the dense stream in
 // equal-mass shells, leaving diffuse ejecta and measured endpoints alone.
 export function alignStream(

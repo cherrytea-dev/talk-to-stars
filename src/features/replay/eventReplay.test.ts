@@ -22,7 +22,7 @@ describe("local Atlas events", () => {
       endTimeMs: replay.endTimeMs,
       events: replay.events,
     });
-    expect(step.timeMs).toBeCloseTo(1000);
+    expect(step.timeMs).toBeCloseTo(event.id === "tidal-encounter" ? 3500 : 1000);
     const snapshot = {
       scenarioId: event.id,
       selectedId: "earth",
@@ -44,7 +44,14 @@ describe("local Atlas events", () => {
     for (const [variant, option] of (event.comparison?.options ?? []).entries()) {
       url.searchParams.set("alternate", String(variant));
       expect(readFlightSnapshot(url.search)?.variant ?? 0).toBe(variant);
-      expect(option.milestones.map((m) => m.timeMs)).toEqual(event.milestones.map((m) => m.timeMs));
+      const times = event.milestones.map((m) => m.timeMs);
+      // The short flyby omits intermediate disruption cues.
+      const expected =
+        event.id === "tidal-encounter" && variant === 2
+          ? [0, 30000, 50000, 78000, 120000, 136000]
+          : times;
+      expect(option.milestones.map((m) => m.timeMs)).toEqual(expected);
+      expect(times).toEqual(expect.arrayContaining(expected));
     }
     for (const { view } of event.setting?.scales ?? []) {
       const locked = new URL(createFlightUrl({ ...snapshot, eventView: view }, url.href));
@@ -52,6 +59,31 @@ describe("local Atlas events", () => {
     }
     url.searchParams.set("alternate", "3");
     expect(readFlightSnapshot(url.search)?.variant).toBeUndefined();
+  });
+  it("paces each encounter on the shared clock through the year-end comparison", () => {
+    const replay = getAtlasReplayDefinition("tidal-encounter", 0)!;
+    for (const [variant, duration] of [40.4, 49, 21].entries()) {
+      const state = createScenarioPlayback("playing");
+      let timeMs = 0;
+      let frames = 0;
+      while (timeMs < replay.endTimeMs && frames < 3600) {
+        const step = stepScenarioPlayback(state, {
+          actorId: replay.id,
+          timeMs,
+          seconds: 1 / 60,
+          paused: false,
+          rate: 30,
+          baselineRate: (elapsed) => replay.rateDaysPerSecond(timeMs, elapsed, variant),
+          endTimeMs: replay.endTimeMs,
+          events: replay.events,
+        });
+        timeMs = step.timeMs;
+        frames++;
+      }
+      expect(state.phase).toBe("complete");
+      expect(timeMs).toBe(136000);
+      expect(Math.abs(frames / 60 - duration)).toBeLessThan(0.25);
+    }
   });
   it("never restores view or comparison flags on ordinary targets", () => {
     const snapshot = readFlightSnapshot(
