@@ -105,6 +105,11 @@ describe("Atlas event actors", () => {
         const width = actor.ruler(camera, 720)!;
         expect(width.label).toBe(label);
         expect(width.pixels).toBeGreaterThan(50);
+        expect(width.pixels).toBeLessThan(180);
+        // The diameter of this model horizon is about 0.0395 AU.
+        const horizon = actor.root.getObjectByName("Encounter horizon")!;
+        const diameter = horizon.scale.x * 2;
+        expect((diameter / shot.ruler!.worldLength) * parseFloat(label)).toBeCloseTo(0.0395, 4);
         const scale = actor.lens!.mesh.scale.x;
         for (const t of [30, 60, 78, 90, 120, 0]) {
           actor.frame(t, view, fit, 1);

@@ -1,4 +1,4 @@
-import { dot, exp as gaussian, float, materialOpacity, positionView, uv } from "three/tsl";
+import { dot, exp as gaussian, uniform, materialOpacity, positionView, uv } from "three/tsl";
 import {
   BackSide,
   MathUtils,
@@ -64,6 +64,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   const sun = star("#ffcc8a");
   sun.name = "Encounter star";
   const horizon = new Mesh(new SphereGeometry(1, 64, 32), new MeshBasicMaterial({ color: 0 }));
+  horizon.name = "Encounter horizon";
   // A back-facing shell outlines the full silhouette from any viewing angle.
   const outline = new Mesh(
     new SphereGeometry(1, 64, 32),
@@ -86,24 +87,25 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
   const core = glow(1, "#ffcf83", true);
   const arc = guide("#f5bd7c");
   const count = runs[0][0].samples.length / 7;
-  // Use one smooth kernel with the same width and colour for every
-  // equal-mass sample. Individual particles should not read as bright stars.
+  // Keep the density kernel narrow when the stream is unresolved. Both
+  // layers share a single width based on the interpolated half-mass radius.
   function densityField() {
     const layer = cloud(count, 1, 1);
     const material = layer.material;
     const delta = uv().sub(0.5);
     const radius2 = dot(delta, delta);
     material.map = null;
-    material.sizeNode = float(1);
+    const width = uniform(1);
+    material.sizeNode = width;
     material.scaleNode = positionView.z.negate().div(7).clamp(0, 1);
-    material.opacityNode = materialOpacity.mul(gaussian(radius2.mul(-54)).mul(0.009));
-    return layer;
+    material.opacityNode = materialOpacity.mul(gaussian(radius2.mul(-74)).mul(0.0032));
+    return { ...layer, width };
   }
   const sheets = [densityField(), densityField()];
   const stream = cloud(count, 0.086, 1);
   const spine = new Float32Array(columns * rows * 2);
   function deposit(
-    layer: typeof stream,
+    layer: ReturnType<typeof densityField>,
     field: RadialField,
     other: RadialField,
     fraction: number,
@@ -113,6 +115,12 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
     layer.sprites.visible = weight > 0;
     layer.material.opacity = weight;
     if (weight <= 0) return;
+    const median = lerp(
+      field.ordered[Math.floor(field.ordered.length / 2)],
+      other.ordered[Math.floor(other.ordered.length / 2)],
+      fraction,
+    );
+    layer.width.value = MathUtils.clamp(0.16 + 0.37 * median * scale, 0.22, 1);
     placeField(field, other, fraction, scale, layer.positions);
     for (let i = 0, j = 0; i < field.samples.length; i += 7, j += 3) {
       const power = field.samples[i + 6] > 0 ? 1 : 0;
@@ -243,7 +251,7 @@ export function tidalEncounter({ root, resources, cloud, star, glow, guide }: Ef
           stream.colors[j + 2] = 0.67;
         }
         stream.material.opacity =
-          (0.008 + 0.022 * stretch + 0.11 * ramp(t, 50, 70)) * split * (1 - fade);
+          (0.004 + 0.009 * stretch + 0.035 * ramp(t, 50, 70)) * split * (1 - fade);
         stream.update();
       }
       const next = run.findIndex((frame) => frame.day >= day);

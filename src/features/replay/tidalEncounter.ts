@@ -1,3 +1,4 @@
+import { AU_KM } from "../solar/solarUnits";
 import accretion from "./tidalAccretion.json";
 
 // Display seconds -> seconds relative to the model periapsis. Interpolate in
@@ -75,7 +76,8 @@ export function encounterKey(seconds: number, variant: number) {
 
 // Each overview shot uses one physical scale. Its ruler measures a distance
 // in the focal plane, in AU for the model mass of one million Suns.
-const RG_PER_AU = 149597870.7 / 1476.625;
+const RG_SECONDS = 4.92553565;
+const RG_PER_AU = AU_KM / (RG_SECONDS * 299_792.458);
 const shots = [
   { range: 38, au: 0.1 },
   { range: 185, au: 0.5 },
@@ -141,7 +143,6 @@ export function readEncounter(buffer: ArrayBuffer): EncounterFrame[] {
 // r'' = -1/r² + L²/r³ - 3L²/r⁴. Use a time-symmetric radial step,
 // midpoint quadrature for azimuth and coordinate time. The stellar centre
 // has E=1. Debris energies approximate a frozen-in spread at the tidal radius.
-const RG_SECONDS = 4.92553565;
 const RT = 47.13;
 export const STAR_RADIUS = RT / 100;
 const shallowSpread = 0.5 * ((2 * Math.PI * RG_SECONDS) / (26 * DAY)) ** (2 / 3);
