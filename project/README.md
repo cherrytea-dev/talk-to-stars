@@ -13,6 +13,8 @@ Start with [Contributing](../CONTRIBUTING.md) to run the atlas or pick a task. S
 | Add an event or replay            | [Scene selection and interaction](./PLAYABLE_CONTRACT.md)  | [Scenario runtime](./SCENARIO_REPLAY.md)                                                                         |
 | Extend a search or chat question  | [Local query engine](./QUERY_ENGINE.md)                    | [Measurement definitions](./QUERY_DATA_CONTRACT.md) and [AI architecture](../ai/AI_QUERY_ARCHITECTURE.md)        |
 
+See [Atlas Studio](./ATLAS_STUDIO.md) to render a vertical video from an event replay.
+
 ## Catalogues and imports
 
 - **Solar System** — [satellites](./SATELLITE_CATALOG.md) and [comet shapes, activity and trajectories](./COMET_VISUAL_STUDY.md).

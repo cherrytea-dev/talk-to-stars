@@ -465,6 +465,22 @@ const builders: Record<EventReplayId, (e: Effects) => Animation> = {
   "eclipse-2024": eclipse,
 };
 
+export function eventCameraFit(camera: PerspectiveCamera) {
+  return Math.max(0.8, 0.64 / Math.tan((camera.fov * Math.PI) / 360) / Math.min(1, camera.aspect));
+}
+
+export function applyEventCamera(
+  camera: PerspectiveCamera,
+  shot: Shot,
+  fit: number,
+  focus: Vector3,
+) {
+  focus.set(0, 0, 0);
+  if (shot.target) focus.copy(shot.target);
+  camera.position.copy(shot.eye).sub(focus).multiplyScalar(fit).add(focus);
+  camera.lookAt(focus);
+}
+
 /** Local event layer in the Atlas scene. The camera, tick and renderer belong to FlightLab. */
 export function createEventReplayVisual(id: EventReplayId, resources: Resources) {
   const e = effects(resources),

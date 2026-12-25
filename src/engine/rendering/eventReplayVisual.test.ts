@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { Mesh, Sprite, Texture } from "three/webgpu";
+import { Mesh, PerspectiveCamera, Sprite, Texture, Vector3 } from "three/webgpu";
 import { EVENT_REPLAYS } from "../../features/replay/eventReplay";
-import { createEventReplayVisual } from "./eventReplayVisual";
+import { applyEventCamera, createEventReplayVisual, eventCameraFit } from "./eventReplayVisual";
 
 vi.mock("./crabNebulaVisual", () => ({ createFlashTexture: () => new Texture() }));
 
@@ -39,6 +39,29 @@ describe("Atlas event actors", () => {
         expect(shot.eye.length()).toBeGreaterThan(0);
       }
       expect(capture()).toEqual(before);
+    } finally {
+      actor.dispose();
+    }
+  });
+  it.each(EVENT_REPLAYS)("frames $id from the same preset across aspect ratios", (event) => {
+    const actor = createActor(event.id);
+    try {
+      const focus = new Vector3();
+      for (const aspect of [9 / 16, 16 / 9]) {
+        const camera = new PerspectiveCamera(65, aspect);
+        const fit = eventCameraFit(camera);
+        for (const view of event.views.keys()) {
+          const shot = actor.frame(0, view, fit);
+          const eye = shot.eye.clone();
+          applyEventCamera(camera, shot, fit, focus);
+          expect(shot.eye).toEqual(eye);
+          expect(focus).toEqual(shot.target ?? new Vector3());
+          expect(camera.position.distanceTo(focus)).toBeCloseTo(eye.distanceTo(focus) * fit);
+          camera.updateMatrixWorld();
+          const centre = focus.clone().project(camera);
+          expect(Math.hypot(centre.x, centre.y)).toBeLessThan(1e-10);
+        }
+      }
     } finally {
       actor.dispose();
     }
