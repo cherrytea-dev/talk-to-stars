@@ -139,7 +139,10 @@ import type { FlightLab } from "../engine/rendering/FlightLab";
 import type { FlightLabState } from "../engine/rendering/types";
 import { createFlightPanelStore, type FlightPanelStore } from "./flightPanelStore";
 import { createFlightUrl, readFlightSnapshot } from "../engine/state/urlState";
-import { getInitialStellarRuntimeObjects } from "./stellarRuntimeCatalog";
+import {
+  getInitialCataloguedSystemId,
+  getInitialStellarRuntimeObjects,
+} from "./stellarRuntimeCatalog";
 import { AU_KM, SOLAR_OBJECTS, SOLAR_OBJECTS_BY_ID } from "../features/solar/solarCatalog";
 import {
   MODEL_END_ISO,
@@ -958,9 +961,8 @@ export function FlightLabPage() {
             }
           }
         }
-        const requestedSystemId =
-          initialSnapshot?.cataloguedSystemId ?? initialSnapshot?.hostChain?.stellarSystemId;
-        if (requestedSystemId && !KNOWN_STELLAR_SYSTEMS_BY_ID.has(requestedSystemId)) {
+        const requestedSystemId = getInitialCataloguedSystemId(initialSnapshot);
+        if (requestedSystemId) {
           const { materializeCataloguedStellarSystemWithPhotometry } =
             await import("../features/stellar/cataloguedStellarSystem");
           const materialized =
