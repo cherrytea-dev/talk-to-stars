@@ -31,7 +31,7 @@ const atlasScenes = [
     sourceUrl: GALACTIC_CENTRE_CATALOG.sources
       .map((s) => s.label + " https://doi.org/" + s.doi)
       .join("\n"),
-    note: "Catalogue S-star orbits. Accelerated Keplerian motion, compressed brightness and illustrative Schwarzschild disc. The camera travels through the model.",
+    note: "Catalogue S-star orbits. Accelerated Keplerian motion, compressed brightness and illustrative Schwarzschild disc with plasma slowed 30,000 times relative to the orbits. The camera travels through the model.",
   },
   {
     id: STORM_58.id,
@@ -49,7 +49,7 @@ type Shot = {
   duration: number;
   eventTime?: [number, number];
   epochs?: [string, string];
-  travel?: "log" | "linear";
+  travel?: "log" | "linear" | "spline";
   view?: string;
   alternate?: boolean;
   from?: Pose;
@@ -92,6 +92,55 @@ function interpolate(a: Pose, b: Pose, u: number, log: boolean) {
     for (let i = 0; i < 3; i++) eye[i] = target[i] + ((eye[i] - target[i]) * radius) / length;
   }
   return { eye, target, fov: mix(a.fov, b.fov, u), roll: mix(a.roll ?? 0, b.roll ?? 0, u) };
+}
+
+// Connected shots share key velocities. Interpolate the look direction separately
+// from log distance so a long push-in cannot concentrate a pan into its last frame.
+function cameraKey(pose: Pose, time: number) {
+  const offset = pose.eye.map((x, i) => x - pose.target[i]);
+  const radius = Math.hypot(...offset);
+  return [
+    time,
+    ...pose.target,
+    ...offset.map((x) => x / radius),
+    Math.log(radius),
+    pose.fov,
+    pose.roll ?? 0,
+  ];
+}
+
+type Segment = { from: number[]; to: number[]; span: number };
+
+function spline(
+  segment: Segment,
+  before: Segment | undefined,
+  after: Segment | undefined,
+  u: number,
+) {
+  const { from, to, span } = segment;
+  // A harmonic mean gives a monotone cubic, including flat holds and reversals.
+  const rate = (s: Segment, i: number) => (s.to[i] - s.from[i]) / s.span;
+  function tangent(a: number, b: number) {
+    return a * b > 0 ? (2 * a * b) / (a + b) : 0;
+  }
+  const [timeMs, x, y, z, dx, dy, dz, logRadius, fov, roll] = from.map((value, i) => {
+    const speed = rate(segment, i);
+    const start = before ? tangent(rate(before, i), speed) : i === 0 ? speed : 0;
+    const end = after ? tangent(speed, rate(after, i)) : i === 0 ? speed : 0;
+    return (
+      mix(value, to[i], u * u * (3 - 2 * u)) + span * u * (1 - u) * ((1 - u) * start - u * end)
+    );
+  });
+  const length = Math.hypot(dx, dy, dz);
+  check(length > 1e-6, "Ambiguous camera direction");
+  const k = Math.exp(logRadius) / length;
+  const pose: Required<Pose> = {
+    eye: [x + dx * k, y + dy * k, z + dz * k],
+    target: [x, y, z],
+    fov,
+    roll,
+  };
+  return { timeMs, pose };
 }
 
 // Integer edit boundaries. Event seconds are presentation offsets in the shared replay.
@@ -144,7 +193,10 @@ export function compileMovie(input: unknown, fps: number) {
     );
     check(local || shot.from, error + " needs a camera");
     check(
-      shot.travel === undefined || shot.travel === "log" || shot.travel === "linear",
+      shot.travel === undefined ||
+        shot.travel === "log" ||
+        shot.travel === "linear" ||
+        (shot.travel === "spline" && !local && shot.from && shot.to && count > 1),
       error + " travel",
     );
     const moon =
@@ -177,32 +229,69 @@ export function compileMovie(input: unknown, fps: number) {
     );
     const start = frames;
     frames += count;
-    return { shot, view, start, count, times, moon };
+    const segment =
+      shot.travel === "spline"
+        ? {
+            from: cameraKey(shot.from!, times[0]),
+            to: cameraKey(shot.to!, times[1]),
+            span: count - 1,
+          }
+        : undefined;
+    return { shot, view, start, count, times, moon, segment, index };
+  });
+  // A shared key is the first frame of the next shot. Never emit it twice.
+  const joins = shots.map(({ segment, view }, i) => {
+    const next = shots[i + 1];
+    if (
+      !segment ||
+      !next?.segment ||
+      next.view !== view ||
+      !segment.to.every((v, j) => v === next.segment!.from[j])
+    )
+      return false;
+    segment.span++;
+    return true;
   });
   return {
     event,
     frames,
     sample(index: number) {
       check(Number.isInteger(index) && index >= 0 && index < frames, "Invalid frame");
-      const { shot, view, start, count, times, moon } = shots.find(
-        (s) => index < s.start + s.count,
-      )!;
+      const {
+        shot,
+        view,
+        start,
+        count,
+        times,
+        moon,
+        segment,
+        index: n,
+      } = shots.find((s) => index < s.start + s.count)!;
       const u = (index - start) / Math.max(count - 1, 1);
+      const move =
+        segment &&
+        spline(
+          segment,
+          joins[n - 1] ? shots[n - 1].segment : undefined,
+          joins[n] ? shots[n + 1].segment : undefined,
+          (index - start) / segment.span,
+        );
       return {
         view,
         alternate: shot.alternate ?? false,
-        timeMs: mix(times[0], times[1], u),
+        timeMs: move?.timeMs ?? mix(times[0], times[1], u),
         seconds: index / fps,
         moon,
         times,
         pose:
-          shot.from &&
-          interpolate(
-            shot.from,
-            shot.to ?? shot.from,
-            shot.travel === "linear" ? u : u * u * (3 - 2 * u),
-            shot.travel === "log",
-          ),
+          move?.pose ??
+          (shot.from &&
+            interpolate(
+              shot.from,
+              shot.to ?? shot.from,
+              shot.travel === "linear" ? u : u * u * (3 - 2 * u),
+              shot.travel === "log",
+            )),
         caption: shot.caption,
         credit: movie.credit,
         offset: shot.offset ?? 0,

@@ -27,6 +27,35 @@ describe("Offline Atlas shots", () => {
       expect(sample(0)).toEqual(first);
     }
   });
+  it.each([30, 60])("keeps orbital years moving through the lens approach at %i fps", (fps) => {
+    const { frames, sample } = compileMovie(sgr, fps);
+    const first = sample(0);
+    expect(Math.hypot(...first.pose!.eye)).toBeLessThan(4000);
+    const steps = Array.from(
+      { length: frames - 1 },
+      (_, i) => ((sample(i + 1).timeMs - sample(i).timeMs) * fps) / 86400000,
+    );
+    // Days of orbital motion per film second, even at the last close-up.
+    expect(Math.min(...steps)).toBeGreaterThan(30);
+    expect(Math.max(...steps)).toBeLessThan(450);
+    expect(Math.max(...steps.slice(1).map((value, i) => Math.abs(value - steps[i])))).toBeLessThan(
+      10,
+    );
+  });
+  it("matches camera velocity across connected keys and holds a constant epoch", () => {
+    const { sample } = compileMovie(crab, 60);
+    for (const seconds of [4, 6, 8, 11, 14, 16.5, 23]) {
+      const poses = [-1, 0, 1].map((offset) => sample(seconds * 60 + offset).pose!);
+      // One shared key, no duplicate or abrupt stop at a change of arc.
+      const distance = (pose: (typeof poses)[number]) =>
+        Math.log(Math.hypot(...pose.eye.map((x, i) => x - pose.target[i])));
+      const values = poses.map((p) => [distance(p), p.roll, p.fov]);
+      const speeds = values[1].map((v, i) => [v - values[0][i], values[2][i] - v]);
+      expect(speeds.some(([a, b]) => Math.abs(a) > 0.001 && Math.abs(b) > 0.001)).toBe(true);
+      for (const [a, b] of speeds) expect(Math.abs(a - b)).toBeLessThan(0.02);
+    }
+    expect(sample(23 * 60).timeMs).toBe(CRAB_END_MS);
+  });
   it("passes the gas reference to the pulsar camera without running the historical clock on", () => {
     const { sample } = compileMovie(crab, 30);
     expect(sample(0).timeMs).toBe(CRAB_START_MS);
