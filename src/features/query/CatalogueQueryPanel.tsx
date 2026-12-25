@@ -8,7 +8,7 @@ import {
 } from "./queryEngine";
 import { QueryWorkerClient } from "./queryWorkerClient";
 import { AiQueryChat } from "../ai/AiQueryChat";
-import { CatalogueQueryResults } from "./CatalogueQueryResults";
+import { CatalogueQueryResults, type QueryNavigationProps } from "./CatalogueQueryResults";
 import { EXOPLANET_QUERY_DATASET_ID, QUERY_DATASET_ID } from "./queryDataset";
 import "./catalogueQuery.css";
 
@@ -64,7 +64,7 @@ export function CatalogueQueryPanel({
 }: {
   navigatorTree: readonly NavigatorNode[];
   onVisitTarget: VisitGuideTarget;
-  onSelect: (id: string, entity: QueryEntity) => Promise<void>;
+  onSelect: QueryNavigationProps["onSelect"];
   onVisit: (id: string, entity: QueryEntity) => Promise<void>;
   navigationReady: boolean;
   onOrientConstellation?: (id: string | null) => Promise<void>;

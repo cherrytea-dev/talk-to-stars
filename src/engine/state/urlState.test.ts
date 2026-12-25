@@ -3,6 +3,18 @@ import { describe, expect, it } from "vitest";
 import { createFlightUrl, readFlightSnapshot } from "./urlState";
 
 describe("flight URL state", () => {
+  it("only requests Object when sharing a card, even from a previous card link", () => {
+    const view = readFlightSnapshot("?p=1,2,3&q=0,0,0,1&s=1&target=mars")!;
+    const card = createFlightUrl({ ...view, showObjectDetails: true }, "https://example.test/");
+    expect(readFlightSnapshot(new URL(card).search)).toMatchObject({
+      selectedId: "mars",
+      showObjectDetails: true,
+    });
+    const url = new URL(createFlightUrl(view, card));
+    expect(url.searchParams.has("details")).toBe(false);
+    expect(readFlightSnapshot(url.search)?.selectedId).toBe("mars");
+  });
+
   it.each([1 / 24, 1 / 86400])("restores the exact slow playback preset %s", (timeRate) => {
     const url = createFlightUrl(
       {

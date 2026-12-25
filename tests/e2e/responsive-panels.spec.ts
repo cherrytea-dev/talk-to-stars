@@ -107,6 +107,13 @@ test("keeps all seven desktop panels reachable together as the viewport narrows"
     await checkLayout(page, ".top-bar, " + panels);
   }
   await page.getByTestId("close-panel-object").click();
+  const mars = page.getByTestId("target-mars");
+  await mars.getByText("Mars", { exact: true }).click();
+  await expect(mars).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("close-panel-object")).toBeHidden();
+  await mars.getByRole("button", { name: "View details for Mars" }).click();
+  await expect(page.getByRole("article", { name: "Mars information" })).toBeVisible();
+  await page.getByTestId("close-panel-object").click();
   const stack = (await page.locator(".right-panel-stack").boundingBox())!;
   await expect(page.locator(".targets-panel")).toBeVisible();
   expect((await page.locator(".targets-panel").boundingBox())!.height).toBe(stack.height);
@@ -153,11 +160,20 @@ test.describe("touch layout", () => {
     await page.getByTestId("panel-menu").tap();
     await expect(choices.getByRole("radio", { name: "Show scene only" })).toBeChecked();
     await navigator.tap();
+    const mars = page.getByTestId("target-mars");
+    await mars.getByText("Mars", { exact: true }).tap();
+    await expect(mars).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("close-panel-object")).toBeHidden();
+    await mars.getByRole("button", { name: "View details for Mars" }).tap();
+    await expect(page.getByRole("article", { name: "Mars information" })).toBeVisible();
+    await page.getByRole("button", { name: "← Navigator" }).tap();
+    await expect(mars).toBeInViewport();
     const search = page.getByRole("searchbox", { name: "Search objects" });
     await search.fill("Jupiter");
     await page.getByRole("button", { name: "View details for Jupiter", exact: true }).tap();
     await expect(page.getByRole("heading", { name: "Jupiter", exact: true })).toBeVisible();
-    await choose("navigator");
+    await page.getByRole("button", { name: "← Navigator" }).tap();
+    await expect(search).toHaveValue("Jupiter");
     for (const name of [/^Saved/, /^Queries$/]) {
       await page.getByRole("tab", { name }).tap();
       await checkLayout(page, ".top-bar, " + panels);

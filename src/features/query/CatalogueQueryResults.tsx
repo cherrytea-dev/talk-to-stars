@@ -8,7 +8,7 @@ import { QueryWorkerClient } from "./queryWorkerClient";
 import { querySystemName } from "./querySystemPresentation";
 
 export interface QueryNavigationProps {
-  onSelect: (id: string, entity: QueryEntity) => Promise<void>;
+  onSelect: (id: string, entity: QueryEntity, revealDetails?: boolean) => Promise<void>;
   onVisit: (id: string, entity: QueryEntity) => Promise<void>;
   navigationReady: boolean;
   onOrientConstellation?: (id: string | null) => Promise<void>;
@@ -103,14 +103,14 @@ export function CatalogueQueryResults({
       setError(reason instanceof Error ? reason.message : "Could not orient the sky.");
     }
   }
-  async function open(row: QueryResult["rows"][number], visit: boolean) {
+  async function open(row: QueryResult["rows"][number], action: "select" | "details" | "fly") {
     setOpening(row.id);
     setError("");
     try {
-      await (visit ? navigation.onVisit : navigation.onSelect)(
-        row.navigationId ?? row.id,
-        result.resolvedQuery.spec.from,
-      );
+      const id = row.navigationId ?? row.id;
+      const entity = result.resolvedQuery.spec.from;
+      if (action === "fly") await navigation.onVisit(id, entity);
+      else await navigation.onSelect(id, entity, action === "details");
       setSelected(row.id);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "This target could not be opened.");
@@ -221,7 +221,7 @@ export function CatalogueQueryResults({
                     <button
                       type="button"
                       disabled={!row.navigable || !navigation.navigationReady || opening !== null}
-                      onClick={() => void open(row, false)}
+                      onClick={() => void open(row, "select")}
                       aria-label={`Select query ${objects ? "object" : "system"} ${name}`}
                       title={row.values.name ?? row.id}
                     >
@@ -406,10 +406,21 @@ export function CatalogueQueryResults({
                               : "Not selected"}
                   </td>
                   <td>
+                    {row.navigable && (
+                      <button
+                        type="button"
+                        disabled={!navigation.navigationReady || opening !== null}
+                        onClick={() => void open(row, "details")}
+                        aria-label={`View details for ${name}`}
+                        title={`View details for ${name}`}
+                      >
+                        ⓘ
+                      </button>
+                    )}
                     <button
                       type="button"
                       disabled={!row.navigable || !navigation.navigationReady || opening !== null}
-                      onClick={() => void open(row, true)}
+                      onClick={() => void open(row, "fly")}
                       aria-label={`Fly to query ${objects ? "object" : "system"} ${name}`}
                     >
                       {opening === row.id ? "…" : "Fly"}

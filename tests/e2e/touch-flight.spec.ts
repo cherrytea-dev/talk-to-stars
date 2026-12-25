@@ -51,7 +51,14 @@ test("tapping a body shows its name in the scene and preserves the camera pose",
   const y = box.y + box.height / 2;
   await page.touchscreen.tap(x, y);
   await expect(page.getByRole("status", { name: "Selected object" })).toHaveText("Sun");
-  await page.touchscreen.tap(x, y);
+  const info = page.getByRole("button", { name: "Object information for Sun" });
+  await expect(info).toBeVisible();
+  await page.getByRole("button", { name: "Open details for Sun" }).tap();
+  await expect(info).toBeHidden();
+  await page.getByTestId("close-panel-object").tap();
+  await info.tap();
+  await expect(page.getByRole("article", { name: "Sun information" })).toBeVisible();
+  await page.getByTestId("close-panel-object").tap();
   await page.getByTestId("panel-menu").tap();
   await page.getByTestId("select-panel-camera").tap();
   await expect(page.getByTestId("selected-target")).toHaveText("Sun");
@@ -59,6 +66,33 @@ test("tapping a body shows its name in the scene and preserves the camera pose",
   const state = new URL(page.url()).searchParams;
   expect(state.get("p")!.split(",").map(Number)).toEqual([1, 0, 20]);
   expect(state.get("q")!.split(",").map(Number)).toEqual([0, 0, 0, 1]);
+});
+
+test("hides off-screen target info and offers it after flying without opening Object", async ({ page }) => {
+  await page.goto("/lab/solar?forceWebgl=1&p=0,0,1000&q=0,1,0,0&s=1&rate=0&target=sun");
+  await expect(page.getByTestId("lab-status")).toHaveText("READY", { timeout: 30_000 });
+  const shortcuts = page.getByRole("group", { name: "Flight shortcuts" });
+  await expect(shortcuts.getByRole("button", { name: /Object information/ })).toHaveCount(0);
+  await page.getByRole("searchbox", { name: "Search objects" }).fill("Mars");
+  await page.getByRole("button", { name: "Fly to Mars", exact: true }).tap();
+  await expect(page.getByTestId("close-panel-navigator")).toBeHidden();
+  await expect(shortcuts.getByRole("button", { name: "Object information for Mars" }))
+    .toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId("close-panel-object")).toBeHidden();
+  await page.getByRole("button", { name: "Open details for Mars" }).tap();
+  await expect(page.getByRole("article", { name: "Mars information" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "← Navigator" })).toHaveCount(0);
+  // Capture the share action without using the system clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (url: string) => sessionStorage.setItem("shared", url) },
+    });
+  });
+  await page.getByRole("button", { name: "Copy object link for Mars" }).tap();
+  const shared = await page.evaluate(() => sessionStorage.getItem("shared"));
+  await page.getByTestId("close-panel-object").tap();
+  await page.goto(shared!);
+  await expect(page.getByRole("article", { name: "Mars information" })).toBeVisible({ timeout: 30_000 });
 });
 
 test("mobile flight shortcuts toggle the selected orbit and browser fullscreen", async ({ page }) => {

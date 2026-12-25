@@ -328,6 +328,7 @@ const INITIAL_STATE: FlightLabState = {
   origin: [0, 0, 0],
   selectedId: "earth",
   selectedDistance: 0,
+  selectedInFrame: false,
   atlasLevel: "solar",
   hostChain: { ...DEFAULT_ATLAS_HOST_CHAIN },
   atlasBlend: 0,
@@ -508,7 +509,7 @@ export function FlightLabPage() {
     if (new URLSearchParams(window.location.search).has("catalogQuery")) return "navigator";
     try {
       const saved = localStorage.getItem(PANEL_STORAGE_KEY + ":compact");
-      if (saved === "closed") return null;
+      if (saved === "closed" || saved === "object") return null;
       return availablePanels.find(({ id }) => id === saved)?.id ?? "navigator";
     } catch {
       return "navigator";
@@ -517,7 +518,8 @@ export function FlightLabPage() {
   const panelVisible = (key: PanelKey) =>
     !expandedScene && (key !== "technical" || authorMode) && (compact ? compactPanel === key : desktopPanels[key]);
   const [notice, setNotice] = useState("");
-  const [touchPickId, setTouchPickId] = useState<string | null>(null);
+  const [objectReturn, setObjectReturn] = useState<"navigator" | "chat" | null>(null);
+  const [sceneTarget, setSceneTarget] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [navigatorView, setNavigatorView] = useState<NavigatorView>(() =>
     new URLSearchParams(window.location.search).has("catalogQuery") ? "queries" : "explore",
@@ -904,6 +906,7 @@ export function FlightLabPage() {
 
     setStatus("loading");
     const query = new URLSearchParams(window.location.search);
+    let restoredInspection = false;
     const initialSnapshot =
       readFlightSnapshot() ??
       (query.get("visit") === QUASAR_HOST.id
@@ -970,8 +973,10 @@ export function FlightLabPage() {
           const inspection = getCataloguedStellarSystemStructure(
             initialSnapshot.catalogueInspectionId,
           );
-          if (inspection && !canNavigateStellarEntity(inspection.descriptor))
+          if (inspection && !canNavigateStellarEntity(inspection.descriptor) && !cancelled) {
+            restoredInspection = true;
             setCatalogueInspection(inspection);
+          }
         }
         if (cancelled) return undefined;
         if (initialCataloguedSystems.length > 0) {
@@ -1007,6 +1012,13 @@ export function FlightLabPage() {
             );
           },
           onStateChange: (nextState) => {
+            const previous = panels.getSnapshot();
+            if (
+              nextState.selectedId !== previous.selectedId ||
+              (nextState.mode === "fly-to" && previous.mode !== "fly-to")
+            ) {
+              setSceneTarget(null);
+            }
             const motion = getAtlasTransitionMotion(
               nextState,
               atlasTransitionSampleRef.current,
@@ -1020,7 +1032,13 @@ export function FlightLabPage() {
             panels.publish(nextState);
           },
           onHoverChange: setHovered,
-          onTouchPick: setTouchPickId,
+          onSceneTarget: (id) => {
+            if (id) {
+              setCatalogueInspection(undefined);
+              setFocusedConstellationId(null);
+            }
+            setSceneTarget(id);
+          },
           onStellarObjectPromoted: (object) => {
             setRemoteStars((current) =>
               current.some((candidate) => candidate.id === object.id)
@@ -1037,7 +1055,15 @@ export function FlightLabPage() {
           return;
         }
         labRef.current = lab;
-        if (findEventReplay(initialSnapshot?.scenarioId)) setDesktopPanels(current => ({...current,time:true}));
+        if (findEventReplay(initialSnapshot?.scenarioId)) {
+          setDesktopPanels((current) => ({ ...current, time: true }));
+        } else if (
+          initialSnapshot?.showObjectDetails ||
+          (restoredInspection && !query.has("catalogQuery"))
+        ) {
+          if (isCompactLayout()) setCompactPanel("object");
+          else setDesktopPanels((current) => ({ ...current, object: true }));
+        }
         setStatus("ready");
       })
       .catch((error: unknown) => {
@@ -1096,6 +1122,12 @@ export function FlightLabPage() {
       cancelled = true;
     };
   }, [labState.selectedId, status]);
+
+  useEffect(() => {
+    if (!sceneTarget || !compact) return;
+    const timer = window.setTimeout(() => setSceneTarget(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [sceneTarget, compact]);
 
   useEffect(() => {
     if (!notice) return;
@@ -1183,8 +1215,12 @@ export function FlightLabPage() {
 
   const openPanel = (panel: PanelKey) => {
     if (panel === "chat") setQueryPanelOpened(true);
-    if (compact) setCompactPanel(panel);
-    else {
+    if (compact) {
+      if (panel === "object" && compactPanel !== "object") {
+        setObjectReturn(compactPanel === "navigator" || compactPanel === "chat" ? compactPanel : null);
+      }
+      setCompactPanel(panel);
+    } else {
       setDesktopPanels((current) => {
         const next = { ...current, [panel]: true };
         if (panel === "chat") next.navigator = false;
@@ -1216,7 +1252,7 @@ export function FlightLabPage() {
     setPanelMenuOpen(false);
   };
 
-  const handleShare = async () => {
+  const handleShare = async (showObjectDetails = false) => {
     const lab = labRef.current;
     if (!lab) return;
 
@@ -1224,17 +1260,20 @@ export function FlightLabPage() {
       createFlightUrl({
         ...lab.getSnapshot(),
         catalogueInspectionId: catalogueInspection?.descriptor.id,
+        showObjectDetails,
       }),
     );
-    const queryState = new URLSearchParams(window.location.search).get("catalogQuery");
-    if (queryState) flightUrl.searchParams.set("catalogQuery", queryState);
+    if (showObjectDetails) flightUrl.searchParams.delete("catalogQuery");
     const url = flightUrl.href;
-    window.history.replaceState(null, "", url);
+    if (!showObjectDetails) window.history.replaceState(null, "", url);
     try {
       await navigator.clipboard.writeText(url);
-      setNotice("Flight link copied");
+      setNotice(showObjectDetails ? "Object link copied" : "Flight link copied");
     } catch {
-      setNotice("Flight state saved in the address bar");
+      window.history.replaceState(null, "", url);
+      setNotice(
+        showObjectDetails ? "Object link in the address bar" : "Flight state saved in the address bar",
+      );
     }
   };
 
@@ -1398,9 +1437,12 @@ export function FlightLabPage() {
     const { getCataloguedStellarSystemDescriptor } =
       await import("../features/stellar/cataloguedStellarSystem");
     const descriptor = getCataloguedStellarSystemDescriptor(id);
-    if (compact || revealDetails) openPanel("object");
-    if (descriptor && !canNavigateStellarEntity(descriptor)) return;
+    if (descriptor && !canNavigateStellarEntity(descriptor)) {
+      openPanel("object");
+      return;
+    }
     labRef.current?.selectObject(id);
+    if (revealDetails) openPanel("object");
   };
 
   const visit = async (id: string, savedSystemId?: string, view?: "beam", signal?: AbortSignal) => {
@@ -1431,6 +1473,7 @@ export function FlightLabPage() {
     signal?.throwIfAborted();
     if (!lab || lab !== labRef.current) return false;
     if (!lab.flyToObject(id, view)) return false;
+    if (compact) setCompactPanel(null);
     if (cataloguedSystem) {
       setCatalogScope("solar");
       setExpandedNavigatorIds(
@@ -1457,7 +1500,7 @@ export function FlightLabPage() {
     if (event) {
       setCatalogueInspection(undefined);
       setHovered(null);
-      setTouchPickId(null);
+      setSceneTarget(null);
       lab.replaySelectedScenario(event.id);
       openPanel("time");
       return;
@@ -1499,6 +1542,7 @@ export function FlightLabPage() {
     setFocusedConstellationId(null);
     lab.selectObject(id);
     lab.inspectSelectedSmallBody();
+    if (compact) setCompactPanel(null);
   };
 
   const landOnKotika = () => {
@@ -1593,11 +1637,32 @@ export function FlightLabPage() {
   const chatVisible = panelVisible("chat");
   const navigatorVisible = panelVisible("navigator");
   const workspaceVisible = chatVisible || navigatorVisible;
+  // Keep the originating list mounted under the compact card, including its scroll position.
+  const returnTo = compact && panelVisible("object") ? objectReturn : null;
+  const keepNavigator = navigatorVisible || returnTo === "navigator";
+  const keepChat = chatVisible || returnTo === "chat";
   const rightPanelsOpen = workspaceVisible || panelVisible("object");
   const beamStudy = irradiationStudyFor(labState.selectedId);
   const visiblePanelCount = availablePanels.filter(({ id }) => panelVisible(id)).length;
 
   const isTravelling = labState.mode === "fly-to";
+  const replayId = labState.replayScenario?.id;
+  const activeEvent = findEventReplay(replayId);
+  const sceneDetailsAvailable =
+    status === "ready" &&
+    !panelVisible("object") &&
+    !isTravelling &&
+    !activeEvent &&
+    !labState.l11BonusActive &&
+    !labState.highlightedConstellationId &&
+    labState.selectedInFrame &&
+    !!selectedNavigatorEntity;
+  const openSceneDetails = () => {
+    setExpandedScene(false);
+    setCatalogueInspection(undefined);
+    setFocusedConstellationId(null);
+    openPanel("object");
+  };
   const orbitDisabled = status !== "ready" || (labState.smallBodyEncounterActive && isTravelling);
   const toggleOrbit = () => labRef.current?.orbitSelected();
   const toggleFullscreen = async () => {
@@ -1632,8 +1697,6 @@ export function FlightLabPage() {
         : "Inspect up close"
       : "Fly to";
 
-  const replayId = labState.replayScenario?.id;
-  const activeEvent = findEventReplay(replayId);
   const replayStartMs = Date.parse(labState.replayScenario?.startTime ?? "");
   const replayEndMs = Date.parse(labState.replayScenario?.endTime ?? "");
   const replayTimeMs = Date.parse(labState.simulationTime);
@@ -1683,10 +1746,14 @@ export function FlightLabPage() {
             <small>Simulation time paused</small>
           </div>
         )}
-        {touchPickId === labState.selectedId && (
-          <strong className="notice touch-selection-name" role="status" aria-label="Selected object">
-            {selectedName}
-          </strong>
+        {sceneDetailsAvailable && sceneTarget === labState.selectedId && (
+          <div role="status" aria-label="Selected object">
+            <button type="button" className="notice scene-target-name" onClick={openSceneDetails}
+              aria-label={`Open details for ${selectedName}`}>
+              {selectedName}
+              {!compact && <ObjectInfoIcon />}
+            </button>
+          </div>
         )}
         {notice && (
           <div className="notice" role="status">
@@ -1704,6 +1771,7 @@ export function FlightLabPage() {
             onClick={() => {
               const url = new URL(window.location.href);
               url.searchParams.delete("catalogQuery");
+              url.searchParams.delete("details");
               window.history.replaceState(null, "", url);
               labRef.current?.reset();
             }}
@@ -1866,6 +1934,12 @@ export function FlightLabPage() {
             >
               Orbit
             </button>
+            {compact && sceneDetailsAvailable && (
+              <button type="button" onClick={openSceneDetails}
+                aria-label={`Object information for ${selectedName}`} title={selectedName}>
+                <ObjectInfoIcon />
+              </button>
+            )}
             <button
               type="button"
               aria-label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
@@ -2320,7 +2394,7 @@ export function FlightLabPage() {
 
       {(rightPanelsOpen || queryPanelOpened) && (
         <div className="right-panel-stack" hidden={!rightPanelsOpen}>
-          {(workspaceVisible || queryPanelOpened) && (
+          {(workspaceVisible || returnTo || queryPanelOpened) && (
             <aside
               hidden={!workspaceVisible}
               className={`targets-panel solar-panel glass-panel${chatVisible ? " targets-panel--chat" : ""}`}
@@ -2409,7 +2483,7 @@ export function FlightLabPage() {
               {queryPanelOpened && (
                 <div
                   className="navigator-query-content"
-                  hidden={!chatVisible && navigatorView !== "queries"}
+                  hidden={!keepChat && navigatorView !== "queries"}
                 >
                   <Suspense fallback={<p role="status">Loading queries…</p>}>
                     <CatalogueQueryPanel
@@ -2417,7 +2491,7 @@ export function FlightLabPage() {
                       onVisitTarget={async (id, signal) =>
                         status === "ready" && !!(await visit(id, undefined, undefined, signal))
                       }
-                      inputMode={chatVisible ? "chat" : "filters"}
+                      inputMode={keepChat ? "chat" : "filters"}
                       active={chatVisible || (navigatorVisible && navigatorView === "queries")}
                       navigationReady={status === "ready"}
                       highlightedConstellationId={labState.highlightedConstellationId}
@@ -2431,11 +2505,11 @@ export function FlightLabPage() {
                         if (!id) throw new Error("Unknown constellation.");
                         await selectNavigatorTarget(`constellation-${id.toLowerCase()}`);
                       }}
-                      onSelect={async (id, entity) => {
+                      onSelect={async (id, entity, revealDetails) => {
                         if (entity === "constellation_stars") {
                           if (!CONSTELLATION_FIGURE_STELLAR_OBJECTS_BY_ID.has(id))
                             throw new Error("Constellation figure star is unavailable.");
-                          await selectNavigatorTarget(id);
+                          await selectNavigatorTarget(id, revealDetails);
                           return;
                         }
                         if (entity === "pulsars" || entity === "atnf") {
@@ -2443,13 +2517,13 @@ export function FlightLabPage() {
                             await import("../features/neutron-stars/neutronStarCatalog");
                           if (!NEUTRON_STAR_SPATIAL_OBJECTS_BY_ID.has(id))
                             throw new Error("ATNF object is unavailable for navigation.");
-                          await selectNavigatorTarget(id);
+                          await selectNavigatorTarget(id, revealDetails);
                           return;
                         }
                         if (entity === "objects") {
                           if (GALACTIC_LANDMARKS_BY_ID.get(id)?.landmarkType !== "black-hole")
                             throw new Error("Object is unavailable for navigation.");
-                          await selectNavigatorTarget(id);
+                          await selectNavigatorTarget(id, revealDetails);
                           return;
                         }
                         const system = await ensureCataloguedSystem(id);
@@ -2457,7 +2531,7 @@ export function FlightLabPage() {
                           throw new Error(
                             "This system is available in the scientific table but cannot currently be materialized in the scene.",
                           );
-                        await selectNavigatorTarget(system ? querySystemTarget(system) : id);
+                        await selectNavigatorTarget(system ? querySystemTarget(system) : id, revealDetails);
                       }}
                       onVisit={async (id, entity) => {
                         if (entity === "constellation_stars") {
@@ -2494,14 +2568,13 @@ export function FlightLabPage() {
                 </div>
               )}
 
-              {navigatorVisible && navigatorView === "recent" && (
+              {keepNavigator && navigatorView === "recent" && (
                 <RecentDiscoveries
                   announcements={discoveries}
                   LensStudy={LensStudy}
                   ready={status === "ready"}
                   fly={async (id, period, systemId) => {
                     const success = await visit(id, systemId);
-                    if (success && compact) setCompactPanel(null);
                     if (success && period) {
                       labRef.current?.setTimeRate(period / 32);
                       labRef.current?.playTime();
@@ -2510,7 +2583,7 @@ export function FlightLabPage() {
                   }}
                 />
               )}
-              {navigatorVisible && navigatorView !== "queries" && navigatorView !== "recent" && (
+              {keepNavigator && navigatorView !== "queries" && navigatorView !== "recent" && (
                 <>
                   <label className="object-search">
                     <span className="sr-only">
@@ -2720,6 +2793,11 @@ export function FlightLabPage() {
           {panelVisible("object") && (
             <aside className="object-panel glass-panel" aria-label="Selected object details">
               <PanelCloseButton panel="object" label="Object" onClose={togglePanel} />
+              {returnTo && (
+                <button type="button" className="object-back" onClick={() => openPanel(returnTo)}>
+                  ← {returnTo === "chat" ? "Talk to Stars" : navigatorView === "queries" ? "Queries" : "Navigator"}
+                </button>
+              )}
               <div className="panel-heading object-panel-heading">
                 <div>
                   <p className="eyebrow">
@@ -2739,6 +2817,17 @@ export function FlightLabPage() {
                     <output>Structure only</output>
                   ) : (
                     <LiveDistance panels={panels} displayScale={displayScale} />
+                  )}
+                  {!activeEvent && informationNavigatorEntity && (
+                    <button
+                      type="button"
+                      className="navigator-inspect-button"
+                      onClick={() => void handleShare(true)}
+                      title="Copy link to this object"
+                      aria-label={`Copy object link for ${informationName}`}
+                    >
+                      <LinkIcon />
+                    </button>
                   )}
                   {!activeEvent && informationNavigatorEntity && (
                     <NavigatorBookmarkButton
@@ -3295,18 +3384,7 @@ export function FlightLabPage() {
                     aria-label="Copy link"
                     title="Copy link to this view"
                   >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M10 13a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1l-1.2 1.2" />
-                      <path d="M14 11a5 5 0 0 0-7.1 0l-2.1 2.1a5 5 0 0 0 7.1 7.1l1.2-1.2" />
-                    </svg>
+                    <LinkIcon />
                   </button>
                 </div>
               </div>
@@ -3513,7 +3591,7 @@ export function FlightLabPage() {
           <dl className="touch-controls-guide">
             <div>
               <dt>Tap an object</dt>
-              <dd>Select it and see its name</dd>
+              <dd>Select it, then tap its name or ⓘ to open Object</dd>
             </div>
             <div>
               <dt>Hold to fly</dt>
@@ -3533,7 +3611,7 @@ export function FlightLabPage() {
             </div>
             <div>
               <dt>Navigator</dt>
-              <dd>Choose an object or tap its flight arrow</dd>
+              <dd>Select a name in the tree, tap ⓘ for details or ↗ to fly</dd>
             </div>
             <div>
               <dt>Panels</dt>
@@ -4876,7 +4954,7 @@ interface NavigatorTreeProps {
   selectedId: string;
   savedTargetIds: ReadonlySet<string>;
   onExpandedIdsChange: (ids: ReadonlySet<string>) => void;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, revealDetails?: boolean) => void;
   onVisit: (id: string) => void;
   onToggleSaved: (
     entity: NavigatorEntity,
@@ -5024,7 +5102,7 @@ function NavigatorTree({
             onFocus={() => setFocusedId(node.id)}
             onClick={() => activate(node)}
             onDoubleClick={() => {
-              if (!isGroup) onVisit(node.entity.id);
+              if (!isGroup && canNavigateStellarEntity(node.entity)) onVisit(node.entity.id);
             }}
             onKeyDown={(event) => onTreeKeyDown(event, index)}
             data-testid={isGroup ? `tree-${node.id}` : `target-${node.entity.id}`}
@@ -5063,6 +5141,9 @@ function NavigatorTree({
             ) : (
               <>
                 <span className="navigator-row-actions">
+                  {!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(node.entity.id) && (
+                    <NavigatorDetailsButton label={node.label} onClick={() => onSelect(node.entity.id, true)} />
+                  )}
                   <NavigatorReplayButton
                     id={node.entity.id}
                     label={node.label}
@@ -5125,6 +5206,26 @@ function NavigatorTree({
   );
 }
 
+function LinkIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1l-1.2 1.2" />
+      <path d="M14 11a5 5 0 0 0-7.1 0l-2.1 2.1a5 5 0 0 0 7.1 7.1l1.2-1.2" />
+    </svg>
+  );
+}
+
+function ObjectInfoIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="18" height="18" stroke="currentColor"
+      strokeWidth="1.3" strokeLinecap="round" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 7v4M8 4.5v.5" />
+    </svg>
+  );
+}
+
 function NavigatorDetailsButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
@@ -5132,15 +5233,13 @@ function NavigatorDetailsButton({ label, onClick }: { label: string; onClick: ()
       type="button"
       aria-label={`View details for ${label}`}
       title={`View details for ${label}`}
+      onDoubleClick={(event) => event.stopPropagation()}
       onClick={(event) => {
         event.stopPropagation();
         onClick();
       }}
     >
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="6" />
-        <path d="M8 7v4M8 4.5v.5" />
-      </svg>
+      <ObjectInfoIcon />
     </button>
   );
 }
@@ -5239,7 +5338,9 @@ function NavigatorSearchResults({
             </span>
           </span>
           <span className="navigator-row-actions">
-            <NavigatorDetailsButton label={result.node.label} onClick={() => onSelect(result)} />
+            {!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(result.node.entity.id) && (
+              <NavigatorDetailsButton label={result.node.label} onClick={() => onSelect(result)} />
+            )}
             <NavigatorReplayButton
               id={result.node.entity.id}
               label={result.node.label}
@@ -5380,7 +5481,9 @@ function NavigatorSavedResults({
             <span className="navigator-breadcrumb">{target.breadcrumb.join(" › ")}</span>
           </span>
           <span className="navigator-row-actions">
-            <NavigatorDetailsButton label={target.label} onClick={() => onSelect(target)} />
+            {!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(target.id) && (
+              <NavigatorDetailsButton label={target.label} onClick={() => onSelect(target)} />
+            )}
             <NavigatorReplayButton id={target.id} label={target.label} onReplay={onReplay} replayReady={replayReady} />
             {isSmallBodyInspectionAvailable(target.id) && (
               <button

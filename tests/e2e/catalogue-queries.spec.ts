@@ -27,8 +27,12 @@ test("queries the pinned cohort in a worker, pages results, selects a system and
   await page.getByRole("button", { name: "Next page", exact: true }).click();
   await expect(page.getByText("26–50 of 82", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "First page", exact: true }).click();
+  await page.getByTestId("close-panel-object").click();
   await page.getByRole("button", { name: "Select query system GJ 3293", exact: true }).click();
   await expect(page.getByTestId("selected-target")).toContainText("GJ 3293", { timeout: 30_000 });
+  await expect(page.getByTestId("close-panel-object")).toBeHidden();
+  await page.getByRole("button", { name: "View details for GJ 3293", exact: true }).click();
+  await expect(page.getByTestId("close-panel-object")).toBeVisible();
   await page.getByRole("button", { name: "Fly to query system GJ 3293", exact: true }).click();
   await expect(page.getByTestId("top-bar-atlas-level")).toHaveAttribute(
     "title",
