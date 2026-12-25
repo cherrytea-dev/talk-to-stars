@@ -80,6 +80,12 @@ describe("stellar visual contract", () => {
     const choices = [STORM_58, ...STORM_58_MOONS].map((body) =>
       getCataloguedExoplanetAppearance(body),
     );
+    expect(choices[0]).toMatchObject({
+      assetId: "sbs-lab-gaseous-05",
+      scarletKelvin: STORM_58.temperatureKelvin,
+    });
+    expect(choices.slice(1).every((c) => c.scarletKelvin === undefined)).toBe(true);
+    expect(getCataloguedExoplanetAppearance(STORM_58, "scientific").scarletKelvin).toBeUndefined();
     expect(choices.map((choice) => choice.family)).toEqual([
       "giant-style",
       "envelope-style",

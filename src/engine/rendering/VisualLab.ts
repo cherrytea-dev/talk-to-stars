@@ -1,6 +1,6 @@
 import { rocheSurface } from "../../features/compact-objects/rocheGeometry";
 import { getStellarSurfaceDetail } from "../../features/stellar/stellarVisualPolicy";
-import { ExoplanetSurfaceTextureCache } from "./exoplanetSurfaceAppearance";
+import { ExoplanetSurfaceTextureCache, syncPlanetClouds, type PlanetMaterial } from "./exoplanetSurfaceAppearance";
 import {
   LAB_SUN_MAP,
   type LabCoronaMode,
@@ -35,6 +35,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
+  MeshStandardNodeMaterial,
   NormalBlending,
   Object3D,
   PerspectiveCamera,
@@ -281,7 +282,7 @@ export class VisualLab {
   private readonly items = new Map<string, VisualLabItem>();
   private readonly textureLoader = new TextureLoader();
   private readonly textureCache = new Map<string, Texture>();
-  private readonly exoplanetPreviewMaterials = new Map<string, MeshStandardMaterial>();
+  private readonly exoplanetPreviewMaterials = new Map<string, PlanetMaterial>();
   private trappistSurfaces: readonly TrappistSurface[] = [];
   private readonly neutralExoplanetTextures = new ExoplanetSurfaceTextureCache(() => {
     this.setTrappistSurfaces(this.trappistSurfaces);
@@ -958,7 +959,7 @@ export class VisualLab {
     });
     EXOPLANET_AUTO_PREVIEW_OBJECTS.forEach((sample, index) => {
       const root = new Group();
-      const material = new MeshStandardMaterial({ roughness: 0.82, metalness: 0 });
+      const material = new MeshStandardNodeMaterial({ roughness: 0.82, metalness: 0 });
       const mesh = new Mesh(new SphereGeometry(1.3, 64, 40), material);
       root.add(mesh, this.createLabel(sample.name, -1.8, 3.2));
       root.position.x = (index - 0.5) * 4;
@@ -1011,6 +1012,7 @@ export class VisualLab {
       material.color.set(
         !texture || options.tinted ? (options.auto?.color ?? options.color) : "#ffffff",
       );
+      syncPlanetClouds(material, options.tinted ? options.auto?.scarletKelvin : undefined);
     }
     if (layoutChanged && this.activeGroup === "exoplanet-textures") this.resetCamera();
   }

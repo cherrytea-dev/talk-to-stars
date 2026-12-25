@@ -14,6 +14,8 @@ export const STORM_58_ASTROMETRY = {
 };
 
 export interface PlanetaryHost extends KnownStellarSystem {
+  /** Visual-only art direction. No inference about clouds or classification. */
+  cloudTreatment?: "scarlet";
   radiusBasis: "modelled";
   radiusErrors: readonly [minus: number, plus: number];
   massErrorsJupiter: readonly [minus: number, plus: number];
@@ -54,6 +56,7 @@ export const STORM_58: PlanetaryHost = {
   region: "Orion",
   massJupiter: 8.5,
   temperatureKelvin: 2251,
+  cloudTreatment: "scarlet",
   color: "#ff9760",
   summary:
     "A young planetary-mass object in the Orion Nebula Cluster. The nearest star (about 0.15 M☉) lies 1,100 AU away in projection. Whether the two are gravitationally bound is unknown.",

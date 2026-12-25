@@ -39,7 +39,7 @@ const atlasScenes = [
     startTimeMs: Date.parse(MODEL_START_ISO),
     endTimeMs: Date.parse(MODEL_END_ISO),
     sourceUrl: STORM_58.sourceUrl,
-    note: "Three unconfirmed STORM 58 exomoon candidates. Illustrative phase, circular orbits and surface maps. Each light curve shows one candidate separately from a distant +X observer, assuming a uniform disc. It is not measured photometry. Screaming Brain Studios Planet Texture Pack 1 (CC0).",
+    note: "Three unconfirmed STORM 58 exomoon candidates. Illustrative phase, circular orbits, surface maps and scarlet cloud wisps on the host. Each light curve shows one candidate separately from a distant +X observer, assuming a uniform disc. It is not measured photometry. Screaming Brain Studios Planet Texture Pack 1 (CC0).",
   },
 ];
 

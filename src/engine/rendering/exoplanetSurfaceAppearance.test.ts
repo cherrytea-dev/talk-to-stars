@@ -2,11 +2,18 @@ import { FlightLab } from "./FlightLab";
 import { EXOMOON_SYSTEMS } from "../../features/stellar/exomoonCatalog";
 import * as catalog from "../../features/stellar/exoplanetAppearanceCatalog";
 import { describe, expect, it, vi } from "vitest";
-import { Color, MeshStandardMaterial, Texture, type TextureLoader } from "three/webgpu";
+import {
+  Color,
+  MeshStandardMaterial,
+  MeshStandardNodeMaterial,
+  Texture,
+  type TextureLoader,
+} from "three/webgpu";
 import {
   ExoplanetSurfaceTextureCache,
   applyExoplanetSurfaceMaterials,
   neutralizeExoplanetSurfacePixels,
+  syncPlanetClouds,
 } from "./exoplanetSurfaceAppearance";
 
 describe("Atlas exoplanet surfaces", () => {
@@ -16,8 +23,8 @@ describe("Atlas exoplanet surfaces", () => {
         definition,
         mesh: { visible: true },
         illustrativeSurface: null,
-        opaqueMaterial: new MeshStandardMaterial(),
-        fadeMaterial: new MeshStandardMaterial(),
+        opaqueMaterial: new MeshStandardNodeMaterial(),
+        fadeMaterial: new MeshStandardNodeMaterial(),
       }));
       const texture = new Texture();
       const get = vi.fn(() => texture);
@@ -40,6 +47,12 @@ describe("Atlas exoplanet surfaces", () => {
             );
           for (const material of [runtime.opaqueMaterial, runtime.fadeMaterial]) {
             expect(material.map).toBe(expected);
+            const scarlet = Boolean(
+              expected &&
+              catalog.getCataloguedExoplanetAppearance(runtime.definition).scarletKelvin,
+            );
+            expect(Boolean(material.emissiveNode)).toBe(scarlet);
+            expect(Boolean(material.colorNode)).toBe(scarlet);
             expect(material.emissiveMap).toBe(runtime.definition === host ? expected : null);
           }
         }
@@ -47,6 +60,17 @@ describe("Atlas exoplanet surfaces", () => {
     }
   });
 
+  it("clears the tinted Auto shader on original artwork and reuses nodes while filming", () => {
+    const material = new MeshStandardNodeMaterial({ map: new Texture() });
+    syncPlanetClouds(material, 2251, 0);
+    const first = material.emissiveNode;
+    expect(first).toBeTruthy();
+    syncPlanetClouds(material, 2251, 5);
+    expect(material.emissiveNode).toBe(first);
+    syncPlanetClouds(material);
+    expect(material.colorNode).toBeNull();
+    expect(material.emissiveNode).toBeNull();
+  });
   it("keeps the catalogue tint and same texture on both opaque and fading materials", () => {
     const materials = [
       new MeshStandardMaterial(),

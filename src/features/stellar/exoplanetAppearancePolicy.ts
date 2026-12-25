@@ -9,6 +9,7 @@ export type ExoplanetAppearanceFamily =
   "rocky-style" | "envelope-style" | "giant-style" | "uncertain";
 export interface ExoplanetAppearanceChoice {
   assetId: string | null;
+  scarletKelvin?: number;
   family: ExoplanetAppearanceFamily;
   basis: "mass-radius" | "radius" | "mass" | "insufficient";
   reason: string;
@@ -34,7 +35,10 @@ export const EXOPLANET_APPEARANCE_GATES = {
 } as const;
 
 export function resolveExoplanetAppearance(
-  planet: Pick<ExoplanetObject, "id" | "fictional" | "radiusBasis" | "massBasis">,
+  planet: Pick<ExoplanetObject, "id" | "fictional" | "radiusBasis" | "massBasis"> & {
+    cloudTreatment?: "scarlet";
+    temperatureKelvin?: number;
+  },
   evidence?: ExoplanetAppearanceEvidence,
   mode: AssetDisplayMode = "visual",
 ): ExoplanetAppearanceChoice {
@@ -154,6 +158,25 @@ export function resolveExoplanetAppearance(
     notes.push(
       "Equilibrium temperature only guides the artistic pattern; it is not measured surface temperature or evidence of ice/lava.",
     );
+  }
+  if (
+    mode === "visual" &&
+    family === "giant-style" &&
+    planet.cloudTreatment === "scarlet" &&
+    planet.temperatureKelvin
+  ) {
+    return {
+      assetId: "sbs-lab-gaseous-05",
+      scarletKelvin: planet.temperatureKelvin,
+      family,
+      basis,
+      density,
+      reason: reason + " Scarlet cloud wisps are an artistic treatment.",
+      notes: [
+        ...notes,
+        "Temperature grades the illustrative emission. The wisps do not represent measured clouds or lava.",
+      ],
+    };
   }
   const candidates =
     family === "rocky-style"

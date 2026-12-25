@@ -28,6 +28,7 @@ test("flies to an exomoon candidate and returns to the planetary host", async ({
   });
   const appearance = host.getByTestId("exoplanet-appearance-disclosure");
   await expect(appearance).toContainText("gaseous");
+  await expect(appearance).toContainText("scarlet cloud edges");
   await page.getByRole("radio", { name: "Scientific", exact: true }).click();
   await expect(appearance).toContainText("Artistic surface textures are disabled");
   await page.getByRole("radio", { name: "Visual", exact: true }).click();

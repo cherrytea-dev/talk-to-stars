@@ -1,4 +1,10 @@
-import { Color, type ColorRepresentation, MeshStandardMaterial, type Texture } from "three/webgpu";
+import {
+  Color,
+  type ColorRepresentation,
+  MeshStandardMaterial,
+  type Texture,
+  type MeshStandardNodeMaterial,
+} from "three/webgpu";
 
 interface SurfaceLightingOptions {
   color: ColorRepresentation | Color;
@@ -10,7 +16,7 @@ const BLACK = new Color(0x000000);
 
 /** Keeps the same surface texture while switching between directional and fully lit display. */
 export function applySurfaceLighting(
-  material: MeshStandardMaterial,
+  material: MeshStandardMaterial | MeshStandardNodeMaterial,
   { color, texture, shadowsVisible }: SurfaceLightingOptions,
 ) {
   const surfaceColor = color instanceof Color ? color : new Color(color);

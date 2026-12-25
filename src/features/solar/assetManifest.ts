@@ -45,7 +45,7 @@ export const EXOPLANET_SURFACE_ASSETS: readonly VisualAssetRecord[] = [
   resolution: [1024, 512],
   evidenceKind: "fictional",
   colorProcessing:
-    "Unmodified source PNG; runtime luminance conversion tinted by the catalogue display colour in Atlas Visual mode, with original artwork available in Visual Lab. Auto selection includes planetary hosts and exomoons. Eligible Solar System moons use a separate selection. All maps are illustrative.",
+    "Unmodified source PNG; runtime luminance conversion tinted by the catalogue display colour in Atlas Visual mode, with original artwork available in Visual Lab. Auto selection includes planetary hosts and exomoons. Selected self-luminous hosts use the Gaseous 05 luminance with illustrative scarlet cloud wisps and temperature-graded emission. Eligible Solar System moons use a separate selection. All maps are illustrative.",
   allowedModes: ["visual"],
   attribution: "Planet Surface Textures by Screaming Brain Studios (CC0)",
 }));

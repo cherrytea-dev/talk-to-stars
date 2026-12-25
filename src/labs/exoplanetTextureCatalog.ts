@@ -7,7 +7,7 @@ export interface ExoplanetTexturePreviewOptions {
   textured: boolean;
   tinted: boolean;
   color: string;
-  auto?: { assetId: string | null; planetName: string; color: string };
+  auto?: { assetId: string | null; planetName: string; color: string; scarletKelvin?: number };
 }
 
 export const EXOPLANET_AUTO_PREVIEW_OBJECTS: readonly {

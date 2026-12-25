@@ -1,4 +1,5 @@
 import {
+  MeshStandardNodeMaterial,
   SRGBColorSpace,
   TextureLoader,
   type Texture,
@@ -6,12 +7,62 @@ import {
   type ColorRepresentation,
   type Color,
 } from "three/webgpu";
+import { vec3 } from "three/tsl";
 import { EXOPLANET_SURFACE_ASSETS } from "../../features/solar/assetManifest";
 import { applySurfaceLighting } from "./surfaceLighting";
 
+import { createBrownDwarfSurfaceNodes } from "./brownDwarfSurface";
+
+export type PlanetMaterial = MeshStandardMaterial | MeshStandardNodeMaterial;
+
+const clouds = new WeakMap<
+  MeshStandardNodeMaterial,
+  {
+    texture: Texture;
+    temperatureKelvin: number;
+    nodes: ReturnType<typeof createBrownDwarfSurfaceNodes>;
+  }
+>();
+
+/** Share the approved cloud treatment while keeping the neutral map and ordinary material fallback. */
+export function syncPlanetClouds(
+  material: PlanetMaterial,
+  temperatureKelvin?: number,
+  seconds = 0,
+) {
+  if (!(material instanceof MeshStandardNodeMaterial)) return;
+  const previous = clouds.get(material);
+  const texture = material.map;
+  if (!texture || !temperatureKelvin) {
+    if (previous) {
+      material.colorNode = null;
+      material.emissiveNode = null;
+      material.needsUpdate = true;
+      clouds.delete(material);
+    }
+    return;
+  }
+  if (previous?.texture === texture && previous.temperatureKelvin === temperatureKelvin) {
+    previous.nodes.setMotionTime(seconds);
+    return;
+  }
+  const nodes = createBrownDwarfSurfaceNodes(texture, { temperatureKelvin, kind: "scarlet" });
+  nodes.setMotionTime(seconds);
+  material.colorNode = vec3(0);
+  material.emissiveNode = nodes.inspectionColor;
+  material.needsUpdate = true;
+  clouds.set(material, { texture, temperatureKelvin, nodes });
+}
+
 export function applyExoplanetSurfaceMaterials(
-  materials: readonly MeshStandardMaterial[],
-  options: { texture: Texture | null; color: ColorRepresentation | Color; shadowsVisible: boolean },
+  materials: readonly PlanetMaterial[],
+  options: {
+    texture: Texture | null;
+    color: ColorRepresentation | Color;
+    shadowsVisible: boolean;
+    scarletKelvin?: number;
+    seconds?: number;
+  },
 ) {
   for (const material of materials) {
     if (material.map !== options.texture) {
@@ -19,6 +70,7 @@ export function applyExoplanetSurfaceMaterials(
       material.needsUpdate = true;
     }
     applySurfaceLighting(material, options);
+    syncPlanetClouds(material, options.scarletKelvin, options.seconds);
   }
 }
 

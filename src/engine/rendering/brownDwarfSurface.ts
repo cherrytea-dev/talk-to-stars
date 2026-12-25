@@ -1,5 +1,5 @@
 import { Color, MeshStandardNodeMaterial, type Texture } from "three/webgpu";
-import { float, mix, smoothstep, texture, uniform, uv, vec2, vec3 } from "three/tsl";
+import { float, mix, normalView, smoothstep, texture, uniform, uv, vec2, vec3 } from "three/tsl";
 import {
   brownDwarfDisplayHeat,
   BROWN_DWARF_SURFACE_SETTINGS,
@@ -56,7 +56,9 @@ export function createBrownDwarfSurfaceNodes(
           .mul(heat * 0.32)
           .add(wisp.mul(mask).mul(heat * 1.25))
           .mul(emission);
+  const limb = normalView.z.clamp(0, 1).pow(0.4).mul(0.58).add(0.42);
   return {
+    inspectionColor: colorNode.mul(limb).add(emissiveNode),
     colorNode,
     emissiveNode,
     setSettings(settings: Partial<BrownDwarfSurfaceSettings>) {
