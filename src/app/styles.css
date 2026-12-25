@@ -3753,17 +3753,24 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-.replay-ruler {
+.replay-measures {
   position: absolute;
   z-index: 1;
-  right: 6%;
+  left: 5%;
+  right: 5%;
   bottom: 14%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   color: #d3dee6;
-  font: 11px var(--mono);
-  text-align: center;
+  font: clamp(10px, 1.65vw, 12px) var(--mono);
   white-space: nowrap;
   text-shadow: 0 1px 3px #000;
   pointer-events: none;
+}
+
+.replay-ruler {
+  text-align: center;
 }
 
 .replay-ruler::after {
@@ -3790,6 +3797,11 @@ button:disabled {
   color: #c1d5e0;
   min-height: 2.8em;
 }
+/* Reserve a steady viewport when the event caption wraps differently. */
+.flight-lab:has(.replay-measures) .replay-caption {
+  min-height: 4.2em;
+}
+
 .replay-caption strong {
   margin-right: 5px;
   color: #efd28c;

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { Mesh, PerspectiveCamera, Sprite, Texture, Vector3 } from "three/webgpu";
+import { Line, Mesh, PerspectiveCamera, Sprite, Texture, Vector3 } from "three/webgpu";
 import { EVENT_REPLAYS, findEventReplay } from "../../features/replay/eventReplay";
 import { applyEventCamera, createEventReplayVisual, eventCameraFit } from "./eventReplayVisual";
 
@@ -114,11 +114,18 @@ describe("Atlas event actors", () => {
         for (const t of [30, 60, 78, 90, 120, 0]) {
           actor.frame(t, view, fit, 1);
           expect(actor.lens!.mesh.scale.x).toBeCloseTo(scale, 10);
-          expect(actor.ruler(camera, 720)).toEqual(width);
+          expect(actor.ruler(camera, 720)).toMatchObject({ label, pixels: width.pixels });
         }
       }
-      for (const t of [78, 84, 94, 105, 120]) {
-        expect(actor.frame(t, 0, fit, 1).ruler?.label).toBe("500 AU");
+      for (const variant of [0, 1, 2]) {
+        for (const t of [0, 20, 30, 39, 45, 54, 64, 68, 74, 77.99, 78, 78.01, 82, 120]) {
+          const shot = actor.frame(t, 0, fit, variant);
+          const lines = actor.root.children.filter((item) => item instanceof Line && item.visible);
+          expect(lines.map((item) => item.name)).toEqual(["Stellar reference orbit"]);
+          expect(shot.ruler?.readout).toContain(
+            variant === 2 || t < 25 ? "Star distance" : "Half the gas",
+          );
+        }
       }
     } finally {
       actor.dispose();

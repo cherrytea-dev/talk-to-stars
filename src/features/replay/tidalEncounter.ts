@@ -21,15 +21,41 @@ const keys = [
   [108, 180 * DAY],
   [120, 365 * DAY],
 ];
-export function encounterTime(seconds: number) {
-  const end = keys.findIndex((k) => k[0] >= seconds);
-  if (end < 0) return keys[keys.length - 1][1];
-  if (!end) return keys[0][1];
-  const [a, x] = keys[end - 1],
-    [b, y] = keys[end];
-  const f = (seconds - a) / (b - a);
-  return 300 * Math.sinh((1 - f) * Math.asinh(x / 300) + f * Math.asinh(y / 300));
+// Shape-preserving Hermite interpolation in transformed coordinates.
+// Shared slopes avoid a sudden change in speed at a clock or camera key.
+function curve(points: number[][], encode: (v: number) => number, decode: (v: number) => number) {
+  const values = points.map(([, y]) => encode(y));
+  const slopes = points.slice(1).map(([x], i) => (values[i + 1] - values[i]) / (x - points[i][0]));
+  const tangents = values.map((_, i) => {
+    if (!i) return slopes[0];
+    if (i === slopes.length) return slopes[i - 1];
+    const a = slopes[i - 1],
+      b = slopes[i];
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+  });
+  return (time: number) => {
+    const end = points.findIndex(([x]) => x >= time);
+    if (end < 0) return points[points.length - 1][1];
+    if (end === 0 || time === points[end][0]) return points[end][1];
+    const i = end - 1,
+      h = points[end][0] - points[i][0];
+    const f = (time - points[i][0]) / h;
+    return decode(
+      values[i] +
+        (values[end] - values[i]) * f * f * (3 - 2 * f) +
+        h * f * (1 - f) * ((1 - f) * tangents[i] - f * tangents[end]),
+    );
+  };
 }
+
+export const encounterTime = curve(
+  keys,
+  (v) => Math.asinh(v / 300),
+  (v) => 300 * Math.sinh(v),
+);
+export const BRIDGE_START = 68;
+export const BRIDGE_END = 78;
+
 export function encounterLabel(seconds: number, variant: number) {
   const t = encounterTime(seconds);
   const a = Math.abs(t);
@@ -45,9 +71,9 @@ export function encounterLabel(seconds: number, variant: number) {
   const source =
     variant === 2
       ? "Flyby model"
-      : seconds < 74
+      : seconds < BRIDGE_START
         ? "Orbit model"
-        : seconds < 78
+        : seconds < BRIDGE_END
           ? "Model → SPH"
           : "Price et al. · SPH";
   return clock + " · " + source;
@@ -71,7 +97,7 @@ export function encounterKey(seconds: number, variant: number) {
   const count = accretedCount(encounterTime(seconds), variant);
   return count === undefined
     ? []
-    : [{ color: "#ff7878", label: count.toLocaleString("en-US") + " / 4.19M inside 5 Rg" }];
+    : [{ color: "#98aebd", label: count.toLocaleString("en-US") + " / 4.19M crossed 5 Rg" }];
 }
 
 // Each overview shot uses one physical scale. Its ruler measures a distance
@@ -90,24 +116,52 @@ export const fixedEncounterViews = shots.map(({ au }, index) => ({
   view: 5 + index,
   label: au + " AU",
 }));
+// Camera distance in gravitational radii. The central turn and the
+// handoff each have a fixed frame. Never resize from the current gas bounds.
+const overview = [115, 21, 290].map((turn, index) => {
+  const approach = [210, 175, 340][index];
+  return curve(
+    [
+      [0, 925],
+      [7, 425],
+      [12, approach],
+      [18, [135, 66, 300][index]],
+      [23, turn],
+      [37, turn],
+      [40, [134, 61, 300][index]],
+      [45, [210, 235, 345][index]],
+      [52, 835],
+      [60, 3470],
+      [66, 10800],
+      [70, 19400],
+      [74, 27200],
+      [81, 27200],
+      [89, 49200],
+      [100, 82200],
+      [110, 127000],
+      [120, 211000],
+    ],
+    Math.log,
+    Math.exp,
+  );
+});
+
 export function encounterShot(t: number, variant: number, view: number) {
-  const close = variant === 1 && t >= 20 && t < 39;
-  const index =
-    view >= 5
-      ? view - 5
-      : close
-        ? 0
-        : variant !== 2 && t >= 12 && t < 45
-          ? 1
-          : t < 54
-            ? 2
-            : t < 64
-              ? 3
-              : t < 78
-                ? 4
-                : 5;
-  const { range, au } = shots[index];
-  return { range, ruler: { label: au + " AU", worldLength: (7 * au * RG_PER_AU) / range } };
+  const fixed = shots[view - 5];
+  const range = fixed?.range ?? overview[variant](t);
+  const au = fixed?.au ?? (range * 0.265) / RG_PER_AU;
+  return {
+    range,
+    ruler: { label: fixed ? au + " AU" : formatAU(au), worldLength: (7 * au * RG_PER_AU) / range },
+  };
+}
+
+function formatAU(au: number) {
+  return Number(au.toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 5 }) + " AU";
+}
+
+export function encounterDistance(radius: number, gas: boolean) {
+  return (gas ? "Half the gas within " : "Star distance · ") + formatAU(radius / RG_PER_AU);
 }
 
 export type EncounterFrame = { day: number; origin: number[]; samples: Float32Array };
@@ -169,7 +223,8 @@ export function orbitTrack(beta: number, offset = 0, spread = shallowSpread, acr
     phi = 0,
     time = 0;
   const samples = [0, r, 0];
-  while (time <= (offset === 0 ? 366 : 31) * DAY) {
+  // Continue the reference orbit off screen at the widest ruler.
+  while (time <= (offset === 0 ? 365 * 300 : 31) * DAY) {
     const step = 0.006 * r ** 1.5;
     v += (acceleration(r) * step) / 2;
     const middle = r + (v * step) / 2;
@@ -254,6 +309,7 @@ export function placeField(
   fraction: number,
   scale: number,
   out: Float32Array,
+  otherScale = scale,
 ) {
   const { samples, indices, ordered } = field;
   const ratio = (other.ordered.length - 1) / Math.max(1, ordered.length - 1);
@@ -266,7 +322,7 @@ export function placeField(
       other.ordered[lo] +
       (q - lo) * (other.ordered[Math.min(lo + 1, other.ordered.length - 1)] - other.ordered[lo]);
     const d = ordered[rank];
-    const factor = d > 0 ? scale * (1 + fraction * (target / d - 1)) : 0;
+    const factor = d > 0 ? scale * (1 - fraction) + (otherScale * fraction * target) / d : 0;
     out[3 * i] = samples[k] * factor;
     out[3 * i + 1] = samples[k + 2] * factor;
     out[3 * i + 2] = -samples[k + 1] * factor;

@@ -69,27 +69,32 @@ function event<Id extends string>(
 // Presentation seconds, like the formation replay. The phases deliberately span
 // very different physical timescales. None of these IDs is a catalogue body.
 const encounterCues = (deep: boolean): Cue[] => [
-  [0, "Approach", "A solar-mass star falls towards a million-solar-mass black hole.", "start"],
-  [12, "Tides", "The near side accelerates faster than the far side.", "flyby"],
+  [
+    0,
+    "Approach",
+    "The black hole stays at the centre. The thin line traces the star’s reference orbit.",
+    "start",
+  ],
+  [12, "Tides", "The side closest to the hole accelerates more. The star stretches.", "flyby"],
   [
     30,
     "Pericentre",
     deep
-      ? "A deep pass bends the stream sharply around the hole."
+      ? "The path loops around the hole. The star breaks up as it swings past."
       : "The star loses cohesion as it swings past the hole.",
     "crossing",
   ],
   [
     42,
     "Outbound",
-    "Both sides fly out. The near side has lost enough energy to return.",
+    "Even the gas that will return is still moving away from the hole.",
     "separation",
   ],
   [
     50,
     "Stretching",
     deep
-      ? "A few particles have crossed the red boundary. Most gas is still moving out."
+      ? "The first traces have reached the inner boundary. Most gas still travels outward."
       : "Different orbital speeds stretch the debris faster than it can regroup.",
     "separation",
   ],
@@ -97,7 +102,7 @@ const encounterCues = (deep: boolean): Cue[] => [
     68,
     "Turnaround",
     deep
-      ? "The most tightly bound tip is heading back. Faster gas keeps moving out."
+      ? "Watch the inner tip turn back while the far end keeps moving away."
       : "The bound tip slows first. Even bound gas travels out before turning back.",
     "orbit",
   ],
@@ -109,12 +114,7 @@ const encounterCues = (deep: boolean): Cue[] => [
       : "The bound tip swings around the hole while the far end keeps moving out.",
     "orbit",
   ],
-  [
-    78,
-    "Day 30",
-    "Simulation snapshots take over. Bright areas show overlapping gas along the line of sight.",
-    "reference",
-  ],
+  [78, "Day 30", "The bright stream spreads out. Fainter gas surrounds it.", "reference"],
   [
     94,
     "Outflow",
@@ -126,7 +126,7 @@ const encounterCues = (deep: boolean): Cue[] => [
   [
     105,
     "Inner flow",
-    "Choose Inner flow to inspect the centre. Disc emission is illustrative.",
+    "Some gas stays near the hole while the outer stream keeps expanding.",
     "orbit",
   ],
   [
@@ -147,7 +147,7 @@ export const EVENT_REPLAYS = [
     "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
     "Price et al. 2024 · Simulation data",
     "https://zenodo.org/records/11438154",
-    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The tour cuts between fixed scales. Select a ruler length to hold one scale, even if gas leaves the frame. Red counts gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 30 the two disruptions blend sampled gas distributions from relativistic simulations. Between snapshots, radial mass profiles are interpolated and angular densities blended. Brightness, widths and inner emission are illustrative.",
+    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera holds its direction and changes magnification smoothly. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. Brightness, widths and inner emission are illustrative.",
     [
       "Tour",
       "Orbital plane from above",
@@ -166,7 +166,12 @@ export const EVENT_REPLAYS = [
         {
           label: "Wide flyby · β = 0.4",
           cues: [
-            [0, "Approach", "The same star enters on a wider orbit.", "start"],
+            [
+              0,
+              "Approach",
+              "The thin line follows the star on a wider pass around the central black hole.",
+              "start",
+            ],
             [12, "Weak tides", "Self-gravity holds the star together.", "flyby"],
             [30, "Pericentre", "The star passes outside the tidal radius.", "crossing"],
             [42, "Outbound", "The star stays together as it leaves.", "separation"],

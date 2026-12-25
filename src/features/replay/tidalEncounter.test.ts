@@ -6,6 +6,7 @@ import {
   accretedCount,
   deepSpread,
   encounterKey,
+  encounterShot,
   radialField,
   placeField,
   encounterTime,
@@ -60,6 +61,35 @@ describe("Tidal encounters", () => {
       expect([out[0], out[3], out[9]]).toEqual([30 + 20 * f, 10 + 10 * f, 20 + 15 * f]);
       placeField(b, a, 1 - f, 1, out);
       expect([out[0], out[3]]).toEqual([30 + 20 * f, 10 + 10 * f]);
+    }
+  });
+  it("holds the scale through the turn and first snapshot without camera cuts", () => {
+    for (const variant of [0, 1, 2]) {
+      const range = (t: number) => encounterShot(t, variant, 0).range;
+      let worst = 0;
+      for (let i = 1; i <= 3600; i++) {
+        worst = Math.max(worst, Math.abs(Math.log(range(i / 30) / range((i - 1) / 30))));
+      }
+      expect(worst).toBeLessThan(0.02);
+      for (const [start, end] of [
+        [23, 37],
+        [74, 81],
+      ]) {
+        for (let t = start; t <= end; t++) expect(range(t)).toBeCloseTo(range(start), 7);
+      }
+    }
+  });
+  it("matches the same physical shell during the model to archive handoff", () => {
+    const field = (r: number) =>
+      radialField({ day: 0, origin: [0, 0, 0], samples: Float32Array.of(r, 0, 0, 0, 0, 0, 1) });
+    const a = field(8),
+      b = field(20),
+      out = new Float32Array(3);
+    for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+      placeField(a, b, f, 1, out, 0.5);
+      expect(out[0]).toBeCloseTo(8 + 2 * f);
+      placeField(b, a, 1 - f, 0.5, out, 1);
+      expect(out[0]).toBeCloseTo(8 + 2 * f);
     }
   });
   it("turns the bound flank around earlier in the deep run", () => {

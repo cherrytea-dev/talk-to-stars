@@ -1730,9 +1730,12 @@ export function FlightLabPage() {
         aria-label="Talk to Stars interactive 3D atlas"
       >
         {eventRuler && !isTravelling && (
-          <div className="replay-ruler" style={{width: eventRuler.pixels}}
-            title="Distance at the focal plane in astronomical units">
-            {eventRuler.label}
+          <div className="replay-measures">
+            <span>{eventRuler.readout}</span>
+            <div className="replay-ruler" style={{width: eventRuler.pixels}}
+              title="Distance at the focal plane in astronomical units">
+              {eventRuler.label}
+            </div>
           </div>
         )}
       </div>
@@ -3267,7 +3270,7 @@ export function FlightLabPage() {
                       Scale
                       <select value={lockedScale?.view ?? 0}
                         onChange={event => labRef.current?.setEventView(Number(event.target.value))}>
-                        <option value={0}>Auto cuts</option>
+                        <option value={0}>Smooth</option>
                         {eventScales.map(({view, label}) => (
                           <option key={view} value={view}>Fixed · {label}</option>
                         ))}
