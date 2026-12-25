@@ -2724,7 +2724,12 @@ export function FlightLabPage() {
                       ? "CATALOGUE · STRUCTURE ONLY"
                       : `SELECTED · ${selectedStatus}`}
                   </p>
-                  <h2>{activeEvent?.title ?? catalogueInspection?.descriptor.name ?? selectedName}</h2>
+                  <div className="object-panel-title">
+                    <h2>{activeEvent?.title ?? informationName}</h2>
+                    {!activeEvent && !catalogueInspection && selectedObject && (
+                      <AstronomicalSymbol objectId={selectedObject.id} name={selectedObject.name} />
+                    )}
+                  </div>
                 </div>
                 <div className="object-panel-heading-actions">
                   {activeEvent ? null : catalogueInspection ? (
@@ -2809,7 +2814,6 @@ export function FlightLabPage() {
                   <StellarObjectCard object={selectedStar} />
                 ) : selectedObject ? (
                   <>
-                    <AstronomicalSymbol objectId={selectedObject.id} name={selectedObject.name} />
                     <p>{selectedObject.summary}</p>
                     {selectedSmallBodyProfile && (
                       <div

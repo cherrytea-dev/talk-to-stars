@@ -108,14 +108,25 @@ test("keeps the canonical Uranus surface on the visible mesh across display mode
 test("keeps Earth's symbol and finds Sirius B by name in Navigator", async ({ page }) => {
   await page.goto("/lab/solar?forceWebgl=1");
   await expect(page.getByTestId("lab-status")).toContainText("READY", { timeout: 35_000 });
-  await expect(
-    page.getByRole("link", { name: "Astronomical symbol for Earth (NASA)" }),
-  ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Earth", exact: true })).toBeVisible();
+  const title = page.locator(".object-panel-title");
+  const symbol = title.getByRole("link", { name: "Astronomical symbol for Earth (NASA)" });
+  await expect(title.getByRole("heading", { name: "Earth", exact: true })).toBeVisible();
+  await expect(symbol).toBeVisible();
+  await expect(symbol).toHaveText(/^(⊕)?$/);
+  await expect(symbol).toHaveCSS("text-decoration-line", "none");
+  const cyan = await page.locator(".object-panel .eyebrow").first().evaluate(
+    (element) => getComputedStyle(element).color,
+  );
+  await expect(symbol).toHaveCSS("color", cyan);
+  await expect(symbol).toHaveAttribute(
+    "href",
+    "https://science.nasa.gov/resource/solar-system-symbols/",
+  );
   const navigator = page.getByRole("complementary", { name: "Space navigator" });
   await navigator.getByRole("tab", { name: "L3 Stellar neighbourhood", exact: true }).click();
   await expect(navigator.getByText("Gaia sky region", { exact: true })).toHaveCount(0);
   await navigator.getByRole("searchbox", { name: "Search objects" }).fill("Sirius B");
   await navigator.getByRole("button", { name: "View details for Sirius B", exact: true }).click();
   await expect(page.getByTestId("selected-target")).toHaveText("Sirius B");
+  await expect(title.getByRole("link")).toHaveCount(0);
 });

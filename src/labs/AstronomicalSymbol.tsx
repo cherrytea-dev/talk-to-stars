@@ -59,7 +59,6 @@ export function AstronomicalSymbol({ objectId, name }: { objectId: string; name:
           <path d={path} />
         </svg>
       )}
-      Astronomical symbol
     </a>
   );
 }
