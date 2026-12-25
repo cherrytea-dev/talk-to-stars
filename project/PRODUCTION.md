@@ -29,6 +29,14 @@
    | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER` |
    | `GCP_DEPLOY_SERVICE_ACCOUNT`     | Deployment account email in `talk-to-stars`                                      |
 
+## Check a production push
+
+After an approved push, run `pnpm atlas:actions FULL_PUSHED_SHA --wait` from the trusted primary checkout. The [status command](../scripts/production-status.mjs) follows the exact push to `main` for `production.yml`. It reports the run link, job results, failed steps and available component outcomes. A skipped deploy did not probe production. A successful deploy can leave every component unchanged. If logs have expired, use the job status and report component details as unknown.
+
+For a single check use `pnpm atlas:actions`. It uses the last known `origin/main` without fetching. Exit codes are 0 for successful checks including an intentional skip, 2 for pending or missing runs, and 1 for failure, timeout or unverifiable results. Waiting allows two minutes for the run to appear and 105 minutes overall. The command never pushes, deploys or retries a workflow.
+
+On macOS, grant a fine-grained GitHub token **Actions read** on `cherrytea-dev/talk-to-stars` only. In your own terminal run `security add-generic-password -a cherrytea-dev -s codex-talk-to-stars-actions -U -w` and enter the token at the prompt. Repeat to rotate it. Keep tokens out of chat, Git, command arguments and logs. SSH remains the Git transport. The local credential is independent of CI and is never needed for `pnpm atlas:summary`.
+
 ## What runs
 
 Run `pnpm check:push` on the candidate before each push. It runs ESLint and the local worktree and preview supervisor tests. These checks require the local environment, including zsh. They are outside the production workflow.
