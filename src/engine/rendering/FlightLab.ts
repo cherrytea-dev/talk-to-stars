@@ -58,6 +58,7 @@ import {
   MeshBasicMaterial,
   MeshBasicNodeMaterial,
   MeshStandardMaterial,
+  MeshStandardNodeMaterial,
   NormalBlending,
   type Object3D,
   PerspectiveCamera,
@@ -660,6 +661,7 @@ import { getSolarSystemAnchorVisibility } from "./solarSystemAnchorVisibility";
 import { syncSolarSystemAnchor } from "./solarSystemAnchor";
 import {
   ExoplanetSurfaceTextureCache,
+  type PlanetMaterial,
   applyExoplanetSurfaceMaterials,
 } from "./exoplanetSurfaceAppearance";
 import { loadExoplanetAppearanceCatalog } from "../../features/stellar/exoplanetCatalogLoader";
@@ -777,8 +779,8 @@ interface ExoplanetRuntime {
   appearanceChoice?: ExoplanetAppearanceChoice;
   position: Vector3;
   mesh: Mesh;
-  opaqueMaterial: MeshStandardMaterial;
-  fadeMaterial: MeshStandardMaterial;
+  opaqueMaterial: PlanetMaterial;
+  fadeMaterial: PlanetMaterial;
   pickProxy: Mesh;
   label: Sprite;
   orbit?: LineSegments;
@@ -5686,7 +5688,10 @@ export class FlightLab {
     if (this.exoplanetRuntimes.has(definition.id)) return;
     const physicalRadius = getExoplanetRadiusDisplayUnits(definition);
     const surface = definition.id === KOTIKA_PLANET_ID ? createKotikaSurfaceTexture() : undefined;
-    const opaqueMaterial = new MeshStandardMaterial({
+    const Surface = "cloudTreatment" in definition && definition.cloudTreatment
+      ? MeshStandardNodeMaterial
+      : MeshStandardMaterial;
+    const opaqueMaterial = new Surface({
       color: new Color(surface ? "#ffffff" : definition.color),
       emissive: EXOMOON_SYSTEMS_BY_ID.has(definition.id) ? definition.color : 0,
       ...(surface ? { map: surface } : {}),
@@ -12621,6 +12626,7 @@ export class FlightLab {
       applyExoplanetSurfaceMaterials([runtime.opaqueMaterial, runtime.fadeMaterial], {
         color,
         texture,
+        scarletKelvin: this.provenanceMode ? undefined : runtime.appearanceChoice?.scarletKelvin,
         shadowsVisible: this.shadowsVisible && !EXOMOON_SYSTEMS_BY_ID.has(runtime.definition.id),
       });
     }

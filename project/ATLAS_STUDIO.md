@@ -33,6 +33,17 @@ Copy [Death of a Star](../studio/death-of-a-star.json) for camera moves or [Ligh
 - A fixed `from` pose overrides the preset camera. Add `to` for a smooth move. The `eye` and `target` triples use local scene coordinates. The vertical `fov` and optional `roll` are degrees. Use preset cameras for views whose geometry depends on the observer, such as the local eclipse sky.
 - Positive `offset` moves the subject down by a fraction of frame height. Keep its absolute value at or below 0.5. Use short `caption` lines separated by `\n`.
 
+## Timed narration drafts
+
+Russian subtitle masters for [Invisible centre](../studio/subtitles/invisible-centre.ru.srt), [Crab flight](../studio/subtitles/crab-flight.ru.srt) and [First exomoons?](../studio/subtitles/first-exomoons.ru.srt) use UTF-8 SubRip timestamps relative to the first frame. Pair these with the corresponding `--clean` master to avoid overlapping the English labels or graph. The cues follow the edit and may need retiming after voice recording. A change to shot durations or order requires reviewing the cues. The movies remain silent until a voice track is added.
+
+To mux a selectable track without re-encoding the video, run the following from the repository root with FFmpeg on PATH.
+
+```sh
+pnpm studio:render first-exomoons --fps 30 --clean
+ffmpeg -i studio-output/first-exomoons/render-clean.mp4 -i studio/subtitles/first-exomoons.ru.srt -map 0:v -map 1:s -c:v copy -c:s mov_text -metadata:s:s:0 language=rus studio-output/first-exomoons/ru.mp4
+```
+
 ## Film a dated Atlas scene
 
 Use `epochs` with two UTC timestamps in ISO format ending in `Z` in place of `eventTime`. Include a `from` pose in every dated shot. The shot duration sets the compression of astronomical time. The camera eases in and out by default. Choose `travel: "linear"` for a constant rate or `travel: "log"` to interpolate the logarithm of the distance to the target. Times, camera units and scientific limits are specific to the source.

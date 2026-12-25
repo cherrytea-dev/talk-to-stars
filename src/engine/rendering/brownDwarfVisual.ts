@@ -6,7 +6,7 @@ import {
   SpriteMaterial,
   type Texture,
 } from "three/webgpu";
-import { normalView, uniform } from "three/tsl";
+import { uniform } from "three/tsl";
 import {
   brownDwarfDisplayHeat,
   brownDwarfSurfaceKind,
@@ -37,8 +37,7 @@ export function createBrownDwarfVisual(
     kind: brownDwarfSurfaceKind(temperature),
   });
   // A camera-facing inspection grade keeps cold objects readable, without a solar limb/corona.
-  const limb = normalView.z.clamp(0, 1).pow(0.4).mul(0.58).add(0.42);
-  const shaded = nodes.colorNode.mul(limb).add(nodes.emissiveNode);
+  const shaded = nodes.inspectionColor;
   const opacity = uniform(0);
   const opaque = applyLocalObjectPrecision(new MeshBasicNodeMaterial({ toneMapped: false }));
   const fade = applyLocalObjectPrecision(

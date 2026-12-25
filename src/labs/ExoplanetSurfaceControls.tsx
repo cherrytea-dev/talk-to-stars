@@ -66,6 +66,7 @@ export function ExoplanetSurfaceControls({
         ? {
             auto: {
               assetId: choice?.assetId ?? null,
+              scarletKelvin: choice?.scarletKelvin,
               planetName: planet?.name ?? "Loading catalogue",
               color: planet?.color ?? color,
             },

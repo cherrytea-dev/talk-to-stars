@@ -62,7 +62,9 @@ export function ExoplanetAppearanceDisclosure({
       <p>{choice.reason}</p>
       <p>
         Surface: {asset?.id.replace("sbs-lab-", "").replace(/-/g, " ") ?? "catalogue colour"}.
-        Artistic map tinted with the catalogue display colour; not an observed surface.
+        {choice.scarletKelvin
+          ? "Illustrative copper belts with glowing scarlet cloud edges."
+          : "Artistic map tinted with the catalogue display colour; not an observed surface."}
       </p>
       <details>
         <summary>Appearance sources and assumptions</summary>

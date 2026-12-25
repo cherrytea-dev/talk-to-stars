@@ -16,6 +16,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
+  MeshStandardNodeMaterial,
   PerspectiveCamera,
   PointLight,
   Scene,
@@ -264,25 +265,28 @@ function planetary(scene: Scene, camera: PerspectiveCamera, loader: TextureLoade
   const size = getExoplanetRadiusDisplayUnits(host);
   const cache = new ExoplanetSurfaceTextureCache(() => {}, loader);
   const bodies = [host, ...getCurrentSystemExomoons(host.id)].map((body) => {
-    const asset = getCataloguedExoplanetAppearance(body).assetId;
+    const { assetId: asset, scarletKelvin } = getCataloguedExoplanetAppearance(body);
     if (!asset) throw new Error("Missing surface for " + body.id);
     cache.get(asset);
+    const Surface = scarletKelvin ? MeshStandardNodeMaterial : MeshStandardMaterial;
     const mesh = new Mesh(
       new SphereGeometry(getExoplanetRadiusDisplayUnits(body) / size, 160, 100),
-      new MeshStandardMaterial({ roughness: 0.82, metalness: 0 }),
+      new Surface({ roughness: 0.82, metalness: 0 }),
     );
     scene.add(mesh);
-    return { body, mesh, asset };
+    return { body, mesh, asset, scarletKelvin };
   });
   scene.add(new AmbientLight(0xcedbff, 0.16), new PointLight(host.color, 4.2, 0, 0));
   camera.far = 150;
-  return (ms) => {
-    for (const { mesh, body, asset } of bodies) {
+  return (ms, _view, seconds) => {
+    for (const { mesh, body, asset, scarletKelvin } of bodies) {
       const texture = cache.get(asset);
       if (!texture) throw new Error("Texture unavailable: " + asset);
       applyExoplanetSurfaceMaterials([mesh.material], {
         texture,
         color: body.color,
+        scarletKelvin,
+        seconds,
         shadowsVisible: body !== host,
       });
       if ("semimajorAxisAu" in body)
