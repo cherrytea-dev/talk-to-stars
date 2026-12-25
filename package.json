@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "atlas:actions": "node scripts/production-status.mjs",
     "atlas:summary": "node scripts/atlas.mjs summary",
     "atlas:work": "node scripts/atlas.mjs work",
     "atlas:commit": "node scripts/atlas.mjs commit",
