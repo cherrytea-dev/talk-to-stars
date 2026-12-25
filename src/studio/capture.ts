@@ -1,3 +1,6 @@
+import { plotTransit } from "./transit";
+import { prepareAtlasScene } from "./atlasScenes";
+import { findEventReplay } from "../features/replay/eventReplay";
 import {
   Color,
   Vector3,
@@ -77,40 +80,73 @@ export async function prepare(movie: unknown, width: number, fps: number, clean:
     map.colorSpace = SRGBColorSpace;
     return map;
   }
-  const actor = createEventReplayVisual(film.event.id, {
+  const resources = {
     core: createStellarSpriteTexture("core"),
     halo: createStellarSpriteTexture("halo"),
     sky: load("/assets/gaia-edr3-sky.png"),
     load,
-  });
-  scene.add(actor.root);
+  };
+  const local = findEventReplay(film.event.id);
+  const actor = local && createEventReplayVisual(local.id, resources);
+  if (actor) scene.add(actor.root);
+  const atlas = actor
+    ? undefined
+    : await prepareAtlasScene(film.event.id, scene, camera, resources, loader);
+
   await ready;
-  if (!actor.ready()) throw new Error("Incomplete event assets");
+  if (actor && !actor.ready()) throw new Error("Incomplete event assets");
   const output = document.createElement("canvas");
   output.width = width;
   output.height = height;
   const ctx = output.getContext("2d", { alpha: false })!;
+  const glow = document.createElement("canvas");
+  glow.width = width / 4;
+  glow.height = height / 4;
+  const light = glow.getContext("2d")!;
   function draw(index: number) {
     const frame = film.sample(index);
-    const ms = seekScenarioPlayback(playback, frame.timeMs, 0, film.event.endTimeMs);
+    const ms = seekScenarioPlayback(
+      playback,
+      frame.timeMs,
+      "startTimeMs" in film.event ? film.event.startTimeMs : 0,
+      film.event.endTimeMs,
+    );
     camera.fov = frame.pose?.fov ?? 65;
     camera.setViewOffset(width, height, 0, -height * frame.offset, width, height);
     const fit = eventCameraFit(camera);
-    const shot = actor.frame(ms / 1000, frame.view, fit, frame.alternate);
+    const shot = actor?.frame(ms / 1000, frame.view, fit, frame.alternate);
     if (frame.pose) {
       camera.position.fromArray(frame.pose.eye);
       camera.lookAt(...frame.pose.target);
       camera.rotateZ((frame.pose.roll * Math.PI) / 180);
     } else {
-      applyEventCamera(camera, shot, fit, focus);
+      applyEventCamera(camera, shot!, fit, focus);
     }
-    actor.updateLens(camera);
+    actor?.updateLens(camera);
+    const state = atlas?.(ms, frame.view, frame.seconds);
     renderAtlasScene(renderer, scene, camera, {
       labelsVisible: false,
-      unlensedOverlays: Boolean(actor.lens),
+      unlensedOverlays: Boolean(actor?.lens || state?.lens),
     });
     ctx.drawImage(renderer.domElement, 0, 0);
-    if (!clean) lettering(ctx, frame);
+    if (atlas) {
+      // Photographic light scatter in the output only, after the physical colour pass.
+      light.drawImage(output, 0, 0, glow.width, glow.height);
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.filter = "blur(" + width * 0.035 + "px) brightness(145%)";
+      ctx.globalAlpha = 0.19;
+      ctx.drawImage(glow, 0, 0, width, height);
+      ctx.restore();
+    }
+    if (state?.glare) {
+      ctx.fillStyle = "rgba(235,244,255," + state.glare + ")";
+      ctx.fillRect(0, 0, width, height);
+    }
+    if (!clean) {
+      lettering(ctx, frame);
+      if (frame.moon) plotTransit(ctx, frame.moon, ms, frame.times);
+    }
     return output.toDataURL("image/png").split(",")[1];
   }
   return { draw, frames: film.frames, source: film.event.sourceUrl, note: film.event.note };

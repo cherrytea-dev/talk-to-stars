@@ -1,0 +1,80 @@
+{
+  "scene": "storm-58",
+  "shots": [
+    {
+      "duration": 5,
+      "epochs": ["2025-09-24T10:02:00.000Z", "2025-09-24T12:42:00.000Z"],
+      "from": {
+        "eye": [31, 0.17, 0],
+        "target": [0, 0, 0],
+        "fov": 10.6,
+        "roll": 27
+      },
+      "to": {
+        "eye": [29, 0.24, 0],
+        "target": [0, 0, 0],
+        "fov": 10.8,
+        "roll": 19
+      },
+      "caption": "The first exomoons?",
+      "transit": "storm-58-i",
+      "offset": -0.034
+    },
+    {
+      "duration": 4,
+      "epochs": ["2025-09-24T12:42:00.000Z", "2025-09-24T15:54:00.000Z"],
+      "from": {
+        "eye": [29, 0.24, 0],
+        "target": [0, 0, 0],
+        "fov": 10.8,
+        "roll": 19
+      },
+      "to": {
+        "eye": [26, 0, 0],
+        "target": [0, 0, 0],
+        "fov": 11,
+        "roll": 4
+      },
+      "caption": "A second dip in light",
+      "transit": "storm-58-ii",
+      "offset": -0.034
+    },
+    {
+      "duration": 6,
+      "epochs": ["2025-09-24T15:54:00.000Z", "2025-09-26T05:55:00.000Z"],
+      "from": {
+        "eye": [3.4, 6.1, 8.5],
+        "target": [0, 0, 0],
+        "fov": 64,
+        "roll": -4
+      },
+      "to": {
+        "eye": [-4, 8.3, 9],
+        "target": [0, 0, 0],
+        "fov": 62,
+        "roll": 20
+      },
+      "caption": "Three possible moons"
+    },
+    {
+      "duration": 6,
+      "epochs": ["2025-09-26T05:55:00.000Z", "2025-09-26T10:14:00.000Z"],
+      "from": {
+        "eye": [27, 0.38, 0],
+        "target": [0, 0, 0],
+        "fov": 11,
+        "roll": -28
+      },
+      "to": {
+        "eye": [25, 0.25, 0],
+        "target": [0, 0, 0],
+        "fov": 11.5,
+        "roll": -10
+      },
+      "caption": "A deeper third dip",
+      "transit": "storm-58-iii",
+      "offset": -0.034
+    }
+  ],
+  "credit": "S T O R M  5 8    /    O R I O N"
+}
