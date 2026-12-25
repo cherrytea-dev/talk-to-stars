@@ -51,7 +51,8 @@
 - A successful check remains valid until relevant source, test, configuration, dependency, or generated input changes. Unrelated edits and documentation changes do not invalidate it, and reaching the commit step is not a reason to rerun it.
 - After a failure, fix the cause and rerun the failed or directly dependent check first. Expand to broader checks only when the failure indicates wider impact.
 - Run the full unit/integration suite, lint, typecheck, production build, and affected end-to-end checks at a release boundary. Before an ordinary commit, run any of these broader checks only when the change is cross-cutting, alters shared types or build configuration, touches dependencies or generated artifacts, or otherwise has a concrete risk that focused tests cannot cover.
-- Do not use the internal browser merely because a commit is about to be created. Use it only when the user requests browser validation, when reproducing a browser-only defect, or when changed visible or interactive behavior cannot be established by automated tests. In those cases, validate one targeted user flow and do not repeat it after unrelated or documentation-only edits.
+- Codex may use its built-in browser for project work without asking each time. If additional authentication by the user is required, stop at that step and ask the user to complete it. This permission covers Playwright controls inside the built-in browser. It does not extend to separate browser processes launched by the Playwright test runner or to the user's personal browser profile.
+- Keep browser checks proportional to the task. Avoid repeating a verified flow solely for a commit or an unrelated documentation change. Browser access does not grant permission to push, publish or deploy.
 
 ## Versioning and release autonomy
 
