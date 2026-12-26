@@ -2,6 +2,11 @@
 
 These records describe the features, limitations and checks at each release. Early identifiers belong to the history before the clean repository snapshot. Some versions have only a summary. For current behaviour see [project status](../project/PROJECT_STATUS.md). For version tracking see [the release baseline](../project/PRODUCTION.md#release-baseline-after-the-clean-snapshot).
 
+## `1.1.0`
+
+- Death of a star compares three stellar encounters. Two use sampled Price et al. gas distributions. The wide pass illustrates survival. The [scenario notes](../project/SCENARIO_REPLAY.md) document orbital approximations, scale and coverage.
+- [Atlas Studio](../project/ATLAS_STUDIO.md) renders local replay and dated scene films offline.
+
 ## `1.0.0`
 
 - Open Object from Navigator or a query result without moving the camera. Share the selection or choose Fly to start a journey. Object names now include linked astronomical symbols where available.

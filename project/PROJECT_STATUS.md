@@ -1,6 +1,8 @@
 # What works in Talk to Stars
 
-The latest recorded release is **1.0.0**. This page describes the checked-out application. The [release history](../reports/release-history.md) records earlier versions and their checks. The [backlog](./PRODUCT_BACKLOG.md) tracks open questions and changes. See [production](./PRODUCTION.md) for how to identify a deployed build.
+The latest recorded release is **1.1.0**. This page describes the checked-out application. The [release history](../reports/release-history.md) records earlier versions and their checks. The [backlog](./PRODUCT_BACKLOG.md) tracks open questions and changes. See [production](./PRODUCTION.md) for how to identify a deployed build.
+
+In **Death of a star**, compare disruption, a deep encounter and a wide flyby. The central black hole of NGC 4945 provides the setting for a model. The replay follows gas for up to one year, with a fixed 70 AU ruler during the late expansion.
 
 ## Things to try
 
