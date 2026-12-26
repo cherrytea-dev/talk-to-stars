@@ -1787,6 +1787,83 @@ button.navigator-tree-marker:hover {
   margin-top: 0;
 }
 
+.object-phenomena {
+  margin-bottom: 12px;
+}
+
+.object-phenomena h3 {
+  margin: 0 0 6px;
+  color: #a7bdcd;
+  font: 10px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.phenomenon-card {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid #efbd7752;
+  background: linear-gradient(110deg, #191c24, #0d141e);
+  border-radius: 6px;
+  padding: 7px;
+  text-align: left;
+}
+
+.phenomenon-card img {
+  width: 23%;
+  max-width: 90px;
+  border-radius: 4px;
+}
+
+.phenomenon-card > span {
+  display: grid;
+  gap: 4px;
+  color: #c9d6e0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.phenomenon-context {
+  display: block;
+}
+
+.phenomenon-card strong {
+  color: var(--play-gold);
+  font-size: 13px;
+}
+
+.phenomenon-card small {
+  color: #aac3d7;
+  font-size: 10px;
+}
+
+.visual-metadata.event-details :is(strong, p, a, button span) {
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.visual-metadata.event-details p {
+  color: #b6cadb;
+}
+
+.related-replay {
+  justify-self: start;
+  border: 1px solid #efbd7752;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #efbd770c;
+  color: var(--play-gold);
+  font-size: 11px;
+}
+
+.related-replay:hover,
+.phenomenon-card:hover {
+  border-color: var(--play-gold);
+  background: #efbd771a;
+}
+
 .object-card > p {
   margin: 0 0 6px;
   color: #9bafc1;

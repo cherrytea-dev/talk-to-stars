@@ -4,6 +4,7 @@ import {
   exomoonTargetKind,
   type ExtrasolarBody,
 } from "../features/stellar/exomoonCatalog";
+import { ObjectPhenomena, RelatedReplay } from "./ReplayDiscovery";
 import { EVENT_REPLAYS, findEventReplay, type EventReplay } from "../features/replay/eventReplay";
 import { isFormationReplayTarget } from "../features/replay/formationReplay";
 import {
@@ -2879,10 +2880,19 @@ export function FlightLabPage() {
                 className="object-card"
                 aria-label={`${activeEvent?.title ?? catalogueInspection?.descriptor.name ?? selectedName} information`}
               >
+                {!activeEvent && !catalogueInspection && status === "ready" && (
+                  <ObjectPhenomena id={labState.selectedId} onPlay={replayScenario} />
+                )}
                 {activeEvent ? (
-                  <div className="visual-metadata">
+                  <div className="visual-metadata event-details">
                     <strong>{activeEvent.subject}</strong>
+                    <RelatedReplay event={activeEvent} onPlay={replayScenario} />
                     <p>{activeEvent.note}</p>
+                    {activeEvent.observation && (
+                      <a href={activeEvent.observation.url} target="_blank" rel="noreferrer">
+                        {activeEvent.observation.source} ↗
+                      </a>
+                    )}
                     <a href={activeEvent.sourceUrl} target="_blank" rel="noreferrer">{activeEvent.source} ↗</a>
                   </div>
                 ) : catalogueInspection ? (
@@ -2891,9 +2901,6 @@ export function FlightLabPage() {
                   <ClusterScaleStructureCard structure={selectedClusterStructure} />
                 ) : selectedLandmark ? (
                   <>
-                    {EVENT_REPLAYS.filter(event => event.setting?.anchor === selectedLandmark.id).map(event =>
-                      <button key={event.id} type="button" className="primary-button" onClick={()=>void replayScenario(event.id)}>▶ {event.title} · Model</button>
-                    )}
                     <GalacticLandmarkCard object={selectedLandmark} />
                   </>
                 ) : selectedGalaxy ? (
@@ -3176,6 +3183,11 @@ export function FlightLabPage() {
                       <a href={replayTimeline.sourceUrl} target="_blank" rel="noreferrer">
                         {replayTimeline.source}
                       </a>
+                      {activeEvent?.observation && (
+                        <p><a href={activeEvent.observation.url} target="_blank" rel="noreferrer">
+                          {activeEvent.observation.source} ↗
+                        </a></p>
+                      )}
                       {replayMilestone && (
                         <p>
                           <a href={replayMilestone.sourceUrl} target="_blank" rel="noreferrer">
@@ -3254,6 +3266,7 @@ export function FlightLabPage() {
               </div>
               {activeEvent && cue && (
                 <div className="replay-caption">
+                  {activeEvent.observation && <div><strong>{activeEvent.observation.caption}</strong></div>}
                   {activeEvent.setting && <div><strong>{isTravelling ? activeEvent.setting.arrival : activeEvent.setting.clock(replayTimeMs/1000,variant)}</strong></div>}
                   {isTravelling && activeEvent.setting ? <button type="button" onClick={()=>labRef.current?.skipReplayFlight()}>Skip flight</button> : <><strong>{cue.label}</strong> {cue.description}</>}
                 </div>
@@ -3273,6 +3286,9 @@ export function FlightLabPage() {
                         onChange={event => labRef.current?.setEventObserver(event.target.checked)} />
                       Lensing
                     </label>
+                  )}
+                  {activeEvent && !isTravelling && (
+                    <RelatedReplay event={activeEvent} onPlay={replayScenario} />
                   )}
                 </div>
               )}
