@@ -2,6 +2,11 @@
 
 These records describe the features, limitations and checks at each release. Early identifiers belong to the history before the clean repository snapshot. Some versions have only a summary. For current behaviour see [project status](../project/PROJECT_STATUS.md). For version tracking see [the release baseline](../project/PRODUCTION.md#release-baseline-after-the-clean-snapshot).
 
+## `1.2.0`
+
+- Touch navigation separates selection from flight. A magnifier, nearby targets and system links help you choose small or crowded objects. The bottom bar offers flight controls and a way back to the previous view. Drag Navigator up to expand search and the catalogue.
+- Open **Death of a star** from related object cards, compare the model with observations of AT2019qiz and return to the original object. [Scenario notes](../project/SCENARIO_REPLAY.md)
+
 ## `1.1.0`
 
 - Death of a star compares three stellar encounters. Two use sampled Price et al. gas distributions. The wide pass illustrates survival. The [scenario notes](../project/SCENARIO_REPLAY.md) document orbital approximations, scale and coverage.
