@@ -3772,6 +3772,13 @@ button:disabled {
   pointer-events: none;
 }
 
+/* On desktop the time panel overlays the lower left of the scene. */
+.flight-lab:not(.flight-lab--compact):has(.time-panel--replay) .replay-measures {
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+}
+
 .replay-measures > div:first-child {
   min-height: 3.5em;
 }
@@ -3783,6 +3790,7 @@ button:disabled {
 
 .replay-meter > div {
   position: relative;
+  margin-left: auto;
   width: min(165px, 42vw);
   height: 3px;
   margin-top: 6px;
