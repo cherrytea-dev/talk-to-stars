@@ -23,6 +23,8 @@ function event<Id extends string>(
   },
   setting?: {
     anchor: string;
+    preview?: string;
+    durationLabel?: string;
     arrival: string;
     files: string[];
     legend?: typeof encounterKey;
@@ -30,6 +32,7 @@ function event<Id extends string>(
     pace?: (seconds: number, variant: number) => number;
     clock: (seconds: number, variant: number) => string;
   },
+  observation?: { caption: string; source: string; url: string },
 ) {
   const markers = (steps: Cue[]): ReplayMilestone[] =>
     steps.map(([seconds, label, description, marker], index) => ({
@@ -52,6 +55,7 @@ function event<Id extends string>(
     sourceUrl,
     note,
     setting,
+    observation,
     comparison: comparison && {
       label: comparison.label,
       options: [
@@ -139,11 +143,11 @@ export const EVENT_REPLAYS = [
   event(
     "tidal-encounter",
     "Death of a star",
-    "NGC 4945 · Tidal encounter model",
-    "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
+    "Black hole · Tidal disruption · NGC 4945",
+    "black hole star tidal disruption price tde spaghettification ngc4945 sgr a* sagittarius a* m32 приливный разрыв чёрная дыра черная дыра поглощение звезды",
     "Price et al. 2024 · Simulation data",
     "https://zenodo.org/records/11438154",
-    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera keeps its direction. After the pass the ruler grows to 70 AU and stays there as the debris expands beyond the frame. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. The bar first compares separation with the tidal radius. From the first gas snapshot it measures the fraction of active gas samples within 100 AU. Gas outside this sphere need not have escaped. Brightness, widths and inner emission are illustrative.",
+    "NGC 4945 provides an illustrative setting. Its central black hole has an estimated mass of 1.4 million Suns. This is a hypothetical encounter. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera keeps its direction. After the pass the ruler grows to 70 AU and stays there as the debris expands beyond the frame. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. The bar first compares separation with the tidal radius. From the first gas snapshot it measures the fraction of active gas samples within 100 AU. Gas outside this sphere need not have escaped. Brightness, widths and inner emission are illustrative.",
     [
       "Tour",
       "Orbital plane from above",
@@ -198,6 +202,8 @@ export const EVENT_REPLAYS = [
     },
     {
       anchor: "ngc-4945-black-hole",
+      preview: "/assets/tidal/encounter.svg",
+      durationLabel: "≈40 s",
       arrival: "NGC 4945 · illustrative setting",
       files: ["/assets/tidal/beta1.bin", "/assets/tidal/beta5.bin"],
       clock: encounterLabel,
@@ -209,14 +215,19 @@ export const EVENT_REPLAYS = [
   event(
     "at2019qiz",
     "Tidal disruption",
-    "AT2019qiz · Black hole",
-    "star spaghettification tde приливный разрыв чёрная дыра",
+    "AT2019qiz · 2019 flare",
+    "star black hole spaghettification tde приливный разрыв чёрная дыра",
     "ESO · AT2019qiz",
     "https://www.eso.org/public/news/eso2018/",
-    "The flare and outflow were observed. The stellar encounter, debris trajectories, disc growth and sizes are illustrative. The lens uses the Atlas Schwarzschild model.",
+    "Astronomers observed a flare and an outflow in 2019. The observations are consistent with a partial disruption. This animation illustrates a possible encounter. The separate three-pass simulation uses similar masses and does not reconstruct AT2019qiz.",
     ["Tour", "Above disc", "Edge on"],
     [
-      [0, "Flyby", "A star approaches a massive black hole.", "start"],
+      [
+        0,
+        "Flyby",
+        "Astronomers saw a flare and gas flowing out in 2019. The star’s path is modelled.",
+        "start",
+      ],
       [5, "Tidal stretch", "Gravity pulls harder on the near side of the star.", "flyby"],
       [10, "Disruption", "The star separates into streams of gas.", "separation"],
       [15, "Fallback", "Some gas escapes. Bound gas curls back around the hole.", "orbit"],
@@ -238,6 +249,12 @@ export const EVENT_REPLAYS = [
         [15, "Escape", "The star moves away intact.", "separation"],
         [23, "After the flyby", "No new stream of debris feeds the disc.", "reference"],
       ],
+    },
+    undefined,
+    {
+      caption: "AT2019qiz · Illustrative encounter",
+      source: "Nicholl et al. · Flare and outflow",
+      url: "https://academic.oup.com/mnras/article/499/1/482/5920142",
     },
   ),
   event(

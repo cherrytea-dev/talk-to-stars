@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#324356"/><stop offset="1" stop-color="#050a14"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="white"/><stop offset=".18" stop-color="#ffebbc"/>
+      <stop offset="1" stop-color="#e99c4e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stream" x1="25" y1="65" x2="95" y2="15" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c88a5e"/><stop offset=".6" stop-color="#ffdaaa"/><stop offset="1" stop-color="#fffcef"/>
+    </linearGradient>
+    <path id="tail" d="M37 39C5 49 14 84 54 68Q78 60 112 4Q64 69 37 39"/>
+    <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="120" height="96" fill="#060b14"/>
+  <circle cx="37" cy="50" r="52" fill="url(#sky)"/>
+  <g fill="#c6d5f1" opacity=".8">
+    <circle cx="13" cy="20" r=".7"/><circle cx="70" cy="14" r=".8"/>
+    <circle cx="102" cy="67" r=".7"/><circle cx="63" cy="81" r=".6"/>
+    <circle cx="28" cy="12" r=".5"/><circle cx="16" cy="81" r=".6"/>
+  </g>
+  <g fill="url(#stream)">
+    <use href="#tail" filter="url(#blur)" opacity=".8"/>
+    <path d="M38 40C7 43 13 83 54 64Q78 54 112 4Q68 63 42 57C16 60 20 41 38 40"/>
+  </g>
+  <circle cx="36" cy="49" r="11" fill="#010308" stroke="#90a5bb"/>
+  <ellipse cx="76" cy="43" rx="38" ry="14" fill="url(#light)" transform="rotate(-43 76 43)"/>
+  <path d="M25 67Q64 85 115 13" stroke="#f8d5a5" stroke-opacity=".5" stroke-width=".8"/>
+</svg>
