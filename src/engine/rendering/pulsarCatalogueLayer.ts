@@ -134,6 +134,23 @@ export class PulsarCatalogueLayer {
     this.mesh.instanceMatrix.needsUpdate = true;
   }
 
+  forEachNear(
+    x: number,
+    y: number,
+    radius: number,
+    visit: (object: StellarObject, distance: number, position: Vector3) => void,
+  ) {
+    if (!this.mesh.visible) return;
+    this.objects.forEach((object, i) => {
+      if (this.weights[i] < 0.1) return;
+      const distance = Math.hypot(this.screenX[i] - x, this.screenY[i] - y);
+      if (distance > radius) return;
+      const matrix = new Matrix4();
+      this.mesh.getMatrixAt(i, matrix);
+      visit(object, distance, new Vector3().setFromMatrixPosition(matrix));
+    });
+  }
+
   pick(x: number, y: number): StellarObject | undefined {
     if (!this.mesh.visible) return undefined;
     let distance = 64,

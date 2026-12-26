@@ -75,6 +75,9 @@ describe("pulsar catalogue markers", () => {
     }));
     expect(layer.mesh.instanceMatrix.array[0]).toBeCloseTo(first[0]);
     expect(layer.pick(230.4, 128)?.id).toBe(star.id);
+    const nearby: Vector3[] = [];
+    layer.forEachNear(210, 128, 24, (_, __, point) => nearby.push(point));
+    expect(nearby[0].toArray()).toEqual([8, 0, 0]);
     layer.update(camera, origin, 256, 256, true, 0.95, () => ({
       position: origin.clone().add(new Vector3(20, 0, 0)),
       opacity: 1,

@@ -574,6 +574,8 @@ import {
   CataloguedSystemApproachLoader,
   CATALOGUED_SYSTEM_APPROACH_ANCHORS,
 } from "../../features/stellar/cataloguedSystemApproach";
+import { TouchPicker, cycleTouchTarget, TOUCH_RADIUS, type TouchTarget } from "./touchPicking";
+import { TouchLens } from "./touchLens";
 import { choosePickCandidate } from "./picking";
 import {
   atlasBlendForDistance,
@@ -715,18 +717,13 @@ interface HoveredObject {
   stellarPreview?: StellarObject;
 }
 
-interface ObjectHit {
-  id: string;
-  stellarPreview?: StellarObject;
-}
-
 interface FlightLabOptions {
   initialSnapshot?: FlightSnapshot | null;
   initialStellarObjects?: readonly StellarObject[];
   initialCataloguedSystems?: readonly MaterializedCataloguedStellarSystem[];
   onStateChange?: (state: FlightLabState) => void;
   onHoverChange?: (hovered: HoveredObject | null) => void;
-  onSceneTarget?: (id: string | null) => void;
+  onSceneTarget?: (id: string | null, candidates?: TouchTarget[]) => void;
   onStellarObjectPromoted?: (object: StellarObject) => void;
   onCataloguedSystemMaterialized?: (system: MaterializedCataloguedStellarSystem) => void;
 }
@@ -1059,6 +1056,10 @@ export class FlightLab {
   private readonly stellarOrbitTrailsRoot = new Group();
   private readonly stellarOrbitRuntimes: StellarOrbitRuntime[] = [];
   private readonly stellarSystemLabels = new Map<string, Sprite>();
+  private readonly touchLabels = new WeakMap<Mesh, Sprite>();
+  private readonly touchLens = new TouchLens();
+  private heldTargets: TouchTarget[] = [];
+  private previousTouch?: { x: number; y: number; id: string; time: number };
   private readonly selectableMeshes: Mesh[] = [];
   private readonly satelliteCatalogPoints: Points;
   private readonly selectedCatalogSatelliteMarker: Mesh;
@@ -1417,6 +1418,14 @@ export class FlightLab {
     window.addEventListener("storage", this.handleAtlasVisualStorageChange);
 
     this.controller = new FlightController(this.camera, renderer.domElement, {
+      onTouchStart: (x, y) => {
+        this.heldTargets = this.touchTargetsAt(x, y, TOUCH_RADIUS);
+      },
+      onTouchLens: point => {
+        if (!point || (!this.eventActor && !this.l11BonusActive && this.scenarioReplay?.kind !== "event")) {
+          this.touchLens.setPoint(point);
+        }
+      },
       onCanvasClick: (x, y, pointerType) => this.pickObject(x, y, pointerType),
       onCanvasDoubleClick: (x, y) => this.centerOnCanvasObject(x, y),
       onCanvasDrag: (deltaX, deltaY) => {
@@ -1837,7 +1846,7 @@ export class FlightLab {
     pickProxy.userData.objectId = definition.id;
     if (visual) this.worldRoot.add(visual.distantGlow, visual.corona, visual.photosphere);
     this.worldRoot.add(marker, pickProxy, label);
-    this.registerPickProxy(pickProxy);
+    this.registerPickProxy(pickProxy, label);
     this.stellarRuntimes.set(definition.id, {
       definition,
       position,
@@ -2089,7 +2098,11 @@ export class FlightLab {
     return true;
   }
 
-  stepNavigationHistory(direction: "undo" | "redo") {
+  get canGoBack() {
+    return this.navigationHistory.canUndo && !this.scenarioReplay && !this.smallBodyEncounter && !this.l11BonusActive;
+  }
+
+  stepNavigationHistory(direction: "undo" | "redo" | "back") {
     if (this.scenarioReplay || this.smallBodyEncounter || this.l11BonusActive) return false;
     const entry = this.navigationHistory[direction]();
     if (!entry) return false;
@@ -3587,6 +3600,7 @@ export class FlightLab {
     this.pulsarBeamMap?.dispose();
     this.brownDwarfSurfaceTexture?.dispose();
     this.meowsaSurfaceTexture?.dispose();
+    this.touchLens.setPoint(null);
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
@@ -3899,6 +3913,7 @@ export class FlightLab {
     renderAtlasScene(this.renderer, this.scene, this.camera, {
       labelsVisible: this.atlasVisualSettings.labelsVisible, unlensedOverlays,
     });
+    this.touchLens.draw(this.renderer.domElement);
     this.stateUpdateElapsed += sampledFrameSeconds;
     if (this.stateUpdateElapsed >= STATE_UPDATE_INTERVAL) {
       this.stateUpdateElapsed = 0;
@@ -4076,13 +4091,68 @@ export class FlightLab {
     this.updateSelectionRing();
   }
 
-  private pickObject(clientX: number, clientY: number, pointerType: string) {
-    const id = this.getObjectAt(clientX, clientY, "activate")?.id;
-    const touch = pointerType === "touch";
-    if (touch && id && this.smallBodyEncounter && id !== this.smallBodyEncounter.object.id) {
+  private touchTargetsAt(clientX: number, clientY: number, radius: number) {
+    if (this.eventActor || this.l11BonusActive || this.scenarioReplay?.kind === "event") return [];
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const x = clientX - rect.left, y = clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) return [];
+    this.camera.updateMatrixWorld();
+    const surfaces = new Map<Mesh, string>();
+    if (!this.solarRuntimeDormant) {
+      for (const [id, { mesh }] of this.objectRuntimes) if (mesh.visible) surfaces.set(mesh, id);
+    }
+    for (const [id, { mesh, pickProxy }] of this.exoplanetRuntimes) {
+      if (mesh.visible && pickProxy.visible) surfaces.set(mesh, id);
+    }
+    for (const { photosphere, pickProxy } of this.stellarRuntimes.values()) {
+      if (photosphere?.visible && pickProxy.visible) surfaces.set(photosphere, pickProxy.userData.objectId);
+    }
+    const picker = new TouchPicker(this.camera, rect, x, y, radius, surfaces);
+    if (this.satelliteCatalogPoints.visible) {
+      const local = new Vector3();
+      for (const id of this.satellitePointIds) {
+        const object = SOLAR_OBJECTS_BY_ID.get(id);
+        if (object) picker.add({id}, local.copy(this.getObjectDisplayPosition(object)).sub(this.originOffset));
+      }
+    }
+    this.pulsarCatalogueLayer.forEachNear(x, y, radius, (star, distance, position) => {
+      picker.add({id: star.id, stellarPreview: star}, position, distance);
+    });
+    this.getGaiaScreenIndex(rect)?.forEachNear(x, y, radius, ({record}, distance) => {
+      const star = gaiaTileRecordToStellarObject(record);
+      picker.add({id: star.id, stellarPreview: star},
+        new Vector3(record[1], record[2], record[3]).sub(this.originOffset), distance);
+    });
+    return picker.resolve(this.selectableMeshes, this.atlasVisualSettings.labelsVisible ? this.touchLabels : new WeakMap());
+  }
+
+  selectTouchTarget(hit: TouchTarget, candidates: TouchTarget[] = []) {
+    if (this.eventActor || this.l11BonusActive || this.scenarioReplay?.kind === "event") return;
+    if (hit.stellarPreview && !this.stellarRuntimes.has(hit.id)) this.addStellarObject(hit.stellarPreview);
+    if (this.smallBodyEncounter && hit.id !== this.smallBodyEncounter.object.id) {
       this.exitSmallBodyEncounter({ preserveCamera: true, fieldOfView: this.fieldOfView });
     }
-    if (id) this.selectObject(id, !touch, true);
+    if (!this.getTargetPosition(hit.id)) return;
+    this.selectObject(hit.id, false, true);
+    this.options.onSceneTarget?.(this.selectedId, candidates);
+  }
+
+  private pickObject(clientX: number, clientY: number, pointerType: string) {
+    if (pointerType === "touch" || pointerType === "lens") {
+      const lens = pointerType === "lens";
+      const targets = lens ? this.touchTargetsAt(clientX, clientY, 8) : this.heldTargets;
+      this.heldTargets = [];
+      const time = performance.now();
+      const last = this.previousTouch;
+      const cycle = !lens && last?.id === this.selectedId && time - last.time < 1800;
+      const hit = cycleTouchTarget(targets, cycle ? last : undefined, clientX, clientY);
+      this.previousTouch = hit ? {x: clientX, y: clientY, id: hit.id, time} : undefined;
+      if (hit) this.selectTouchTarget(hit, targets);
+      else this.options.onSceneTarget?.(null, []);
+      return;
+    }
+    const id = this.getObjectAt(clientX, clientY, "activate")?.id;
+    if (id) this.selectObject(id);
     this.options.onSceneTarget?.(id ? this.selectedId : null);
   }
 
@@ -4212,7 +4282,8 @@ export class FlightLab {
     this.holdProgressIndicator.root.quaternion.copy(this.camera.quaternion);
   }
 
-  private registerPickProxy(proxy: Mesh) {
+  private registerPickProxy(proxy: Mesh, label?: Sprite) {
+    if (label) this.touchLabels.set(proxy, label);
     excludePickProxyFromColorPass(proxy);
     this.selectableMeshes.push(proxy);
   }
@@ -4221,7 +4292,7 @@ export class FlightLab {
     clientX: number,
     clientY: number,
     intent: GaiaInteractionIntent,
-  ): ObjectHit | undefined {
+  ): TouchTarget | undefined {
     if (this.eventActor || this.l11BonusActive) return undefined;
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.pointer.set(
@@ -4309,6 +4380,10 @@ export class FlightLab {
     clientY: number,
     rect: DOMRect,
   ): GaiaTileRecord | undefined {
+    return this.getGaiaScreenIndex(rect)?.pick(clientX - rect.left, clientY - rect.top, 8);
+  }
+
+  private getGaiaScreenIndex(rect: DOMRect) {
     if (
       (!this.streamedGaia.visible && !this.overviewGaia.visible) ||
       this.streamedGaiaRecords.length === 0
@@ -4332,7 +4407,7 @@ export class FlightLab {
       this.gaiaScreenIndex.rebuild(screenRecords);
       this.gaiaScreenIndexKey = key;
     }
-    return this.gaiaScreenIndex.pick(clientX - rect.left, clientY - rect.top, 8);
+    return this.gaiaScreenIndex;
   }
 
   private getGaiaScreenIndexKey(rect: DOMRect) {
@@ -4387,7 +4462,11 @@ export class FlightLab {
     if (!id) return;
 
     this.selectObject(id);
-    const target = this.getTargetPosition(id);
+    this.centerSelected();
+  }
+
+  centerSelected() {
+    const target = this.getTargetPosition(this.selectedId);
     if (!target) return;
     this.controller.centerOn(this.absoluteToLocal(target.toArray()));
     this.emitState();
@@ -5017,7 +5096,7 @@ export class FlightLab {
         this.solarDetailsRoot.add(rings);
       }
 
-      this.registerPickProxy(pickProxy);
+      this.registerPickProxy(pickProxy, label);
       this.objectRuntimes.set(definition.id, {
         definition,
         cameraClearance: {
@@ -5489,7 +5568,7 @@ export class FlightLab {
       pickProxy.userData.objectId = definition.id;
       this.worldRoot.add(distantGlow, corona, photosphere, pickProxy, label);
       if (marker) this.worldRoot.add(marker);
-      this.registerPickProxy(pickProxy);
+      this.registerPickProxy(pickProxy, label);
       this.stellarRuntimes.set(definition.id, {
         definition,
         position,
@@ -5742,7 +5821,7 @@ export class FlightLab {
       this.exoplanetOrbitsRoot.add(orbit);
     }
     this.worldRoot.add(mesh, pickProxy, label);
-    this.registerPickProxy(pickProxy);
+    this.registerPickProxy(pickProxy, label);
     this.exoplanetRuntimes.set(definition.id, {
       definition,
       canonicalSurface: surface,
@@ -6195,7 +6274,7 @@ export class FlightLab {
       this.worldRoot.add(marker, pickProxy, label);
       // The extended Sgr A region shares a centre with Sgr A*. It remains
       // selectable through the catalogue so its large proxy cannot mask Sgr A*.
-      if (definition.landmarkType !== "radio-complex") this.registerPickProxy(pickProxy);
+      if (definition.landmarkType !== "radio-complex") this.registerPickProxy(pickProxy, label);
       this.galacticLandmarkRuntimes.set(definition.id, {
         definition,
         position,
@@ -6356,7 +6435,7 @@ export class FlightLab {
       label.renderOrder = 8;
       label.visible = false;
       this.galaxyPlates.add(mesh, pickProxy, label);
-      this.registerPickProxy(pickProxy);
+      this.registerPickProxy(pickProxy, label);
       const reconstructionProfile = getGalaxyReconstructionProfile(definition);
       this.galaxyRuntimes.set(definition.id, {
         reconstructionProfile,
@@ -6393,7 +6472,7 @@ export class FlightLab {
       const label = this.createLabel(definition.name);
       label.visible = false;
       this.worldRoot.add(pickProxy, label);
-      this.registerPickProxy(pickProxy);
+      this.registerPickProxy(pickProxy, label);
       this.clusterScaleRuntimes.set(definition.id, {
         definition,
         position,

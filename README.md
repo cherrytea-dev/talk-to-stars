@@ -10,6 +10,8 @@ Explore the universe in a browser. Search astronomical catalogues, fly to a resu
 2. Orbit the nebula. From Earth you see a Hubble image. From the side you can explore the gas in three dimensions.
 3. Open **Object** to see how measurements of the gas moving towards or away from us give the model its depth. [How the reconstruction works](./project/CRAB_NEBULA.md)
 
+On a phone, tap an object or its label, then choose **Fly to**. Tap again to cycle through nearby targets, or hold and slide for a magnified view. Use **Center** to look at the selection, **System** to explore related objects and **←** to return to the previous view. Drag Navigator up for the full catalogue.
+
 Want to start with a question? In **Navigator → Queries**, look for systems with exactly four confirmed planets. Pick a row, fly to the system and share the view. A catalogue can contain more confirmed planets than the scene currently draws. [How we count planets](./project/QUERY_DATA_CONTRACT.md)
 
 With optional AI chat, ask “Show me the stars in Orion”. The planner turns your question into a structured query. The same browser worker that handles manual queries checks the request and computes the result. Inspect the trace to see how the answer was obtained.

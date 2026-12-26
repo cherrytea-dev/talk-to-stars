@@ -20,6 +20,8 @@ interface FlightControllerOptions {
   onCanvasClick?: (clientX: number, clientY: number, pointerType: string) => void;
   onCanvasDoubleClick?: (clientX: number, clientY: number) => void;
   onCanvasDrag?: (deltaX: number, deltaY: number) => boolean;
+  onTouchStart?: (x: number, y: number) => void;
+  onTouchLens?: (point: { x: number; y: number } | null) => void;
   onCanvasHoldStart?: (clientX: number, clientY: number) => boolean;
   onCanvasHoldProgress?: (progress: number) => void;
   onCanvasHoldComplete?: () => void;
@@ -64,7 +66,7 @@ const MIN_SPEED = 0.25;
 const MIN_ORBIT_DISTANCE = 1e-9;
 const WHEEL_DOLLY_SENSITIVITY = 0.0015;
 const TOUCH_TAP_SLOP_PX = 8;
-const TOUCH_HOLD_CANCEL_PX = 2;
+const TOUCH_LENS_DELAY_SECONDS = 0.45;
 const MOUSE_DRAG_SLOP_PX = 4;
 const KEYBOARD_ROLL_SPEED = Math.PI / 2;
 
@@ -104,6 +106,8 @@ export class FlightController {
   private temporaryFlightActive = false;
   private temporaryOrbitActive = false;
   private userInteractionRevision = 0;
+  private touchElapsed = 0;
+  private magnifying = false;
   private canvasHoldActive = false;
   private canvasHoldCompleted = false;
   private canvasHoldElapsed = 0;
@@ -122,6 +126,13 @@ export class FlightController {
     const wallClockElapsed = Math.max(deltaSeconds, 0);
 
     if (this.pointers.size === 2) this.sampleTouchPair(true);
+    if (this.pointerType === "touch" && !this.pointerMoved && this.pointers.size === 1) {
+      this.touchElapsed += wallClockElapsed;
+      if (!this.magnifying && this.touchElapsed >= TOUCH_LENS_DELAY_SECONDS && this.options.onTouchLens) {
+        this.magnifying = true;
+        this.options.onTouchLens({ x: this.pointerStartX, y: this.pointerStartY });
+      }
+    }
     if (this.updateCanvasHold(wallClockElapsed)) return;
 
     if (this.refocusAnimation) {
@@ -715,6 +726,11 @@ export class FlightController {
     this.pointerStartX = event.clientX;
     this.pointerStartY = event.clientY;
 
+    if (event.pointerType === "touch") {
+      this.touchElapsed = 0;
+      this.options.onTouchStart?.(event.clientX, event.clientY);
+      return;
+    }
     if (!event.shiftKey && !event.metaKey && !event.ctrlKey && !event.altKey) {
       this.canvasHoldActive =
         this.options.onCanvasHoldStart?.(event.clientX, event.clientY) ?? false;
@@ -743,11 +759,15 @@ export class FlightController {
 
     const drift = Math.hypot(event.clientX - this.pointerStartX, event.clientY - this.pointerStartY);
     const touch = this.pointerType === "touch";
+    if (this.magnifying) {
+      this.options.onTouchLens?.({ x: point.x, y: point.y });
+      return;
+    }
     if (drift > (touch ? TOUCH_TAP_SLOP_PX : MOUSE_DRAG_SLOP_PX)) this.pointerMoved = true;
 
     if (this.canvasHoldActive) {
-      if (drift <= (touch ? TOUCH_HOLD_CANCEL_PX : MOUSE_DRAG_SLOP_PX)) return;
-      this.cancelCanvasHold(touch && this.canvasHoldProgress > 0);
+      if (drift <= MOUSE_DRAG_SLOP_PX) return;
+      this.cancelCanvasHold();
     }
     if (touch && !this.pointerMoved) return;
 
@@ -777,7 +797,8 @@ export class FlightController {
     if (released && this.pointers.size === 2) this.sampleTouchPair(true);
     this.pointers.delete(event.pointerId);
     this.sampleTouchPair(false);
-    this.cancelCanvasHold(this.pointerType === "touch" && this.canvasHoldProgress > 0);
+    const magnified = this.magnifying;
+    this.cancelCanvasHold();
 
     if (this.canvas.hasPointerCapture(event.pointerId)) {
       this.canvas.releasePointerCapture(event.pointerId);
@@ -786,7 +807,9 @@ export class FlightController {
     if (released && !this.pointerMoved && !this.isPointerLocked() && !this.canvasHoldCompleted) {
       if (this.pointerType === "touch") {
         const drift = Math.hypot(event.clientX - this.pointerStartX, event.clientY - this.pointerStartY);
-        if (drift <= TOUCH_TAP_SLOP_PX) {
+        if (magnified) {
+          this.options.onCanvasClick?.(event.clientX, event.clientY, "lens");
+        } else if (drift <= TOUCH_TAP_SLOP_PX) {
           this.options.onCanvasClick?.(this.pointerStartX, this.pointerStartY, this.pointerType);
         }
       } else {
@@ -901,7 +924,7 @@ export class FlightController {
     if (!this.canvasHoldActive || this.pointers.size !== 1 || this.isPointerLocked()) return false;
 
     this.canvasHoldElapsed += deltaSeconds;
-    const progress = getHoldToFlyProgress(this.canvasHoldElapsed, this.pointerType === "touch");
+    const progress = getHoldToFlyProgress(this.canvasHoldElapsed);
     if (progress !== this.canvasHoldProgress) {
       this.canvasHoldProgress = progress;
       this.options.onCanvasHoldProgress?.(progress);
@@ -915,6 +938,9 @@ export class FlightController {
   }
 
   private cancelCanvasHold(suppressClick = false) {
+    if (this.magnifying) this.options.onTouchLens?.(null);
+    this.magnifying = false;
+    if (suppressClick && this.pointerType === "touch") this.pointerMoved = true;
     if (!this.canvasHoldActive) return;
     this.canvasHoldActive = false;
     if (suppressClick) this.pointerMoved = true;

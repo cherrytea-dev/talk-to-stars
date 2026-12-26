@@ -608,33 +608,36 @@ describe("FlightController target tracking", () => {
     controller.dispose();
   });
 
-  it.each(["slide", "lift", "finish"])("handles %s during the touch hold countdown", (action) => {
+  it.each(["lift", "cancel", "pinch", "blur"])("magnifies without travelling on touch %s", (end) => {
     const canvas = createCanvas();
     const onCanvasClick = vi.fn();
-    const onCanvasHoldProgress = vi.fn();
-    const onCanvasHoldComplete = vi.fn();
-    const onCanvasHoldCancel = vi.fn();
-    const controller = new FlightController(new PerspectiveCamera(), canvas, {
-      onCanvasClick,
-      onCanvasHoldStart: () => true,
-      onCanvasHoldProgress,
-      onCanvasHoldComplete,
-      onCanvasHoldCancel,
+    const onCanvasHoldStart = vi.fn(() => true);
+    const onTouchLens = vi.fn();
+    const onTouchStart = vi.fn();
+    const camera = new PerspectiveCamera();
+    const before = camera.quaternion.clone();
+    const controller = new FlightController(camera, canvas, {
+      onCanvasClick, onCanvasHoldStart, onTouchLens, onTouchStart,
     });
     const touch = { pointerType: "touch" };
     canvas.dispatchEvent(pointerEvent("pointerdown", touch));
-    controller.update(0.5);
-    expect(onCanvasHoldProgress).not.toHaveBeenCalled();
-    controller.update(1.25);
-    expect(onCanvasHoldProgress).toHaveBeenCalled();
-    expect(onCanvasHoldComplete).not.toHaveBeenCalled();
-    if (action === "slide") window.dispatchEvent(pointerEvent("pointermove", { ...touch, clientX: 23 }));
-    if (action === "lift") window.dispatchEvent(pointerEvent("pointerup", touch));
-    controller.update(1);
-    window.dispatchEvent(pointerEvent("pointerup", touch));
-    expect(onCanvasHoldCancel).toHaveBeenCalledTimes(action === "finish" ? 0 : 1);
-    expect(onCanvasHoldComplete).toHaveBeenCalledTimes(action === "finish" ? 1 : 0);
-    expect(onCanvasClick).not.toHaveBeenCalled();
+    expect(onTouchStart).toHaveBeenCalledWith(20, 30);
+    controller.update(0.3);
+    window.dispatchEvent(pointerEvent("pointermove", { ...touch, clientX: 24 }));
+    expect(onTouchLens).not.toHaveBeenCalled();
+    controller.update(3);
+    expect(onCanvasHoldStart).not.toHaveBeenCalled();
+    expect(onTouchLens).toHaveBeenCalledWith({ x: 20, y: 30 });
+    window.dispatchEvent(pointerEvent("pointermove", { ...touch, clientX: 90 }));
+    expect(onTouchLens).toHaveBeenLastCalledWith({ x: 90, y: 30 });
+    expect(camera.quaternion.equals(before)).toBe(true);
+    if (end === "pinch") canvas.dispatchEvent(pointerEvent("pointerdown", { ...touch, pointerId: 2 }));
+    if (end === "cancel") canvas.dispatchEvent(pointerEvent("pointercancel", touch));
+    if (end === "blur") window.dispatchEvent(new Event("blur"));
+    window.dispatchEvent(pointerEvent("pointerup", { ...touch, clientX: 90 }));
+    expect(onTouchLens).toHaveBeenLastCalledWith(null);
+    if (end === "lift") expect(onCanvasClick).toHaveBeenCalledWith(90, 30, "lens");
+    else expect(onCanvasClick).not.toHaveBeenCalled();
     controller.dispose();
   });
 
