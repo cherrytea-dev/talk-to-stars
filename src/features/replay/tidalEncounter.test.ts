@@ -86,17 +86,19 @@ describe("Tidal encounters", () => {
     expect(radius(2, 0.999)).toBeCloseTo(60, 3);
     expect(radius(3, 0.001)).toBeCloseTo(60, 3);
   });
-  it("holds the scale through the turn and first snapshot without camera cuts", () => {
+  it("eases out after the turn and holds the 70 AU ruler through the full expansion", () => {
     for (const variant of [0, 1, 2]) {
       const range = (t: number) => encounterShot(t, variant, 0).range;
       let worst = 0;
-      for (let i = 1; i <= 136 * 30; i++) {
+      for (let i = 1; i <= 120 * 30; i++) {
         worst = Math.max(worst, Math.abs(Math.log(range(i / 30) / range((i - 1) / 30))));
       }
       expect(worst).toBeLessThan(0.02);
+      expect(encounterShot(72, variant, 0).ruler.label).toBe("70 AU");
+      for (let t = 38; t <= 72; t++) expect(range(t)).toBeGreaterThanOrEqual(range(t - 1));
       for (const [start, end] of [
         [23, 37],
-        [74, 81],
+        [72, 120],
       ]) {
         for (let t = start; t <= end; t++) expect(range(t)).toBeCloseTo(range(start), 7);
       }

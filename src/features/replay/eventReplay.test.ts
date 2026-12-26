@@ -47,9 +47,7 @@ describe("local Atlas events", () => {
       const times = event.milestones.map((m) => m.timeMs);
       // The short flyby omits intermediate disruption cues.
       const expected =
-        event.id === "tidal-encounter" && variant === 2
-          ? [0, 30000, 50000, 78000, 120000, 136000]
-          : times;
+        event.id === "tidal-encounter" && variant === 2 ? [0, 30000, 50000, 78000, 120000] : times;
       expect(option.milestones.map((m) => m.timeMs)).toEqual(expected);
       expect(times).toEqual(expect.arrayContaining(expected));
     }
@@ -60,9 +58,9 @@ describe("local Atlas events", () => {
     url.searchParams.set("alternate", "3");
     expect(readFlightSnapshot(url.search)?.variant).toBeUndefined();
   });
-  it("paces each encounter on the shared clock through the year-end comparison", () => {
+  it("paces each encounter on the shared clock until the last physical epoch", () => {
     const replay = getAtlasReplayDefinition("tidal-encounter", 0)!;
-    for (const [variant, duration] of [40.4, 49, 21].entries()) {
+    for (const [variant, duration] of [35.7, 43.5, 18.5].entries()) {
       const state = createScenarioPlayback("playing");
       let timeMs = 0;
       let frames = 0;
@@ -81,7 +79,7 @@ describe("local Atlas events", () => {
         frames++;
       }
       expect(state.phase).toBe("complete");
-      expect(timeMs).toBe(136000);
+      expect(timeMs).toBe(120000);
       expect(Math.abs(frames / 60 - duration)).toBeLessThan(0.25);
     }
   });

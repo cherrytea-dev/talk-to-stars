@@ -114,7 +114,7 @@ describe("Atlas event actors", () => {
         const diameter = horizon.scale.x * 2;
         expect((diameter / shot.ruler!.worldLength) * parseFloat(label)).toBeCloseTo(0.0395, 4);
         const scale = actor.lens!.mesh.scale.x;
-        for (const t of [30, 60, 78, 90, 120, 136, 0]) {
+        for (const t of [30, 60, 78, 90, 120, 0]) {
           actor.frame(t, view, fit, 1);
           expect(actor.lens!.mesh.scale.x).toBeCloseTo(scale, 10);
           expect(actor.ruler(camera, 720)).toMatchObject({ label, pixels: width.pixels });
@@ -142,17 +142,22 @@ describe("Atlas event actors", () => {
       expect(pass.meter?.label).toBe("2.46 × tidal radius");
       expect(pass.meter!.fraction).toBeGreaterThan(pass.meter!.marker!);
       for (const t of [0, 12, 42, 50]) expect(flyby(t).label).toBe(pass.label);
-      const end = flyby(136);
+      const horizon = actor.root.getObjectByName("Encounter horizon")!;
+      const end = flyby(120);
+      expect(end.label).toBe("70 AU");
+      const size = horizon.scale.x;
+      expect((2 * size * 70) / end.worldLength).toBeCloseTo(0.0395, 4);
       for (const [variant, inside] of [2561 / 24311, 292 / 23857].entries()) {
         const at = (t: number) => actor.frame(t, 0, 1, variant).ruler!;
         const last = at(120);
-        const comparison = at(136);
-        expect(comparison.label).toBe(end.label);
-        expect(comparison.readout).toBe(last.readout);
-        expect(comparison.meter).toEqual(last.meter);
-        expect(comparison.meter?.fraction).toBeCloseTo(inside, 4);
+        expect(last.meter?.fraction).toBeCloseTo(inside, 4);
+        for (const t of [72, 78, 94, 108, 120, 81]) {
+          const ruler = at(t);
+          expect(ruler.label).toBe(end.label);
+          expect(horizon.scale.x).toBe(size);
+        }
         expect(at(78).meter!.fraction).toBeGreaterThan(last.meter!.fraction);
-        expect(at(136)).toEqual(comparison);
+        expect(at(120)).toEqual(last);
       }
     } finally {
       actor.dispose();
