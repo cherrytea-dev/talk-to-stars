@@ -129,14 +129,8 @@ const encounterCues = (deep: boolean): Cue[] => [
     120,
     "One year",
     deep
-      ? "Time stops. The faint outflow extends far beyond the bright stream."
+      ? "Most of the gas has spread beyond this view. Select 500 AU to see the outer stream."
       : "In this run only about 1% of the star has been accreted.",
-    "reference",
-  ],
-  [
-    136,
-    "Final extent",
-    "Switch encounter to compare all three outcomes at this scale.",
     "reference",
   ],
 ];
@@ -149,7 +143,7 @@ export const EVENT_REPLAYS = [
     "black hole star tidal disruption price tde spaghettification приливный разрыв чёрная дыра поглощение звезды",
     "Price et al. 2024 · Simulation data",
     "https://zenodo.org/records/11438154",
-    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera holds its direction and changes magnification smoothly. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. The bar first compares separation with the tidal radius. From the first gas snapshot it measures the fraction of active gas samples within 100 AU. Gas outside this sphere need not have escaped. The final view holds the last epoch. Brightness, widths and inner emission are illustrative.",
+    "NGC 4945 (1.4 million solar masses) is a location for comparison only. The model uses a non-spinning black hole of 1 million solar masses and a solar-mass star. β is the tidal radius divided by nominal closest approach. The early trajectories are model estimates. The thin line extends the original orbit as a reference after disruption. The camera keeps its direction. After the pass the ruler grows to 70 AU and stays there as the debris expands beyond the frame. Select a ruler length to hold one scale, even if gas leaves the frame. The counter tracks gas particles removed inside 5 GM/c² in each simulation, outside the horizon at 2 GM/c². Time zero approximates closest approach from peak kinetic energy. From day 10 the orbit model blends into the first simulated gas distribution near day 30. The distance readout then follows the radius enclosing half the sampled gas. Between snapshots, radial mass profiles are interpolated and angular densities blended. The bar first compares separation with the tidal radius. From the first gas snapshot it measures the fraction of active gas samples within 100 AU. Gas outside this sphere need not have escaped. Brightness, widths and inner emission are illustrative.",
     [
       "Tour",
       "Orbital plane from above",
@@ -186,17 +180,16 @@ export const EVENT_REPLAYS = [
               "The star leaves intact. Its own gravity holds it together.",
               "separation",
             ],
-            [78, "Day 30", "No debris trails behind. The star keeps moving away.", "reference"],
             [
-              120,
-              "One year",
-              "The intact star is still moving away. Time stops here.",
+              78,
+              "Day 30",
+              "The intact star will leave the tour frame as it travels outward.",
               "reference",
             ],
             [
-              136,
-              "Final extent",
-              "Switch encounter to compare the debris at the same scale.",
+              120,
+              "One year",
+              "The star has travelled beyond the tour frame. Select 500 AU to find it again.",
               "reference",
             ],
           ],

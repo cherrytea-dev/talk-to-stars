@@ -22,7 +22,7 @@ const keys = [
   [108, 180 * DAY],
   [114, 257 * DAY],
   [120, 365 * DAY],
-  [136, 365 * DAY],
+  [121, 365 * DAY], // Ease to rest at the last measured epoch.
 ];
 // Shape-preserving Hermite interpolation in transformed coordinates.
 // Shared slopes avoid a sudden change in speed at a clock or camera key.
@@ -74,7 +74,6 @@ const pace = [
     [94, 4],
     [114, 3.5],
     [120, 3],
-    [136, 4],
   ],
   [
     [0, 3.5],
@@ -89,7 +88,6 @@ const pace = [
     [94, 3.6],
     [114, 3],
     [120, 2.6],
-    [136, 3.5],
   ],
   [
     [0, 2.6],
@@ -104,8 +102,6 @@ const pace = [
     [60, 8],
     [74, 14],
     [120, 12],
-    [128, 5],
-    [136, 7],
   ],
 ].map((points) => curve(points, Math.log, Math.exp));
 
@@ -133,7 +129,7 @@ export function encounterLabel(seconds: number, variant: number) {
         : seconds < BRIDGE_END
           ? "Model → SPH"
           : "Price et al. · SPH";
-  return clock + " · " + source + (seconds >= 120 ? " · Frozen" : "");
+  return clock + " · " + source;
 }
 
 // Only the sink total is known. Particle indices do not persist across dumps.
@@ -173,8 +169,10 @@ export const fixedEncounterViews = shots.map(({ au }, index) => ({
   view: 5 + index,
   label: au + " AU",
 }));
-// Camera distance in gravitational radii. The central turn and the
-// handoff each have a fixed frame. Never resize from the current gas bounds.
+// Keep the ruler's projected length constant. Once it represents 70 AU,
+// let debris travel out of frame without following the expanding cloud.
+const rulerFraction = 0.265;
+const finalRange = (70 * RG_PER_AU) / rulerFraction;
 const overview = [115, 21, 670].map((turn, index) => {
   const deep = index === 1;
   const pass =
@@ -184,15 +182,8 @@ const overview = [115, 21, 670].map((turn, index) => {
           [51, turn],
           [55, 1210],
           [60, 2560],
-          [66, 8080],
-          [70, 14500],
-          [74, 20900],
-          [81, 20900],
-          [86, 33000],
-          [94, 42100],
-          [108, 65900],
-          [113, 81100],
-          [120, 97500],
+          [66, 10300],
+          [70, 21800],
         ]
       : [
           [0, 925],
@@ -209,29 +200,15 @@ const overview = [115, 21, 670].map((turn, index) => {
           [60, 3360],
           [66, 11300],
           [68, 15800],
-          [70, 21300],
-          [72, 26600],
-          [74, 28900],
-          [81, 28900],
-          [86, 44400],
-          [94, deep ? 60600 : 59100],
-          [100, deep ? 76700 : 73400],
-          [108, deep ? 110000 : 100000],
-          [114, deep ? 147000 : 132000],
-          [120, deep ? 212000 : 186000],
+          [70, 22500],
         ];
-  // Pull back from the frozen year-end field to one common comparison frame.
-  return curve(
-    [...pass, [121, pass[pass.length - 1][1]], [135, 470000], [136, 470000]],
-    Math.log,
-    Math.exp,
-  );
+  return curve([...pass, [72, finalRange], [120, finalRange]], Math.log, Math.exp);
 });
 
 export function encounterShot(t: number, variant: number, view: number) {
   const fixed = shots[view - 5];
   const range = fixed?.range ?? overview[variant](t);
-  const au = fixed?.au ?? (range * 0.265) / RG_PER_AU;
+  const au = fixed?.au ?? (range * rulerFraction) / RG_PER_AU;
   return {
     range,
     ruler: { label: fixed ? au + " AU" : formatAU(au), worldLength: (7 * au * RG_PER_AU) / range },
