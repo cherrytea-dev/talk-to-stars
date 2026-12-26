@@ -1,3 +1,7 @@
+import "./mobileFlight.css";
+import { flushSync } from "react-dom";
+import { MobileFlight, NavigatorHandle, NavigatorActions } from "./MobileFlight";
+import type { TouchTarget } from "../engine/rendering/touchPicking";
 import {
   EXOMOON_CANDIDATES_BY_ID,
   EXOMOON_SYSTEMS_BY_ID,
@@ -524,6 +528,31 @@ export function FlightLabPage() {
   const [notice, setNotice] = useState("");
   const [objectReturn, setObjectReturn] = useState<"navigator" | "chat" | null>(null);
   const [sceneTarget, setSceneTarget] = useState<string | null>(null);
+  const [touchChoices, setTouchChoices] = useState<TouchTarget[]>([]);
+  const [canBack, setCanBack] = useState(false);
+  const [fullNavigator, setFullNavigator] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  // iOS may shrink only the visual viewport when the search keyboard opens.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const stack = stackRef.current;
+    if (!viewport || !compact || compactPanel !== "navigator" || !stack) return;
+    const fitKeyboard = () => {
+      const covered = window.innerHeight - viewport.height - viewport.offsetTop;
+      if (viewport.scale === 1 && covered > 80) {
+        stack.style.setProperty("--keyboard-inset", covered + "px");
+      } else stack.style.removeProperty("--keyboard-inset");
+    };
+    fitKeyboard();
+    viewport.addEventListener("resize", fitKeyboard);
+    viewport.addEventListener("scroll", fitKeyboard);
+    return () => {
+      viewport.removeEventListener("resize", fitKeyboard);
+      viewport.removeEventListener("scroll", fitKeyboard);
+      stack.style.removeProperty("--keyboard-inset");
+    };
+  }, [compact, compactPanel, expandedScene]);
   const [search, setSearch] = useState("");
   const [navigatorView, setNavigatorView] = useState<NavigatorView>(() =>
     new URLSearchParams(window.location.search).has("catalogQuery") ? "queries" : "explore",
@@ -1015,12 +1044,14 @@ export function FlightLabPage() {
             );
           },
           onStateChange: (nextState) => {
+            setCanBack(Boolean(labRef.current?.canGoBack));
             const previous = panels.getSnapshot();
             if (
               nextState.selectedId !== previous.selectedId ||
               (nextState.mode === "fly-to" && previous.mode !== "fly-to")
             ) {
               setSceneTarget(null);
+              setTouchChoices([]);
             }
             const motion = getAtlasTransitionMotion(
               nextState,
@@ -1035,7 +1066,9 @@ export function FlightLabPage() {
             panels.publish(nextState);
           },
           onHoverChange: setHovered,
-          onSceneTarget: (id) => {
+          onSceneTarget: (id, choices) => {
+            setTouchChoices(choices ?? []);
+            if (id && choices && isCompactLayout() && !panels.getSnapshot().replayScenario) setCompactPanel(null);
             if (id) {
               setCatalogueInspection(undefined);
               setFocusedConstellationId(null);
@@ -1125,12 +1158,6 @@ export function FlightLabPage() {
       cancelled = true;
     };
   }, [labState.selectedId, status]);
-
-  useEffect(() => {
-    if (!sceneTarget || !compact) return;
-    const timer = window.setTimeout(() => setSceneTarget(null), 5000);
-    return () => window.clearTimeout(timer);
-  }, [sceneTarget, compact]);
 
   useEffect(() => {
     if (!notice) return;
@@ -1476,7 +1503,10 @@ export function FlightLabPage() {
     signal?.throwIfAborted();
     if (!lab || lab !== labRef.current) return false;
     if (!lab.flyToObject(id, view)) return false;
-    if (compact) setCompactPanel(null);
+    if (compact) {
+      setCompactPanel(null);
+      setFullNavigator(false);
+    }
     if (cataloguedSystem) {
       setCatalogScope("solar");
       setExpandedNavigatorIds(
@@ -1700,6 +1730,34 @@ export function FlightLabPage() {
         : "Inspect up close"
       : "Fly to";
 
+  const runTravelAction = () => {
+    const lab = labRef.current;
+    if (!lab) return;
+    if (isTravelling) {
+      lab.cancelTravel();
+      if (compact) setSceneTarget(lab.getSnapshot().selectedId ?? null);
+    } else if (labState.smallBodyEncounterActive) lab.exitSmallBodyEncounter();
+    else if (selectedSmallBodyProfile) lab.inspectSelectedSmallBody();
+    else lab.flyToSelected();
+  };
+  const openSceneSearch = () => {
+    flushSync(() => {
+      setExpandedScene(false);
+      setFullNavigator(false);
+      setNavigatorView("explore");
+      setCompactPanel("navigator");
+    });
+    searchInput.current?.focus();
+    searchInput.current?.select();
+  };
+  const showDock = compact && (compactPanel === null || expandedScene) &&
+    status === "ready" && !activeEvent && !labState.l11BonusActive && !labState.highlightedConstellationId;
+  const mobileChoices = useMemo(() => touchChoices.flatMap(hit => {
+    const entity = hit.stellarPreview ?? findNavigatorTarget(navigatorSearchTree,hit.id)?.node.entity
+      ?? remoteStars.find(star=>star.id === hit.id);
+    return entity && canNavigateStellarEntity(entity) ? [{hit,entity}] : [];
+  }), [touchChoices,navigatorSearchTree,remoteStars]);
+  const largeNavigator = fullNavigator || navigatorView === "queries" || navigatorView === "recent";
   const replayStartMs = Date.parse(labState.replayScenario?.startTime ?? "");
   const replayEndMs = Date.parse(labState.replayScenario?.endTime ?? "");
   const replayTimeMs = Date.parse(labState.simulationTime);
@@ -1777,7 +1835,7 @@ export function FlightLabPage() {
             <small>Simulation time paused</small>
           </div>
         )}
-        {sceneDetailsAvailable && sceneTarget === labState.selectedId && (
+        {!compact && sceneDetailsAvailable && sceneTarget === labState.selectedId && (
           <div role="status" aria-label="Selected object">
             <button type="button" className="notice scene-target-name" onClick={openSceneDetails}
               aria-label={`Open details for ${selectedName}`}>
@@ -1792,6 +1850,35 @@ export function FlightLabPage() {
           </div>
         )}
       </div>
+
+      {showDock && selectedNavigatorEntity && canNavigateStellarEntity(selectedNavigatorEntity) && (
+        <MobileFlight key={labState.selectedId + ":" + mobileChoices.length}
+          name={selectedName} selected={selectedNavigatorEntity} nodes={navigatorSearchTree}
+          open={sceneTarget === labState.selectedId} travelling={isTravelling}
+          action={travelLabel} canBack={canBack} choices={mobileChoices}
+          onSelect={(hit, fly) => {
+            const lab = labRef.current;
+            if (!lab) return;
+            lab.selectTouchTarget(hit);
+            if (fly && lab.getSnapshot().selectedId === hit.id) lab.flyToSelected();
+          }}
+          onVisit={id => void visit(id)}
+          onClose={() => {setSceneTarget(null); setTouchChoices([]);}}
+          onOpen={() => setSceneTarget(labState.selectedId)}
+          onSearch={openSceneSearch} onDetails={openSceneDetails}
+          onExpand={() => {setExpandedScene(false);setFullNavigator(false);openPanel("navigator");}}
+          onBack={() => {
+            const lab = labRef.current;
+            if (!lab?.stepNavigationHistory("back")) return;
+            setFocusedConstellationId(null);
+            setCatalogueInspection(undefined);
+            setTouchChoices([]);
+            setSceneTarget(lab.getSnapshot().selectedId ?? null);
+          }}
+          onCenter={() => labRef.current?.centerSelected()}
+          onTravel={runTravelAction}
+        />
+      )}
 
       <header className="top-bar glass-panel">
         <h1>
@@ -2424,7 +2511,10 @@ export function FlightLabPage() {
       )}
 
       {(rightPanelsOpen || queryPanelOpened) && (
-        <div className="right-panel-stack" hidden={!rightPanelsOpen}>
+        <div ref={stackRef} className="right-panel-stack" hidden={!rightPanelsOpen}
+          data-sheet={compact && navigatorVisible ? largeNavigator ? "full" : "normal" : undefined}
+          data-searching={(compact && navigatorVisible && !!search.trim() && navigatorView !== "queries" && navigatorView !== "recent") || undefined}
+          data-explore={navigatorView === "explore" || undefined}>
           {(workspaceVisible || returnTo || queryPanelOpened) && (
             <aside
               hidden={!workspaceVisible}
@@ -2436,6 +2526,14 @@ export function FlightLabPage() {
                 label={chatVisible ? "Talk to Stars" : "Navigator"}
                 onClose={togglePanel}
               />
+              {compact && navigatorVisible && (
+                <NavigatorHandle expanded={largeNavigator} onResize={(next) => {
+                  if (next === "closed") setCompactPanel(null);
+                  if (next !== "full" && (navigatorView === "recent" || navigatorView === "queries"))
+                    setNavigatorView("explore");
+                  setFullNavigator(next === "full");
+                }}/>
+              )}
               <div className="atlas-panel-switcher" role="group" aria-label="Atlas panels">
                 <button
                   type="button"
@@ -2621,6 +2719,7 @@ export function FlightLabPage() {
                       {navigatorView === "saved" ? "Search saved objects" : navigatorView === "playable" ? "Search playable objects" : "Search objects"}
                     </span>
                     <input
+                      ref={searchInput}
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                       placeholder={
@@ -2628,7 +2727,7 @@ export function FlightLabPage() {
                           ? "Search saved objects…"
                           : navigatorView === "playable"
                             ? "Search playable objects…"
-                            : "Search all levels: Castor, Earth, M31…"
+                            : compact ? "Search all levels…" : "Search all levels: Castor, Earth, M31…"
                       }
                       type="search"
                     />
@@ -3428,14 +3527,7 @@ export function FlightLabPage() {
                   )}
                   {!activeEvent && <button
                     className={`primary-button camera-travel-button${isTravelling ? " camera-travel-button--cancel" : ""}`}
-                    onClick={() => {
-                      const lab = labRef.current;
-                      if (!lab) return;
-                      if (isTravelling) lab.cancelTravel();
-                      else if (labState.smallBodyEncounterActive) lab.exitSmallBodyEncounter();
-                      else if (selectedSmallBodyProfile) lab.inspectSelectedSmallBody();
-                      else lab.flyToSelected();
-                    }}
+                    onClick={runTravelAction}
                     disabled={status !== "ready"}
                     data-testid={selectedSmallBodyProfile ? "inspect-small-body" : "fly-to-target"}
                   >
@@ -3667,12 +3759,12 @@ export function FlightLabPage() {
           </div>
           <dl className="touch-controls-guide">
             <div>
-              <dt>Tap an object</dt>
-              <dd>Select it, then tap its name or ⓘ to open Object</dd>
+              <dt>Tap an object or its label</dt>
+              <dd>Choose Fly to or Center below. Tap the name for details, or tap nearby again to cycle targets.</dd>
             </div>
             <div>
-              <dt>Hold to fly</dt>
-              <dd>Lift or slide your finger to cancel before the ring fills</dd>
+              <dt>Hold to magnify</dt>
+              <dd>Slide to aim, then lift to select. Tap empty space to collapse the controls.</dd>
             </div>
             <div>
               <dt>Drag the scene</dt>
@@ -3688,7 +3780,7 @@ export function FlightLabPage() {
             </div>
             <div>
               <dt>Navigator</dt>
-              <dd>Select a name in the tree, tap ⓘ for details or ↗ to fly</dd>
+              <dd>Tap Search to find a destination. Drag Navigator up for filters, down to collapse. Tap ↗ to fly or ← to go back.</dd>
             </div>
             <div>
               <dt>Panels</dt>
@@ -5060,6 +5152,7 @@ function NavigatorTree({
   onInspectSmallBody,
   onLandKotika,
 }: NavigatorTreeProps) {
+  const compact = useSyncExternalStore(subscribeToLayoutChange, isCompactLayout);
   const rows = useMemo(
     () => flattenNavigatorTree(nodes, expandedIds, { compactSingletonGroups: true }),
     [expandedIds, nodes],
@@ -5175,7 +5268,7 @@ function NavigatorTree({
             tabIndex={
               effectiveFocusedId === node.id || (!effectiveFocusedId && index === 0) ? 0 : -1
             }
-            style={{ paddingLeft: 7 + (row.depth - 1) * 14 }}
+            style={{ paddingLeft: compact ? Math.min(30, 4 + (row.depth - 1) * 9) : 7 + (row.depth - 1) * 14 }}
             onFocus={() => setFocusedId(node.id)}
             onClick={() => activate(node)}
             onDoubleClick={() => {
@@ -5217,10 +5310,29 @@ function NavigatorTree({
               <span className="navigator-tree-count">{count}</span>
             ) : (
               <>
-                <span className="navigator-row-actions">
-                  {!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(node.entity.id) && (
+                <NavigatorActions compact={compact} label={node.label}
+                  details={!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(node.entity.id) && (
                     <NavigatorDetailsButton label={node.label} onClick={() => onSelect(node.entity.id, true)} />
                   )}
+                  fly={<button
+                    className="navigator-fly-button"
+                    type="button"
+                    aria-label={`Fly to ${node.label}`}
+                    disabled={!canNavigateStellarEntity(node.entity)}
+                    title={`Fly to ${node.label}`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onVisit(node.entity.id);
+                    }}
+                  >
+                    ↗
+                  </button>}
+                  bookmark={<NavigatorBookmarkButton
+                  label={node.label}
+                  saved={savedTargetIds.has(node.entity.id)}
+                  onClick={() => onToggleSaved(node.entity, node.label, row.breadcrumb, scope)}
+                />}
+                >
                   <NavigatorReplayButton
                     id={node.entity.id}
                     label={node.label}
@@ -5255,25 +5367,7 @@ function NavigatorTree({
                       <NavigatorCatFaceIcon />
                     </button>
                   )}
-                  <button
-                    className="navigator-fly-button"
-                    type="button"
-                    aria-label={`Fly to ${node.label}`}
-                    disabled={!canNavigateStellarEntity(node.entity)}
-                    title={`Fly to ${node.label}`}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onVisit(node.entity.id);
-                    }}
-                  >
-                    ↗
-                  </button>
-                </span>
-                <NavigatorBookmarkButton
-                  label={node.label}
-                  saved={savedTargetIds.has(node.entity.id)}
-                  onClick={() => onToggleSaved(node.entity, node.label, row.breadcrumb, scope)}
-                />
+                </NavigatorActions>
               </>
             )}
           </div>
@@ -5351,6 +5445,7 @@ function NavigatorSearchResults({
   onInspectSmallBody: (id: string) => void;
   onLandKotika: () => void;
 }) {
+  const compact = useSyncExternalStore(subscribeToLayoutChange, isCompactLayout);
   if (!events.length && results.length === 0) {
     return <p className="navigator-empty-state">No matching objects across atlas levels</p>;
   }
@@ -5414,10 +5509,36 @@ function NavigatorSearchResults({
               {result.breadcrumb.slice(0, -1).join(" › ")}
             </span>
           </span>
-          <span className="navigator-row-actions">
-            {!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(result.node.entity.id) && (
+          <NavigatorActions compact={compact} label={result.node.label}
+            details={!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(result.node.entity.id) && (
               <NavigatorDetailsButton label={result.node.label} onClick={() => onSelect(result)} />
             )}
+            fly={<button
+              className="navigator-fly-button"
+              type="button"
+              aria-label={`Fly to ${result.node.label}`}
+              disabled={!canNavigateStellarEntity(result.node.entity)}
+              title={
+                canNavigateStellarEntity(result.node.entity)
+                  ? `Fly to ${result.node.label}`
+                  : "Spatial navigation unavailable; select to inspect the catalogue structure"
+              }
+              onClick={(event) => {
+                event.stopPropagation();
+                event.currentTarget.focus({ preventScroll: true });
+                onVisit(result);
+              }}
+            >
+              ↗
+            </button>}
+            bookmark={<NavigatorBookmarkButton
+            label={result.node.label}
+            saved={savedTargetIds.has(result.node.entity.id)}
+            onClick={() =>
+              onToggleSaved(result.node.entity, result.node.label, result.breadcrumb, result.scope)
+            }
+          />}
+          >
             <NavigatorReplayButton
               id={result.node.entity.id}
               label={result.node.label}
@@ -5452,32 +5573,7 @@ function NavigatorSearchResults({
                 <NavigatorCatFaceIcon />
               </button>
             )}
-            <button
-              className="navigator-fly-button"
-              type="button"
-              aria-label={`Fly to ${result.node.label}`}
-              disabled={!canNavigateStellarEntity(result.node.entity)}
-              title={
-                canNavigateStellarEntity(result.node.entity)
-                  ? `Fly to ${result.node.label}`
-                  : "Spatial navigation unavailable; select to inspect the catalogue structure"
-              }
-              onClick={(event) => {
-                event.stopPropagation();
-                event.currentTarget.focus({ preventScroll: true });
-                onVisit(result);
-              }}
-            >
-              ↗
-            </button>
-          </span>
-          <NavigatorBookmarkButton
-            label={result.node.label}
-            saved={savedTargetIds.has(result.node.entity.id)}
-            onClick={() =>
-              onToggleSaved(result.node.entity, result.node.label, result.breadcrumb, result.scope)
-            }
-          />
+          </NavigatorActions>
         </div>
       ))}
     </div>
@@ -5507,6 +5603,7 @@ function NavigatorSavedResults({
   onInspectSmallBody: (id: string) => void;
   onLandKotika: () => void;
 }) {
+  const compact = useSyncExternalStore(subscribeToLayoutChange, isCompactLayout);
   if (targets.length === 0) {
     return (
       <div className="navigator-empty-state navigator-saved-empty-state">
@@ -5557,10 +5654,26 @@ function NavigatorSavedResults({
             <small>{target.meta}</small>
             <span className="navigator-breadcrumb">{target.breadcrumb.join(" › ")}</span>
           </span>
-          <span className="navigator-row-actions">
-            {!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(target.id) && (
+          <NavigatorActions compact={compact} label={target.label}
+            details={!CONSTELLATION_NAVIGATION_TARGETS_BY_ID.has(target.id) && (
               <NavigatorDetailsButton label={target.label} onClick={() => onSelect(target)} />
             )}
+            fly={<button
+              className="navigator-fly-button"
+              type="button"
+              aria-label={`Fly to ${target.label}`}
+              disabled={target.spatialNavigation === false}
+              title={`Fly to ${target.label}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                event.currentTarget.focus({ preventScroll: true });
+                onVisit(target);
+              }}
+            >
+              ↗
+            </button>}
+            bookmark={<NavigatorBookmarkButton label={target.label} saved onClick={() => onRemove(target)} />}
+          >
             <NavigatorReplayButton id={target.id} label={target.label} onReplay={onReplay} replayReady={replayReady} />
             {isSmallBodyInspectionAvailable(target.id) && (
               <button
@@ -5590,22 +5703,7 @@ function NavigatorSavedResults({
                 <NavigatorCatFaceIcon />
               </button>
             )}
-            <button
-              className="navigator-fly-button"
-              type="button"
-              aria-label={`Fly to ${target.label}`}
-              disabled={target.spatialNavigation === false}
-              title={`Fly to ${target.label}`}
-              onClick={(event) => {
-                event.stopPropagation();
-                event.currentTarget.focus({ preventScroll: true });
-                onVisit(target);
-              }}
-            >
-              ↗
-            </button>
-          </span>
-          <NavigatorBookmarkButton label={target.label} saved onClick={() => onRemove(target)} />
+          </NavigatorActions>
         </div>
       ))}
     </div>

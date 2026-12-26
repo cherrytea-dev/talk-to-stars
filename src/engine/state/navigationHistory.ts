@@ -30,6 +30,18 @@ export class NavigationHistory {
     this.future.length = 0;
   }
 
+  get canUndo() {
+    return this.past.length > 0;
+  }
+
+  // A phone flight includes the taps used to disambiguate its destination.
+  // Keep the entire sequence reversible through the existing redo stack.
+  back() {
+    let entry = this.undo();
+    while (this.past.length && !this.past.at(-1)?.action.fly) entry = this.undo();
+    return entry;
+  }
+
   undo() {
     const entry = this.past.pop();
     if (entry) this.future.push(entry);

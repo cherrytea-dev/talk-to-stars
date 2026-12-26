@@ -95,6 +95,87 @@ test("hides off-screen target info and offers it after flying without opening Ob
   await expect(page.getByRole("article", { name: "Mars information" })).toBeVisible({ timeout: 30_000 });
 });
 
+test("keeps the first result reachable, handles sheet gestures and restores the previous flight", async ({ page }) => {
+  await page.setViewportSize({width:320,height:568});
+  await page.goto("/lab/solar?forceWebgl=1&p=1,0,20&q=0,0,0,1&s=1&rate=0&target=earth");
+  await expect(page.getByTestId("lab-status")).toHaveText("READY", {timeout:30000});
+  const handle = page.getByRole("button", {name:"Expand Navigator"});
+  const grip = (await handle.boundingBox())!;
+  const cdp = await page.context().newCDPSession(page);
+  const x = grip.x + 30, y = grip.y + 20;
+  await cdp.send("Input.dispatchTouchEvent", {type:"touchStart",touchPoints:[{x,y}]});
+  await cdp.send("Input.dispatchTouchEvent", {type:"touchMove",touchPoints:[{x,y:y-80}]});
+  await cdp.send("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
+  await expect(page.getByRole("tablist", {name:"Atlas scope"})).toBeVisible();
+  await page.getByRole("button", {name:"Reduce Navigator"}).tap();
+  await page.getByTestId("close-panel-navigator").tap();
+  await page.getByRole("button", {name:"Search the atlas"}).tap();
+  const search = page.getByRole("searchbox", {name:"Search objects"});
+  await expect(search).toBeFocused();
+  await search.fill("Mars");
+  const fly = page.getByRole("button", {name:"Fly to Mars", exact:true});
+  await expect(fly).toBeInViewport({ratio:1});
+  await page.getByLabel("More actions for Mars", {exact:true}).tap();
+  const save = page.getByRole("button",{name:"Save Mars to Saved"});
+  await expect(save).toBeVisible();
+  await save.tap();
+  await expect(page.getByRole("button",{name:"Remove Mars from Saved"})).toHaveAttribute("aria-pressed","true");
+  await page.getByLabel("More actions for Mars",{exact:true}).tap();
+  await page.setViewportSize({width:320,height:318});
+  await expect(fly).toBeInViewport({ratio:1});
+  await page.setViewportSize({width:320,height:568});
+  await fly.tap();
+  await expect(page.getByRole("button",{name:"Open details for Mars"})).toBeVisible({timeout:15000});
+  await page.getByRole("button",{name:"Back to previous view"}).tap();
+  await expect(page.getByRole("button",{name:"Open details for Earth"})).toBeVisible();
+  await page.getByTestId("panel-menu").tap();
+  await page.getByTestId("select-panel-camera").tap();
+  await page.getByRole("button",{name:"Copy link"}).tap();
+  const pose = new URL(page.url()).searchParams;
+  expect(pose.get("p")!.split(",").map(Number)).toEqual([1,0,20]);
+  expect(pose.get("q")!.split(",").map(Number)).toEqual([0,0,0,1]);
+});
+
+test("overlapping targets can be cycled or visited from the nearby list", async ({page})=>{
+  await page.goto("/lab/solar?forceWebgl=1&p=0,3000,0&q=-0.70710678,0,0,0.70710678&s=1&rate=0&target=earth");
+  await expect(page.getByTestId("lab-status")).toHaveText("READY", {timeout:30000});
+  await page.getByTestId("close-panel-navigator").tap();
+  const dock=page.getByRole("region",{name:"Travel controls"});
+  await page.touchscreen.tap(195,422);
+  await expect(dock.getByRole("status")).toHaveText("Sun");
+  await expect(dock.getByRole("button",{name:"Fly to Mercury",exact:true})).toBeVisible();
+  await page.touchscreen.tap(195,422);
+  await expect(dock.getByRole("status")).not.toHaveText("Sun");
+  await dock.getByRole("button",{name:"Fly to Mercury",exact:true}).tap();
+  await expect(dock.getByRole("button",{name:"Open details for Mercury"})).toBeEnabled({timeout:15000});
+  await dock.getByRole("button",{name:"Back to previous view"}).tap();
+  await expect(dock.getByRole("status")).toHaveText("Earth");
+  await dock.getByRole("button",{name:/^System/}).tap();
+  await expect(dock.getByRole("button",{name:/Moon.*natural satellite/})).toBeVisible();
+});
+
+test("holding magnifies, releasing selects, and only the flight button starts travel", async ({ page }) => {
+  await page.goto("/lab/solar?forceWebgl=1&p=0,0,20&q=0,0,0,1&s=1&rate=0&target=earth");
+  await expect(page.getByTestId("lab-status")).toHaveText("READY", {timeout:30000});
+  await page.getByTestId("close-panel-navigator").tap();
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", {type:"touchStart",touchPoints:[{x:160,y:422}]});
+  const lens = page.locator(".touch-lens");
+  await expect(lens).toBeVisible();
+  await cdp.send("Input.dispatchTouchEvent", {type:"touchMove",touchPoints:[{x:195,y:422}]});
+  await expect.poll(() => lens.evaluate((node: HTMLCanvasElement) =>
+    node.getContext("2d")!.getImageData(120,120,1,1).data[3])).toBeGreaterThan(0);
+  await cdp.send("Input.dispatchTouchEvent", {type:"touchEnd",touchPoints:[]});
+  await expect(lens).toHaveCount(0);
+  const dock = page.getByRole("region",{name:"Travel controls"});
+  await expect(dock.getByRole("status")).toHaveText("Sun");
+  await expect(dock.getByRole("button",{name:/^System/})).toBeVisible();
+  await dock.getByRole("button",{name:"Center", exact:true}).tap();
+  await dock.getByRole("button",{name:"Fly to", exact:true}).tap();
+  await dock.getByRole("button",{name:"Cancel",exact:true}).tap();
+  await expect(dock.getByRole("status")).toHaveText("Sun");
+});
+
 test("mobile flight shortcuts toggle the selected orbit and browser fullscreen", async ({ page }) => {
   await page.goto("/lab/solar?forceWebgl=1");
   await expect(page.getByTestId("lab-status")).toHaveText("READY", { timeout: 30_000 });
