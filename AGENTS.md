@@ -40,6 +40,7 @@
 ## Completion summary
 
 - End the final reply with the two lines from `pnpm atlas:summary` verbatim, once per response, after completing one or more development tasks, integrating, stopping on a conflict or blocker, releasing or deploying. Run it after the last operation and cleanup from the primary checkout. Use `node scripts/atlas.mjs summary` if pnpm is unavailable. Preserve both lines with a Markdown hard break.
+- Always run `pnpm atlas:summary` or its Node fallback with network access. If a sandboxed run reports `Prod ? · Unverified`, retry the same command with escalated permissions before reporting the result.
 - Skip progress updates, intermediate commits, consultations and ordinary discussion. Keep `Prod ? · Unverified` when live evidence is unavailable. Never infer production from a local tag or request deployment just to obtain a summary.
 
 ## Proportional testing policy
